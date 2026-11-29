@@ -14,6 +14,7 @@ import javax.inject.Provider
 
 private const val AUTHORIZATION = "Authorization"
 private const val BEARER = "Bearer "
+private const val REFRESH_INVALID = "AUTH_REFRESH_INVALID"
 
 /** Adds the current access token to authenticated requests. */
 class AuthInterceptor
@@ -31,7 +32,8 @@ class AuthInterceptor
 
 /**
  * On 401, renews the session once under a lock (09-FRONTEND-ANDROID.md). If another request
- * already renewed it, retries with the new token. If renewal fails, ends the local session.
+ * already renewed it, retries with the new token. If the server rejects the refresh token, ends
+ * the local session; offline, server errors and rate limits keep it.
  */
 class TokenAuthenticator
     @Inject
@@ -56,7 +58,9 @@ class TokenAuthenticator
                         }
 
                         is ApiResult.Problem -> {
-                            sessions.clear()
+                            // Only a rejected refresh token ends the session; a server error or rate
+                            // limit keeps it, so a passing outage never signs the athlete out.
+                            if (result.code == REFRESH_INVALID) sessions.clear()
                             null
                         }
 
