@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import com.abitusd.app.R
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.SetType
@@ -75,7 +77,7 @@ fun SetRow(
             Text(label, style = AppTheme.typography.label, color = if (done) colors.onPrimary else colors.textPrimary)
         }
         Column(Modifier.weight(1f)) {
-            Text(mainValue(set), style = AppTheme.typography.titleMedium, color = colors.textPrimary)
+            SetFigures(set)
             val details =
                 listOfNotNull(
                     set.setType.takeIf { it != SetType.NORMAL }?.let { stringResource(typeLabel(it)) },
@@ -108,17 +110,6 @@ fun SetRow(
                 border = BorderStroke(AppSizes.borderButton, colors.primary),
             ) { Icon(painterResource(AppIcons.Check), description, tint = colors.primary) }
         }
-    }
-}
-
-@Composable
-private fun mainValue(set: SetEntity): String {
-    val load = set.loadKg
-    val reps = set.reps ?: 0
-    return if (load != null && load > 0.0) {
-        stringResource(R.string.workout_set_value, formatKg(load), reps)
-    } else {
-        stringResource(R.string.workout_set_reps, reps)
     }
 }
 
