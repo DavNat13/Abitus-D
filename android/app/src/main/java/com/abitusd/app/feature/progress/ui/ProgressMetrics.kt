@@ -2,16 +2,23 @@ package com.abitusd.app.feature.progress.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.database.progress.RangeTotals
 import com.abitusd.app.core.designsystem.component.IconRow
+import com.abitusd.app.core.designsystem.component.STACK_SCALE
 import com.abitusd.app.core.designsystem.component.SectionCard
+import com.abitusd.app.core.designsystem.component.StatTile
+import com.abitusd.app.core.designsystem.component.Trend
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -40,12 +47,12 @@ internal fun ProgressMetrics(
             ),
             MetricTile(R.string.progress_minutes, AppIcons.Timer, now?.minutes, before?.minutes),
         )
-    if (LocalDensity.current.fontScale > 1f) {
+    if (LocalDensity.current.fontScale > STACK_SCALE) {
         metrics.forEach { MetricCard(it) }
     } else {
         metrics.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                pair.forEach { metric -> Column(Modifier.weight(1f)) { MetricCard(metric) } }
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                pair.forEach { metric -> MetricCard(metric, Modifier.weight(1f).fillMaxHeight()) }
             }
         }
     }
@@ -58,23 +65,41 @@ private data class MetricTile(
     val before: Long?,
 )
 
+/** One StatTile per figure: the value and one short line against last week (redesign 19c). */
 @Composable
-private fun MetricCard(metric: MetricTile) {
-    val delta = (metric.now ?: 0) - (metric.before ?: 0)
-    val label =
+private fun MetricCard(
+    metric: MetricTile,
+    modifier: Modifier = Modifier,
+) {
+    val now = metric.now ?: 0
+    val before = metric.before ?: 0
+    val delta = now - before
+    val locale = LocalConfiguration.current.locales[0]
+    val (change, trend) =
         when {
-            delta > 0 -> R.string.progress_change_more
-            delta < 0 -> R.string.progress_change_less
-            else -> R.string.progress_change_same
+            before == 0L && now > 0 -> {
+                stringResource(R.string.progress_first_week) to Trend.None
+            }
+
+            delta > 0 -> {
+                stringResource(R.string.progress_delta_up, String.format(locale, "%,d", delta)) to Trend.Up
+            }
+
+            delta < 0 -> {
+                stringResource(R.string.progress_delta_down, String.format(locale, "%,d", -delta)) to
+                    Trend.Down
+            }
+
+            else -> {
+                stringResource(R.string.progress_delta_same) to Trend.Flat
+            }
         }
-    val icon =
-        when {
-            delta > 0 -> AppIcons.MoveUp
-            delta < 0 -> AppIcons.MoveDown
-            else -> AppIcons.Alternative
-        }
-    SectionCard(stringResource(metric.label), icon = metric.icon) {
-        Text((metric.now ?: 0).toString(), style = AppTheme.typography.headline)
-        IconRow(icon, stringResource(label, abs(delta)), tint = AppTheme.colors.textSecondary)
-    }
+    StatTile(
+        stringResource(metric.label),
+        String.format(locale, "%,d", now),
+        modifier = modifier,
+        change = change,
+        trend = trend,
+        icon = metric.icon,
+    )
 }

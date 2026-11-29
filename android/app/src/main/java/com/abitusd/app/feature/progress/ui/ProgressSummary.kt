@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.component.InlineEmpty
 import com.abitusd.app.core.designsystem.component.ListItemCard
+import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.progress.data.ExerciseAnalysis
@@ -18,15 +20,15 @@ fun ProgressSummary(
     isStagnant: (ExerciseAnalysis) -> Boolean,
     onOpen: (String) -> Unit,
 ) {
-    Text(stringResource(R.string.progress_week), style = AppTheme.typography.titleMedium)
+    SectionTitle(stringResource(R.string.progress_week))
     ProgressMetrics(s.thisWeek, s.lastWeek)
     val up = s.analyses.filter { it.verdict.kind == VerdictKind.PROGRESS }
-    Text(stringResource(R.string.progress_improving), style = AppTheme.typography.titleMedium)
-    if (up.isEmpty()) Hint(R.string.progress_improving_none)
+    SectionTitle(stringResource(R.string.progress_improving))
+    if (up.isEmpty()) InlineEmpty(AppIcons.Progression, stringResource(R.string.progress_improving_none))
     up.forEach { AnalysisCard(it, AppIcons.Progression, onOpen) }
     val stuck = s.analyses.filter(isStagnant)
-    Text(stringResource(R.string.progress_stagnant), style = AppTheme.typography.titleMedium)
-    if (stuck.isEmpty()) Hint(R.string.progress_stagnant_none)
+    SectionTitle(stringResource(R.string.progress_stagnant))
+    if (stuck.isEmpty()) InlineEmpty(AppIcons.Regression, stringResource(R.string.progress_stagnant_none))
     stuck.forEach { AnalysisCard(it, AppIcons.Regression, onOpen) }
 }
 

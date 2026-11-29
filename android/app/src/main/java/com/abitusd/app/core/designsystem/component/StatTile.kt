@@ -93,7 +93,7 @@ fun StatTile(
                         it,
                         style = AppTheme.typography.labelSmall,
                         color = tint,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

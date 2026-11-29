@@ -12,6 +12,10 @@
     <string name="home_week_value">%1$d of %2$d</string>
     <string name="home_week_none">No workouts planned this week yet.</string>
     <string name="home_tools">Tools</string>
+    <string name="progress_first_week">First week</string>
+    <string name="progress_delta_up">+%1$s vs last week</string>
+    <string name="progress_delta_down">%1$s fewer than last week</string>
+    <string name="progress_delta_same">Same as last week</string>
     <string name="routine_toggle_targets">Show or hide targets</string>
     <string name="routine_sum_reps">%1$s reps</string>
     <string name="routine_sum_load">%1$s kg</string>

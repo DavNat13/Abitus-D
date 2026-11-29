@@ -18,15 +18,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
-import com.abitusd.app.core.designsystem.component.AppDropdown
-import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoEntry
@@ -78,16 +75,8 @@ fun ProgressScreen(
                     R.string.progress_tab_body,
                     R.string.progress_tab_measures,
                 )
-            if (LocalDensity.current.fontScale > 1f) {
-                AppDropdown(
-                    stringResource(R.string.nav_progress),
-                    labels.mapIndexed { index, label -> ChoiceOption(index, stringResource(label)) },
-                    tab,
-                    { it?.let { tab = it } },
-                )
-            } else {
-                SegmentedTabs(labels.map { stringResource(it) }, tab, { tab = it })
-            }
+            // Tabs scroll sideways with large text instead of turning into a dropdown (redesign 19c).
+            SegmentedTabs(labels.map { stringResource(it) }, tab, { tab = it })
             when {
                 s.loading -> {
                     Unit
