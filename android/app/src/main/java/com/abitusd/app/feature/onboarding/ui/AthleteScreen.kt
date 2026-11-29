@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoEntry
@@ -31,10 +32,19 @@ fun AthleteScreen(
                 com.abitusd.app.feature.train.ui.EditorInfo.athlete,
         )
     }) {
-        Text(stringResource(R.string.athlete_intro), style = AppTheme.typography.body)
+        // Explicit token colors: without them the text fell back to black on the dark theme (05e).
+        Text(
+            stringResource(R.string.athlete_intro),
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.textSecondary,
+        )
         val profile = state.profile
         if (profile != null) {
-            Text(stringResource(R.string.athlete_step, state.step + 1), style = AppTheme.typography.label)
+            Text(
+                stringResource(R.string.athlete_step, state.step + 1),
+                style = AppTheme.typography.label,
+                color = AppTheme.colors.primary,
+            )
             SectionCard(stringResource(STEPS[state.step]), icon = AppIcons.Profile) {
                 when (state.step) {
                     0 -> AthleteBody(profile, viewModel::change)
@@ -58,16 +68,23 @@ fun AthleteScreen(
                 { viewModel.next() },
                 loading = state.busy,
             )
-            AppButton(
-                stringResource(R.string.athlete_skip_step),
-                { viewModel.next(skip = true) },
-                style = AppButtonStyle.Secondary,
+            ButtonRow(
+                first = {
+                    AppButton(
+                        stringResource(R.string.athlete_skip_step),
+                        { viewModel.next(skip = true) },
+                        it,
+                        AppButtonStyle.Text,
+                    )
+                },
+                second = {
+                    AppButton(stringResource(R.string.athlete_skip_all), {
+                        viewModel.next(skip = true, finish = true)
+                    }, it, AppButtonStyle.Text)
+                },
             )
-            AppButton(stringResource(R.string.athlete_skip_all), {
-                viewModel.next(skip = true, finish = true)
-            }, style = AppButtonStyle.Secondary)
         } else if (state.error != null) {
-            Text(stringResource(R.string.athlete_save_error))
+            Text(stringResource(R.string.athlete_save_error), color = AppTheme.colors.textPrimary)
             AppButton(stringResource(R.string.athlete_next), viewModel::load)
         }
     }

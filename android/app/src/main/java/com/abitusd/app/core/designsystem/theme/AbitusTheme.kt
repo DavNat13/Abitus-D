@@ -1,6 +1,7 @@
 package com.abitusd.app.core.designsystem.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -58,6 +59,9 @@ fun AbitusTheme(
         LocalAppColors provides colors,
         LocalAppTypography provides DefaultAppTypography,
     ) {
-        MaterialTheme(colorScheme = material, content = content)
+        MaterialTheme(colorScheme = material) {
+            // Text without an explicit color follows the theme instead of falling back to black (05e).
+            CompositionLocalProvider(LocalContentColor provides colors.textPrimary, content = content)
+        }
     }
 }
