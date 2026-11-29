@@ -71,7 +71,10 @@ Sin captura: pantallas de acceso y sesión activa. No se cerró sesión ni se in
 
 Contenido semilla en inglés en Biblioteca y rutinas (decisión de datos), edición de la serie en línea en la sesión activa (cambia la interacción, no solo la presentación) y agrupar el historial por semana (lógica). Se proponen al autor por separado.
 
-## Estado
+## Estado (cierre 2026-11-29)
 
-- Propuesta aprobada (2026-11-29). Hecho: tokens (`stat`, `labelSmall`, `primaryContainer` oscuro #243A80, fondo de ventana según tema), componentes `StatTile`, `GroupList`, `InlineEmpty`, `ButtonRow`, `SectionTitle`, `dayLabel`; `SegmentedTabs`, barra inferior (etiquetas completas al 200 %) e icono de ayuda.
-- Piloto Inicio hecho con capturas antes y después; pendiente del visto bueno del autor. Después, grupos 1 a 9 de `19c`.
+- Hecho: tokens y componentes (`StatTile`, `GroupList`, `InlineEmpty`, `ButtonRow`, `SectionTitle`, `dayLabel`, selectores en hoja inferior) y los grupos Inicio, Entrenar, Perfil y legal, Biblioteca, Progreso, Sesión, Reloj, bienvenida y atleta. Capturas antes y después enviadas por grupo.
+- Arreglos de fondo: color de contenido por defecto del tema (texto negro en oscuro), destello claro en transiciones, días del programa con nombre propio (pedido del autor).
+- Pasada final: accesibilidad, rendimiento y código revisados; corregidos los hallazgos de impacto (estado del calendario en palabras, plegado accesible, errores anunciados, mapa cargado fuera del hilo principal, claves estables).
+- Verificado: Detekt, ktlint, pruebas unitarias, lint, APK, contraste, longitudes y emojis en verde.
+- Pendiente: capturas de bienvenida, registro y sesión activa (exigen cerrar sesión o iniciar un entrenamiento); fondo de ventana en el tema XML para el arranque en frío; excepción documentada: las etiquetas de la barra inferior crecen hasta 1,3 para caber completas.
