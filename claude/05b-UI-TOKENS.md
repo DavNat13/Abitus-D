@@ -130,3 +130,13 @@ Registrar la fuente y su licencia en `distribution/THIRD_PARTY.md`.
 - Prohibido mezclar familias de iconos o usar emojis o caracteres Unicode decorativos como icono.
 - Color de icono solo con tokens: textPrimary, textSecondary, primary, success, error, onPrimary.
 - Icono dentro de un contenedor circular suave (`primaryContainer` o `successContainer`) para destacar en tarjetas y estados vacíos.
+
+## Paleta de datos (Fase 6, 18b punto 5)
+
+Estados de volumen por músculo (mapa y barras), apta para daltonismo rojo-verde: los tres tonos se separan en el eje azul-amarillo y siempre van con su palabra. Verificada con `tools/check-contrast.mjs` (3 a 1 o más sobre `surface` y `surfaceSoft`).
+
+| Token | Claro | Oscuro | Uso |
+|---|---|---|---|
+| dataLow | #A15C00 | #F0B429 | Bajo el rango |
+| dataInRange | #00796B | #4DB6AC | En rango |
+| dataHigh | #7B3F9E | #C39BD3 | Sobre el rango |

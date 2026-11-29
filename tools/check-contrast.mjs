@@ -52,6 +52,12 @@ const PAIRS = [
   ['warning', 'background', TEXT_AA],
   ['textPrimary', 'warningContainer', TEXT_AA],
   ['inputBorder', 'surfaceSoft', UI_AA],
+  ['dataLow', 'surface', UI_AA],
+  ['dataInRange', 'surface', UI_AA],
+  ['dataHigh', 'surface', UI_AA],
+  ['dataLow', 'surfaceSoft', UI_AA],
+  ['dataInRange', 'surfaceSoft', UI_AA],
+  ['dataHigh', 'surfaceSoft', UI_AA],
 ];
 
 let failed = 0;

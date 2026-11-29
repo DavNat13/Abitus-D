@@ -88,9 +88,9 @@ internal fun statusColor(
     c: AppColors,
 ): Color =
     when (status) {
-        LOW -> c.warning
-        HIGH -> c.primary
-        else -> c.success
+        LOW -> c.dataLow
+        HIGH -> c.dataHigh
+        else -> c.dataInRange
     }
 
 internal val STATUS_LABELS =

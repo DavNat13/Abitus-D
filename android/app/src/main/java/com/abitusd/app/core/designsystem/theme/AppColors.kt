@@ -29,6 +29,11 @@ data class AppColors(
     val warningContainer: Color,
     val ink: Color,
     val navy: Color,
+    // Data palette safe for color blindness (18b item 5): low, in range and high always differ in
+    // hue and lightness and are shown with their word.
+    val dataLow: Color,
+    val dataInRange: Color,
+    val dataHigh: Color,
     val isDark: Boolean,
 )
 
@@ -64,6 +69,9 @@ val LightAppColors =
         warningContainer = Color(0xFFFBF1E1),
         ink = Ink,
         navy = Navy,
+        dataLow = Color(0xFFA15C00),
+        dataInRange = Color(0xFF00796B),
+        dataHigh = Color(0xFF7B3F9E),
         isDark = false,
     )
 
@@ -92,5 +100,8 @@ val DarkAppColors =
         warningContainer = Color(0xFF3A2E12),
         ink = Ink,
         navy = Navy,
+        dataLow = Color(0xFFF0B429),
+        dataInRange = Color(0xFF4DB6AC),
+        dataHigh = Color(0xFFC39BD3),
         isDark = true,
     )
