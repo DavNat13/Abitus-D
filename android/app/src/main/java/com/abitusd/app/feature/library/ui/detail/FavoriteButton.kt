@@ -1,17 +1,19 @@
 package com.abitusd.app.feature.library.ui.detail
 
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.library.data.FavoritesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,11 +46,12 @@ fun FavoriteButton(
 ) {
     val ids by viewModel.ids.collectAsStateWithLifecycle()
     val on = exerciseId in ids
-    AppButton(
-        stringResource(if (on) R.string.favorite_remove else R.string.favorite_add),
-        { viewModel.toggle(exerciseId) },
-        modifier,
-        AppButtonStyle.Tonal,
-        icon = if (on) AppIcons.FavoriteOn else AppIcons.Favorite,
-    )
+    // Header star (redesign 19c): filled when marked, with the action as its description.
+    IconToggleButton(on, { viewModel.toggle(exerciseId) }, modifier) {
+        Icon(
+            painterResource(if (on) AppIcons.FavoriteOn else AppIcons.Favorite),
+            stringResource(if (on) R.string.favorite_remove else R.string.favorite_add),
+            tint = AppTheme.colors.primary,
+        )
+    }
 }

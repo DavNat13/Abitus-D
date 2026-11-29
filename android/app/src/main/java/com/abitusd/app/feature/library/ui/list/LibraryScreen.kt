@@ -64,8 +64,9 @@ fun LibraryScreen(
                 onClick = onCreateExercise,
                 icon = { Icon(painterResource(AppIcons.Add), contentDescription = null) },
                 text = { Text(stringResource(R.string.library_create), style = AppTheme.typography.label) },
-                containerColor = colors.primary,
-                contentColor = colors.onPrimary,
+                // Tonal, so the screen keeps no competing primary (05c, Evolución 2026-11-29).
+                containerColor = colors.primaryContainer,
+                contentColor = colors.onPrimaryContainer,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(AppSpacing.screenMargin),
             )
         }

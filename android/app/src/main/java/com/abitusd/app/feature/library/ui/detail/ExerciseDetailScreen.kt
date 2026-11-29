@@ -51,7 +51,10 @@ fun ExerciseDetailScreen(
         return
     }
     FormScreen(title = texts.name, subtitle = state.discipline, onBack = onBack, info = {
-        InfoButton(R.string.info_screen_detail, EditorInfo.detail)
+        Row {
+            FavoriteButton(id)
+            InfoButton(R.string.info_screen_detail, EditorInfo.detail)
+        }
     }) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
@@ -61,7 +64,6 @@ fun ExerciseDetailScreen(
             InfoPill(stringResource(LibraryLabels.metric(exercise.metricType)))
             InfoPill(stringResource(LibraryLabels.pattern(exercise.movementPattern)))
         }
-        FavoriteButton(id)
         DetailParagraph(
             if (exercise.isOwn) R.string.detail_notes else R.string.detail_summary,
             if (exercise.isOwn) AppIcons.Notes else AppIcons.Info,
