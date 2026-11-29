@@ -12,8 +12,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -29,6 +29,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.motion.staggeredEnter
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.workout.data.WorkoutRepository
 import com.abitusd.app.feature.workout.ui.WorkoutInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,7 +38,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @HiltViewModel
@@ -66,8 +66,6 @@ fun HistoryScreen(
     viewModel: HistoryViewModel = hiltViewModel(),
 ) {
     val items by viewModel.items.collectAsStateWithLifecycle()
-    val locale = LocalConfiguration.current.locales[0]
-    val format = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", locale)
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.workout_history)) {
             InfoButton(R.string.info_screen_history, WorkoutInfo.history)
@@ -90,19 +88,14 @@ fun HistoryScreen(
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
             itemsIndexed(items, key = { _, item -> item.first.id }) { index, (session, sets) ->
-                val day =
-                    Instant
-                        .ofEpochMilli(
-                            session.startedAt,
-                        ).atZone(ZoneId.systemDefault())
-                        .toLocalDate()
-                        .format(format)
+                val day = dayLabel(Instant.ofEpochMilli(session.startedAt).atZone(ZoneId.systemDefault()).toLocalDate())
+                val count = pluralStringResource(R.plurals.volume_sets, sets, sets.toString())
                 ListItemCard(
                     title = session.title,
                     onClick = { onOpen(session.id) },
                     modifier = Modifier.staggeredEnter(index),
                     icon = AppIcons.History,
-                    meta = stringResource(R.string.history_meta, day.replaceFirstChar { it.titlecase(locale) }, sets),
+                    meta = stringResource(R.string.history_meta_text, day, count),
                 )
             }
         }

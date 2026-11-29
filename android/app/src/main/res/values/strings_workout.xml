@@ -61,7 +61,6 @@
     <string name="summary_save">Guardar sesión</string>
     <string name="summary_save_template">Guardar como plantilla</string>
     <string name="history_empty">Aún no has registrado sesiones.</string>
-    <string name="history_meta">%1$s, %2$d series</string>
     <string name="notifications_rationale">Activa las notificaciones para que suene el fin del descanso con la pantalla apagada.</string>
     <string name="notifications_allow">Permitir</string>
     <string name="program_active_rest_day">Descanso activo</string>

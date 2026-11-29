@@ -3,8 +3,10 @@ package com.abitusd.app.feature.workout.ui.active
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -26,6 +28,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.InfoButton
+import com.abitusd.app.core.designsystem.component.MenuAction
+import com.abitusd.app.core.designsystem.component.OverflowMenu
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppElevation
 import com.abitusd.app.core.designsystem.theme.AppShapes
@@ -63,7 +67,7 @@ fun SessionHeader(
     }
 }
 
-/** Bottom bar of the session: elapsed time, undo, redo, exercise list and Finish. */
+/** Bottom bar of the session: elapsed time, exercise list, undo and redo in a menu, and Finish. */
 @Composable
 fun SessionBottomBar(
     startedAt: Long?,
@@ -93,15 +97,17 @@ fun SessionBottomBar(
         Column(Modifier.weight(1f).padding(start = AppSpacing.xs)) {
             Text(elapsed(startedAt, now), style = AppTheme.typography.titleMedium, color = colors.textPrimary)
         }
-        IconButton(onClick = onUndo, enabled = canUndo) {
-            Icon(painterResource(AppIcons.Undo), stringResource(R.string.workout_undo))
-        }
-        IconButton(onClick = onRedo, enabled = canRedo) {
-            Icon(painterResource(AppIcons.Redo), stringResource(R.string.workout_redo))
-        }
         IconButton(onClick = onMap) {
             Icon(painterResource(AppIcons.Steps), stringResource(R.string.workout_map), tint = colors.primary)
         }
+        // Undo and redo live in a menu listing only what is available, away from Finish (19c).
+        val history =
+            buildList {
+                if (canUndo) add(MenuAction(stringResource(R.string.workout_undo), AppIcons.Undo, onClick = onUndo))
+                if (canRedo) add(MenuAction(stringResource(R.string.workout_redo), AppIcons.Redo, onClick = onRedo))
+            }
+        if (history.isNotEmpty()) OverflowMenu(stringResource(R.string.common_more_actions), history)
+        Spacer(Modifier.width(AppSpacing.sm))
         Button(
             onClick = onFinish,
             shape = AppShapes.button,

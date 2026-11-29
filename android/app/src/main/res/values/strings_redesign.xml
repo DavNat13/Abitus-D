@@ -12,6 +12,7 @@
     <string name="home_week_value">%1$d de %2$d</string>
     <string name="home_week_none">Aún no tienes entrenamientos planificados esta semana.</string>
     <string name="home_tools">Herramientas</string>
+    <string name="history_meta_text">%1$s, %2$s</string>
     <string name="progress_first_week">Primera semana</string>
     <string name="progress_delta_up">+%1$s frente a la anterior</string>
     <string name="progress_delta_down">%1$s menos que la anterior</string>

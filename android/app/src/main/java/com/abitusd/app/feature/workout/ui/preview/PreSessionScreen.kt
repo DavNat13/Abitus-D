@@ -18,10 +18,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppDropdown
+import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.component.InlineEmpty
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -54,7 +56,7 @@ fun PreSessionScreen(
         info = { InfoButton(R.string.info_screen_preview, WorkoutInfo.preview) },
     ) {
         SectionCard(stringResource(R.string.routine_exercises), icon = AppIcons.Steps) {
-            if (s.exercises.isEmpty()) Hint(stringResource(R.string.workout_no_exercises))
+            if (s.exercises.isEmpty()) InlineEmpty(AppIcons.Add, stringResource(R.string.workout_no_exercises))
             s.exercises.forEachIndexed { index, (name, sets, load) ->
                 if (index > 0) HorizontalDivider(color = AppTheme.colors.outline)
                 Text(
@@ -81,19 +83,28 @@ fun PreSessionScreen(
         if (routineId != null) PlanSection(s.block, s.travel, viewModel::setTravel)
         SectionCard(stringResource(R.string.workout_readiness), icon = AppIcons.Rest) {
             val none = stringResource(R.string.workout_not_set)
-            AppDropdown(
-                stringResource(R.string.workout_sleep),
-                scale,
-                s.readiness.sleep,
-                viewModel::setSleep,
-                noneLabel = none,
-            )
-            AppDropdown(
-                stringResource(R.string.workout_energy),
-                scale,
-                s.readiness.energy,
-                viewModel::setEnergy,
-                noneLabel = none,
+            // Two short choices share one row and stack with large text (redesign 19c).
+            ButtonRow(
+                first = {
+                    AppDropdown(
+                        stringResource(R.string.workout_sleep),
+                        scale,
+                        s.readiness.sleep,
+                        viewModel::setSleep,
+                        it,
+                        none,
+                    )
+                },
+                second = {
+                    AppDropdown(
+                        stringResource(R.string.workout_energy),
+                        scale,
+                        s.readiness.energy,
+                        viewModel::setEnergy,
+                        it,
+                        none,
+                    )
+                },
             )
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !granted(context)) {

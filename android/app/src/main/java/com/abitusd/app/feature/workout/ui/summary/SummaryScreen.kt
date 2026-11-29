@@ -57,17 +57,7 @@ fun SummaryScreen(
         info = { InfoButton(R.string.info_screen_summary, WorkoutInfo.summary) },
     ) {
         if (summary != null) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-            ) {
-                InfoPill(
-                    stringResource(R.string.summary_duration_value, summary.durationMin.toInt()),
-                    emphasized = true,
-                )
-                InfoPill(stringResource(R.string.summary_volume_value, formatKg(summary.volumeKg)))
-                InfoPill(stringResource(R.string.summary_sets_value, summary.sets))
-            }
+            SummaryStats(summary.durationMin.toInt(), summary.volumeKg, summary.sets)
             SectionCard(stringResource(R.string.summary_prs), icon = AppIcons.Progression) {
                 if (summary.records.isEmpty()) {
                     Text(
