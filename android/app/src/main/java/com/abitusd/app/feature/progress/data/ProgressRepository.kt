@@ -7,6 +7,7 @@ import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.onboarding.data.AthleteRepository
 import com.abitusd.app.feature.progress.domain.AnalysisSettings
 import com.abitusd.app.feature.progress.domain.ExerciseProgress
+import com.abitusd.app.feature.progress.domain.OneRmFormula
 import com.abitusd.app.feature.progress.domain.Records
 import com.abitusd.app.feature.progress.domain.SessionPoint
 import com.abitusd.app.feature.progress.domain.Verdict
@@ -76,6 +77,13 @@ class ProgressRepository
             Log.i(TAG, "analyze sets=${sets.size} ms=${(System.nanoTime() - started) / NANOS_PER_MS}")
             return result
         }
+
+        /** Records of one exercise, without the rest of the analysis (Profile highlights). */
+        suspend fun records(
+            exercise: TrainedExercise,
+            formula: OneRmFormula,
+        ): Records =
+            ExerciseProgress.records(dao.workSets(exercise.exerciseId), exercise.metricType, bodyweight(), formula)
 
         /** Exercises without progress: stable or falling and no record for [STALE_WEEKS] weeks. */
         fun isStagnant(a: ExerciseAnalysis): Boolean =

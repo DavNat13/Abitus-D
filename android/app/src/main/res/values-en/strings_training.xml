@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Profile: training age, level and highlighted records (phase 6). -->
+    <string name="training_title">Your training</string>
+    <string name="training_none">Log your first session or enter your years of training in your athlete profile.</string>
+    <string name="training_level_beginner">Beginner level</string>
+    <string name="training_level_intermediate">Intermediate level</string>
+    <string name="training_level_advanced">Advanced level</string>
+    <string name="training_since">You have logged workouts since %1$s (%2$d months).</string>
+    <string name="training_reported">You reported %1$d years of training.</string>
+    <string name="training_frequency">%1$s sessions per week over the last %2$d weeks.</string>
+    <string name="training_rule">The level follows your time training: under 6 months beginner, up to 24 intermediate and over 24 advanced.</string>
+    <string name="training_records">Highlighted records</string>
+</resources>

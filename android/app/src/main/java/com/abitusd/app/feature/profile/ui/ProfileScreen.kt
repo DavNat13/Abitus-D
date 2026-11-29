@@ -79,6 +79,7 @@ fun ProfileScreen(
             GroupDivider()
             GroupRow(stringResource(R.string.glossary_open), icon = AppIcons.Library, onClick = onOpenGlossary)
         }
+        TrainingCard()
         SectionTitle(stringResource(R.string.sync_title))
         SyncStatusCard()
         SectionTitle(stringResource(R.string.profile_preferences))
