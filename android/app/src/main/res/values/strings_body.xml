@@ -16,6 +16,9 @@
     <string name="body_high">Alto: más de %1$d</string>
     <string name="body_no_sets">Sin series en el periodo</string>
     <string name="body_detail">%1$s series por semana (periodo anterior: %2$s).</string>
+    <string name="body_untrained_count">Sin series en el periodo: %1$d</string>
+    <string name="body_list_order">De menos a más series: arriba lo que estás descuidando.</string>
+    <string name="body_open_detail">Ver detalle</string>
     <string name="body_list">Series por músculo</string>
     <string name="body_empty">Aún no hay series en este periodo. Entrena y aquí verás qué músculos trabajas y cuáles descuidas.</string>
     <string name="body_row">%1$s: %2$s por semana (%3$s)</string>

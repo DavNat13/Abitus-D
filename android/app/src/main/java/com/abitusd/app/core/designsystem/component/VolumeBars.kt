@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -32,6 +33,7 @@ fun VolumeBars(
     rows: List<Pair<String, Double>>,
     modifier: Modifier = Modifier,
     targets: List<IntRange?> = emptyList(),
+    barColors: List<Color?> = emptyList(),
 ) {
     val top = maxOf(rows.maxOfOrNull { it.second } ?: 0.0, targets.maxOfOrNull { it?.last ?: 0 }?.toDouble() ?: 0.0)
     val max = top.takeIf { it > 0.0 } ?: return
@@ -65,7 +67,7 @@ fun VolumeBars(
                             .fillMaxWidth(
                                 (sets / max).toFloat().coerceIn(MIN_FRACTION, 1f),
                             ).height(AppSizes.volumeBar)
-                            .background(colors.primary, AppShapes.pill),
+                            .background(barColors.getOrNull(index) ?: colors.primary, AppShapes.pill),
                     )
                 }
             }

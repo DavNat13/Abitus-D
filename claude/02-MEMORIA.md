@@ -112,6 +112,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
+- 2026-11-29 | progreso | Volumen por músculo: todos los grupos del catálogo, barras coloreadas por estado con rango 10-20 y píldora; sin series agrupados al final | Android completo y scripts en verde; revisado en emulador | Historial con calendario en Progreso (punto 3)
 - 2026-11-29 | progreso | Mapa corporal con MuscleMap (MIT): 4 cuerpos, cobertura 20/21 (sin tibial anterior), toque con tolerancia, atribución en Créditos | Android completo y scripts en verde; capturas en emulador en claro, oscuro y 200 % | Volumen por músculo con rango (punto 1 de 18b)
 - 2026-11-26 | progreso | Importación body-muscles Apache-2.0, atribución y licencia en Créditos; rediseño inicial de mapa y tarjetas | Backend 69/69 y Android completo en verde ejecutados con menos concurrencia; scripts OK | Capturas pendientes por caídas del emulador; cobertura 20/21 (sin romboides), detalle en `02k`; fases sin cerrar
 

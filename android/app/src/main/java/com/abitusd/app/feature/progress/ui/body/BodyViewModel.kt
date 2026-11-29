@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
@@ -55,6 +56,7 @@ class BodyViewModel
         athletes: AthleteRepository,
     ) : ViewModel() {
         private val dao = database.progressDao()
+        private val library = database.libraryDao()
         private val period = MutableStateFlow(BodyPeriod.WEEK)
 
         /** The body drawn follows the athlete profile; anything but "female" shows the male body. */
@@ -71,14 +73,19 @@ class BodyViewModel
                     val current = perMuscle(now - span, now, p.weeks)
                     val previous = perMuscle(now - 2 * span, now - span, p.weeks)
                     val keys = dao.muscleKeys().associate { it.id to it.svgKey }
+                    // Every catalog muscle, so the ones with no sets show up as neglected.
                     val byKey =
-                        current.keys
-                            .union(previous.keys)
-                            .mapNotNull { id ->
-                                val name = current[id]?.first ?: previous[id]?.first.orEmpty()
-                                keys[id]?.let {
+                        library
+                            .muscleGroups(AppLocale.current())
+                            .first()
+                            .mapNotNull { muscle ->
+                                keys[muscle.id]?.let {
                                     it to
-                                        MuscleLoad(name, current[id]?.second ?: 0.0, previous[id]?.second ?: 0.0)
+                                        MuscleLoad(
+                                            muscle.name,
+                                            current[muscle.id]?.second ?: 0.0,
+                                            previous[muscle.id]?.second ?: 0.0,
+                                        )
                                 }
                             }.toMap()
                     BodyState(p, byKey, s.minWeeklySets, s.maxWeeklySets)

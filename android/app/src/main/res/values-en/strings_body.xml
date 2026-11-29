@@ -16,6 +16,9 @@
     <string name="body_high">High: over %1$d</string>
     <string name="body_no_sets">No sets in the period</string>
     <string name="body_detail">%1$s sets per week (previous period: %2$s).</string>
+    <string name="body_untrained_count">No sets in the period: %1$d</string>
+    <string name="body_list_order">Fewest sets first: what you are neglecting comes on top.</string>
+    <string name="body_open_detail">View details</string>
     <string name="body_list">Sets per muscle</string>
     <string name="body_empty">No sets in this period yet. Train and here you will see which muscles you work and which you neglect.</string>
     <string name="body_row">%1$s: %2$s per week (%3$s)</string>

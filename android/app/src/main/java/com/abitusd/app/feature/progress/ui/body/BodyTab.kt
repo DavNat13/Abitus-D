@@ -33,7 +33,9 @@ fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
     var front by rememberSaveable { mutableStateOf(true) }
     val periods = BodyPeriod.entries.map { ChoiceOption(it, stringResource(PERIOD_LABELS.getValue(it))) }
     AppDropdown(stringResource(R.string.body_period), periods, s.period, { it?.let(vm::setPeriod) })
-    val colorOf = { key: String -> s.byKey[key]?.let { statusColor(status(it.perWeek, s.minSets, s.maxSets), colors) } }
+    val colorOf = { key: String ->
+        s.byKey[key]?.takeIf { it.perWeek > 0.0 }?.let { statusColor(status(it.perWeek, s.minSets, s.maxSets), colors) }
+    }
     SectionCard(stringResource(R.string.body_map), icon = AppIcons.Muscles) {
         SegmentedTabs(
             listOf(stringResource(R.string.body_front_short), stringResource(R.string.body_back_short)),
