@@ -93,3 +93,27 @@ Reglas:
 - Nada supera los 400 ms salvo los gráficos de entrada; objetivo de 60 fotogramas por segundo.
 - No animar propiedades de diseño en listas largas; preferir transformaciones y opacidad.
 - Probar en un dispositivo de gama media.
+
+## Evolución 2026-11-29 (propuesta 19c, pendiente del visto bueno del autor)
+
+Base: auditoría `05e`. Misma paleta, Roboto y radios; cambia cómo se combinan.
+
+Tokens
+- Tipografía: nuevo `stat` 32/36 Bold con cifras tabulares para métricas, y `labelSmall` 12/16 Medium para la barra inferior y las variaciones. El resto de la escala no cambia.
+- Oscuro: `primaryContainer` de #1B2B63 a #243A80 para que el indicador de pestaña y de la barra inferior se distinga de `surface`; el texto seleccionado pasa a `onPrimaryContainer`. Se verifica con `tools/check-contrast.mjs`.
+- Fondo de ventana del tema de Android igual a `background` en claro y oscuro (quita el destello claro en oscuro).
+- Ritmo: 8 dp entre elementos de un bloque, 12 dp entre tarjetas, 24 dp entre secciones; relleno interno de tarjeta siempre 16 dp.
+
+Componentes (se mejoran los existentes; los nuevos no duplican ninguno)
+- `SectionTitle` (nuevo): título de sección fuera de tarjeta, `titleMedium`, con una acción de texto opcional a la derecha ("Ver todo"). Sustituye a las tarjetas cuyo único fin era poner un título.
+- `SectionCard`: el icono pasa a 32 dp y es opcional; se usa solo si informa. Sin títulos repetidos dentro.
+- `GroupList` (nuevo, el GroupCard de 05d): una sola tarjeta con filas separadas por filete de 1 dp; cada fila con icono opcional, título, texto de apoyo y elemento final (chevron, interruptor o píldora). Para Perfil, ajustes y listas cortas.
+- `StatTile` (nuevo): etiqueta en una línea, cifra `stat`, variación en una línea con flecha y texto corto ("+3 frente a la semana pasada"); sin semana anterior dice "Primera semana con datos". Altura mínima común para que las cifras queden alineadas; a escala de texto mayor de 1,3 la rejilla pasa a una columna.
+- `InlineEmpty` (nuevo): estado vacío dentro de una tarjeta, con icono de 24 dp, una frase y una acción de texto opcional. `EmptyState` queda para pantalla completa.
+- `AppButton`: un solo Primario por pantalla; el botón flotante extendido pasa a estilo tonal (`primaryContainer`). `ButtonRow` (nuevo) pone dos botones lado a lado y los apila a escala de texto mayor de 1,3.
+- Campos: etiqueta flotante siempre visible, también vacíos; la unidad va como sufijo ("kg", "cm") y no dentro de la etiqueta.
+- `ListItemCard`: icono opcional y con significado (disciplina, estado); hasta dos líneas de apoyo; píldora final opcional.
+- `SegmentedTabs`: seleccionado con relleno `primaryContainer`; con texto grande se desplaza en horizontal en lugar de cambiar a desplegable.
+- Barra inferior: etiquetas `labelSmall` en una línea; a escala de texto de 1,5 o más solo se muestra la etiqueta de la sección activa (las demás llevan descripción para el lector).
+- `InfoButton`: icono de ayuda (Material Symbols "help") en lugar del de alerta.
+- Créditos y documentos legales: las tablas Markdown se muestran como filas de `GroupList` (nombre, licencia en píldora y fuente).

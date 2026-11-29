@@ -15,6 +15,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 05-UI-UX.md | Principios, navegación, flujos, microcopy y accesibilidad | Al construir cualquier pantalla |
 | 05b-UI-TOKENS.md | Paleta de marca, temas claro y oscuro, tipografía, forma, iconos | Al usar colores, textos o iconos |
 | 05c-UI-COMPONENTES-Y-MOVIMIENTO.md | Sombras, tarjetas, botones, campos, barras y animaciones | Al construir componentes o animaciones |
+| 05e-UI-AUDITORIA-GLOBAL.md | Auditoría de todas las pantallas para el rediseño global (19c) | Al rediseñar pantallas |
 | 06-LIBRERIAS.md | Librerías por capa y su propósito | Al agregar o actualizar dependencias |
 | 06b-LIBRERIAS-VERSIONES.md | Versiones verificadas y cambios (Room 3, Navigation 3, AGP 9) | Al crear proyectos o actualizar |
 | 07-BACKEND.md | API, autenticación, sincronización, correos, seguridad del servidor | Al trabajar en `backend/` |

@@ -64,3 +64,27 @@ Disciplinas con el icono que declara la semilla (`icon`), vía `AppIcons.discipl
 ## Accesibilidad
 
 Áreas táctiles de 48 dp aunque el elemento se vea menor; iconos con descripción cuando no hay texto; nada depende solo del color; textos sin altura fija para escalar al 200 %.
+
+## Evolución 2026-11-29 (propuesta 19c, pendiente del visto bueno del autor)
+
+Idea central: menos cajas y más jerarquía. Las cifras del entrenamiento (series, kilos, minutos) son el elemento protagonista; el resto queda sobrio.
+
+Jerarquía de pantalla
+1. Encabezado: título y como mucho dos iconos (ayuda y una acción propia).
+2. Contenido en una sola columna desplazable: nada fijo salvo el encabezado, la barra inferior y, en la sesión activa, su barra de acciones.
+3. Secciones con `SectionTitle` fuera de tarjeta; tarjetas solo para agrupar datos relacionados.
+4. Una sola acción primaria visible; en una tarjeta, como mucho dos acciones a la vista y el resto en el menú de tres puntos.
+
+Patrones por pantalla
+- Inicio: la tarjeta principal siempre muestra el próximo entrenamiento (hoy o el siguiente día) con su acción; en descanso se indica en una línea. "Esta semana" con `StatTile` y barra de avance.
+- Entrenar: todo en una lista desplazable. Pendiente compacta con "Hacerla hoy" como primario y "Mover plan" y "Saltar" en su menú; semana del programa en una fila con barra fina; "Entrenamiento libre" e "Historial" en un `ButtonRow` tonal; "Nueva rutina" tonal junto a "Usar plantilla".
+- Editores: cada ejercicio plegado en una fila ("3 x 6-10, 150 s") que se despliega al tocar.
+- Progreso: `StatTile` en rejilla 2 x 2; un solo `InlineEmpty` por pestaña cuando no hay datos; se preselecciona el último ejercicio entrenado.
+- Sesión: "Finalizar" separado de deshacer y rehacer, que pasan al menú; el resumen usa `StatTile` y oculta las cifras en cero.
+- Perfil: un `GroupList` por bloque (atleta, sincronización, preferencias, legal, cuenta), sin títulos repetidos.
+- Acceso: dos acciones fijas abajo en la bienvenida; términos y privacidad como enlaces dentro de la línea de aceptación.
+
+Textos y datos
+- Fechas con un único formato: "Hoy", "Ayer" o "sábado 28 nov."; año solo si no es el actual.
+- Plurales con recursos `plurals` ("1 serie", "3 series").
+- Escala de texto: probar a 1,3 y a 2,0; rejillas a una columna, botones apilados, sin cortar palabras ni etiquetas accionables.
