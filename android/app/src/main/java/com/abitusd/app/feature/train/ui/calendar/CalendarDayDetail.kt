@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.ScheduledWorkoutEntity
@@ -29,9 +28,9 @@ import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.train.ui.routines.Hint
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 /** Selected day card (workouts and their actions), then the planned volume of its week. */
 @Composable
@@ -42,12 +41,8 @@ fun CalendarDayDetail(
     var choosing by remember { mutableStateOf(false) }
     var moving by remember { mutableStateOf<ScheduledWorkoutEntity?>(null) }
     var timing by remember { mutableStateOf<Pair<ScheduledWorkoutEntity, String>?>(null) }
-    val locale = LocalConfiguration.current.locales[0]
     val rows = s.scheduled.filter { it.date == s.selected.toString() }
-    val title =
-        s.selected.format(DateTimeFormatter.ofPattern("EEEE d MMMM", locale)).replaceFirstChar {
-            it.titlecase(locale)
-        }
+    val title = dayLabel(s.selected)
     SectionCard(title, icon = AppIcons.Today) {
         if (rows.isEmpty()) Hint(stringResource(R.string.calendar_empty_day))
         rows.forEachIndexed { index, row ->

@@ -113,7 +113,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
-- 2026-11-29 | diseño | Rediseño 19c: auditoría `05e`, propuesta aprobada, tokens y componentes nuevos, piloto Inicio | Android completo, contraste y scripts en verde; capturas en claro, oscuro y 200 % | Visto bueno del piloto y grupos de `19c`
+- 2026-11-29 | diseño | Rediseño 19c: auditoría `05e`, propuesta aprobada, tokens y componentes, piloto Inicio aprobado, grupo Entrenar (una sola lista, pendiente compacta, ejercicios plegados, NumberField con etiqueta arriba) | Android completo, contraste y scripts en verde; capturas en claro, oscuro y 200 % | Grupos restantes de `19c`
 - 2026-11-29 | progreso | Mapa MuscleMap (MIT, 4 cuerpos, 20/21 grupos, toque con tolerancia) y volumen por músculo con rango 10-20, estado en píldora y músculos sin series agrupados | Android completo y scripts en verde; capturas en claro, oscuro y 200 % | Historial con calendario en Progreso (punto 3), tras el rediseño 19c
 - 2026-11-26 | progreso | Importación body-muscles Apache-2.0, atribución y licencia en Créditos; rediseño inicial de mapa y tarjetas | Backend 69/69 y Android completo en verde ejecutados con menos concurrencia; scripts OK | Capturas pendientes por caídas del emulador; cobertura 20/21 (sin romboides), detalle en `02k`; fases sin cerrar
 

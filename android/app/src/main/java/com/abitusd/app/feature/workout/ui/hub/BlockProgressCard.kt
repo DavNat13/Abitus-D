@@ -1,7 +1,12 @@
 package com.abitusd.app.feature.workout.ui.hub
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -10,9 +15,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.PeriodizationDao
-import com.abitusd.app.core.designsystem.component.SectionCard
+import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.train.data.BlockRepository
 import com.abitusd.app.feature.train.data.ProgramRepository
 import com.abitusd.app.feature.train.domain.BlockPlan
@@ -89,12 +96,15 @@ fun BlockProgressCard(viewModel: BlockProgressViewModel = hiltViewModel()) {
     val phase = stringResource(phaseLabel(week.block.phase))
     val title =
         stringResource(R.string.blocks_week_of, minOf(week.programWeek + 1, total), total, phase.lowercase())
-    SectionCard(title, icon = phaseIcon(week.block.phase)) {
-        BlockTimeline(
-            s.blocks,
-            (starts[week.block] ?: 0) + week.weekInBlock,
-            pluralStringResource(R.plurals.blocks_total_weeks, total, total),
-        )
-        if (s.deload) StatusBanner(stringResource(R.string.blocks_deload_suggested), StatusKind.Warning)
+    AppCard {
+        Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+            Text(title, style = AppTheme.typography.label, color = AppTheme.colors.textPrimary)
+            BlockTimeline(
+                s.blocks,
+                (starts[week.block] ?: 0) + week.weekInBlock,
+                pluralStringResource(R.plurals.blocks_total_weeks, total, total),
+            )
+            if (s.deload) StatusBanner(stringResource(R.string.blocks_deload_suggested), StatusKind.Warning)
+        }
     }
 }

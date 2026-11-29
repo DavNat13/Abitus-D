@@ -44,7 +44,7 @@ fun ProgramEditorScreen(
     FormScreen(title = stringResource(R.string.program_title), onBack = onBack, info = {
         InfoButton(R.string.info_screen_program, EditorInfo.program)
     }) {
-        SectionCard(stringResource(R.string.routine_details), icon = AppIcons.Notes) {
+        SectionCard(stringResource(R.string.program_details), icon = AppIcons.Notes) {
             AppTextField(s.program.name, viewModel::setName, stringResource(R.string.program_name))
             NumberField(
                 s.program.weeksCount,

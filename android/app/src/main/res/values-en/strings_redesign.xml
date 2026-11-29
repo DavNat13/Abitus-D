@@ -4,6 +4,7 @@
     <string name="day_today">Today</string>
     <string name="day_tomorrow">Tomorrow</string>
     <string name="day_yesterday">Yesterday</string>
+    <string name="common_cancel">Cancel</string>
     <string name="home_rest_line">Today is a rest day.</string>
     <string name="home_active_rest_line">Active rest today: gentle mobility or a walk.</string>
     <string name="home_view_plan">View plan</string>
@@ -11,6 +12,12 @@
     <string name="home_week_value">%1$d of %2$d</string>
     <string name="home_week_none">No workouts planned this week yet.</string>
     <string name="home_tools">Tools</string>
+    <string name="routine_toggle_targets">Show or hide targets</string>
+    <string name="routine_sum_reps">%1$s reps</string>
+    <string name="routine_sum_load">%1$s kg</string>
+    <string name="routine_sum_rest">%1$d s rest</string>
+    <string name="routine_sum_empty">No targets. Tap to set them.</string>
+    <string name="program_details">Program details</string>
     <string name="home_clock_supporting">Timer, intervals, Tabata and stopwatch</string>
     <plurals name="home_week_left">
         <item quantity="one">%1$d left this week</item>

@@ -41,7 +41,15 @@ fun BlockTimeline(
     ) {
         weeks.forEachIndexed { index, phase ->
             val cell = Modifier.weight(1f).height(CELL_HEIGHT).background(phaseColor(phase), AppShapes.pill)
-            Box(if (index == currentWeek) cell.border(AppSizes.borderFocus, colors.ink, AppShapes.pill) else cell)
+            Box(
+                if (index ==
+                    currentWeek
+                ) {
+                    cell.border(AppSizes.borderFocus, colors.textPrimary, AppShapes.pill)
+                } else {
+                    cell
+                },
+            )
         }
     }
 }

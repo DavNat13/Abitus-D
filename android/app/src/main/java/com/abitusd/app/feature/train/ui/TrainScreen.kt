@@ -2,10 +2,13 @@ package com.abitusd.app.feature.train.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,22 +39,35 @@ fun TrainScreen(
     modifier: Modifier = Modifier,
 ) {
     var selected by rememberSaveable { mutableIntStateOf(0) }
-    Column(
-        modifier.fillMaxSize().background(AppTheme.colors.background).statusBarsPadding(),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-    ) {
+    val colors = AppTheme.colors
+    val top: @Composable () -> Unit = { TodayWorkoutCard(workout.onStart, workout.onContinue, workout.onHistory) }
+    val tabRow: @Composable () -> Unit = {
+        Box(Modifier.fillMaxWidth().background(colors.background).padding(vertical = AppSpacing.xs)) {
+            SegmentedTabs(tabs.map { stringResource(it) }, selected, { selected = it })
+        }
+    }
+    // One scroll for the whole screen (05d, Evolución 2026-11-29): the tabs stick to the top.
+    val header: LazyListScope.() -> Unit = {
+        item { top() }
+        stickyHeader { tabRow() }
+    }
+    Column(modifier.fillMaxSize().background(colors.background).statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.nav_train)) { InfoButton(R.string.info_screen_train, WorkoutInfo.train) }
-        TodayWorkoutCard(workout.onStart, workout.onContinue, workout.onHistory)
-        SegmentedTabs(
-            labels = tabs.map { stringResource(it) },
-            selected = selected,
-            onSelect = { selected = it },
-            modifier = Modifier.padding(horizontal = AppSpacing.screenMargin),
-        )
         when (selected) {
-            0 -> RoutinesTab(onOpenRoutine)
-            1 -> ProgramsTab(onOpenProgram)
-            else -> CalendarTab()
+            0 -> {
+                RoutinesTab(onOpenRoutine, header)
+            }
+
+            1 -> {
+                ProgramsTab(onOpenProgram, header)
+            }
+
+            else -> {
+                CalendarTab(top = {
+                    top()
+                    tabRow()
+                })
+            }
         }
     }
 }

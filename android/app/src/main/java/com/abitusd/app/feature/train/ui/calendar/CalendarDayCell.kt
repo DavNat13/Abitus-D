@@ -59,7 +59,7 @@ internal fun DayCell(
     onClick: () -> Unit,
 ) {
     val colors = AppTheme.colors
-    val background = if (selected) colors.primaryContainer else colors.background
+    val background = if (selected) colors.primaryContainer else colors.surface
     Box(
         modifier.aspectRatio(1f).background(background, AppShapes.field).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,

@@ -1,5 +1,8 @@
 package com.abitusd.app.core.designsystem.component
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -10,11 +13,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import com.abitusd.app.core.designsystem.theme.AppShapes
+import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 
-/** Small numeric field; empty means "not set". [compact] drops the floating label (column headers). */
+/**
+ * Small numeric field; empty means "not set". The label sits above the field and stays visible
+ * whether or not it has a value (05c, Evolución 2026-11-29), so a row of fields never mixes two
+ * styles. [compact] drops the label (column headers already name the values).
+ */
 @Composable
 fun NumberField(
     value: Number?,
@@ -24,29 +35,43 @@ fun NumberField(
     decimal: Boolean = false,
     compact: Boolean = false,
 ) {
+    val colors = AppTheme.colors
     var text by remember(value) { mutableStateOf(value?.let { formatNumber(it) }.orEmpty()) }
-    OutlinedTextField(
-        value = text,
-        onValueChange = { input ->
-            val clean = input.replace(',', '.').filter { it.isDigit() || (decimal && it == '.') }.take(MAX_CHARS)
-            text = clean
-            onValue(clean)
-        },
-        label = if (compact) null else ({ Text(label, style = AppTheme.typography.caption) }),
-        placeholder = if (compact) ({ Text(label, style = AppTheme.typography.caption, maxLines = 1) }) else null,
-        singleLine = true,
-        shape = AppShapes.field,
-        textStyle = AppTheme.typography.body,
-        keyboardOptions = KeyboardOptions(keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number),
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = AppTheme.colors.surfaceSoft,
-                unfocusedContainerColor = AppTheme.colors.surfaceSoft,
-                focusedBorderColor = AppTheme.colors.primary,
-                unfocusedBorderColor = AppTheme.colors.inputBorder,
-            ),
-        modifier = modifier,
-    )
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
+        if (!compact) {
+            Text(
+                label,
+                style = AppTheme.typography.caption,
+                color = colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedTextField(
+            value = text,
+            onValueChange = { input ->
+                val clean = input.replace(',', '.').filter { it.isDigit() || (decimal && it == '.') }.take(MAX_CHARS)
+                text = clean
+                onValue(clean)
+            },
+            placeholder = if (compact) ({ Text(label, style = AppTheme.typography.caption, maxLines = 1) }) else null,
+            singleLine = true,
+            shape = AppShapes.field,
+            textStyle = AppTheme.typography.body,
+            keyboardOptions =
+                KeyboardOptions(
+                    keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number,
+                ),
+            colors =
+                OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colors.surfaceSoft,
+                    unfocusedContainerColor = colors.surfaceSoft,
+                    focusedBorderColor = colors.primary,
+                    unfocusedBorderColor = colors.inputBorder,
+                ),
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+        )
+    }
 }
 
 private const val MAX_CHARS = 7

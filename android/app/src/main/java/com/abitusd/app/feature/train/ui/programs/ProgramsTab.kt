@@ -3,6 +3,7 @@ package com.abitusd.app.feature.train.ui.programs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +15,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
+import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.component.ListItemCard
@@ -47,6 +49,7 @@ class ProgramsViewModel
 @Composable
 fun ProgramsTab(
     onOpenProgram: (String?) -> Unit,
+    header: LazyListScope.() -> Unit = {},
     viewModel: ProgramsViewModel = hiltViewModel(),
 ) {
     val programs by viewModel.programs.collectAsStateWithLifecycle()
@@ -59,7 +62,12 @@ fun ProgramsTab(
             ),
         verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
     ) {
-        item { AppButton(stringResource(R.string.train_new_program), { onOpenProgram(null) }, icon = AppIcons.Add) }
+        header()
+        item {
+            AppButton(stringResource(R.string.train_new_program), {
+                onOpenProgram(null)
+            }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
+        }
         if (programs.isEmpty()) item { EmptyState(AppIcons.Calendar, stringResource(R.string.train_no_programs)) }
         itemsIndexed(programs, key = { _, p -> p.id }) { index, program ->
             ListItemCard(

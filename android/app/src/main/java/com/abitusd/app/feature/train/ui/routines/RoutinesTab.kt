@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +22,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.ListItemCard
 import com.abitusd.app.core.designsystem.component.SectionHeader
@@ -35,6 +37,7 @@ import com.abitusd.app.feature.train.domain.TemplateCatalog
 @Composable
 fun RoutinesTab(
     onOpenRoutine: (String?) -> Unit,
+    header: LazyListScope.() -> Unit = {},
     viewModel: RoutinesViewModel = hiltViewModel(),
 ) {
     val routines by viewModel.routines.collectAsStateWithLifecycle()
@@ -52,21 +55,23 @@ fun RoutinesTab(
             ),
         verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
     ) {
+        header()
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                AppButton(
-                    stringResource(R.string.train_new_routine),
-                    { onOpenRoutine(null) },
-                    Modifier.weight(1f),
-                    icon = AppIcons.Add,
-                )
-                AppButton(
-                    stringResource(R.string.train_templates),
-                    { showTemplates = true },
-                    Modifier.weight(1f),
-                    AppButtonStyle.Tonal,
-                )
-            }
+            ButtonRow(
+                first = {
+                    AppButton(stringResource(R.string.train_new_routine), {
+                        onOpenRoutine(null)
+                    }, it, AppButtonStyle.Tonal, icon = AppIcons.Add)
+                },
+                second = {
+                    AppButton(
+                        stringResource(R.string.train_templates),
+                        { showTemplates = true },
+                        it,
+                        AppButtonStyle.Tonal,
+                    )
+                },
+            )
         }
         message?.let { item { StatusBanner(stringResource(it), StatusKind.Success) } }
         if (routines.isEmpty()) item { EmptyState(AppIcons.Train, stringResource(R.string.train_no_routines)) }

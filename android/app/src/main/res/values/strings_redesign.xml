@@ -4,6 +4,7 @@
     <string name="day_today">Hoy</string>
     <string name="day_tomorrow">Mañana</string>
     <string name="day_yesterday">Ayer</string>
+    <string name="common_cancel">Cancelar</string>
     <string name="home_rest_line">Hoy es día de descanso.</string>
     <string name="home_active_rest_line">Hoy toca descanso activo: movilidad suave o una caminata.</string>
     <string name="home_view_plan">Ver plan</string>
@@ -11,6 +12,12 @@
     <string name="home_week_value">%1$d de %2$d</string>
     <string name="home_week_none">Aún no tienes entrenamientos planificados esta semana.</string>
     <string name="home_tools">Herramientas</string>
+    <string name="routine_toggle_targets">Mostrar u ocultar objetivos</string>
+    <string name="routine_sum_reps">%1$s reps</string>
+    <string name="routine_sum_load">%1$s kg</string>
+    <string name="routine_sum_rest">%1$d s de descanso</string>
+    <string name="routine_sum_empty">Sin objetivos. Toca para definirlos.</string>
+    <string name="program_details">Datos del programa</string>
     <string name="home_clock_supporting">Temporizador, intervalos, Tabata y cronómetro</string>
     <plurals name="home_week_left">
         <item quantity="one">Te queda %1$d esta semana</item>

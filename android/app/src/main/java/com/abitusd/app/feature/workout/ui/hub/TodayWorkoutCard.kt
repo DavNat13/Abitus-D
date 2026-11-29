@@ -17,6 +17,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.ScheduledWorkoutEntity
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.HeroCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -76,11 +77,8 @@ fun TodayWorkoutCard(
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val today = s.today
-    Column(
-        Modifier.padding(horizontal = AppSpacing.screenMargin),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-    ) {
-        MissedSessionCard()
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+        MissedSessionCard(primary = s.activeTitle == null && today == null)
         BlockProgressCard()
         when {
             s.activeTitle != null -> {
@@ -98,18 +96,22 @@ fun TodayWorkoutCard(
                 })
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-            AppButton(stringResource(R.string.workout_free), {
-                onStart(null, null)
-            }, Modifier.weight(1f), AppButtonStyle.Tonal, icon = AppIcons.Start)
-            AppButton(
-                stringResource(R.string.workout_history),
-                onHistory,
-                Modifier.weight(1f),
-                AppButtonStyle.Tonal,
-                icon = AppIcons.History,
-            )
-        }
+        ButtonRow(
+            first = {
+                AppButton(stringResource(R.string.workout_free), {
+                    onStart(null, null)
+                }, it, AppButtonStyle.Tonal, icon = AppIcons.Start)
+            },
+            second = {
+                AppButton(
+                    stringResource(R.string.workout_history),
+                    onHistory,
+                    it,
+                    AppButtonStyle.Tonal,
+                    icon = AppIcons.History,
+                )
+            },
+        )
     }
 }
 

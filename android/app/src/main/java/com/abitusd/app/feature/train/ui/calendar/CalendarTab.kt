@@ -37,7 +37,10 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 @Composable
-fun CalendarTab(viewModel: CalendarViewModel = hiltViewModel()) {
+fun CalendarTab(
+    top: @Composable () -> Unit = {},
+    viewModel: CalendarViewModel = hiltViewModel(),
+) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val context = LocalContext.current
@@ -51,6 +54,7 @@ fun CalendarTab(viewModel: CalendarViewModel = hiltViewModel()) {
             .padding(bottom = AppSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
     ) {
+        top()
         AppCard {
             Column(Modifier.padding(AppSpacing.sm), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
                 MonthHeader(
