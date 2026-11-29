@@ -2,7 +2,14 @@
 
 Estado: implementación parcial descrita en `18b`; importación y rediseño en curso. Sin criterios finales medidos.
 
-### Verificación de la ilustración (2026-11-26)
+### Ilustración definitiva: MuscleMap (2026-11-29)
+- El autor rechazó body-muscles (facetas), muscle-graph (robotizado) y el SVG de Wikimedia (poco realista); aprobó `Jsplice/MuscleMap` (MIT, revisión `170cfac`), con frente y espalda de hombre y mujer.
+- Importador `tools/import-musclemap.mjs`: comprueba la licencia, genera `raw/musclemap_*.xml` (silueta y músculos con su `svgKey`) y copia las imágenes WebP (unos 260 KB en total). Las imágenes vienen coloreadas de origen y se muestran en gris, como en el proyecto original. Según su `ASSET_PROVENANCE.md`, las imágenes se generaron con IA y se editaron a mano, todo bajo MIT.
+- Cobertura: 20/21 grupos; falta el tibial anterior (aviso bajo el mapa). Trapecio de frente = superior; de espalda = medio e inferior.
+- El cuerpo sigue el sexo del perfil (`female` muestra el de mujer y el resto, el de hombre). Un solo cuerpo de 440 dp de alto, centrado.
+- Verificado en el emulador: claro, oscuro, 200 % y toque que abre la hoja con las cifras. La barra inferior corta sus etiquetas al 200 % (problema previo).
+
+### Verificación de la ilustración anterior (2026-11-26, sustituida)
 - Decisión más reciente del autor: `vulovix/body-muscles` sustituye muscle-svg (que no publica el arte). No crear un dibujo propio.
 - Fuente: https://github.com/vulovix/body-muscles, revisión `15c8085ee97cb94c51f92c75224416b15f955b5c`.
 - LICENSE Apache-2.0 y NOTICE verificados antes de importar: `Copyright 2024 Ivan Vulović`; aviso íntegro y licencia incluidos en recursos y Créditos.

@@ -50,4 +50,5 @@ object AppSizes {
     val borderFocus = 2.dp
     val codeBox = 48.dp
     val maxContentWidth = 480.dp
+    val bodyMapHeight = 440.dp
 }

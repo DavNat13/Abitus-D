@@ -37,7 +37,8 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 | Fecha | Decisión | Motivo |
 |---|---|---|
 | 2026-11-25 | Salud: pregunta propia sí/no, aviso profesional y enlace al PAR-Q+ oficial si responde sí; paso omitible y lista de molestias o lesiones | Decisión del autor; no integrar ni adaptar PAR-Q+ |
-| 2026-11-26 | Mapa 2D con `vulovix/body-muscles` (Apache-2.0, LICENSE y NOTICE incluidos), no dibujo propio; 3D de Fase 8 con écorché de muscleBurn (CC BY-SA) | Decisión más reciente del autor: sustituye muscle-svg, que no publica el arte; detalle en `02k` y `18b` |
+| 2026-11-29 | Mapa 2D con `Jsplice/MuscleMap` (MIT): cuerpo realista en gris con músculos encima, hombre o mujer según el sexo del perfil; sustituye a body-muscles, muscle-graph y Wikimedia, rechazados por el autor | El autor rechazó los estilos por facetas, robotizado y poco realista; aprobó MuscleMap con frente y espalda de ambos sexos |
+| 2026-11-26 | (Sustituida el 2026-11-29) Mapa 2D con `vulovix/body-muscles` (Apache-2.0, LICENSE y NOTICE incluidos), no dibujo propio; 3D de Fase 8 con écorché de muscleBurn (CC BY-SA) | Decisión más reciente del autor: sustituye muscle-svg, que no publica el arte; detalle en `02k` y `18b` |
 | 2026-11-24 | Uso personal: sin modo entrenador con alumnos; onboarding y perfil del atleta al inicio de la Fase 5 | Pedido del autor; las ideas de preparador se aplican al propio atleta (banco 11f) |
 | 2026-11-22 | Android nativo (Kotlin, Jetpack Compose) como producto principal | Timers en segundo plano, GPS, Health Connect y calidad de interfaz |
 | 2026-11-22 | Versión mínima de Android 10 (API 29) | Decisión del autor |
@@ -111,6 +112,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
+- 2026-11-29 | progreso | Mapa corporal con MuscleMap (MIT): 4 cuerpos, cobertura 20/21 (sin tibial anterior), toque con tolerancia, atribución en Créditos | Android completo y scripts en verde; capturas en emulador en claro, oscuro y 200 % | Volumen por músculo con rango (punto 1 de 18b)
 - 2026-11-26 | progreso | Importación body-muscles Apache-2.0, atribución y licencia en Créditos; rediseño inicial de mapa y tarjetas | Backend 69/69 y Android completo en verde ejecutados con menos concurrencia; scripts OK | Capturas pendientes por caídas del emulador; cobertura 20/21 (sin romboides), detalle en `02k`; fases sin cerrar
 
 - 2026-11-22 | documentación | Creada la carpeta `claude/` y el archivo `CLAUDE.md` | Sin código aún | Cerrar decisiones pendientes y arrancar Fase 0

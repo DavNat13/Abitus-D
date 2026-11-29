@@ -27,6 +27,7 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 @Composable
 fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
+    val female by vm.female.collectAsStateWithLifecycle()
     val colors = AppTheme.colors
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var front by rememberSaveable { mutableStateOf(true) }
@@ -35,11 +36,12 @@ fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
     val colorOf = { key: String -> s.byKey[key]?.let { statusColor(status(it.perWeek, s.minSets, s.maxSets), colors) } }
     SectionCard(stringResource(R.string.body_map), icon = AppIcons.Muscles) {
         SegmentedTabs(
-            listOf(stringResource(R.string.body_front), stringResource(R.string.body_back)),
+            listOf(stringResource(R.string.body_front_short), stringResource(R.string.body_back_short)),
             if (front) 0 else 1,
             { front = it == 0 },
         )
         BodyMap(
+            female,
             front,
             colorOf,
             selected,

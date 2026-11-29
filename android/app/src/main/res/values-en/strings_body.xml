@@ -8,6 +8,8 @@
     <string name="body_year">Last year</string>
     <string name="body_map">Sets per week</string>
     <string name="body_front">Front body map; tap a muscle to see its sets.</string>
+    <string name="body_front_short">Front</string>
+    <string name="body_back_short">Back</string>
     <string name="body_back">Back body map; tap a muscle to see its sets.</string>
     <string name="body_low">Low: under %1$d</string>
     <string name="body_in_range" formatted="false">In range</string>

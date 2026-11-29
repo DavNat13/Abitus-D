@@ -8,6 +8,8 @@
     <string name="body_year">Último año</string>
     <string name="body_map">Series por semana</string>
     <string name="body_front">Mapa corporal de frente; toca un músculo para ver sus series.</string>
+    <string name="body_front_short">Frente</string>
+    <string name="body_back_short">Espalda</string>
     <string name="body_back">Mapa corporal de espalda; toca un músculo para ver sus series.</string>
     <string name="body_low">Bajo: menos de %1$d</string>
     <string name="body_in_range" formatted="false">En rango</string>

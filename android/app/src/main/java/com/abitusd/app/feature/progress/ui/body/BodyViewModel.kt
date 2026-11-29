@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.i18n.AppLocale
+import com.abitusd.app.feature.onboarding.data.AthleteRepository
 import com.abitusd.app.feature.progress.data.AnalysisSettingsStore
 import com.abitusd.app.feature.train.data.VolumeCalculator
 import com.abitusd.app.feature.train.domain.PlannedSets
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
@@ -50,9 +52,16 @@ class BodyViewModel
         database: AbitusDatabase,
         private val volume: VolumeCalculator,
         settings: AnalysisSettingsStore,
+        athletes: AthleteRepository,
     ) : ViewModel() {
         private val dao = database.progressDao()
         private val period = MutableStateFlow(BodyPeriod.WEEK)
+
+        /** The body drawn follows the athlete profile; anything but "female" shows the male body. */
+        val female: StateFlow<Boolean> =
+            athletes.profile
+                .map { it?.sex == FEMALE }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), false)
 
         val state: StateFlow<BodyState> =
             combine(period, settings.settings, dao.trainedExercises(), ::Triple)
@@ -91,5 +100,6 @@ class BodyViewModel
         private companion object {
             const val WEEK_MS = 7 * 86_400_000L
             const val STOP_MS = 5_000L
+            const val FEMALE = "female"
         }
     }

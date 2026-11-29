@@ -24,7 +24,7 @@ enum class LegalDocument(
     PRIVACY(R.raw.privacy_policy),
     TERMS(R.raw.terms),
     CREDITS(R.raw.third_party),
-    BODY_LICENSE(R.raw.body_muscles_license),
+    BODY_LICENSE(R.raw.musclemap_license),
 }
 
 /** Shows a document from legal/ (copied at build time) with headings and paragraphs. */
