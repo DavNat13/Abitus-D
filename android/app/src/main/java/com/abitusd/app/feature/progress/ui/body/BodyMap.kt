@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -32,6 +34,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * One body (male or female, front or back) sized by height so it fits on screen: the shaded
@@ -49,17 +53,22 @@ fun BodyMap(
 ) {
     val colors = AppTheme.colors
     val resources = LocalContext.current.resources
-    val art = remember(female, front, resources) { BodyShapes.load(resources, female, front) }
+    // Parsing ~30 paths and building tap regions runs off the main thread (performance review, 19c).
+    val loaded by produceState<Pair<BodyArt, List<Pair<String, Region>>>?>(null, female, front, resources) {
+        value =
+            withContext(Dispatchers.Default) {
+                val art = BodyShapes.load(resources, female, front)
+                val clip = Region(0, 0, art.frameWidth, art.frameHeight)
+                art to
+                    art.regions.filter { it.key != null }.map { shape ->
+                        shape.key!! to Region().apply { setPath(shape.path.asAndroidPath(), clip) }
+                    }
+            }
+    }
+    val (art, regions) = loaded ?: return
     val image = ImageBitmap.imageResource(art.image)
     val painter = remember(image) { BitmapPainter(image) }
     val onTapState = rememberUpdatedState(onTap)
-    val regions =
-        remember(art) {
-            val clip = Region(0, 0, art.frameWidth, art.frameHeight)
-            art.regions.filter { it.key != null }.map { shape ->
-                shape.key!! to Region().apply { setPath(shape.path.asAndroidPath(), clip) }
-            }
-        }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Canvas(
             Modifier

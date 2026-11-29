@@ -87,7 +87,8 @@ internal fun LegalBlockView(block: LegalBlock) {
             GroupList {
                 block.rows.forEachIndexed { index, cells ->
                     if (index > 0) GroupDivider()
-                    GroupRow(cells.first(), supporting = cells.drop(1).joinToString("\n").ifEmpty { null })
+                    val title = cells.firstOrNull() ?: return@forEachIndexed
+                    GroupRow(title, supporting = cells.drop(1).joinToString("\n").ifEmpty { null })
                 }
             }
         }

@@ -17,6 +17,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.designsystem.component.AppCard
@@ -51,14 +54,25 @@ fun PlannedExerciseCard(
             if (!isLast) add(MenuAction(down, AppIcons.MoveDown) { onMove(1) })
             add(MenuAction(remove, AppIcons.Delete, destructive = true, onClick = onRemove))
         }
-    var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
+    // A new exercise without targets opens so they can be set right away (review, 19c).
+    val noTargets =
+        listOfNotNull(
+            item.targetSets,
+            item.targetRepsMin,
+            item.targetRepsMax,
+            item.targetLoadKg,
+            item.restSeconds,
+        ).isEmpty()
+    var expanded by rememberSaveable(item.id) { mutableStateOf(noTargets) }
+    val state = stringResource(if (expanded) R.string.state_expanded else R.string.state_collapsed)
     AppCard {
         Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             Row(
-                Modifier.clickable(onClickLabel = stringResource(R.string.routine_toggle_targets)) {
-                    expanded =
-                        !expanded
-                },
+                Modifier
+                    .clickable(role = Role.Button, onClickLabel = stringResource(R.string.routine_toggle_targets)) {
+                        expanded =
+                            !expanded
+                    }.semantics { stateDescription = state },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
             ) {

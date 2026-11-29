@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import com.abitusd.app.core.designsystem.motion.AppMotion
+import com.abitusd.app.core.designsystem.motion.rememberReduceMotion
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -42,6 +43,7 @@ fun SegmentedTabs(
 ) {
     val colors = AppTheme.colors
     val large = LocalDensity.current.fontScale > STACK_SCALE
+    val reduce = rememberReduceMotion()
     val row =
         modifier
             .fillMaxWidth()
@@ -54,7 +56,7 @@ fun SegmentedTabs(
             val isSelected = index == selected
             val background by animateColorAsState(
                 if (isSelected) colors.primaryContainer else colors.surfaceSoft,
-                tween(AppMotion.MICRO_MS),
+                tween(if (reduce) 0 else AppMotion.MICRO_MS),
                 label = "segment",
             )
             Box(

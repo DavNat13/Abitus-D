@@ -48,8 +48,8 @@ fun TrainScreen(
     }
     // One scroll for the whole screen (05d, Evolución 2026-11-29): the tabs stick to the top.
     val header: LazyListScope.() -> Unit = {
-        item { top() }
-        stickyHeader { tabRow() }
+        item(key = "train-top") { top() }
+        stickyHeader(key = "train-tabs") { tabRow() }
     }
     Column(modifier.fillMaxSize().background(colors.background).statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.nav_train)) { InfoButton(R.string.info_screen_train, WorkoutInfo.train) }

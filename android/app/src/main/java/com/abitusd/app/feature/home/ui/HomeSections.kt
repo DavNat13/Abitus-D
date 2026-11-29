@@ -63,9 +63,14 @@ internal fun HomeMain(
             s.today.any { it.activeRest } -> stringResource(R.string.home_active_rest_line)
             else -> stringResource(R.string.home_rest_line)
         }
-    Text(line, style = AppTheme.typography.body, color = colors.textSecondary)
     val next = s.next
+    // Without a next workout, one message only: the line when something happened today,
+    // otherwise the empty state with its action (review, 19c).
+    if (next != null || all.isNotEmpty() || s.today.isNotEmpty()) {
+        Text(line, style = AppTheme.typography.body, color = colors.textSecondary)
+    }
     if (next == null) {
+        if (s.today.isNotEmpty()) return
         EmptyState(
             AppIcons.Calendar,
             stringResource(R.string.home_rest_day),

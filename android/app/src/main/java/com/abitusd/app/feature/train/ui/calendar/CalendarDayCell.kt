@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,6 +33,7 @@ import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.train.domain.IcsBuilder
 import com.abitusd.app.feature.train.domain.IcsEvent
 import java.time.DayOfWeek
@@ -60,8 +65,21 @@ internal fun DayCell(
 ) {
     val colors = AppTheme.colors
     val background = if (selected) colors.primaryContainer else colors.surface
+    // The day and its status in words, so the dot is never the only signal (review, 19c).
+    val statusText =
+        when (status) {
+            null -> null
+            CalendarViewModel.STATUS_DONE -> stringResource(R.string.day_status_done)
+            CalendarViewModel.STATUS_SKIPPED -> stringResource(R.string.day_status_skipped)
+            else -> stringResource(R.string.day_status_planned)
+        }
+    val label = listOfNotNull(dayLabel(date), statusText).joinToString(", ")
     Box(
-        modifier.aspectRatio(1f).background(background, AppShapes.field).clickable(onClick = onClick),
+        modifier
+            .aspectRatio(1f)
+            .background(background, AppShapes.field)
+            .selectable(selected, role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

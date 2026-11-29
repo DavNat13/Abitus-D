@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -45,7 +46,10 @@ fun RoutinesTab(
     var showTemplates by rememberSaveable { mutableStateOf(false) }
     val noFolder = stringResource(R.string.train_no_folder)
     val archivedLabel = stringResource(R.string.train_archived)
-    val groups = routines.groupBy { if (it.archived) archivedLabel else it.folder.ifBlank { noFolder } }
+    val groups =
+        remember(routines, archivedLabel, noFolder) {
+            routines.groupBy { if (it.archived) archivedLabel else it.folder.ifBlank { noFolder } }
+        }
     LazyColumn(
         contentPadding =
             PaddingValues(
@@ -76,7 +80,7 @@ fun RoutinesTab(
         message?.let { item { StatusBanner(stringResource(it), StatusKind.Success) } }
         if (routines.isEmpty()) item { EmptyState(AppIcons.Train, stringResource(R.string.train_no_routines)) }
         groups.forEach { (folder, list) ->
-            item { SectionHeader(folder) }
+            item(key = "folder-$folder") { SectionHeader(folder) }
             itemsIndexed(list, key = { _, r -> r.id }) { index, routine ->
                 ListItemCard(
                     title = routine.name,

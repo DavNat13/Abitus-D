@@ -4,6 +4,11 @@
     <string name="day_today">Hoy</string>
     <string name="day_tomorrow">Mañana</string>
     <string name="day_yesterday">Ayer</string>
+    <string name="state_expanded">Abierto</string>
+    <string name="state_collapsed">Plegado</string>
+    <string name="day_status_done">entrenamiento hecho</string>
+    <string name="day_status_planned">entrenamiento planificado</string>
+    <string name="day_status_skipped">entrenamiento omitido</string>
     <string name="common_cancel">Cancelar</string>
     <string name="home_rest_line">Hoy es día de descanso.</string>
     <string name="home_active_rest_line">Hoy toca descanso activo: movilidad suave o una caminata.</string>

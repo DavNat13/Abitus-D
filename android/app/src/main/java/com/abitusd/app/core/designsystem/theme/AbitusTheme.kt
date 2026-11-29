@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
@@ -34,24 +35,25 @@ fun AbitusTheme(
     content: @Composable () -> Unit,
 ) {
     val colors = if (darkTheme) DarkAppColors else LightAppColors
-    val base = if (darkTheme) darkColorScheme() else lightColorScheme()
     val material =
-        base.copy(
-            primary = colors.primary,
-            onPrimary = colors.onPrimary,
-            primaryContainer = colors.primaryContainer,
-            onPrimaryContainer = colors.onPrimaryContainer,
-            background = colors.background,
-            onBackground = colors.textPrimary,
-            surface = colors.surface,
-            onSurface = colors.textPrimary,
-            surfaceVariant = colors.surfaceSoft,
-            onSurfaceVariant = colors.textSecondary,
-            outline = colors.inputBorder,
-            outlineVariant = colors.outline,
-            error = colors.error,
-            errorContainer = colors.errorContainer,
-        )
+        remember(darkTheme) {
+            (if (darkTheme) darkColorScheme() else lightColorScheme()).copy(
+                primary = colors.primary,
+                onPrimary = colors.onPrimary,
+                primaryContainer = colors.primaryContainer,
+                onPrimaryContainer = colors.onPrimaryContainer,
+                background = colors.background,
+                onBackground = colors.textPrimary,
+                surface = colors.surface,
+                onSurface = colors.textPrimary,
+                surfaceVariant = colors.surfaceSoft,
+                onSurfaceVariant = colors.textSecondary,
+                outline = colors.inputBorder,
+                outlineVariant = colors.outline,
+                error = colors.error,
+                errorContainer = colors.errorContainer,
+            )
+        }
     // The window background follows the app theme, so dark mode never flashes light (05e).
     val view = LocalView.current
     SideEffect { view.rootView.setBackgroundColor(colors.background.toArgb()) }

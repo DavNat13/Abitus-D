@@ -82,6 +82,6 @@ fun SyncStatusCard(viewModel: SyncStatusViewModel = hiltViewModel()) {
             icon = if (s.pending > 0) AppIcons.Offline else AppIcons.Success,
         )
         GroupDivider()
-        GroupRow(stringResource(R.string.sync_retry), icon = AppIcons.Sync, onClick = viewModel::retry, trailing = {})
+        GroupRow(stringResource(R.string.sync_retry), icon = AppIcons.Sync, onClick = viewModel::retry)
     }
 }

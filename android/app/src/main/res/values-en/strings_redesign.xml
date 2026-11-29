@@ -4,6 +4,11 @@
     <string name="day_today">Today</string>
     <string name="day_tomorrow">Tomorrow</string>
     <string name="day_yesterday">Yesterday</string>
+    <string name="state_expanded">Expanded</string>
+    <string name="state_collapsed">Collapsed</string>
+    <string name="day_status_done">workout done</string>
+    <string name="day_status_planned">workout planned</string>
+    <string name="day_status_skipped">workout skipped</string>
     <string name="common_cancel">Cancel</string>
     <string name="home_rest_line">Today is a rest day.</string>
     <string name="home_active_rest_line">Active rest today: gentle mobility or a walk.</string>
