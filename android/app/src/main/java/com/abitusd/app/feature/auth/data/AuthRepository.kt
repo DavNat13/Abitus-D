@@ -17,6 +17,8 @@ import com.abitusd.app.core.network.dto.VerifyEmailRequest
 import com.abitusd.app.core.session.SessionManager
 import com.abitusd.app.core.sync.SyncScheduler
 import com.abitusd.app.feature.library.data.OwnExerciseRepository
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -77,27 +79,32 @@ class AuthRepository
         ): ApiResult<Unit> =
             apiCall { publicApi.resetPassword(ResetPasswordRequest(email.trim(), code, newPassword)) }.toUnit()
 
-        /** Ends the session on the server when possible and always clears local data. */
-        suspend fun logout() {
-            apiCall { accountApi.logout() }
-            syncScheduler.cancel()
-            ownExercises.clear()
-            planning.clearAll()
-            workouts.clearActive()
-            workouts.clearSets()
-            workouts.clearSessionExercises()
-            workouts.clearSessions()
-            periodization.clearBlocks()
-            periodization.clearSubstitutions()
-            periodization.clearTargets()
-            database.athleteDao().clear()
-            database.measurementDao().clear()
-            database.clockDao().clearFavorites()
-            database.clockDao().clearProfiles()
-            clockStore.clearAll()
-            syncState.clear()
-            sessions.clear()
-        }
+        /**
+         * Ends the session on the server when possible and always clears local data. Runs to the
+         * end even if the caller leaves: clearing data redirects the UI, which used to cancel the
+         * coroutine before the session itself was cleared (found in redesign 19c).
+         */
+        suspend fun logout() =
+            withContext(NonCancellable) {
+                apiCall { accountApi.logout() }
+                syncScheduler.cancel()
+                ownExercises.clear()
+                planning.clearAll()
+                workouts.clearActive()
+                workouts.clearSets()
+                workouts.clearSessionExercises()
+                workouts.clearSessions()
+                periodization.clearBlocks()
+                periodization.clearSubstitutions()
+                periodization.clearTargets()
+                database.athleteDao().clear()
+                database.measurementDao().clear()
+                database.clockDao().clearFavorites()
+                database.clockDao().clearProfiles()
+                clockStore.clearAll()
+                syncState.clear()
+                sessions.clear()
+            }
 
         private suspend fun signIn(call: suspend () -> TokensDto): ApiResult<Unit> =
             when (val result = apiCall { call() }) {

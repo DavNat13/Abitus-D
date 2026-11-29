@@ -33,15 +33,13 @@ fun VerifyScreen(
         subtitle = stringResource(R.string.verify_subtitle, state.email),
         onBack = onBack,
     ) {
-        SectionCard(stringResource(R.string.auth_verification), icon = AppIcons.Email) {
-            CodeInput(
-                code = state.code,
-                onCodeChange = viewModel::onCode,
-                accessibilityLabel = stringResource(R.string.verify_code_label),
-                isError = state.error != null,
-                onDone = viewModel::submit,
-            )
-        }
+        CodeInput(
+            code = state.code,
+            onCodeChange = viewModel::onCode,
+            accessibilityLabel = stringResource(R.string.verify_code_label),
+            isError = state.error != null,
+            onDone = viewModel::submit,
+        )
         state.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         state.info?.let { StatusBanner(stringResource(it), StatusKind.Success) }
         AppButton(
@@ -58,7 +56,7 @@ fun VerifyScreen(
                 color = AppTheme.colors.textSecondary,
             )
         } else {
-            AppButton(stringResource(R.string.verify_resend), viewModel::resend, style = AppButtonStyle.Secondary)
+            AppButton(stringResource(R.string.verify_resend), viewModel::resend, style = AppButtonStyle.Text)
         }
     }
 }
