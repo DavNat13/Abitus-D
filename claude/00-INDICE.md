@@ -52,6 +52,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 18b-OPENCODE-FASE-6.md | Estado, pendientes y prompt para seguir las Fases 6 y 6b con opencode | Al retomar la Fase 6 con otro agente |
 | 18-PROMPT-DE-INICIO.md | Prompts para arrancar Claude Code y para sesiones y fases nuevas | Al abrir una sesión nueva |
 | 19b-PROMPT-FASE-6-Y-6B.md | Prompt para cerrar las Fases 6 y 6b con Claude Code, skills y agentes | Al retomar la Fase 6 con Claude Code |
+| 19c-PROMPT-REDISENO-GLOBAL.md | Prompt de rediseño de todas las pantallas, antes de seguir 6 y 6b | Antes de retomar 19b |
 
 Regla de tamaño: ningún archivo de esta carpeta supera 150 líneas. Cuando un tema crece, se divide en un archivo principal y complementarios con sufijo `b`, `c` y se actualiza esta tabla.
 
