@@ -16,8 +16,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.GroupDivider
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.clock.data.ClockProfiles
@@ -67,8 +68,9 @@ fun ClockShare(
     val chooser = stringResource(R.string.clock_share)
     val fallback = stringResource(R.string.clock_title)
     val name = draft.name.ifBlank { fallback }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-        AppButton(chooser, {
+    // Sharing actions as one grouped list instead of four outlined buttons (redesign 19c).
+    GroupList {
+        GroupRow(chooser, icon = AppIcons.Share, onClick = {
             val json = ClockProfiles.exportJson(name, draft.mode, draft.spec)
             val send =
                 Intent(Intent.ACTION_SEND)
@@ -76,16 +78,15 @@ fun ClockShare(
                     .putExtra(Intent.EXTRA_TEXT, json)
                     .putExtra(Intent.EXTRA_TITLE, "$name.abitusd.json")
             context.startActivity(Intent.createChooser(send, chooser))
-        }, Modifier.weight(1f), AppButtonStyle.Secondary, icon = AppIcons.Share)
-        AppButton(stringResource(R.string.clock_import), {
-            picker.launch("*/*")
-        }, Modifier.weight(1f), AppButtonStyle.Secondary)
-    }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-        AppButton(stringResource(R.string.clock_qr_show), { qr = true }, Modifier.weight(1f), AppButtonStyle.Secondary)
-        AppButton(stringResource(R.string.clock_qr_scan), {
+        })
+        GroupDivider()
+        GroupRow(stringResource(R.string.clock_import), icon = AppIcons.Add, onClick = { picker.launch("*/*") })
+        GroupDivider()
+        GroupRow(stringResource(R.string.clock_qr_show), icon = AppIcons.Info, onClick = { qr = true })
+        GroupDivider()
+        GroupRow(stringResource(R.string.clock_qr_scan), icon = AppIcons.Search, onClick = {
             scanner.launch(qrScanOptions(prompt))
-        }, Modifier.weight(1f), AppButtonStyle.Secondary)
+        })
     }
     if (qr) ProfileQrSheet(ClockProfiles.exportJson(name, draft.mode, draft.spec)) { qr = false }
 }

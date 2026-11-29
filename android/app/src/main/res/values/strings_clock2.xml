@@ -26,7 +26,7 @@
     <string name="step_ankle_rocks">Movilidad de tobillo contra la pared</string>
     <string name="step_heat">Calor (sauna)</string>
     <string name="step_cold">Frío</string>
-    <string name="clock_lead">Cuenta regresiva de 10 s antes de empezar</string>
+    <string name="clock_lead">Cuenta regresiva al empezar</string>
     <string name="clock_lead_none">Sin cuenta regresiva</string>
     <string name="clock_lead_10">10 s para prepararte</string>
     <string name="hold_title">Isométricos y habilidades</string>

@@ -67,17 +67,15 @@ fun ClockSetup(
             ChoiceOption(true, stringResource(R.string.clock_lead_10)),
         )
     AppDropdown(stringResource(R.string.clock_lead), leads, lead, { lead = it == true })
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-        AppButton(
-            stringResource(R.string.clock_start),
-            { vm.start(runName, if (lead) LEAD_S else 0) },
-            Modifier.weight(1f),
-            icon = AppIcons.Start,
-        )
-        AppButton(stringResource(R.string.clock_save), {
-            naming = true
-        }, Modifier.weight(1f), AppButtonStyle.Tonal, icon = AppIcons.Favorite)
-    }
+    // One main action at full width; saving is secondary (redesign 19c).
+    AppButton(
+        stringResource(R.string.clock_start),
+        { vm.start(runName, if (lead) LEAD_S else 0) },
+        icon = AppIcons.Start,
+    )
+    AppButton(stringResource(R.string.clock_save), {
+        naming = true
+    }, style = AppButtonStyle.Tonal, icon = AppIcons.Favorite)
     if (d.profileId != null) {
         AppButton(stringResource(R.string.clock_delete), {
             deleting = true
