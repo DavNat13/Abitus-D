@@ -10,6 +10,13 @@
     <string name="day_status_planned">workout planned</string>
     <string name="day_status_skipped">workout skipped</string>
     <string name="common_cancel">Cancel</string>
+    <string name="program_day_new_title">New day</string>
+    <string name="program_day_name">What you will do this day</string>
+    <string name="program_day_name_hint">For example: Upper 1, Push A, Legs. A routine with that name is created and you add its exercises later.</string>
+    <string name="program_day_create">Create and assign</string>
+    <string name="program_day_other">Other options</string>
+    <string name="program_day_saved">Saved routines</string>
+    <string name="common_done">Done</string>
     <string name="home_rest_line">Today is a rest day.</string>
     <string name="home_active_rest_line">Active rest today: gentle mobility or a walk.</string>
     <string name="home_view_plan">View plan</string>

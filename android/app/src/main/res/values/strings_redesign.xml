@@ -10,6 +10,13 @@
     <string name="day_status_planned">entrenamiento planificado</string>
     <string name="day_status_skipped">entrenamiento omitido</string>
     <string name="common_cancel">Cancelar</string>
+    <string name="program_day_new_title">Nuevo día</string>
+    <string name="program_day_name">Qué harás este día</string>
+    <string name="program_day_name_hint">Por ejemplo: Upper 1, Torso 1, Empuje A. Se crea una rutina con ese nombre y luego le agregas los ejercicios.</string>
+    <string name="program_day_create">Crear y asignar</string>
+    <string name="program_day_other">Otras opciones</string>
+    <string name="program_day_saved">Rutinas guardadas</string>
+    <string name="common_done">Listo</string>
     <string name="home_rest_line">Hoy es día de descanso.</string>
     <string name="home_active_rest_line">Hoy toca descanso activo: movilidad suave o una caminata.</string>
     <string name="home_view_plan">Ver plan</string>

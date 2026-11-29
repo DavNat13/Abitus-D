@@ -32,26 +32,13 @@ data class ProgramEditorState(
 
 private const val DEFAULT_WEEKS = 4
 
-/** Choice for one cell of the weekly grid. */
-sealed interface DayChoice {
-    data object Unassigned : DayChoice
-
-    data object Rest : DayChoice
-
-    data object ActiveRest : DayChoice
-
-    data class Train(
-        val routineId: String,
-    ) : DayChoice
-}
-
 @HiltViewModel(assistedFactory = ProgramEditorViewModel.Factory::class)
 class ProgramEditorViewModel
     @AssistedInject
     constructor(
         @Assisted private val programId: String?,
         private val repository: ProgramRepository,
-        routines: RoutineRepository,
+        private val routines: RoutineRepository,
     ) : ViewModel() {
         private val mutable = MutableStateFlow(ProgramEditorState())
         val state: StateFlow<ProgramEditorState> = mutable.asStateFlow()
@@ -100,6 +87,25 @@ class ProgramEditorViewModel
                     is DayChoice.Train -> base.copy(isRest = false, activeRest = false, routineId = choice.routineId)
                 }
             s.copy(days = others + listOfNotNull(updated))
+        }
+
+        /** A day the athlete names ("Upper 1") becomes a new routine in the program's folder. */
+        fun createDay(
+            week: Int,
+            day: Int,
+            name: String,
+        ) = viewModelScope.launch {
+            val folder =
+                state.value.program.name
+                    .trim()
+            val routine =
+                RoutineRepository
+                    .newRoutine(
+                        name.trim().take(RoutineRepository.MAX_NAME),
+                    ).copy(folder = folder)
+            routines.save(routine, emptyList())
+            mutable.update { it.copy(routines = it.routines + routine) }
+            setDay(week, day, DayChoice.Train(routine.id))
         }
 
         fun save() = persist {}

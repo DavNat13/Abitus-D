@@ -74,31 +74,13 @@ fun ProgramEditorScreen(
         }
     }
     editing?.let { (week, day) ->
-        val pick: (DayChoice) -> Unit = {
-            viewModel.setDay(week, day, it)
-            editing = null
-        }
-        AppBottomSheet(
-            stringResource(
-                R.string.program_week,
-                week + 1,
-            ) + " - " + stringResource(R.string.program_day, day + 1),
-            {
-                editing =
-                    null
-            },
-        ) {
-            ListItemCard(stringResource(R.string.program_rest), { pick(DayChoice.Rest) }, icon = AppIcons.Rest)
-            ListItemCard(stringResource(R.string.program_active_rest_day), {
-                pick(DayChoice.ActiveRest)
-            }, icon = AppIcons.ActiveRest)
-            ListItemCard(
-                stringResource(R.string.program_unassigned),
-                { pick(DayChoice.Unassigned) },
-                icon = AppIcons.Close,
-            )
-            s.routines.forEach { r -> ListItemCard(r.name, { pick(DayChoice.Train(r.id)) }, icon = AppIcons.Train) }
-        }
+        ProgramDaySheet(
+            week,
+            day,
+            s.routines,
+            { viewModel.setDay(week, day, it) },
+            { viewModel.createDay(week, day, it) },
+        ) { editing = null }
     }
     if (confirmDelete) {
         ConfirmDialog(
