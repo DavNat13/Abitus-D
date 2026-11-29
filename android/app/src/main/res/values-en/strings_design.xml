@@ -28,8 +28,6 @@
     <string name="home_plan">Plan</string>
     <string name="home_next">Next: %1$s</string>
     <string name="home_week">This week</string>
-    <string name="home_week_planned">%1$d planned</string>
-    <string name="home_week_done">%1$d done</string>
     <string name="profile_preferences">Preferences</string>
     <string name="profile_legal">Legal</string>
     <string name="profile_account">Account</string>

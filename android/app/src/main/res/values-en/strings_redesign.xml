@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Global redesign (19c): shared dates and Home. -->
+    <string name="day_today">Today</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="home_rest_line">Today is a rest day.</string>
+    <string name="home_active_rest_line">Active rest today: gentle mobility or a walk.</string>
+    <string name="home_view_plan">View plan</string>
+    <string name="home_week_label">Workouts done</string>
+    <string name="home_week_value">%1$d of %2$d</string>
+    <string name="home_week_none">No workouts planned this week yet.</string>
+    <string name="home_tools">Tools</string>
+    <string name="home_clock_supporting">Timer, intervals, Tabata and stopwatch</string>
+    <plurals name="home_week_left">
+        <item quantity="one">%1$d left this week</item>
+        <item quantity="other">%1$d left this week</item>
+    </plurals>
+</resources>

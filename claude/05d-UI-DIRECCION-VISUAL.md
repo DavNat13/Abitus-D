@@ -65,7 +65,7 @@ Disciplinas con el icono que declara la semilla (`icon`), vía `AppIcons.discipl
 
 Áreas táctiles de 48 dp aunque el elemento se vea menor; iconos con descripción cuando no hay texto; nada depende solo del color; textos sin altura fija para escalar al 200 %.
 
-## Evolución 2026-11-29 (propuesta 19c, pendiente del visto bueno del autor)
+## Evolución 2026-11-29 (propuesta 19c, aprobada por el autor el 2026-11-29)
 
 Idea central: menos cajas y más jerarquía. Las cifras del entrenamiento (series, kilos, minutos) son el elemento protagonista; el resto queda sobrio.
 

@@ -65,7 +65,6 @@
     <string name="notifications_rationale">Turn on notifications so the end of the rest sounds with the screen off.</string>
     <string name="notifications_allow">Allow</string>
     <string name="program_active_rest_day">Active rest</string>
-    <string name="home_active_rest">Active rest today: gentle mobility or a walk.</string>
     <string name="plate_calculator">Plate calculator</string>
     <string name="plate_bar">Bar (kg)</string>
     <string name="plate_target">Total weight (kg)</string>

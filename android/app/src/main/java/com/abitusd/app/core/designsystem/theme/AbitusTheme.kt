@@ -7,7 +7,10 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
 
 private val LocalAppColors = staticCompositionLocalOf { LightAppColors }
 private val LocalAppTypography = staticCompositionLocalOf { DefaultAppTypography }
@@ -48,6 +51,9 @@ fun AbitusTheme(
             error = colors.error,
             errorContainer = colors.errorContainer,
         )
+    // The window background follows the app theme, so dark mode never flashes light (05e).
+    val view = LocalView.current
+    SideEffect { view.rootView.setBackgroundColor(colors.background.toArgb()) }
     CompositionLocalProvider(
         LocalAppColors provides colors,
         LocalAppTypography provides DefaultAppTypography,

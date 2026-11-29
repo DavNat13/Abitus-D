@@ -73,4 +73,5 @@ Contenido semilla en inglés en Biblioteca y rutinas (decisión de datos), edici
 
 ## Estado
 
-Auditoría hecha. Propuesta de evolución en `05c` y `05d` (sección "Evolución 2026-11-29"), pendiente del visto bueno del autor.
+- Propuesta aprobada (2026-11-29). Hecho: tokens (`stat`, `labelSmall`, `primaryContainer` oscuro #243A80, fondo de ventana según tema), componentes `StatTile`, `GroupList`, `InlineEmpty`, `ButtonRow`, `SectionTitle`, `dayLabel`; `SegmentedTabs`, barra inferior (etiquetas completas al 200 %) e icono de ayuda.
+- Piloto Inicio hecho con capturas antes y después; pendiente del visto bueno del autor. Después, grupos 1 a 9 de `19c`.

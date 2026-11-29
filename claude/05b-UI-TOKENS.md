@@ -73,7 +73,7 @@ Derivado de `ink`. El tema claro es el predeterminado; el usuario puede elegir c
 | textDisabled | #707384 |
 | primary | #7FA1F2 (7,0 a 1 sobre ink) |
 | onPrimary | #101632 |
-| primaryContainer | #1B2B63 |
+| primaryContainer | #243A80 (subido en el rediseño 19c para distinguir la selección) |
 | success | #8DB879 |
 | error | #F2837B |
 | warning | #F0B429 |

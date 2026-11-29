@@ -65,7 +65,6 @@
     <string name="notifications_rationale">Activa las notificaciones para que suene el fin del descanso con la pantalla apagada.</string>
     <string name="notifications_allow">Permitir</string>
     <string name="program_active_rest_day">Descanso activo</string>
-    <string name="home_active_rest">Hoy toca descanso activo: movilidad suave o una caminata.</string>
     <string name="plate_calculator">Calculadora de discos</string>
     <string name="plate_bar">Barra (kg)</string>
     <string name="plate_target">Peso total (kg)</string>

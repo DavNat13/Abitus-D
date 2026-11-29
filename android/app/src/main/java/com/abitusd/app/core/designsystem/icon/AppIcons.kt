@@ -124,7 +124,7 @@ object AppIcons {
 
     @DrawableRes val ActiveRest = R.drawable.ic_directions_walk
 
-    @DrawableRes val ScreenInfo = R.drawable.ic_error
+    @DrawableRes val ScreenInfo = R.drawable.ic_info
 
     @DrawableRes val Favorite = R.drawable.ic_star
 

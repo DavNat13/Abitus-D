@@ -16,9 +16,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppElevation
@@ -52,6 +52,12 @@ fun MainShell(
     workout: WorkoutActions,
 ) {
     val colors = AppTheme.colors
+    // Bar labels grow up to 1.3x so the four names always fit whole, even at 200 % text (05e).
+    val fontScale = LocalDensity.current.fontScale
+    val navLabel =
+        AppTheme.typography.labelSmall.let {
+            it.copy(fontSize = it.fontSize * (minOf(fontScale, NAV_MAX_SCALE) / fontScale))
+        }
     var selected by rememberSaveable { mutableStateOf(MainTab.HOME) }
     Scaffold(
         containerColor = colors.background,
@@ -69,9 +75,9 @@ fun MainShell(
                         label = {
                             Text(
                                 stringResource(tab.label),
-                                style = AppTheme.typography.caption,
+                                style = navLabel,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
                             )
                         },
                         colors =
@@ -105,3 +111,5 @@ fun MainShell(
         }
     }
 }
+
+private const val NAV_MAX_SCALE = 1.3f

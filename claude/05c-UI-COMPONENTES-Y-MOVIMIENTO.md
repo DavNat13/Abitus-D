@@ -94,7 +94,7 @@ Reglas:
 - No animar propiedades de diseño en listas largas; preferir transformaciones y opacidad.
 - Probar en un dispositivo de gama media.
 
-## Evolución 2026-11-29 (propuesta 19c, pendiente del visto bueno del autor)
+## Evolución 2026-11-29 (propuesta 19c, aprobada por el autor el 2026-11-29)
 
 Base: auditoría `05e`. Misma paleta, Roboto y radios; cambia cómo se combinan.
 
