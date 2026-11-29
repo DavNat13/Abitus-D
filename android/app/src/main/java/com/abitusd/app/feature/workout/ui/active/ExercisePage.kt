@@ -91,8 +91,10 @@ fun ExercisePage(
 
 @Composable
 private fun lastTimeText(sets: List<SetEntity>): String {
-    if (sets.isEmpty()) return stringResource(R.string.workout_last_none)
-    return stringResource(R.string.workout_last_time, sets.map { setValue(it) }.joinToString(", "))
+    // Sets without any value say nothing, so they never leave an empty "Last time:".
+    val values = sets.map { setValue(it) }.filter { it.isNotBlank() }
+    if (values.isEmpty()) return stringResource(R.string.workout_last_none)
+    return stringResource(R.string.workout_last_time, values.joinToString(", "))
 }
 
 /** "80 kg x 8", "12 reps" or "45 s" depending on what the set holds. */

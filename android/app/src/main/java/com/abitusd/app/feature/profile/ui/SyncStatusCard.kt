@@ -74,7 +74,17 @@ fun SyncStatusCard(viewModel: SyncStatusViewModel = hiltViewModel()) {
         } else {
             pluralStringResource(R.plurals.sync_pending, s.pending, s.pending)
         }
-    val last = s.lastAt?.let { DateUtils.getRelativeTimeSpanString(it).toString() }
+    val justNow = stringResource(R.string.sync_just_now)
+    val last =
+        s.lastAt?.let {
+            if (System.currentTimeMillis() - it <
+                DateUtils.MINUTE_IN_MILLIS
+            ) {
+                justNow
+            } else {
+                DateUtils.getRelativeTimeSpanString(it).toString()
+            }
+        }
     GroupList {
         GroupRow(
             pending,

@@ -4,4 +4,8 @@
         <item quantity="one">%1$s set</item>
         <item quantity="other">%1$s sets</item>
     </plurals>
+    <plurals name="summary_new_records">
+        <item quantity="one">New record</item>
+        <item quantity="other">%1$d new records</item>
+    </plurals>
 </resources>

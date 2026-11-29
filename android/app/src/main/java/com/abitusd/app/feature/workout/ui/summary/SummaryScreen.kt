@@ -22,6 +22,7 @@ import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.component.InlineEmpty
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
@@ -58,25 +59,19 @@ fun SummaryScreen(
     ) {
         if (summary != null) {
             SummaryStats(summary.durationMin.toInt(), summary.volumeKg, summary.sets)
-            SectionCard(stringResource(R.string.summary_prs), icon = AppIcons.Progression) {
-                if (summary.records.isEmpty()) {
-                    Text(
-                        stringResource(R.string.summary_no_prs),
-                        style = AppTheme.typography.body,
-                        color = AppTheme.colors.textSecondary,
-                    )
-                }
-                summary.records.forEach { pr ->
-                    InfoPill(
+            if (summary.records.isEmpty()) {
+                InlineEmpty(AppIcons.Progression, stringResource(R.string.summary_no_prs))
+            } else {
+                RecordCelebration(
+                    summary.records.map { pr ->
                         stringResource(
                             R.string.summary_pr_item,
                             s.names[pr.exerciseId].orEmpty(),
                             formatKg(pr.loadKg),
                             pr.reps,
-                        ),
-                        emphasized = true,
-                    )
-                }
+                        )
+                    },
+                )
             }
         }
         s.exercises.filter { it.sets.isNotEmpty() }.forEach { exercise ->

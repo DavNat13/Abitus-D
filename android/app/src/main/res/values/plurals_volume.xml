@@ -4,4 +4,8 @@
         <item quantity="one">%1$s serie</item>
         <item quantity="other">%1$s series</item>
     </plurals>
+    <plurals name="summary_new_records">
+        <item quantity="one">Nuevo récord</item>
+        <item quantity="other">%1$d récords nuevos</item>
+    </plurals>
 </resources>

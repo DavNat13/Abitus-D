@@ -65,7 +65,7 @@ fun StatTile(
                     label,
                     style = AppTheme.typography.label,
                     color = colors.textSecondary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

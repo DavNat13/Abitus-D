@@ -82,7 +82,13 @@ fun SetRow(
                 listOfNotNull(
                     set.setType.takeIf { it != SetType.NORMAL }?.let { stringResource(typeLabel(it)) },
                     set.rpe?.let { stringResource(R.string.workout_rpe_value, formatKg(it)) },
-                    previous?.let { stringResource(R.string.workout_previous_value, setValue(it)) },
+                    previous
+                        ?.let {
+                            setValue(
+                                it,
+                            )
+                        }?.takeIf { it.isNotBlank() }
+                        ?.let { stringResource(R.string.workout_previous_value, it) },
                 )
             if (details.isNotEmpty()) {
                 Text(
