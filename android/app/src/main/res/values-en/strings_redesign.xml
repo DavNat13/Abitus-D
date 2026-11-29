@@ -10,6 +10,7 @@
     <string name="day_status_planned">workout planned</string>
     <string name="day_status_skipped">workout skipped</string>
     <string name="common_cancel">Cancel</string>
+    <string name="progress_history_all">See all</string>
     <string name="workout_reps_unit">reps</string>
     <string name="program_day_new_title">New day</string>
     <string name="program_day_name">What you will do this day</string>

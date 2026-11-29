@@ -25,6 +25,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppCard
+import com.abitusd.app.core.designsystem.component.MonthCalendar
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -57,13 +58,13 @@ fun CalendarTab(
         top()
         AppCard {
             Column(Modifier.padding(AppSpacing.sm), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
-                MonthHeader(
-                    s.month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale)).replaceFirstChar {
-                        it.titlecase(locale)
-                    },
-                    viewModel,
+                MonthCalendar(
+                    s.month,
+                    s.selected,
+                    { dayMark(statusOf(s, it)) },
+                    viewModel::shiftMonth,
+                    viewModel::select,
                 )
-                MonthGrid(s, locale, viewModel)
             }
         }
         CalendarDayDetail(s, viewModel)
@@ -87,64 +88,3 @@ fun CalendarTab(
         )
     }
 }
-
-@Composable
-private fun MonthHeader(
-    title: String,
-    viewModel: CalendarViewModel,
-) {
-    val colors = AppTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { viewModel.shiftMonth(-1) }) {
-            Icon(
-                painterResource(AppIcons.ChevronLeft),
-                stringResource(R.string.calendar_previous),
-                tint = colors.primary,
-            )
-        }
-        Text(
-            title,
-            style = AppTheme.typography.titleMedium,
-            color = colors.textPrimary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
-        )
-        IconButton(onClick = { viewModel.shiftMonth(1) }) {
-            Icon(painterResource(AppIcons.ChevronRight), stringResource(R.string.calendar_next), tint = colors.primary)
-        }
-    }
-}
-
-@Composable
-private fun MonthGrid(
-    s: CalendarState,
-    locale: Locale,
-    viewModel: CalendarViewModel,
-) {
-    Row {
-        DayOfWeek.entries.forEach {
-            Text(
-                it.getDisplayName(TextStyle.NARROW, locale),
-                style = AppTheme.typography.caption,
-                textAlign = TextAlign.Center,
-                color = AppTheme.colors.textSecondary,
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
-    val first = s.month.atDay(1)
-    val offset = first.dayOfWeek.value - 1
-    val cells = (0 until WEEKS_SHOWN * DAYS).map { first.plusDays((it - offset).toLong()) }
-    cells.chunked(DAYS).filter { week -> week.any { it.month == s.month.month } }.forEach { week ->
-        Row {
-            week.forEach { date ->
-                DayCell(date, date.month == s.month.month, date == s.selected, statusOf(s, date), Modifier.weight(1f)) {
-                    viewModel.select(date)
-                }
-            }
-        }
-    }
-}
-
-private const val DAYS = 7
-private const val WEEKS_SHOWN = 6

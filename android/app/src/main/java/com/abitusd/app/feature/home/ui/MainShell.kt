@@ -99,7 +99,7 @@ fun MainShell(
             HomeScreen(onOpenProfile, onOpenClock, { selected = MainTab.TRAIN }, Modifier.padding(padding))
         } else if (selected == MainTab.PROGRESS) {
             com.abitusd.app.feature.progress.ui
-                .ProgressScreen(Modifier.padding(padding))
+                .ProgressScreen(workout.onOpenSession, workout.onHistory, Modifier.padding(padding))
         } else if (selected == MainTab.TRAIN) {
             TrainScreen(onOpenRoutine, onOpenProgram, workout, Modifier.padding(padding))
         } else {

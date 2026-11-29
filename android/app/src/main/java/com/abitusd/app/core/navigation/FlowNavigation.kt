@@ -108,7 +108,7 @@ private fun MainEntries(
                 workout =
                     WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
                         stack.add(ActiveSessionRoute)
-                    }, { stack.add(HistoryRoute) }),
+                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }),
             )
         }
         entry<ExerciseDetailRoute> { key ->

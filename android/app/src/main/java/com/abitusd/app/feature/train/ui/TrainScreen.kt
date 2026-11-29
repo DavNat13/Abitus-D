@@ -77,4 +77,5 @@ data class WorkoutActions(
     val onStart: (routineId: String?, scheduledId: String?) -> Unit,
     val onContinue: () -> Unit,
     val onHistory: () -> Unit,
+    val onOpenSession: (String) -> Unit = {},
 )

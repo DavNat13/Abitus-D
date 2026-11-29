@@ -36,6 +36,8 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 /** Progress (09d): weekly summary, per exercise evolution with its verdict, and analysis settings. */
 @Composable
 fun ProgressScreen(
+    onOpenSession: (String) -> Unit,
+    onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ProgressViewModel = hiltViewModel(),
 ) {
@@ -100,6 +102,7 @@ fun ProgressScreen(
                         viewModel.select(id)
                         tab = 1
                     }
+                    ProgressHistory(onOpenSession, onOpenHistory)
                 }
 
                 else -> {
