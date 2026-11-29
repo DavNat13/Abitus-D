@@ -1,5 +1,8 @@
 package com.abitusd.app.feature.profile.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -7,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -15,12 +19,18 @@ import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.GroupDivider
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.NavRow
 import com.abitusd.app.core.designsystem.component.SectionCard
+import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.auth.data.AuthRepository
 import com.abitusd.app.feature.train.ui.EditorInfo
@@ -64,34 +74,41 @@ fun ProfileScreen(
     FormScreen(title = stringResource(R.string.profile_title), onBack = onBack, info = {
         InfoButton(R.string.info_screen_profile, EditorInfo.profile)
     }) {
-        SectionCard(stringResource(R.string.athlete_title), icon = AppIcons.Profile) {
-            NavRow(stringResource(R.string.athlete_title), onOpenAthlete)
+        GroupList {
+            GroupRow(stringResource(R.string.athlete_title), icon = AppIcons.Profile, onClick = onOpenAthlete)
+            GroupDivider()
+            GroupRow(stringResource(R.string.glossary_open), icon = AppIcons.Library, onClick = onOpenGlossary)
         }
+        SectionTitle(stringResource(R.string.sync_title))
         SyncStatusCard()
-        SectionCard(stringResource(R.string.glossary_title), icon = AppIcons.Library) {
-            NavRow(stringResource(R.string.glossary_open), onOpenGlossary)
+        SectionTitle(stringResource(R.string.profile_preferences))
+        AppCard {
+            Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
+                LanguagePicker()
+                ThemePicker()
+                EnglishNamesPicker()
+            }
         }
-        SectionCard(stringResource(R.string.profile_preferences), icon = AppIcons.Filter) {
-            LanguagePicker()
-            ThemePicker()
-            EnglishNamesPicker()
+        SectionTitle(stringResource(R.string.profile_legal))
+        GroupList {
+            GroupRow(stringResource(R.string.profile_privacy), onClick = onOpenPrivacy)
+            GroupDivider()
+            GroupRow(stringResource(R.string.profile_terms), onClick = onOpenTerms)
+            GroupDivider()
+            GroupRow(stringResource(R.string.profile_credits), onClick = onOpenCredits)
         }
-        SectionCard(stringResource(R.string.profile_legal), icon = AppIcons.Info) {
-            NavRow(stringResource(R.string.profile_privacy), onOpenPrivacy)
-            HorizontalDivider(color = AppTheme.colors.outline)
-            NavRow(stringResource(R.string.profile_terms), onOpenTerms)
-            HorizontalDivider(color = AppTheme.colors.outline)
-            NavRow(stringResource(R.string.profile_credits), onOpenCredits)
-        }
-        SectionCard(stringResource(R.string.profile_account), icon = AppIcons.Profile) {
-            Text(
-                stringResource(R.string.profile_sign_out_note),
-                style = AppTheme.typography.body,
-                color = AppTheme.colors.textSecondary,
-            )
-            AppButton(stringResource(R.string.profile_sign_out), {
-                confirmSignOut = true
-            }, style = AppButtonStyle.Destructive, loading = signingOut, icon = AppIcons.Logout)
+        SectionTitle(stringResource(R.string.profile_account))
+        AppCard {
+            Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                Text(
+                    stringResource(R.string.profile_sign_out_note),
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.textSecondary,
+                )
+                AppButton(stringResource(R.string.profile_sign_out), {
+                    confirmSignOut = true
+                }, style = AppButtonStyle.Destructive, loading = signingOut, icon = AppIcons.Logout)
+            }
         }
     }
     if (confirmSignOut) {

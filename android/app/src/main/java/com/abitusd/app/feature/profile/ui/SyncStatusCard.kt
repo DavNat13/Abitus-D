@@ -15,6 +15,9 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.SyncStateDao
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.GroupDivider
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -65,25 +68,20 @@ class SyncStatusViewModel
 fun SyncStatusCard(viewModel: SyncStatusViewModel = hiltViewModel()) {
     val s by viewModel.status.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.refresh() }
-    SectionCard(stringResource(R.string.sync_title), icon = if (s.pending > 0) AppIcons.Offline else AppIcons.Sync) {
-        val pending =
-            if (s.pending == 0) {
-                stringResource(R.string.sync_all_sent)
-            } else {
-                pluralStringResource(R.plurals.sync_pending, s.pending, s.pending)
-            }
-        Text(pending, style = AppTheme.typography.body, color = AppTheme.colors.textPrimary)
-        val last = s.lastAt?.let { DateUtils.getRelativeTimeSpanString(it).toString() }
-        Text(
-            last?.let { stringResource(R.string.sync_last, it) } ?: stringResource(R.string.sync_never),
-            style = AppTheme.typography.body,
-            color = AppTheme.colors.textSecondary,
+    val pending =
+        if (s.pending == 0) {
+            stringResource(R.string.sync_all_sent)
+        } else {
+            pluralStringResource(R.plurals.sync_pending, s.pending, s.pending)
+        }
+    val last = s.lastAt?.let { DateUtils.getRelativeTimeSpanString(it).toString() }
+    GroupList {
+        GroupRow(
+            pending,
+            supporting = last?.let { stringResource(R.string.sync_last, it) } ?: stringResource(R.string.sync_never),
+            icon = if (s.pending > 0) AppIcons.Offline else AppIcons.Success,
         )
-        AppButton(
-            stringResource(R.string.sync_retry),
-            viewModel::retry,
-            style = AppButtonStyle.Tonal,
-            icon = AppIcons.Sync,
-        )
+        GroupDivider()
+        GroupRow(stringResource(R.string.sync_retry), icon = AppIcons.Sync, onClick = viewModel::retry, trailing = {})
     }
 }

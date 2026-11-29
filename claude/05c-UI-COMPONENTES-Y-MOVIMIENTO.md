@@ -117,3 +117,4 @@ Componentes (se mejoran los existentes; los nuevos no duplican ninguno)
 - Barra inferior: etiquetas `labelSmall` en una línea; a escala de texto de 1,5 o más solo se muestra la etiqueta de la sección activa (las demás llevan descripción para el lector).
 - `InfoButton`: icono de ayuda (Material Symbols "help") en lugar del de alerta.
 - Créditos y documentos legales: las tablas Markdown se muestran como filas de `GroupList` (nombre, licencia en píldora y fuente).
+- Aprobado en el grupo Entrenar (2026-11-29): `NumberField` lleva la etiqueta encima del campo, siempre visible (el modo de etiqueta fija solo existe en otra variante de campo); "Mover todo el plan" pide confirmación.

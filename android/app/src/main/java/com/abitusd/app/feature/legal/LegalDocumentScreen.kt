@@ -16,6 +16,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
 
 enum class LegalDocument(
@@ -45,48 +48,19 @@ fun LegalDocumentScreen(
                 .openRawResource(document.raw)
                 .bufferedReader()
                 .use { it.readLines() }
-                .filter { it.isNotBlank() && !it.startsWith("|---") }
-                .map(::plainLine)
+                .filter { it.isNotBlank() }
         }
     val title = lines.firstOrNull()?.removePrefix("# ").orEmpty()
+    val blocks = remember(lines) { parseLegal(lines.drop(1)) }
     FormScreen(title = title, onBack = onBack) {
         if (document == LegalDocument.CREDITS) {
-            TextButton(onClick = { showLicense = true }) { Text(stringResource(R.string.body_license_title)) }
+            GroupList {
+                GroupRow(stringResource(R.string.body_license_title), icon = AppIcons.Info, onClick = {
+                    showLicense =
+                        true
+                })
+            }
         }
-        lines.drop(1).forEach { line -> LegalLine(line) }
-    }
-}
-
-/** Table rows become one line of text; code marks are removed. */
-private fun plainLine(line: String): String {
-    val text = line.replace("`", "")
-    if (!text.startsWith("|")) return text
-    return text
-        .split('|')
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
-        .joinToString(" - ")
-}
-
-@Composable
-private fun LegalLine(line: String) {
-    val colors = AppTheme.colors
-    when {
-        line.startsWith("## ") -> {
-            Text(
-                text = line.removePrefix("## "),
-                style = AppTheme.typography.titleMedium,
-                color = colors.textPrimary,
-                modifier = Modifier.semantics { heading() },
-            )
-        }
-
-        line.startsWith("- ") -> {
-            Text(text = "• " + line.removePrefix("- "), style = AppTheme.typography.body, color = colors.textPrimary)
-        }
-
-        else -> {
-            Text(text = line, style = AppTheme.typography.body, color = colors.textPrimary)
-        }
+        blocks.forEach { LegalBlockView(it) }
     }
 }
