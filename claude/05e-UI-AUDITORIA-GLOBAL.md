@@ -77,4 +77,5 @@ Contenido semilla en inglés en Biblioteca y rutinas (decisión de datos), edici
 - Arreglos de fondo: color de contenido por defecto del tema (texto negro en oscuro), destello claro en transiciones, días del programa con nombre propio (pedido del autor).
 - Pasada final: accesibilidad, rendimiento y código revisados; corregidos los hallazgos de impacto (estado del calendario en palabras, plegado accesible, errores anunciados, mapa cargado fuera del hilo principal, claves estables).
 - Verificado: Detekt, ktlint, pruebas unitarias, lint, APK, contraste, longitudes y emojis en verde.
-- Pendiente: capturas de bienvenida, registro y sesión activa (exigen cerrar sesión o iniciar un entrenamiento); fondo de ventana en el tema XML para el arranque en frío; excepción documentada: las etiquetas de la barra inferior crecen hasta 1,3 para caber completas.
+- Completado después (2026-11-29, pedido del autor): sesión activa (cifras de carga y repeticiones) y acceso (inicio de sesión, registro, verificación y recuperación sin tarjetas redundantes, barra de fortaleza), con capturas antes y después. Arreglado el cierre de sesión, que se cancelaba al redirigir la interfaz y dejaba la sesión abierta sin datos.
+- Pendiente: fondo de ventana en el tema XML para el arranque en frío; excepción documentada: las etiquetas de la barra inferior crecen hasta 1,3 para caber completas.
