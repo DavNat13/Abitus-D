@@ -6,10 +6,13 @@ import com.abitusd.app.core.database.progress.TrainedExercise
 import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.onboarding.data.AthleteRepository
 import com.abitusd.app.feature.progress.domain.AnalysisSettings
+import com.abitusd.app.feature.progress.domain.EffortBand
 import com.abitusd.app.feature.progress.domain.ExerciseProgress
 import com.abitusd.app.feature.progress.domain.OneRmFormula
 import com.abitusd.app.feature.progress.domain.Records
+import com.abitusd.app.feature.progress.domain.RepBest
 import com.abitusd.app.feature.progress.domain.SessionPoint
+import com.abitusd.app.feature.progress.domain.SetAnalysis
 import com.abitusd.app.feature.progress.domain.Verdict
 import com.abitusd.app.feature.progress.domain.VerdictEngine
 import com.abitusd.app.feature.progress.domain.VerdictKind
@@ -30,6 +33,8 @@ data class ExerciseAnalysis(
     val records: Records,
     val top: List<Pair<WorkSet, Double>>,
     val weeksSinceRecord: Int?,
+    val repCurve: List<RepBest> = emptyList(),
+    val effort: Map<EffortBand, Int> = emptyMap(),
 )
 
 @Singleton
@@ -77,6 +82,8 @@ class ProgressRepository
                         ExerciseProgress.records(sets, type, bw, settings.formula),
                         ExerciseProgress.topSets(sets, type, bw, settings.formula),
                         ExerciseProgress.weeksSinceRecord(points, now),
+                        SetAnalysis.repCurve(sets),
+                        SetAnalysis.distribution(sets),
                     )
                 Log.i(TAG, "analyze sets=${sets.size} ms=${(System.nanoTime() - started) / NANOS_PER_MS}")
                 result

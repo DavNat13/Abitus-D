@@ -51,7 +51,7 @@ interface ProgressDao {
     @Query(
         """
         SELECT e.sessionId AS sessionId, s.performedAt AS at, s.reps AS reps, s.loadKg AS loadKg,
-            s.addedLoadKg AS addedKg, s.durationS AS durationS
+            s.addedLoadKg AS addedKg, s.durationS AS durationS, s.rpe AS rpe, s.rir AS rir
         FROM sets s JOIN session_exercises e ON e.id = s.sessionExerciseId
         JOIN workout_sessions w ON w.id = e.sessionId
         WHERE s.exerciseId = :exerciseId AND s.deletedAt IS NULL AND s.completedAt IS NOT NULL

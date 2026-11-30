@@ -63,6 +63,7 @@ fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
             )
         }
     }
+    BalanceCard(s)
     BodyVolumeList(s) { selected = it }
 }
 

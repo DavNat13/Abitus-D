@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: per exercise analysis. -->
+    <string name="insight_curve">Strength-rep curve</string>
+    <string name="insight_effort">Effort of your sets</string>
+    <string name="insight_near">Near failure (RPE 9 or more, RIR 0 to 1)</string>
+    <string name="insight_moderate">Moderate (RPE 7 to 8.5, RIR 2 to 3)</string>
+    <string name="insight_easy">Far from failure</string>
+    <string name="insight_unknown">No RPE or RIR logged</string>
+    <string name="insight_share">%1$d sets (%2$d %%)</string>
+    <plurals name="insight_reps">
+        <item quantity="one">Best load at %1$d rep</item>
+        <item quantity="other">Best load at %1$d reps</item>
+    </plurals>
+</resources>

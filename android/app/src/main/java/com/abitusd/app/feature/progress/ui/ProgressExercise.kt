@@ -80,6 +80,7 @@ fun ProgressExercise(
             }
         }
     }
+    ExerciseInsights(a)
     if (a.top.isNotEmpty()) {
         SectionCard(stringResource(R.string.progress_top), icon = AppIcons.History) {
             a.top.forEachIndexed { i, (set, score) ->

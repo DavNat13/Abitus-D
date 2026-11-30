@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: balance between muscle groups in Cuerpo. -->
+    <string name="balance_title">Equilibrio</string>
+    <string name="balance_line">%1$s %2$s · %3$s %4$s series por semana</string>
+    <string name="balance_alert">Desbalance</string>
+    <string name="balance_note">Orientativo: se marca cuando un lado supera %1$s veces al otro y el par suma al menos %2$d series por semana.</string>
+    <string name="balance_push_pull">Empuje y tracción</string>
+    <string name="balance_push">Empuje</string>
+    <string name="balance_pull">Tracción</string>
+    <string name="balance_upper_lower">Tren superior e inferior</string>
+    <string name="balance_upper">Superior</string>
+    <string name="balance_lower">Inferior</string>
+    <string name="balance_chest_back">Pecho y espalda</string>
+    <string name="balance_chest">Pecho</string>
+    <string name="balance_back">Espalda</string>
+    <string name="balance_quads_hams">Cuádriceps e isquiotibiales</string>
+    <string name="balance_quads">Cuádriceps</string>
+    <string name="balance_hams">Isquiotibiales</string>
+</resources>

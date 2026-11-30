@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: per exercise analysis. -->
+    <string name="insight_curve">Curva fuerza-repeticiones</string>
+    <string name="insight_effort">Intensidad de tus series</string>
+    <string name="insight_near">Cerca del fallo (RPE 9 o más, RIR 0 a 1)</string>
+    <string name="insight_moderate">Moderadas (RPE 7 a 8,5, RIR 2 a 3)</string>
+    <string name="insight_easy">Lejos del fallo</string>
+    <string name="insight_unknown">Sin RPE ni RIR registrado</string>
+    <string name="insight_share">%1$d series (%2$d %%)</string>
+    <plurals name="insight_reps">
+        <item quantity="one">Mejor carga a %1$d repetición</item>
+        <item quantity="other">Mejor carga a %1$d repeticiones</item>
+    </plurals>
+</resources>

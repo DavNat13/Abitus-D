@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: balance between muscle groups in Cuerpo. -->
+    <string name="balance_title">Balance</string>
+    <string name="balance_line">%1$s %2$s · %3$s %4$s sets per week</string>
+    <string name="balance_alert">Imbalance</string>
+    <string name="balance_note">For guidance: flagged when one side is over %1$s times the other and the pair adds at least %2$d sets per week.</string>
+    <string name="balance_push_pull">Push and pull</string>
+    <string name="balance_push">Push</string>
+    <string name="balance_pull">Pull</string>
+    <string name="balance_upper_lower">Upper and lower body</string>
+    <string name="balance_upper">Upper</string>
+    <string name="balance_lower">Lower</string>
+    <string name="balance_chest_back">Chest and back</string>
+    <string name="balance_chest">Chest</string>
+    <string name="balance_back">Back</string>
+    <string name="balance_quads_hams">Quads and hamstrings</string>
+    <string name="balance_quads">Quads</string>
+    <string name="balance_hams">Hamstrings</string>
+</resources>

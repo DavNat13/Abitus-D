@@ -8,6 +8,8 @@ data class WorkSet(
     val loadKg: Double?,
     val addedKg: Double?,
     val durationS: Int?,
+    val rpe: Double? = null,
+    val rir: Int? = null,
 )
 
 /** How an exercise is measured, from the catalog metric type (007). */
