@@ -40,6 +40,7 @@ fun ProgressSummary(
         )
     AppDropdown(stringResource(R.string.summary_period), units, unit, { it?.let(onUnit) })
     ProgressMetrics(s.thisWeek, s.lastWeek)
+    HabitsCard()
     if (comparing) CompareSheet({ comparing = false })
     val up = s.analyses.filter { it.verdict.kind == VerdictKind.PROGRESS }
     SectionTitle(stringResource(R.string.progress_improving))

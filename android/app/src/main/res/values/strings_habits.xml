@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: habits in Resumen. -->
+    <string name="habits_title">Hábitos</string>
+    <string name="habits_goal">%1$d de %2$d días entrenados esta semana</string>
+    <string name="habits_goal_hint">Tu objetivo sale de los días por semana de tu perfil de atleta.</string>
+    <string name="habits_paused">Estás en pausa: la racha tolerante no se corta.</string>
+    <string name="habits_pause">Pausar</string>
+    <string name="habits_pause_reason">Pausa</string>
+    <string name="habits_pause_body">Durante una pausa (viaje, enfermedad) tu racha tolerante sigue contando. La racha estricta solo cuenta semanas cumplidas.</string>
+    <string name="habits_today">Qué entrenar hoy</string>
+    <string name="habits_today_none">Todos tus músculos están en rango esta semana.</string>
+    <string name="habits_muscle_line">%1$s series en 7 días (mínimo %2$d) · %3$s días por semana</string>
+    <plurals name="habits_streak">
+        <item quantity="one">Racha de %1$d semana cumpliendo tu objetivo</item>
+        <item quantity="other">Racha de %1$d semanas cumpliendo tu objetivo</item>
+    </plurals>
+    <plurals name="habits_tolerant">
+        <item quantity="one">Racha tolerante: %1$d semana (cuenta pausas y perdona una semana)</item>
+        <item quantity="other">Racha tolerante: %1$d semanas (cuenta pausas y perdona una semana)</item>
+    </plurals>
+    <plurals name="habits_pause_weeks">
+        <item quantity="one">Pausar %1$d semana</item>
+        <item quantity="other">Pausar %1$d semanas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: habits in Resumen. -->
+    <string name="habits_title">Habits</string>
+    <string name="habits_goal">%1$d of %2$d training days this week</string>
+    <string name="habits_goal_hint">Your goal comes from the days per week in your athlete profile.</string>
+    <string name="habits_paused">You are on a pause: the tolerant streak keeps going.</string>
+    <string name="habits_pause">Pause</string>
+    <string name="habits_pause_reason">Pause</string>
+    <string name="habits_pause_body">During a pause (travel, illness) your tolerant streak keeps counting. The strict streak only counts weeks that met the goal.</string>
+    <string name="habits_today">What to train today</string>
+    <string name="habits_today_none">All your muscles are in range this week.</string>
+    <string name="habits_muscle_line">%1$s sets in 7 days (minimum %2$d) · %3$s days per week</string>
+    <plurals name="habits_streak">
+        <item quantity="one">%1$d week streak meeting your goal</item>
+        <item quantity="other">%1$d week streak meeting your goal</item>
+    </plurals>
+    <plurals name="habits_tolerant">
+        <item quantity="one">Tolerant streak: %1$d week (counts pauses and forgives one week)</item>
+        <item quantity="other">Tolerant streak: %1$d weeks (counts pauses and forgives one week)</item>
+    </plurals>
+    <plurals name="habits_pause_weeks">
+        <item quantity="one">Pause for %1$d week</item>
+        <item quantity="other">Pause for %1$d weeks</item>
+    </plurals>
+</resources>
