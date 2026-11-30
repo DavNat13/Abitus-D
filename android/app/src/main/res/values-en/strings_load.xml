@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">Internal load</string>
+    <string name="load_week">Load this week (RPE times minutes)</string>
+    <string name="load_week_value">%1$d AU; previous week %2$d AU</string>
+    <string name="load_monotony">Monotony and strain</string>
+    <string name="load_monotony_value">Monotony %1$.2f; strain %2$d AU. Above 2 means little variation between days.</string>
+    <string name="load_monotony_none">Log the session RPE when saving it to calculate them.</string>
+    <string name="load_unrated">%1$d sessions this week without RPE add no load</string>
+    <string name="adherence_title">Plan adherence</string>
+    <string name="adherence_week">This week</string>
+    <string name="adherence_block">Block %1$d</string>
+    <string name="adherence_value">%1$d of %2$d planned (%3$d %%)</string>
+    <string name="adherence_none">No workouts planned up to today</string>
+    <string name="assess_title">Assessments</string>
+    <string name="assess_new">Assess now</string>
+    <string name="assess_hint">Saves your weight, perimeters and estimated 1RM of your exercises. Repeat it every 4 to 8 weeks.</string>
+    <string name="assess_due">An assessment is due</string>
+    <string name="assess_next">Next assessment: %1$s</string>
+    <string name="assess_last">Last: %1$s</string>
+    <string name="assess_value">%1$s (before %2$s)</string>
+    <string name="assess_weight">Body weight</string>
+    <string name="assess_waist">Waist</string>
+    <string name="assess_chest">Chest</string>
+    <string name="assess_hip">Hip</string>
+    <string name="assess_arm">Arm</string>
+    <string name="assess_thigh">Thigh</string>
+    <string name="assess_e1rm">%1$s, estimated 1RM</string>
+</resources>

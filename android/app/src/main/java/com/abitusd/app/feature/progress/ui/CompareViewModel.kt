@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.core.database.progress.RangeTotals
 import com.abitusd.app.feature.progress.data.ProgressRepository
-import com.abitusd.app.feature.progress.domain.BlockSpecRange
+import com.abitusd.app.feature.progress.data.activeBlockPeriods
 import com.abitusd.app.feature.progress.domain.Period
 import com.abitusd.app.feature.progress.domain.PeriodUnit
 import com.abitusd.app.feature.progress.domain.Periods
@@ -49,21 +49,7 @@ class CompareViewModel
         private val selection = MutableStateFlow(Triple(CompareKind.WEEK, 1, 0))
         private val zone = ZoneId.systemDefault()
 
-        private val blockPeriods =
-            programs
-                .programs()
-                .map { list ->
-                    list.firstOrNull { it.isActive && it.startDate != null }
-                }.flatMapLatest { p ->
-                    if (p == null) {
-                        flowOf(emptyList())
-                    } else {
-                        blocks.blocks(p.id).map { rows ->
-                            val specs = rows.map(BlockRepository::spec).sortedBy { it.position }
-                            Periods.blocks(LocalDate.parse(p.startDate), specs.map { BlockSpecRange(it.weeks) })
-                        }
-                    }
-                }
+        private val blockPeriods = activeBlockPeriods(programs, blocks)
 
         val state: StateFlow<CompareState> =
             combine(selection, blockPeriods, ::Pair)

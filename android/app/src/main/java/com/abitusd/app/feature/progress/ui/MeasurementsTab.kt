@@ -34,6 +34,7 @@ fun MeasurementsTab(
     WeightTrendCard(s, vm::setGoal)
     IndicesCard(s)
     RelativeStrengthCard(analyses, s.weights.lastOrNull()?.value)
+    AssessmentCard(analyses)
     HistoryCard(s, vm::delete)
 }
 

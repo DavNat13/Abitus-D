@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: internal load, plan adherence and periodic assessments. -->
+    <string name="load_title">Carga interna</string>
+    <string name="load_week">Carga de esta semana (RPE por minutos)</string>
+    <string name="load_week_value">%1$d UA; semana anterior %2$d UA</string>
+    <string name="load_monotony">Monotonía y tensión</string>
+    <string name="load_monotony_value">Monotonía %1$.2f; tensión %2$d UA. Más de 2 indica poca variación entre días.</string>
+    <string name="load_monotony_none">Registra el RPE de la sesión al guardarla para calcularlas.</string>
+    <string name="load_unrated">%1$d sesiones de esta semana sin RPE no suman carga</string>
+    <string name="adherence_title">Cumplimiento del plan</string>
+    <string name="adherence_week">Esta semana</string>
+    <string name="adherence_block">Bloque %1$d</string>
+    <string name="adherence_value">%1$d de %2$d planificadas (%3$d %%)</string>
+    <string name="adherence_none">Sin entrenamientos planificados hasta hoy</string>
+    <string name="assess_title">Evaluaciones</string>
+    <string name="assess_new">Evaluar ahora</string>
+    <string name="assess_hint">Guarda tu peso, perímetros y 1RM estimado de tus ejercicios. Repítela cada 4 a 8 semanas.</string>
+    <string name="assess_due">Te toca una evaluación</string>
+    <string name="assess_next">Próxima evaluación: %1$s</string>
+    <string name="assess_last">Última: %1$s</string>
+    <string name="assess_value">%1$s (antes %2$s)</string>
+    <string name="assess_weight">Peso corporal</string>
+    <string name="assess_waist">Cintura</string>
+    <string name="assess_chest">Pecho</string>
+    <string name="assess_hip">Cadera</string>
+    <string name="assess_arm">Brazo</string>
+    <string name="assess_thigh">Muslo</string>
+    <string name="assess_e1rm">%1$s, 1RM estimado</string>
+</resources>
