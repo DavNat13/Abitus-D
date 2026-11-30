@@ -4,7 +4,7 @@
     <string name="progress_tab_exercises">Exercises</string>
     <string name="progress_tab_settings">Settings</string>
     <string name="progress_empty_body">No sets to analyze yet. Log workouts and here you will see your progress, records and what you neglect.</string>
-    <string name="progress_info_summary">Your week against the previous one, exercises that improve and those weeks without a record.</string>
+    <string name="progress_info_summary">Your week in figures against the previous one, exercises that improve, those weeks without a record and your history in a calendar: tap a marked day to see its sessions.</string>
     <string name="progress_info_exercises">Each exercise over time, the verdict with the data behind it, your records and your 10 best sets.</string>
     <string name="progress_info_settings">1RM formula, verdict window and threshold and weekly set range; everything recalculates when you change them.</string>
     <string name="progress_week">This week</string>

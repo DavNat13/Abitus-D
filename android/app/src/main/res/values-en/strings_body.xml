@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="progress_tab_body">Body</string>
-    <string name="progress_info_body">Front and back map with the weekly sets of each muscle: low, in range or high by your settings. Tap a muscle to see its numbers.</string>
+    <string name="progress_info_body">Front and back map with the weekly sets of each muscle: low (amber), in range (teal) or high (purple) by your settings, always with its word. Tap a muscle to see its numbers.</string>
     <string name="body_period">Period</string>
     <string name="body_week">Last week</string>
     <string name="body_month">Last 4 weeks</string>

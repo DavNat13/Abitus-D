@@ -46,6 +46,7 @@ object EditorInfo {
     val profile =
         listOf(
             InfoEntry(AppIcons.Profile, R.string.info_athlete_t, R.string.info_athlete_d),
+            InfoEntry(AppIcons.Progression, R.string.training_title, R.string.info_training_d),
             InfoEntry(AppIcons.Sync, R.string.info_sync_t, R.string.info_sync_d),
             InfoEntry(AppIcons.Library, R.string.info_learn_t, R.string.info_learn_d),
             InfoEntry(AppIcons.Filter, R.string.profile_preferences, R.string.info_profile_prefs_d),

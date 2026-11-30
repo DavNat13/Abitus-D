@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="progress_tab_body">Cuerpo</string>
-    <string name="progress_info_body">Mapa de frente y espalda con las series semanales de cada músculo: bajo, en rango o alto según tus ajustes. Toca un músculo para ver sus cifras.</string>
+    <string name="progress_info_body">Mapa de frente y espalda con las series semanales de cada músculo: bajo (ámbar), en rango (verde azulado) o alto (púrpura) según tus ajustes, siempre con su palabra. Toca un músculo para ver sus cifras.</string>
     <string name="body_period">Periodo</string>
     <string name="body_week">Última semana</string>
     <string name="body_month">Últimas 4 semanas</string>

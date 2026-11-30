@@ -6,7 +6,7 @@
     <string name="progress_tab_exercises">Ejercicios</string>
     <string name="progress_tab_settings">Ajustes</string>
     <string name="progress_empty_body">Aún no hay series para analizar. Registra entrenamientos y aquí verás tu progreso, tus récords y lo que descuidas.</string>
-    <string name="progress_info_summary">Tu semana contra la anterior, los ejercicios que mejoran y los que llevan semanas sin récord.</string>
+    <string name="progress_info_summary">Tu semana en cifras contra la anterior, los ejercicios que mejoran, los que llevan semanas sin récord y tu historial en un calendario: toca un día marcado para ver sus sesiones.</string>
     <string name="progress_info_exercises">Evolución de cada ejercicio, el veredicto con el dato que lo sustenta, tus récords y tus 10 mejores series.</string>
     <string name="progress_info_settings">Fórmula de 1RM, ventana y umbral del veredicto y rango de series semanales; todo se recalcula al cambiarlos.</string>
     <string name="progress_week">Esta semana</string>

@@ -12,4 +12,5 @@
     <string name="training_rule">The level follows your time training: under 6 months beginner, up to 24 intermediate and over 24 advanced.</string>
     <string name="training_records">Highlighted records</string>
     <string name="training_bodyweight">Bodyweight records</string>
+    <string name="info_training_d">Your level by how long you have trained, with the data behind it, your estimated one-rep max records and your bodyweight records by discipline.</string>
 </resources>
