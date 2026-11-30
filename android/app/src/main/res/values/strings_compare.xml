@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: summaries by week or month and comparisons with both sides. -->
+    <string name="summary_period">Periodo</string>
+    <string name="summary_this_week">Esta semana</string>
+    <string name="summary_this_month">Este mes</string>
+    <string name="compare_open">Comparar periodos</string>
+    <string name="compare_title">Comparar</string>
+    <string name="compare_what">Qué comparar</string>
+    <string name="compare_weeks">Semanas</string>
+    <string name="compare_months">Meses</string>
+    <string name="compare_blocks">Bloques del programa</string>
+    <string name="compare_a">Periodo A</string>
+    <string name="compare_b">Periodo B</string>
+    <string name="compare_row">A: %1$s · B: %2$s · %3$s</string>
+    <string name="compare_change">%1$s %% de A a B</string>
+    <string name="compare_no_base">sin base en A</string>
+    <string name="compare_no_blocks">Activa un programa con al menos dos bloques para compararlos.</string>
+    <string name="compare_note">El volumen suma carga por repeticiones de las series de trabajo; los calentamientos no cuentan.</string>
+</resources>

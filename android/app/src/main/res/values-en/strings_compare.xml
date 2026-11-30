@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: summaries by week or month and comparisons with both sides. -->
+    <string name="summary_period">Period</string>
+    <string name="summary_this_week">This week</string>
+    <string name="summary_this_month">This month</string>
+    <string name="compare_open">Compare periods</string>
+    <string name="compare_title">Compare</string>
+    <string name="compare_what">What to compare</string>
+    <string name="compare_weeks">Weeks</string>
+    <string name="compare_months">Months</string>
+    <string name="compare_blocks">Program blocks</string>
+    <string name="compare_a">Period A</string>
+    <string name="compare_b">Period B</string>
+    <string name="compare_row">A: %1$s · B: %2$s · %3$s</string>
+    <string name="compare_change">%1$s %% from A to B</string>
+    <string name="compare_no_base">no base in A</string>
+    <string name="compare_no_blocks">Activate a program with at least two blocks to compare them.</string>
+    <string name="compare_note">Volume adds load times reps of working sets; warm-ups do not count.</string>
+</resources>

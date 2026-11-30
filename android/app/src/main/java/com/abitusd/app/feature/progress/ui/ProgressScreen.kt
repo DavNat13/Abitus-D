@@ -42,6 +42,7 @@ fun ProgressScreen(
     viewModel: ProgressViewModel = hiltViewModel(),
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
+    val unit by viewModel.periodUnit.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
     if (settingsOpen) {
@@ -98,7 +99,7 @@ fun ProgressScreen(
                 }
 
                 tab == 0 -> {
-                    ProgressSummary(s, viewModel::isStagnant) { id ->
+                    ProgressSummary(s, viewModel::isStagnant, unit, viewModel::setUnit) { id ->
                         viewModel.select(id)
                         tab = 1
                     }

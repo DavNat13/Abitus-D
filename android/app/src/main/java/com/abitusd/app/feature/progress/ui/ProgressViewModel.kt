@@ -8,18 +8,19 @@ import com.abitusd.app.feature.progress.data.AnalysisSettingsStore
 import com.abitusd.app.feature.progress.data.ExerciseAnalysis
 import com.abitusd.app.feature.progress.data.ProgressRepository
 import com.abitusd.app.feature.progress.domain.AnalysisSettings
+import com.abitusd.app.feature.progress.domain.PeriodUnit
+import com.abitusd.app.feature.progress.domain.Periods
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.temporal.TemporalAdjusters
 import javax.inject.Inject
 
 data class ProgressState(
@@ -42,16 +43,22 @@ class ProgressViewModel
         private val store: AnalysisSettingsStore,
     ) : ViewModel() {
         private val selectedId = MutableStateFlow<String?>(null)
-        private val monday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        private val unit = MutableStateFlow(PeriodUnit.WEEK)
+        val periodUnit: StateFlow<PeriodUnit> = unit
 
         private fun ms(d: LocalDate) = d.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
+        // Current and previous week or month (phase 6b: weekly and monthly summaries).
         private val weeks =
-            combine(
-                repository.totals(ms(monday), ms(monday.plusWeeks(1))),
-                repository.totals(ms(monday.minusWeeks(1)), ms(monday)),
-                ::Pair,
-            )
+            unit.flatMapLatest { u ->
+                val now = Periods.of(u, LocalDate.now(), 0)
+                val before = Periods.of(u, LocalDate.now(), 1)
+                combine(
+                    repository.totals(ms(now.start), ms(now.end)),
+                    repository.totals(ms(before.start), ms(before.end)),
+                    ::Pair,
+                )
+            }
 
         val state: StateFlow<ProgressState> =
             combine(repository.trained, store.settings, selectedId, weeks) { trained, settings, id, w ->
@@ -81,6 +88,10 @@ class ProgressViewModel
                     input.settings,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), ProgressState())
+
+        fun setUnit(u: PeriodUnit) {
+            unit.value = u
+        }
 
         fun select(exerciseId: String) {
             selectedId.value = exerciseId
