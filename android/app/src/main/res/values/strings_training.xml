@@ -11,4 +11,5 @@
     <string name="training_frequency">%1$s sesiones por semana en las últimas %2$d semanas.</string>
     <string name="training_rule">El nivel sigue tu tiempo entrenando: menos de 6 meses principiante, hasta 24 intermedio y más de 24 avanzado.</string>
     <string name="training_records">Récords destacados</string>
+    <string name="training_bodyweight">Récords con tu peso corporal</string>
 </resources>

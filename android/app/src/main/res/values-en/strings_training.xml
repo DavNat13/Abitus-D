@@ -11,4 +11,5 @@
     <string name="training_frequency">%1$s sessions per week over the last %2$d weeks.</string>
     <string name="training_rule">The level follows your time training: under 6 months beginner, up to 24 intermediate and over 24 advanced.</string>
     <string name="training_records">Highlighted records</string>
+    <string name="training_bodyweight">Bodyweight records</string>
 </resources>

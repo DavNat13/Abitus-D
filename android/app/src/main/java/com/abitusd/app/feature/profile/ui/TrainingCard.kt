@@ -82,6 +82,7 @@ fun TrainingCard(viewModel: TrainingViewModel = hiltViewModel()) {
             }
         }
     }
+    BodyweightRecordsSection(s.bodyweight)
 }
 
 private val LEVELS =
