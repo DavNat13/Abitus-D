@@ -1,6 +1,6 @@
 # 02k - Memoria de las Fases 6 y 6b (Analítica)
 
-Estado: implementación parcial descrita en `18b`; importación y rediseño en curso. Sin criterios finales medidos.
+Estado: Fase 6 cerrada el 2026-11-30 (etiqueta `fase-6`); cierre y cifras medidas en `02m`. La Fase 6b sigue en `02l`.
 
 ### Ilustración definitiva: MuscleMap (2026-11-29)
 - El autor rechazó body-muscles (facetas), muscle-graph (robotizado) y el SVG de Wikimedia (poco realista); aprobó `Jsplice/MuscleMap` (MIT, revisión `170cfac`), con frente y espalda de hombre y mujer.

@@ -30,8 +30,8 @@ Unos 5 pasos con tarjetas; cada paso se puede omitir y todo se edita después en
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
 | Ficha editable | Datos, experiencia, objetivos, disciplinas, lesiones activas y perfiles de equipo | M | A | Hecha |
-| Nivel y edad de entrenamiento | Calculados con el historial, con el dato que los sustenta | M | M | 6 |
-| Récords destacados | Los mejores del atleta en su perfil | B | M | 6 |
+| Nivel y edad de entrenamiento | Calculados con el historial, con el dato que los sustenta | M | M | Hecha |
+| Récords destacados | Los mejores del atleta en su perfil | B | M | Hecha |
 | Zonas de ritmo | Calculadas con una marca reciente de carrera | M | A | 7 |
 | Frecuencia cardíaca máxima y en reposo | Medidas o estimadas con fórmula y su margen, para las zonas | B | A | 7b |
 | Foto de perfil local | Guardada solo en el teléfono | B | B | 9 |
@@ -49,8 +49,8 @@ Unos 5 pasos con tarjetas; cada paso se puede omitir y todo se edita después en
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
 | Estados vacíos con siguiente paso | Toda pantalla vacía explica qué hacer; regla común desde la Fase 5 | B | A | Hecha |
-| Paleta de datos accesible | Colores de gráficos, zonas y escala de RPE aptos para daltonismo, con prueba de contraste | M | A | 6 |
-| Celebración sobria de récord | Animación breve sin emojis que respeta "reducir movimiento" | B | M | 6 |
+| Paleta de datos accesible | Colores de gráficos, zonas y escala de RPE aptos para daltonismo, con prueba de contraste | M | A | Hecha |
+| Celebración sobria de récord | Animación breve sin emojis que respeta "reducir movimiento" | B | M | Hecha |
 | Tema negro puro | Para pantallas AMOLED | B | M | 9 |
 
 ## Criterio deportivo

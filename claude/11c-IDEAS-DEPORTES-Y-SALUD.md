@@ -51,7 +51,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b-IDEAS-REGISTRO
 | Registro de isométricos | Cronómetro integrado y récord de tiempo | B | A | Hecha |
 | Test de repeticiones máximas | Y su evolución en el tiempo | B | A | 11b |
 | Lastre y asistencia | Peso añadido o banda elástica como carga negativa | B | A | 11b |
-| Fuerza relativa | Carga dividida entre tu peso corporal | B | M | 6 |
+| Fuerza relativa | Carga dividida entre tu peso corporal | B | M | Hecha |
 | Objetivos de habilidad | "Primera dominada estricta", con pasos y fecha | M | A | 11b |
 
 ## Fuerza, halterofilia y pliometría
@@ -99,18 +99,18 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b-IDEAS-REGISTRO
 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
-| Perímetros | Pecho, cintura, brazo y muslo con gráfico | B | A | 6 |
+| Perímetros | Pecho, cintura, brazo y muslo con gráfico | B | A | Hecha |
 | Fotos de progreso locales | Comparador lado a lado, nunca se suben | M | A | 12 |
-| Objetivo de peso | Ritmo semanal razonable y tendencia suavizada | B | A | 6 |
-| Índices opcionales | IMC y cintura-altura, con aviso de sus límites | B | M | 6 |
-| Fuerza contra peso | Gráfico de fuerza relativa a lo largo del tiempo | B | M | 6 |
+| Objetivo de peso | Ritmo semanal razonable y tendencia suavizada | B | A | Hecha |
+| Índices opcionales | IMC y cintura-altura, con aviso de sus límites | B | M | Hecha |
+| Fuerza contra peso | Gráfico de fuerza relativa a lo largo del tiempo | B | M | Hecha |
 
 ## Propuestas del 2026-11-24
 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
-| Récords por variante de calistenia | Máximo de repeticiones o tiempo en cada progresión | B | A | 6 |
-| 1RM con peso corporal y lastre | Usa el peso registrado en dominadas y fondos lastrados | M | A | 6 |
+| Récords por variante de calistenia | Máximo de repeticiones o tiempo en cada progresión | B | A | Hecha |
+| 1RM con peso corporal y lastre | Usa el peso registrado en dominadas y fondos lastrados | M | A | Hecha |
 | Caminata y senderismo | Con GPS, desnivel y duración | B | M | 7 |
 | Series sueltas durante el día | Recordatorios para practicar una habilidad varias veces al día | B | M | 11b |
 | Ciclo menstrual opcional | Privado, desde Health Connect o manual, para entender el rendimiento | M | M | 12 |

@@ -10,8 +10,8 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 | Resumen semanal y mensual | Sesiones, volumen, récords y músculos descuidados | M | A | 6b |
 | Informe anual | Tu año en cifras: kilómetros corridos, peso total levantado | M | A | 13 |
 | Comparar dos sesiones | Mismo entrenamiento en dos fechas | B | M | 6b |
-| Mejores series por ejercicio | Top 10 históricas | B | A | 6 |
-| Ejercicios estancados | Lista automática con el tiempo sin progresar | M | A | 6 |
+| Mejores series por ejercicio | Top 10 históricas | B | A | Hecha |
+| Ejercicios estancados | Lista automática con el tiempo sin progresar | M | A | Hecha |
 | Volumen por patrón de movimiento | Sentadilla, bisagra, empuje y tracción | B | A | 6b |
 | Distribución de intensidad | Porcentaje de series cerca del fallo | M | A | 6b |
 | Correlaciones sencillas | Por ejemplo, rendimiento tras dormir menos de 6 horas | A | M | 12 |
@@ -25,7 +25,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 | Cuadro de mandos configurable | Eliges qué tarjetas ves en Inicio | A | A | 13 |
 | Predicción de 1RM futuro | Tendencia con márgenes y aviso de incertidumbre | A | M | 13 |
 | Alertas de desbalance | Pecho contra espalda, cuádriceps contra isquiotibiales | M | A | 6b |
-| Explicaciones del veredicto | Texto simple de por qué se muestra "Estable" o "Retroceso" | M | A | 6 |
+| Explicaciones del veredicto | Texto simple de por qué se muestra "Estable" o "Retroceso" | M | A | Hecha |
 
 ## Organización y datos
 

@@ -14,7 +14,9 @@ import com.abitusd.app.feature.progress.domain.Verdict
 import com.abitusd.app.feature.progress.domain.VerdictEngine
 import com.abitusd.app.feature.progress.domain.VerdictKind
 import com.abitusd.app.feature.progress.domain.WorkSet
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -57,26 +59,28 @@ class ProgressRepository
             settings: AnalysisSettings,
             now: Long,
             nameMap: Map<String, String>,
-        ): ExerciseAnalysis {
-            val started = System.nanoTime()
-            val sets = dao.workSets(exercise.exerciseId)
-            val bw = bodyweight()
-            val type = exercise.metricType
-            val points = ExerciseProgress.sessionPoints(sets, type, bw, settings.formula)
-            val result =
-                ExerciseAnalysis(
-                    exercise.exerciseId,
-                    nameMap[exercise.exerciseId].orEmpty(),
-                    type,
-                    points,
-                    VerdictEngine.evaluate(points, now, settings),
-                    ExerciseProgress.records(sets, type, bw, settings.formula),
-                    ExerciseProgress.topSets(sets, type, bw, settings.formula),
-                    ExerciseProgress.weeksSinceRecord(points, now),
-                )
-            Log.i(TAG, "analyze sets=${sets.size} ms=${(System.nanoTime() - started) / NANOS_PER_MS}")
-            return result
-        }
+        ): ExerciseAnalysis =
+            // The math runs off the main thread; it was measured on it (phase 6, 18b item 9).
+            withContext(Dispatchers.Default) {
+                val started = System.nanoTime()
+                val sets = dao.workSets(exercise.exerciseId)
+                val bw = bodyweight()
+                val type = exercise.metricType
+                val points = ExerciseProgress.sessionPoints(sets, type, bw, settings.formula)
+                val result =
+                    ExerciseAnalysis(
+                        exercise.exerciseId,
+                        nameMap[exercise.exerciseId].orEmpty(),
+                        type,
+                        points,
+                        VerdictEngine.evaluate(points, now, settings),
+                        ExerciseProgress.records(sets, type, bw, settings.formula),
+                        ExerciseProgress.topSets(sets, type, bw, settings.formula),
+                        ExerciseProgress.weeksSinceRecord(points, now),
+                    )
+                Log.i(TAG, "analyze sets=${sets.size} ms=${(System.nanoTime() - started) / NANOS_PER_MS}")
+                result
+            }
 
         /** Records of one exercise, without the rest of the analysis (Profile highlights). */
         suspend fun records(
