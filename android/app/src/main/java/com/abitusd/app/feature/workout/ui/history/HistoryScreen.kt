@@ -11,16 +11,21 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.database.session.WorkoutHistoryDao
+import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.ListItemCard
@@ -58,16 +63,17 @@ class HistoryViewModel
         }
     }
 
-/** Finished sessions, newest first; each opens its summary in read-only mode. */
+/** Activity: finished sessions newest first with search, tags, annual calendar and time pattern. */
 @Composable
 fun HistoryScreen(
     onBack: () -> Unit,
     onOpen: (String) -> Unit,
-    viewModel: HistoryViewModel = hiltViewModel(),
+    viewModel: ActivityViewModel = hiltViewModel(),
 ) {
-    val items by viewModel.items.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    var text by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        ScreenHeader(stringResource(R.string.workout_history)) {
+        ScreenHeader(stringResource(R.string.activity_title)) {
             InfoButton(R.string.info_screen_history, WorkoutInfo.history)
             IconButton(onClick = onBack) {
                 Icon(
@@ -77,7 +83,6 @@ fun HistoryScreen(
                 )
             }
         }
-        if (items.isEmpty()) EmptyState(AppIcons.History, stringResource(R.string.history_empty))
         LazyColumn(
             contentPadding =
                 PaddingValues(
@@ -87,7 +92,28 @@ fun HistoryScreen(
                 ),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
-            itemsIndexed(items, key = { _, item -> item.first.id }) { index, (session, sets) ->
+            item(key = "search") {
+                AppTextField(
+                    text,
+                    {
+                        text = it
+                        viewModel.setQuery(it)
+                    },
+                    stringResource(R.string.activity_search),
+                    imeAction = ImeAction.Search,
+                )
+            }
+            item(key = "overview") { ActivityOverview(state, viewModel::setTag) }
+            if (state.sessions.isEmpty()) {
+                item(key = "empty") {
+                    val filtered = state.query.isNotBlank() || state.tag != null
+                    EmptyState(
+                        if (filtered) AppIcons.Search else AppIcons.History,
+                        stringResource(if (filtered) R.string.activity_no_results else R.string.history_empty),
+                    )
+                }
+            }
+            itemsIndexed(state.sessions, key = { _, item -> item.first.id }) { index, (session, sets) ->
                 val day = dayLabel(Instant.ofEpochMilli(session.startedAt).atZone(ZoneId.systemDefault()).toLocalDate())
                 val count = pluralStringResource(R.plurals.volume_sets, sets, sets.toString())
                 ListItemCard(

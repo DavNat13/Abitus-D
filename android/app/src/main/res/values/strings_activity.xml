@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 6b: Actividad (search, tags, annual calendar, time pattern). -->
+    <string name="activity_title">Actividad</string>
+    <string name="activity_search">Buscar en notas, títulos o ejercicios</string>
+    <string name="activity_no_results">Nada coincide con tu búsqueda.</string>
+    <string name="activity_all">Todas</string>
+    <string name="activity_year">Último año</string>
+    <string name="activity_year_desc">Calendario del último año con %1$d sesiones.</string>
+    <string name="activity_day">%1$s: %2$d sesiones</string>
+    <string name="activity_when">Cuándo entrenas</string>
+    <string name="activity_best_day">Día más frecuente</string>
+    <string name="activity_best_block">Franja más frecuente</string>
+    <string name="activity_morning">Mañana</string>
+    <string name="activity_afternoon">Tarde</string>
+    <string name="activity_evening">Atardecer</string>
+    <string name="activity_night">Noche</string>
+    <string name="activity_tags">Etiquetas</string>
+    <string name="activity_tags_hint">Separadas por comas, por ejemplo: gimnasio, mañana</string>
+</resources>

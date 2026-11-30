@@ -79,6 +79,7 @@ class WorkoutRepository
             sessionId: String,
             sessionRpe: Double?,
             notes: String,
+            tags: String = "",
         ) {
             val session = dao.session(sessionId) ?: return
             val now = System.currentTimeMillis()
@@ -90,6 +91,7 @@ class WorkoutRepository
                         endedAt = now,
                         sessionRpe = sessionRpe,
                         notes = notes,
+                        tags = tags,
                         updatedAt = now,
                         dirty = true,
                     )

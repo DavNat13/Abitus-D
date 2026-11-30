@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_title">Activity</string>
+    <string name="activity_search">Search notes, titles or exercises</string>
+    <string name="activity_no_results">Nothing matches your search.</string>
+    <string name="activity_all">All</string>
+    <string name="activity_year">Last year</string>
+    <string name="activity_year_desc">Calendar of the last year with %1$d sessions.</string>
+    <string name="activity_day">%1$s: %2$d sessions</string>
+    <string name="activity_when">When you train</string>
+    <string name="activity_best_day">Most frequent day</string>
+    <string name="activity_best_block">Most frequent time</string>
+    <string name="activity_morning">Morning</string>
+    <string name="activity_afternoon">Afternoon</string>
+    <string name="activity_evening">Evening</string>
+    <string name="activity_night">Night</string>
+    <string name="activity_tags">Tags</string>
+    <string name="activity_tags_hint">Comma separated, for example: gym, morning</string>
+</resources>

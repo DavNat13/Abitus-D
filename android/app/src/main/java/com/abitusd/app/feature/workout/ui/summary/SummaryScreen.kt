@@ -96,6 +96,12 @@ fun SummaryScreen(
                     noneLabel = stringResource(R.string.workout_not_set),
                 )
                 AppTextField(s.notes, viewModel::setNotes, stringResource(R.string.summary_notes))
+                AppTextField(
+                    s.tags,
+                    viewModel::setTags,
+                    stringResource(R.string.activity_tags),
+                    supportingText = stringResource(R.string.activity_tags_hint),
+                )
             }
             if (s.templateSaved) StatusBanner(stringResource(R.string.summary_template_saved), StatusKind.Success)
             AppButton(stringResource(R.string.summary_save), viewModel::save, icon = AppIcons.Check)

@@ -35,4 +35,20 @@ interface WorkoutHistoryDao {
         """,
     )
     fun setCounts(): Flow<List<SessionSetCount>>
+
+    /**
+     * Finished sessions whose title, notes, tags, discomfort or exercise names contain [pattern]
+     * (already wrapped in %; parameterized, never concatenated). Phase 6b search.
+     */
+    @Query(
+        """
+        SELECT DISTINCT w.id FROM workout_sessions w
+        LEFT JOIN session_exercises e ON e.sessionId = w.id AND e.deletedAt IS NULL
+        LEFT JOIN exercise_texts t ON t.exerciseId = e.exerciseId
+        WHERE w.deletedAt IS NULL AND w.endedAt IS NOT NULL
+          AND (w.title LIKE :pattern OR w.notes LIKE :pattern OR w.tags LIKE :pattern
+            OR e.notes LIKE :pattern OR e.discomfort LIKE :pattern OR t.searchName LIKE :pattern)
+        """,
+    )
+    suspend fun search(pattern: String): List<String>
 }

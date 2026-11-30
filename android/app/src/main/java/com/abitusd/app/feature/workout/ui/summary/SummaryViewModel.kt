@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.core.database.session.WorkoutHistoryDao
 import com.abitusd.app.feature.library.domain.ExerciseNames
+import com.abitusd.app.feature.progress.domain.Activity
 import com.abitusd.app.feature.workout.data.WorkoutRepository
 import com.abitusd.app.feature.workout.domain.SessionStats
 import com.abitusd.app.feature.workout.domain.SessionSummary
@@ -33,6 +34,7 @@ data class SummaryState(
     val names: Map<String, String> = emptyMap(),
     val rpe: Int? = null,
     val notes: String = "",
+    val tags: String = "",
     val templateSaved: Boolean = false,
 )
 
@@ -87,6 +89,7 @@ class SummaryViewModel
                         names = names,
                         rpe = session.sessionRpe?.toInt(),
                         notes = session.notes,
+                        tags = session.tags,
                     )
                 }
             }
@@ -96,9 +99,16 @@ class SummaryViewModel
 
         fun setNotes(value: String) = mutable.update { it.copy(notes = value.take(MAX_NOTES)) }
 
+        fun setTags(value: String) = mutable.update { it.copy(tags = value.take(MAX_TAGS)) }
+
         fun save() =
             launch {
-                workouts.finish(sessionId, state.value.rpe?.toDouble(), state.value.notes.trim())
+                workouts.finish(
+                    sessionId,
+                    state.value.rpe?.toDouble(),
+                    state.value.notes.trim(),
+                    Activity.tags(state.value.tags).joinToString(", ").take(MAX_TAGS),
+                )
                 doneChannel.send(Unit)
             }
 
@@ -131,5 +141,6 @@ class SummaryViewModel
 
         private companion object {
             const val MAX_NOTES = 2000
+            const val MAX_TAGS = 200
         }
     }
