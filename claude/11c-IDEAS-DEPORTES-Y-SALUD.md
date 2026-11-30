@@ -63,7 +63,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b-IDEAS-REGISTRO
 | Puntaje de fuerza relativa | Wilks, DOTS o IPF GL sobre tu total | M | M | 12 |
 | Estándares de fuerza | Novato, intermedio, avanzado según peso y sexo | M | M | 12 |
 | Equipo de apoyo | Cinturón, vendas, zapatillas, variante de barra | B | M | 11 |
-| Tonelaje semanal | Y su relación con la fatiga | B | A | 6b |
+| Tonelaje semanal | Y su relación con la fatiga | B | A | Hecha (6b) |
 | Revisión de técnica con video local | Grabar la serie, verla en cámara lenta, nunca salir del teléfono | M | A | 13 |
 | Velocidad de barra por cámara | Experimental y solo si es viable sin costo | A | M | 13 |
 | Contador de contactos | Saltos y aterrizajes en pliometría | B | M | 11b |

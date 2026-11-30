@@ -5,10 +5,10 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 5 y 5b cerradas (fase-5 y fase-5b, 2026-11-26; detalle en `02j-MEMORIA-FASE-5.md`). Fase 4b cerrada (`02i`). Siguiente: Fase 6 según `10c`.
+- Fase actual: Fases 6 y 6b cerradas (fase-6 y fase-6b, 2026-11-30; detalle en `02m`). Siguiente: Fase 7.
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
-- Siguiente paso: Fase 6b en curso (mapa aprobado 2026-11-30). Hecho: a (018, Room 10), b (resumen semana o mes, Comparar semanas, meses y bloques), c (hábitos, rachas, Qué entrenar hoy), d parcial (equilibrio en Cuerpo, curva fuerza-repeticiones e intensidad en Ejercicios). Falta: comparar dos sesiones, volumen por patrón, eficiencia y densidad; e (pantalla Actividad: búsqueda, etiquetas, HeatGrid, mapa por hora); f (carga interna, evaluaciones, cumplimiento); cierre fase-6b.
+- Siguiente paso: Fase 7 según `10c`. Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
 - Pedido del autor para la Fase 4 (2026-11-23): en programas y calendario, cada día se elige como entrenamiento, descanso o descanso activo (hoy solo existe descanso con un aviso). Requiere un tipo de día en program_days (migración en servidor y Room, sincronización), el selector en el editor de programas y que Inicio y Calendario muestren el descanso activo con su sugerencia. Pendiente al final: Vercel, Neon, keystore.
 
 Fase 0: tareas 1 a 7 hechas y verificadas (estructura, verificaciones, scripts, backend, database, Docker, Android en emulador API 29); tarea 8 (despliegue en Vercel) diferida al final. Detalle en el historial de Git.
@@ -114,6 +114,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
 - 2026-11-29 | diseño | Rediseño 19c completo (todas las pantallas, incluidas acceso y sesión activa), selectores en hoja inferior, días del programa con nombre propio, cierre de sesión que ya no se cancela; cuenta de prueba local en `.env` (DEV_TEST_ACCOUNT_*, backend local con Mailpit) | Android completo, contraste y scripts en verde; antes y después por grupo | Retomar 19b
+- 2026-11-30 | progreso | Fase 6b cerrada: Actividad (búsqueda, etiquetas, calendario anual, horario), carga interna, cumplimiento, evaluaciones, volumen por patrón, densidad y eficiencia (`02m`) | Android completo, búsqueda 45-113 ms, scripts en verde | Fase 7
 - 2026-11-30 | progreso | Fase 6 cerrada: historial con calendario, nivel y récords en Perfil, récords de peso corporal, paleta para daltonismo, celebración de récord, hojas de ayuda; criterios medidos con 2 años de datos (`02m`) | Android completo, contraste y scripts en verde | Fase 6b
 - 2026-11-26 | progreso | Importación body-muscles Apache-2.0, atribución y licencia en Créditos; rediseño inicial de mapa y tarjetas | Backend 69/69 y Android completo en verde ejecutados con menos concurrencia; scripts OK | Capturas pendientes por caídas del emulador; cobertura 20/21 (sin romboides), detalle en `02k`; fases sin cerrar
 
@@ -139,7 +140,6 @@ Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la ve
 - 2026-11-25 | onboarding | Onboarding de cinco pasos, perfil del atleta editable, Room 6 y migración 015 con sincronización, paso de salud con enlace oficial y sugerencia de plantilla (trabajo de opencode, estilo corregido por Claude) | Backend 65 pruebas; Android detekt, ktlint, pruebas y APK en verde; recorrido completo en emulador pendiente | Probar onboarding en emulador y seguir con glosario
 - 2026-11-26 | reloj | Fase 5 completa: favoritos, glosario, estado de sincronización, reloj con 14 modos, perfiles sincronizados, voz y señales, recuperación tras reinicio y corrección de notificaciones en Android 10 a 12 | Backend 67 pruebas, Android en verde; criterios medidos en emulador (`02j`) | Fase 5b
 - 2026-11-26 | reloj | Fase 5b completa con todas sus ideas: relojes especiales, secuencias y repeticiones, multitemporizador, rutina como secuencia, vueltas en la sesión, test de campo, isométricos, guiados, voz y pausa por llamada, QR con ZXing, estilos, widget, atajos, mosaico y calculadora de discos gráfica; servicio en primer plano y estado en Room 8 | Android con lint en verde; 60 min con desvío máximo de 712 ms (`02j`) | Fase 6
-- 2026-11-25 | bienvenida | Tres tarjetas en español e inglés; onboarding aún pendiente | Backend 61 pruebas, Android y scripts OK; tarjetas y botones revisados en captura del emulador API 29 | Completar onboarding
 
 ## Cómo actualizar este archivo
 

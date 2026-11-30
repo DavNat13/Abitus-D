@@ -6,33 +6,33 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
-| Comparar semanas y bloques | Volumen, intensidad y récords lado a lado (ya aprobada) | M | A | 6b |
-| Resumen semanal y mensual | Sesiones, volumen, récords y músculos descuidados | M | A | 6b |
+| Comparar semanas y bloques | Volumen, intensidad y récords lado a lado (ya aprobada) | M | A | Hecha (6b) |
+| Resumen semanal y mensual | Sesiones, volumen, récords y músculos descuidados | M | A | Hecha (6b) |
 | Informe anual | Tu año en cifras: kilómetros corridos, peso total levantado | M | A | 13 |
-| Comparar dos sesiones | Mismo entrenamiento en dos fechas | B | M | 6b |
+| Comparar dos sesiones | Mismo entrenamiento en dos fechas | B | M | Hecha en parte en 6b (últimas dos por ejercicio) |
 | Mejores series por ejercicio | Top 10 históricas | B | A | Hecha |
 | Ejercicios estancados | Lista automática con el tiempo sin progresar | M | A | Hecha |
-| Volumen por patrón de movimiento | Sentadilla, bisagra, empuje y tracción | B | A | 6b |
-| Distribución de intensidad | Porcentaje de series cerca del fallo | M | A | 6b |
+| Volumen por patrón de movimiento | Sentadilla, bisagra, empuje y tracción | B | A | Hecha (6b) |
+| Distribución de intensidad | Porcentaje de series cerca del fallo | M | A | Hecha (6b) |
 | Correlaciones sencillas | Por ejemplo, rendimiento tras dormir menos de 6 horas | A | M | 12 |
 | Insignias locales | Primer 100 kg, 100 sesiones, 1000 km; sin ranking ni presión | B | M | 13 |
 | Línea de tiempo | Hitos, lesiones, cambios de programa y récords en una sola vista | M | A | 13 |
-| Curva fuerza-repeticiones | Cuántas repeticiones logras a cada porcentaje | M | M | 6b |
-| Eficiencia de entrenamiento | Progreso por hora entrenada | M | M | 6b |
-| Duración y densidad | Volumen por minuto de sesión | B | M | 6b |
-| Mapa de calor semanal por hora | Cuándo entrenas más | B | M | 6b |
+| Curva fuerza-repeticiones | Cuántas repeticiones logras a cada porcentaje | M | M | Hecha (6b) |
+| Eficiencia de entrenamiento | Progreso por hora entrenada | M | M | Hecha (6b) |
+| Duración y densidad | Volumen por minuto de sesión | B | M | Hecha (6b) |
+| Mapa de calor semanal por hora | Cuándo entrenas más | B | M | Hecha (6b) |
 | Consistencia de ritmo | Variación entre parciales en una salida | M | M | 7 |
 | Cuadro de mandos configurable | Eliges qué tarjetas ves en Inicio | A | A | 13 |
 | Predicción de 1RM futuro | Tendencia con márgenes y aviso de incertidumbre | A | M | 13 |
-| Alertas de desbalance | Pecho contra espalda, cuádriceps contra isquiotibiales | M | A | 6b |
+| Alertas de desbalance | Pecho contra espalda, cuádriceps contra isquiotibiales | M | A | Hecha (6b) |
 | Explicaciones del veredicto | Texto simple de por qué se muestra "Estable" o "Retroceso" | M | A | Hecha |
 
 ## Organización y datos
 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
-| Etiquetas | En sesiones, rutinas y ejercicios | B | M | 6b |
-| Búsqueda en el historial | Por ejercicio, nota, fecha o molestia | M | A | 6b |
+| Etiquetas | En sesiones, rutinas y ejercicios | B | M | Hecha en parte en 6b (solo sesiones) |
+| Búsqueda en el historial | Por ejercicio, nota, fecha o molestia | M | A | Hecha (6b) |
 | Respaldo local cifrado | Archivo que guardas donde quieras | M | A | 9 |
 | Importar de otras apps | Además de CSV, formatos comunes de apps de fuerza | A | A | 9 |
 | Exportar | CSV, JSON y GPX | B | A | 9 |
@@ -83,7 +83,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
 | Ejercicios favoritos | Pedido del autor: marcar con estrella, filtro "Favoritos" en la biblioteca y primeros al elegir | B | A | Hecha |
-| Qué entrenar hoy | Sugiere músculos descuidados de la semana con el dato que lo sustenta | M | A | 6b |
+| Qué entrenar hoy | Sugiere músculos descuidados de la semana con el dato que lo sustenta | M | A | Hecha (6b) |
 | Bloqueo con huella o PIN | Proteger la app con la biometría del teléfono | B | M | 9 |
 | Respaldo automático semanal | Archivo local programado, sin servidor | M | A | 9 |
 | Aviso de nueva versión del APK | Compara con la última versión publicada en GitHub | B | A | 10 |

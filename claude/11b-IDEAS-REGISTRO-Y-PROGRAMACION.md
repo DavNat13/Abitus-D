@@ -12,7 +12,7 @@ Banco de ideas, no compromisos. Reglas de `11-IDEAS-Y-FUTURO.md`: costo cero, si
 | Registro de tempo | Cadencia (por ejemplo 3-1-1-0) como recordatorio por ejercicio | B | M | 11 |
 | Metrónomo de cadencia | Sonido o vibración que marca bajada, pausa y subida | M | M | Hecha |
 | Cuenta regresiva previa | 5 segundos antes de una serie cronometrada | B | M | Hecha |
-| Notas rápidas con etiquetas | "Molestia en hombro", "mal sueño", filtrables después | B | A | 6b |
+| Notas rápidas con etiquetas | "Molestia en hombro", "mal sueño", filtrables después | B | A | Hecha en 6b (etiquetas de sesión) |
 | Molestia por zona | Un toque en el mapa corporal queda ligado a la sesión | M | A | Hecha (lista); mapa en 8 |
 | Equipo y ajustes usados | Máquina, agarre, ancho, altura de asiento; se recuerdan por ejercicio | B | A | 11 |
 | Sustitución al vuelo | Alternativas del mismo patrón y músculo si la máquina está ocupada | M | A | Hecha |
@@ -53,9 +53,9 @@ Banco de ideas, no compromisos. Reglas de `11-IDEAS-Y-FUTURO.md`: costo cero, si
 | Constructor de mesociclos | Acumulación, intensificación y descarga con duración configurable | A | A | Hecha |
 | Plan por objetivo | Fuerza, hipertrofia, resistencia o salud general | M | A | 11 |
 | Rotación de ejercicios | Sugiere una variante cada cierto número de semanas | M | M | 11 |
-| Frecuencia por músculo | Avisa si un grupo se entrena una sola vez o demasiado seguido | M | A | 6b |
-| Equilibrio empuje y tracción | Compara series y avisa de desbalances | M | A | 6b |
-| Equilibrio superior e inferior | Ídem para tren superior y tren inferior | B | M | 6b |
+| Frecuencia por músculo | Avisa si un grupo se entrena una sola vez o demasiado seguido | M | A | Hecha (6b) |
+| Equilibrio empuje y tracción | Compara series y avisa de desbalances | M | A | Hecha (6b) |
+| Equilibrio superior e inferior | Ídem para tren superior y tren inferior | B | M | Hecha (6b) |
 | Objetivos con fecha | "Press banca 100 kg en 12 semanas", con ruta estimada | M | A | 11 |
 | Prueba de máximos planificada | Propone cuándo medir tu 1RM real | B | M | Hecha (semana de prueba); aviso en 11 |
 | Volumen objetivo por músculo | Rango semanal orientativo (mínimo, óptimo, máximo) y estado | M | A | Hecha |
@@ -75,11 +75,11 @@ Banco de ideas, no compromisos. Reglas de `11-IDEAS-Y-FUTURO.md`: costo cero, si
 | Reprogramar sesión perdida | Mover al próximo día libre con un toque | B | A | Hecha |
 | Descanso activo | Caminata o movilidad en lugar de un día vacío | B | M | Hecha |
 | Recordatorios inteligentes | Solo avisan si no entrenaste según tu patrón | M | A | 11 |
-| Racha tolerante | No se rompe por enfermedad o viaje si lo marcas como pausa | B | A | 6b |
+| Racha tolerante | No se rompe por enfermedad o viaje si lo marcas como pausa | B | A | Hecha (6b) |
 | Modo vacaciones o lesión | Pausa los objetivos sin perder el historial | B | A | 11 |
 | Plan de regreso tras una pausa | Cargas reducidas y graduales | M | A | 11 |
-| Calendario anual de actividad | Cuadrícula tipo mapa de calor de días entrenados | B | A | 6b |
-| Mejor día y hora | Detecta cuándo rindes más según el historial | M | M | 6b |
+| Calendario anual de actividad | Cuadrícula tipo mapa de calor de días entrenados | B | A | Hecha (6b) |
+| Mejor día y hora | Detecta cuándo rindes más según el historial | M | M | Hecha (6b) |
 | Exportar al calendario del teléfono | Archivo ICS con las sesiones planificadas | B | M | Hecha |
 | Retos personales | "30 días de movilidad" o "10.000 kg esta semana", sin ranking | M | M | 11 |
 | Carga estimada del día | Muestra volumen y duración esperados antes de empezar | M | M | Hecha |

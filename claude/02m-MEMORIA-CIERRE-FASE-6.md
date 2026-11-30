@@ -30,3 +30,14 @@ Complemento de `02k`. Fecha de cierre: 2026-11-30. Etiqueta Git: `fase-6`.
 ## Pendiente para la Fase 6b
 
 Según `02l`: migración 018 y Room 10, comparar, hábitos, equilibrio, búsqueda, carga interna, evaluaciones y cumplimiento del plan.
+
+## Cierre de la Fase 6b (2026-11-30, etiqueta `fase-6b`)
+
+- Datos: migración 018 (etiquetas en sesiones, `assessments`, `training_pauses`), Room 10 con AutoMigration 9 a 10, sincronización probada contra PostgreSQL.
+- Resumen: semana o mes, Comparar semanas, meses y bloques, hábitos (racha estricta y tolerante, pausas, objetivo semanal, Qué entrenar hoy), densidad (kg/min), carga interna (sRPE, monotonía y tensión de Foster) y cumplimiento del plan por semana y por bloque.
+- Ejercicios: curva fuerza-repeticiones, intensidad por RPE y RIR, última sesión contra la anterior y eficiencia (progreso por hora entrenada).
+- Cuerpo: equilibrio empuje-tracción y superior-inferior con alertas de ambos lados, volumen por patrón contra la semana anterior.
+- Medidas: evaluaciones periódicas (peso, perímetros, 1RM estimado), comparación con la anterior y recordatorio a las 6 semanas (aviso desde la 4).
+- Actividad (desde "Ver todo"): búsqueda en títulos, notas, etiquetas, ejercicios y molestias; filtro por etiquetas; calendario anual; día y franja más frecuentes. Etiquetas al guardar la sesión.
+- Criterios: cada comparación muestra ambos lados; búsqueda 45 a 113 ms en logcat (`AbitusProgress`) con el historial semilla de 2 años (menos de 300 ms).
+- Parcial, anotado en los bancos: cumplimiento solo por sesiones (no series), evaluaciones sin test de campo ni isométricos (no se guardan aún), comparar dos sesiones solo las dos últimas de un ejercicio, etiquetas solo en sesiones.
