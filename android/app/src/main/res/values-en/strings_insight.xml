@@ -12,4 +12,16 @@
         <item quantity="one">Best load at %1$d rep</item>
         <item quantity="other">Best load at %1$d reps</item>
     </plurals>
+    <string name="insight_sessions">Sessions and efficiency</string>
+    <string name="insight_last_two">Last session against the previous one</string>
+    <string name="insight_last_two_value">%1$s now; %2$s before</string>
+    <string name="insight_efficiency">Efficiency (progress per hour trained)</string>
+    <string name="insight_efficiency_value">%1$+.2f %2$s per hour over %3$.1f h of sessions with this exercise</string>
+    <string name="insight_efficiency_none">Two finished sessions are needed to calculate it.</string>
+    <string name="insight_unit_kg">kg</string>
+    <string name="insight_unit_s">s</string>
+    <string name="insight_unit_reps">reps</string>
+    <string name="pattern_volume_title">Volume by pattern</string>
+    <string name="pattern_volume_value">%1$d sets and %2$d kg; previous week %3$d sets and %4$d kg</string>
+    <string name="progress_density">Density (kg/min)</string>
 </resources>

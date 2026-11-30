@@ -95,4 +95,37 @@ interface ProgressDao {
 
     @Query("SELECT id, svgKey FROM muscle_groups")
     suspend fun muscleKeys(): List<MuscleKey>
+
+    /** Work volume and sets per movement pattern in [from, to) (phase 6b, volumen por patrón). */
+    @Query(
+        """
+        SELECT COALESCE(x.movementPattern, 'core') AS pattern, COUNT(s.id) AS sets,
+            COALESCE(SUM(COALESCE(s.loadKg, 0) * COALESCE(s.reps, 0)), 0) AS volumeKg
+        FROM sets s JOIN session_exercises e ON e.id = s.sessionExerciseId
+        JOIN workout_sessions w ON w.id = e.sessionId LEFT JOIN exercises x ON x.id = s.exerciseId
+        WHERE s.deletedAt IS NULL AND s.completedAt IS NOT NULL AND s.setType != 'warmup'
+            AND e.deletedAt IS NULL AND w.deletedAt IS NULL AND w.startedAt >= :from AND w.startedAt < :to
+        GROUP BY pattern ORDER BY sets DESC
+        """,
+    )
+    fun patternVolume(
+        from: Long,
+        to: Long,
+    ): Flow<List<PatternVolume>>
+
+    /** Minutes of the finished sessions that include the exercise (phase 6b, eficiencia). */
+    @Query(
+        """
+        SELECT COALESCE(SUM((w.endedAt - w.startedAt) / 60000), 0) FROM workout_sessions w
+        WHERE w.deletedAt IS NULL AND w.endedAt IS NOT NULL AND w.id IN (
+            SELECT e.sessionId FROM session_exercises e WHERE e.exerciseId = :exerciseId AND e.deletedAt IS NULL)
+        """,
+    )
+    suspend fun exerciseMinutes(exerciseId: String): Long
 }
+
+data class PatternVolume(
+    val pattern: String,
+    val sets: Int,
+    val volumeKg: Double,
+)

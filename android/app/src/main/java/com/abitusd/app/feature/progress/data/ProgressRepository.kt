@@ -35,6 +35,7 @@ data class ExerciseAnalysis(
     val weeksSinceRecord: Int?,
     val repCurve: List<RepBest> = emptyList(),
     val effort: Map<EffortBand, Int> = emptyMap(),
+    val minutes: Long = 0,
 )
 
 @Singleton
@@ -84,6 +85,7 @@ class ProgressRepository
                         ExerciseProgress.weeksSinceRecord(points, now),
                         SetAnalysis.repCurve(sets),
                         SetAnalysis.distribution(sets),
+                        dao.exerciseMinutes(exercise.exerciseId),
                     )
                 Log.i(TAG, "analyze sets=${sets.size} ms=${(System.nanoTime() - started) / NANOS_PER_MS}")
                 result

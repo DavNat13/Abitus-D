@@ -46,6 +46,7 @@ internal fun ProgressMetrics(
                 before?.volumeKg?.roundToLong(),
             ),
             MetricTile(R.string.progress_minutes, AppIcons.Timer, now?.minutes, before?.minutes),
+            MetricTile(R.string.progress_density, AppIcons.Timer, density(now), density(before)),
         )
     if (LocalDensity.current.fontScale > STACK_SCALE) {
         metrics.forEach { MetricCard(it) }
@@ -57,6 +58,10 @@ internal fun ProgressMetrics(
         }
     }
 }
+
+/** Density: work volume per minute of session (phase 6b). */
+private fun density(t: RangeTotals?): Long? =
+    t?.takeIf { it.minutes > 0 }?.let { (it.volumeKg / it.minutes).roundToLong() }
 
 private data class MetricTile(
     val label: Int,

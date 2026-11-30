@@ -12,4 +12,16 @@
         <item quantity="one">Mejor carga a %1$d repetición</item>
         <item quantity="other">Mejor carga a %1$d repeticiones</item>
     </plurals>
+    <string name="insight_sessions">Sesiones y eficiencia</string>
+    <string name="insight_last_two">Última sesión contra la anterior</string>
+    <string name="insight_last_two_value">%1$s ahora; %2$s antes</string>
+    <string name="insight_efficiency">Eficiencia (progreso por hora entrenada)</string>
+    <string name="insight_efficiency_value">%1$+.2f %2$s por hora en %3$.1f h de sesiones con este ejercicio</string>
+    <string name="insight_efficiency_none">Hacen falta dos sesiones terminadas para calcularla.</string>
+    <string name="insight_unit_kg">kg</string>
+    <string name="insight_unit_s">s</string>
+    <string name="insight_unit_reps">repeticiones</string>
+    <string name="pattern_volume_title">Volumen por patrón</string>
+    <string name="pattern_volume_value">%1$d series y %2$d kg; semana anterior %3$d series y %4$d kg</string>
+    <string name="progress_density">Densidad (kg/min)</string>
 </resources>
