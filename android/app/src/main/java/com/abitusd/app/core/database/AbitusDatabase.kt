@@ -47,6 +47,8 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.clock.TimerProfileEntity::class,
         com.abitusd.app.core.database.clock.ClockStateEntity::class,
         com.abitusd.app.core.database.progress.BodyMeasurementEntity::class,
+        com.abitusd.app.core.database.progress.AssessmentEntity::class,
+        com.abitusd.app.core.database.progress.TrainingPauseEntity::class,
         DisciplineEntity::class,
         DisciplineTextEntity::class,
         MuscleGroupEntity::class,
@@ -71,7 +73,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.planning.BlockSubstitutionEntity::class,
         com.abitusd.app.core.database.planning.MuscleTargetEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(
@@ -83,9 +85,12 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
+        AutoMigration(from = 9, to = 10),
     ],
 )
 @ColumnTypeConverters(StringListConverter::class)
+// One abstract accessor per DAO is how Room exposes them; the count grows with the schema.
+@Suppress("TooManyFunctions")
 abstract class AbitusDatabase : RoomDatabase() {
     abstract fun athleteDao(): com.abitusd.app.core.database.athlete.AthleteDao
 
@@ -94,6 +99,8 @@ abstract class AbitusDatabase : RoomDatabase() {
     abstract fun progressDao(): com.abitusd.app.core.database.progress.ProgressDao
 
     abstract fun measurementDao(): com.abitusd.app.core.database.progress.MeasurementDao
+
+    abstract fun assessmentDao(): com.abitusd.app.core.database.progress.AssessmentDao
 
     abstract fun syncStateDao(): SyncStateDao
 

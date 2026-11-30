@@ -15,6 +15,32 @@ export const progressSchemas = {
     note: z.string().max(200),
     updatedAt: z.iso.datetime({ offset: true }),
   }),
+  // Phase 6b: periodic assessments (results as a small JSON object) and training pauses.
+  assessments: z.strictObject({
+    id: z.uuid(),
+    assessedOn: z.iso.date(),
+    results: z
+      .string()
+      .max(4000)
+      .refine((s) => {
+        try {
+          const v: unknown = JSON.parse(s);
+          return typeof v === 'object' && v !== null && !Array.isArray(v);
+        } catch {
+          return false;
+        }
+      }),
+    note: z.string().max(200),
+    updatedAt: z.iso.datetime({ offset: true }),
+  }),
+  // The order of the two dates is enforced by the database check constraint.
+  training_pauses: z.strictObject({
+    id: z.uuid(),
+    startsOn: z.iso.date(),
+    endsOn: z.iso.date(),
+    reason: z.string().max(80),
+    updatedAt: z.iso.datetime({ offset: true }),
+  }),
 } as const;
 
 export const PROGRESS_NUMERIC_COLUMNS = [

@@ -1,5 +1,6 @@
 package com.abitusd.app.core.database.session
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
@@ -24,6 +25,8 @@ data class WorkoutSessionEntity(
     val sleepQuality: Int? = null,
     val energy: Int? = null,
     val bodyweightKg: Double? = null,
+    /** Short comma-separated tags (phase 6b). */
+    @ColumnInfo(defaultValue = "") val tags: String = "",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

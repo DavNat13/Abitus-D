@@ -1,10 +1,13 @@
 package com.abitusd.app.core.sync
 
 import com.abitusd.app.core.database.AbitusDatabase
+import com.abitusd.app.core.database.progress.AssessmentEntity
 import com.abitusd.app.core.database.progress.BodyMeasurementEntity
+import com.abitusd.app.core.database.progress.TrainingPauseEntity
 
 fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
     val dao = database.measurementDao()
+    val tests = database.assessmentDao()
     return listOf(
         PlanningSyncAdapter(
             PlanningTableAccess(
@@ -14,6 +17,26 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
                 dao::find,
                 dao::upsert,
                 dao::clean,
+            ),
+        ),
+        PlanningSyncAdapter(
+            PlanningTableAccess(
+                "assessments",
+                AssessmentEntity.serializer(),
+                tests::dirtyAssessments,
+                tests::findAssessment,
+                tests::upsertAssessments,
+                tests::cleanAssessment,
+            ),
+        ),
+        PlanningSyncAdapter(
+            PlanningTableAccess(
+                "training_pauses",
+                TrainingPauseEntity.serializer(),
+                tests::dirtyPauses,
+                tests::findPause,
+                tests::upsertPauses,
+                tests::cleanPause,
             ),
         ),
     )

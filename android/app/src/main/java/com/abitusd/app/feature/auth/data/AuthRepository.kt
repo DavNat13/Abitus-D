@@ -99,6 +99,8 @@ class AuthRepository
                 periodization.clearTargets()
                 database.athleteDao().clear()
                 database.measurementDao().clear()
+                database.assessmentDao().clearAssessments()
+                database.assessmentDao().clearPauses()
                 database.clockDao().clearFavorites()
                 database.clockDao().clearProfiles()
                 clockStore.clearAll()

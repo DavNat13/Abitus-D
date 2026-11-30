@@ -19,6 +19,8 @@ export const sessionSchemas = {
     sleepQuality: optionalInt(1, 5),
     energy: optionalInt(1, 5),
     bodyweightKg: optionalNum(20, 400),
+    // Phase 6b: short comma-separated tags; older clients omit it.
+    tags: z.string().max(200).default(''),
     updatedAt: instant,
   }),
   session_exercises: z.strictObject({
