@@ -37,7 +37,8 @@ interface ShoeDao {
     fun shoes(): Flow<List<ShoeEntity>>
 
     @Query(
-        "SELECT shoeId, SUM(distanceM) AS meters FROM cardio_tracks WHERE deletedAt IS NULL AND shoeId IS NOT NULL GROUP BY shoeId",
+        "SELECT shoeId, SUM(distanceM) AS meters FROM cardio_tracks " +
+            "WHERE deletedAt IS NULL AND shoeId IS NOT NULL GROUP BY shoeId",
     )
     fun distances(): Flow<List<ShoeDistance>>
 
