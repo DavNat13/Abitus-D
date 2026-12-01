@@ -29,6 +29,7 @@ import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.map.MapStyle
 import com.abitusd.app.feature.cardio.ui.map.RouteMap
 
 /** Live metrics of the GPS activity (09c): distance, time, current and average pace. */
@@ -62,7 +63,14 @@ fun CardioLiveScreen(
         }
         val paused = live.active.pausedSinceMs != null
         if (live.fixes == 0) StatusBanner(stringResource(R.string.cardio_gps_waiting), StatusKind.Warning)
-        if (route.isNotEmpty()) RouteMap(route, stringResource(R.string.cardio_route_description), follow = true)
+        if (route.isNotEmpty()) {
+            RouteMap(
+                route,
+                stringResource(R.string.cardio_route_description),
+                follow = true,
+                style = MapStyle.of(settings.mapStyle),
+            )
+        }
         LiveHero(live, ui.elapsedS, activity, unit, paused)
         ButtonRow(first = {
             AppButton(

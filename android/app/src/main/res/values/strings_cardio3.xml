@@ -36,4 +36,14 @@
     <string name="cardio_value_unit">%1$s %2$s</string>
     <string name="cardio_value_range">%1$s → %2$s %3$s</string>
     <string name="cardio_unit_percent" formatted="false">%</string>
+    <string name="cardio_records">Tus récords de running</string>
+    <string name="cardio_consistency">Consistencia de ritmo</string>
+    <string name="cardio_consistency_hint">Variación entre parciales completos; menos es más parejo</string>
+    <string name="cardio_percent_value">%1$.1f %%</string>
+    <string name="map_style">Tipo de mapa</string>
+    <string name="map_style_positron">Claro</string>
+    <string name="map_style_liberty">Colorido</string>
+    <string name="map_style_bright">Calles</string>
+    <string name="map_style_dark">Oscuro</string>
+    <string name="map_style_fiord">Nocturno azul</string>
 </resources>

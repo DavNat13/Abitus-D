@@ -22,12 +22,8 @@ fun BestEffortsCard(json: String) {
     SectionCard(stringResource(R.string.cardio_best_efforts), icon = AppIcons.Favorite) {
         efforts.forEach {
             val name =
-                when (it.m) {
-                    1000.0 -> R.string.cardio_effort_1k
-                    5000.0 -> R.string.cardio_effort_5k
-                    10_000.0 -> R.string.cardio_effort_10k
-                    else -> R.string.cardio_effort_half
-                }
+                com.abitusd.app.feature.cardio.ui.hub
+                    .effortName(it.m)
             Line(stringResource(name), CardioFormat.duration(Math.round(it.s)))
         }
     }

@@ -15,11 +15,14 @@ import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
+import com.abitusd.app.feature.cardio.domain.CardioSummaries
+import com.abitusd.app.feature.cardio.domain.RunningRecords
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioHero
 import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.Metric
+import com.abitusd.app.feature.cardio.ui.map.MapStyle
 import com.abitusd.app.feature.cardio.ui.map.RouteMap
 import com.abitusd.app.feature.cardio.ui.speedUnit
 import java.time.Instant
@@ -56,7 +59,16 @@ fun CardioSummaryScreen(
     ) {
         if (row == null) return@FormScreen
         val t = row.track
-        if (s.route.size > 1) RouteMap(s.route, stringResource(R.string.cardio_route_description), follow = false)
+        if (s.route.size >
+            1
+        ) {
+            RouteMap(
+                s.route,
+                stringResource(R.string.cardio_route_description),
+                follow = false,
+                style = MapStyle.of(s.settings.mapStyle),
+            )
+        }
         Hero(t, unit)
         Details(t)
         PaceChart(t.profile, unit)
@@ -103,6 +115,19 @@ private fun Details(t: CardioTrackEntity) {
         GroupRow(stringResource(R.string.cardio_total_time), icon = AppIcons.Timer, trailing = {
             Value(CardioFormat.duration(t.durationS.toLong()))
         })
+        RunningRecords.consistencyPct(CardioSummaries.decode(t.splits))?.let {
+            GroupDivider()
+            GroupRow(
+                stringResource(
+                    R.string.cardio_consistency,
+                ),
+                supporting = stringResource(R.string.cardio_consistency_hint),
+                icon = AppIcons.Lap,
+                trailing = {
+                    Value(stringResource(R.string.cardio_percent_value, it))
+                },
+            )
+        }
         t.elevationGainM?.let {
             GroupDivider()
             GroupRow(stringResource(R.string.cardio_gain), icon = AppIcons.Progression, trailing = {

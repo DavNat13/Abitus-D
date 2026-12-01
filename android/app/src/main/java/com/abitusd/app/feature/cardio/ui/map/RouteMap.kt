@@ -33,8 +33,6 @@ import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
-/** OpenFreeMap public style (openfreemap.org): free, no key, no cookies; data from OpenStreetMap. */
-private const val STYLE_URL = "https://tiles.openfreemap.org/styles/positron"
 private const val HEIGHT = 260
 private const val EXPANDED_HEIGHT = 520
 
@@ -51,6 +49,7 @@ fun RouteMap(
     description: String,
     follow: Boolean,
     modifier: Modifier = Modifier,
+    style: MapStyle = MapStyle.POSITRON,
 ) {
     var failed by remember { mutableStateOf(false) }
     if (failed) {
@@ -61,7 +60,7 @@ fun RouteMap(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val color = AppTheme.colors.cardio.toArgb()
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
-    var style by remember { mutableStateOf<Style?>(null) }
+    var loaded by remember { mutableStateOf<Style?>(null) }
     var expanded by remember { mutableStateOf(false) }
     val reduce = rememberReduceMotion()
     val height by animateDpAsState(
@@ -83,10 +82,6 @@ fun RouteMap(
                 getMapAsync { m ->
                     m.uiSettings.isRotateGesturesEnabled = false
                     m.uiSettings.isTiltGesturesEnabled = false
-                    m.setStyle(Style.Builder().fromUri(STYLE_URL)) { s ->
-                        RouteLayer.install(s, color)
-                        style = s
-                    }
                     map = m
                 }
             }
@@ -100,8 +95,14 @@ fun RouteMap(
         }
     }
     LaunchedEffect(expanded) { map?.let { RouteLayer.frame(it, points, follow) } }
-    LaunchedEffect(points, style) {
-        val s = style ?: return@LaunchedEffect
+    LaunchedEffect(map, style) {
+        map?.setStyle(Style.Builder().fromUri(style.url)) { s ->
+            RouteLayer.install(s, color)
+            loaded = s
+        }
+    }
+    LaunchedEffect(points, loaded) {
+        val s = loaded ?: return@LaunchedEffect
         RouteLayer.update(s, points)
         map?.let { RouteLayer.frame(it, points, follow) }
     }

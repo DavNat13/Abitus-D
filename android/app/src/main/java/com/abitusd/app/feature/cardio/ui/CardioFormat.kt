@@ -54,6 +54,9 @@ fun speedUnit(unit: DistanceUnit): Int =
     }
 
 object CardioFormat {
+    const val KM_1 = 1000.0
+    const val KM_5 = 5000.0
+    const val KM_10 = 10_000.0
     private const val SECONDS_PER_MINUTE = 60
     private const val SECONDS_PER_HOUR = 3600
 

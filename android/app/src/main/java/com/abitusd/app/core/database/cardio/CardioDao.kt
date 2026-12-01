@@ -73,6 +73,15 @@ interface CardioDao {
     @Query("SELECT * FROM cardio_tracks WHERE sessionExerciseId = :sessionExerciseId AND deletedAt IS NULL LIMIT 1")
     suspend fun trackOnce(sessionExerciseId: String): CardioTrackEntity?
 
+    /** Best efforts of every activity done with one of [exerciseIds], newest first. */
+    @Query(
+        """SELECT s.id AS sessionId, s.startedAt AS startedAt, t.bestEfforts AS bestEfforts
+        FROM cardio_tracks t JOIN session_exercises e ON e.id = t.sessionExerciseId JOIN workout_sessions s ON s.id = e.sessionId
+        WHERE t.deletedAt IS NULL AND s.deletedAt IS NULL AND e.exerciseId IN (:exerciseIds)
+        ORDER BY s.startedAt DESC""",
+    )
+    fun efforts(exerciseIds: List<String>): Flow<List<EffortRow>>
+
     @Query("DELETE FROM cardio_tracks")
     suspend fun clearTracks()
 

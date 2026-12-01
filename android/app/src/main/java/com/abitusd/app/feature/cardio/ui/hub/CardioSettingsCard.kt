@@ -7,11 +7,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.AppDropdown
+import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.icon.CardioIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.feature.cardio.data.CardioSettings
+import com.abitusd.app.feature.cardio.ui.map.MapStyle
 
 /** Unit, automatic pause, battery saver and voice; the unit only changes what is shown. */
 @Composable
@@ -24,6 +27,12 @@ fun CardioSettingsCard(
             listOf(stringResource(R.string.cardio_unit_km_long), stringResource(R.string.cardio_unit_mi_long)),
             if (settings.unit == DistanceUnit.KM) 0 else 1,
             { onChange(settings.copy(unit = if (it == 0) DistanceUnit.KM else DistanceUnit.MI)) },
+        )
+        AppDropdown(
+            stringResource(R.string.map_style),
+            MapStyle.entries.map { ChoiceOption(it.key, stringResource(it.label)) },
+            settings.mapStyle,
+            { key -> key?.let { onChange(settings.copy(mapStyle = it)) } },
         )
         Toggle(R.string.cardio_auto_pause, R.string.cardio_auto_pause_hint, settings.autoPause) {
             onChange(settings.copy(autoPause = it))

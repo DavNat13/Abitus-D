@@ -88,3 +88,10 @@ data class CardioHistoryRow(
     val title: String,
     val startedAt: Long,
 )
+
+/** Best efforts of one activity, for the running records. */
+data class EffortRow(
+    val sessionId: String,
+    val startedAt: Long,
+    val bestEfforts: String,
+)

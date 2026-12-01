@@ -97,6 +97,7 @@ fun CardioHubScreen(
             }, style = AppButtonStyle.Tonal, icon = AppIcons.Edit)
         }
         if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
+        RecordsCard(s.records, onOpen)
         SectionTitle(stringResource(R.string.cardio_with_gps))
         ActivityList(GPS) { pick(it) }
         SectionTitle(stringResource(R.string.cardio_manual))
@@ -128,23 +129,4 @@ private fun ActivityList(
             GroupRow(stringResource(CardioLabels.name(a)), icon = CardioIcons.of(a.key), onClick = { onPick(a) })
         }
     }
-}
-
-@Composable
-private fun HistoryItem(
-    row: CardioHistoryRow,
-    unit: DistanceUnit,
-    onClick: () -> Unit,
-) {
-    val date = Instant.ofEpochMilli(row.startedAt).atZone(ZoneId.systemDefault()).toLocalDate()
-    val t = row.track
-    val meta =
-        stringResource(
-            R.string.cardio_history_meta,
-            dayLabel(date),
-            CardioFormat.distance(t.distanceM, unit),
-            stringResource(CardioLabels.unit(unit)),
-            CardioFormat.duration(t.movingDurationS.toLong()),
-        )
-    ListItemCard(row.title, onClick, icon = AppIcons.History, meta = meta)
 }
