@@ -1,0 +1,56 @@
+package com.abitusd.app.core.database.cardio
+
+import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.Query
+import androidx.room3.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+@Suppress("TooManyFunctions")
+interface CardioDao {
+    @Upsert suspend fun upsertTracks(rows: List<CardioTrackEntity>)
+
+    @Query("SELECT * FROM cardio_tracks WHERE id = :id")
+    suspend fun findTrack(id: String): CardioTrackEntity?
+
+    @Query("SELECT * FROM cardio_tracks WHERE sessionExerciseId = :sessionExerciseId AND deletedAt IS NULL")
+    fun trackFor(sessionExerciseId: String): Flow<CardioTrackEntity?>
+
+    @Query("SELECT * FROM cardio_tracks WHERE dirty = 1")
+    suspend fun dirtyTracks(): List<CardioTrackEntity>
+
+    @Query("UPDATE cardio_tracks SET dirty = 0 WHERE id = :id AND updatedAt = :at")
+    suspend fun cleanTrack(
+        id: String,
+        at: Long,
+    )
+
+    @Insert suspend fun insertPoint(point: GpsPointEntity)
+
+    @Query("SELECT * FROM gps_points WHERE sessionExerciseId = :sessionExerciseId ORDER BY timeMs")
+    suspend fun points(sessionExerciseId: String): List<GpsPointEntity>
+
+    @Query("SELECT COUNT(*) FROM gps_points WHERE sessionExerciseId = :sessionExerciseId")
+    suspend fun pointCount(sessionExerciseId: String): Int
+
+    @Query("DELETE FROM gps_points WHERE sessionExerciseId = :sessionExerciseId")
+    suspend fun deletePoints(sessionExerciseId: String)
+
+    @Upsert suspend fun setActive(active: ActiveCardioEntity)
+
+    @Query("SELECT * FROM active_cardio WHERE slot = 0")
+    suspend fun active(): ActiveCardioEntity?
+
+    @Query("SELECT * FROM active_cardio WHERE slot = 0")
+    fun activeFlow(): Flow<ActiveCardioEntity?>
+
+    @Query("DELETE FROM active_cardio")
+    suspend fun clearActive()
+
+    @Query("DELETE FROM cardio_tracks")
+    suspend fun clearTracks()
+
+    @Query("DELETE FROM gps_points")
+    suspend fun clearPoints()
+}

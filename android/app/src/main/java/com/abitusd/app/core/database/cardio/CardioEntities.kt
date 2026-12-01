@@ -1,0 +1,67 @@
+package com.abitusd.app.core.database.cardio
+
+import androidx.room3.Entity
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
+import com.abitusd.app.core.database.planning.SyncRow
+import kotlinx.serialization.Serializable
+
+/**
+ * Cardio summary of one session exercise (phase 7, 08b). Units: m, s. The route is simplified
+ * and encoded as a polyline; splits and best efforts are small JSON arrays computed at the end.
+ */
+@Serializable
+@Entity(tableName = "cardio_tracks", indices = [Index("sessionExerciseId"), Index("dirty")])
+data class CardioTrackEntity(
+    @PrimaryKey override val id: String,
+    val sessionExerciseId: String,
+    val source: String,
+    val distanceM: Double,
+    val durationS: Int,
+    val movingDurationS: Int,
+    val avgPaceSPerKm: Double? = null,
+    val elevationGainM: Double? = null,
+    val elevationLossM: Double? = null,
+    val avgHr: Int? = null,
+    val maxHr: Int? = null,
+    val polyline: String = "",
+    val pointsCount: Int = 0,
+    val splits: String = "[]",
+    val bestEfforts: String = "[]",
+    override val updatedAt: Long,
+    override val deletedAt: Long? = null,
+    override val dirty: Boolean = false,
+) : SyncRow
+
+/**
+ * Raw GPS fix while an activity runs. Local only: never synced, deleted once the track is
+ * summarized. Time is epoch milliseconds from the fix.
+ */
+@Entity(tableName = "gps_points", indices = [Index(value = ["sessionExerciseId", "timeMs"])])
+data class GpsPointEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val sessionExerciseId: String,
+    val timeMs: Long,
+    val lat: Double,
+    val lon: Double,
+    val altitudeM: Double? = null,
+    val accuracyM: Float,
+    val paused: Boolean = false,
+)
+
+/**
+ * The cardio activity in progress (single row), so it survives process death. Times are
+ * epoch milliseconds; pausedMs accumulates manual and automatic pauses already closed.
+ */
+@Entity(tableName = "active_cardio")
+data class ActiveCardioEntity(
+    @PrimaryKey val slot: Int = 0,
+    val sessionId: String,
+    val sessionExerciseId: String,
+    val activity: String,
+    val startedAtMs: Long,
+    val pausedMs: Long = 0,
+    val pausedSinceMs: Long? = null,
+    val autoPause: Boolean = true,
+    val batterySaver: Boolean = false,
+)

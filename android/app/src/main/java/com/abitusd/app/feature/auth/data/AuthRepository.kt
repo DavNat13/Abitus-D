@@ -2,7 +2,6 @@ package com.abitusd.app.feature.auth.data
 
 import android.os.Build
 import com.abitusd.app.BuildConfig
-import com.abitusd.app.core.database.SyncStateDao
 import com.abitusd.app.core.network.AccountApi
 import com.abitusd.app.core.network.ApiResult
 import com.abitusd.app.core.network.PublicAuthApi
@@ -15,8 +14,6 @@ import com.abitusd.app.core.network.dto.ResetPasswordRequest
 import com.abitusd.app.core.network.dto.TokensDto
 import com.abitusd.app.core.network.dto.VerifyEmailRequest
 import com.abitusd.app.core.session.SessionManager
-import com.abitusd.app.core.sync.SyncScheduler
-import com.abitusd.app.feature.library.data.OwnExerciseRepository
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -36,14 +33,7 @@ class AuthRepository
         private val publicApi: PublicAuthApi,
         private val accountApi: AccountApi,
         private val sessions: SessionManager,
-        private val syncState: SyncStateDao,
-        private val ownExercises: OwnExerciseRepository,
-        private val syncScheduler: SyncScheduler,
-        private val planning: com.abitusd.app.core.database.planning.PlanningDao,
-        private val workouts: com.abitusd.app.core.database.session.SessionDao,
-        private val periodization: com.abitusd.app.core.database.planning.PeriodizationDao,
-        private val database: com.abitusd.app.core.database.AbitusDatabase,
-        private val clockStore: com.abitusd.app.feature.clock.data.ClockStore,
+        private val localData: LocalDataCleaner,
     ) {
         suspend fun register(
             email: String,
@@ -87,24 +77,7 @@ class AuthRepository
         suspend fun logout() =
             withContext(NonCancellable) {
                 apiCall { accountApi.logout() }
-                syncScheduler.cancel()
-                ownExercises.clear()
-                planning.clearAll()
-                workouts.clearActive()
-                workouts.clearSets()
-                workouts.clearSessionExercises()
-                workouts.clearSessions()
-                periodization.clearBlocks()
-                periodization.clearSubstitutions()
-                periodization.clearTargets()
-                database.athleteDao().clear()
-                database.measurementDao().clear()
-                database.assessmentDao().clearAssessments()
-                database.assessmentDao().clearPauses()
-                database.clockDao().clearFavorites()
-                database.clockDao().clearProfiles()
-                clockStore.clearAll()
-                syncState.clear()
+                localData.clear()
                 sessions.clear()
             }
 

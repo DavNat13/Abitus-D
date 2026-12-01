@@ -1,6 +1,7 @@
 package com.abitusd.app.core.sync
 
 import com.abitusd.app.core.database.AbitusDatabase
+import com.abitusd.app.core.database.cardio.CardioTrackEntity
 import com.abitusd.app.core.database.progress.AssessmentEntity
 import com.abitusd.app.core.database.progress.BodyMeasurementEntity
 import com.abitusd.app.core.database.progress.TrainingPauseEntity
@@ -8,6 +9,7 @@ import com.abitusd.app.core.database.progress.TrainingPauseEntity
 fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
     val dao = database.measurementDao()
     val tests = database.assessmentDao()
+    val cardio = database.cardioDao()
     return listOf(
         PlanningSyncAdapter(
             PlanningTableAccess(
@@ -37,6 +39,16 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
                 tests::findPause,
                 tests::upsertPauses,
                 tests::cleanPause,
+            ),
+        ),
+        PlanningSyncAdapter(
+            PlanningTableAccess(
+                "cardio_tracks",
+                CardioTrackEntity.serializer(),
+                cardio::dirtyTracks,
+                cardio::findTrack,
+                cardio::upsertTracks,
+                cardio::cleanTrack,
             ),
         ),
     )

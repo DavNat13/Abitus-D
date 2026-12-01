@@ -27,6 +27,11 @@ data class WorkoutSessionEntity(
     val bodyweightKg: Double? = null,
     /** Short comma-separated tags (phase 6b). */
     @ColumnInfo(defaultValue = "") val tags: String = "",
+    /** Conditions noted by hand and a match result (phase 7). */
+    val temperatureC: Double? = null,
+    val humidityPct: Int? = null,
+    val altitudeM: Int? = null,
+    @ColumnInfo(defaultValue = "") val result: String = "",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

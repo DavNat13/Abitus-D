@@ -72,20 +72,21 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.planning.ProgramBlockEntity::class,
         com.abitusd.app.core.database.planning.BlockSubstitutionEntity::class,
         com.abitusd.app.core.database.planning.MuscleTargetEntity::class,
+        com.abitusd.app.core.database.cardio.CardioTrackEntity::class,
+        com.abitusd.app.core.database.cardio.GpsPointEntity::class,
+        com.abitusd.app.core.database.cardio.ActiveCardioEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
     autoMigrations = [
-        AutoMigration(
-            from = 1,
-            to = 2,
-        ), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
+        AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
         AutoMigration(from = 4, to = 5),
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10),
+        AutoMigration(from = 10, to = 11),
     ],
 )
 @ColumnTypeConverters(StringListConverter::class)
@@ -101,6 +102,8 @@ abstract class AbitusDatabase : RoomDatabase() {
     abstract fun measurementDao(): com.abitusd.app.core.database.progress.MeasurementDao
 
     abstract fun assessmentDao(): com.abitusd.app.core.database.progress.AssessmentDao
+
+    abstract fun cardioDao(): com.abitusd.app.core.database.cardio.CardioDao
 
     abstract fun syncStateDao(): SyncStateDao
 

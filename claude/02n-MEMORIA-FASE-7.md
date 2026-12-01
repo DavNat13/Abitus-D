@@ -14,7 +14,7 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 |---|---|---|
 | 1 | Documentos: división y criterio ajustado | Hecha |
 | 2 | Migración 019 y sincronización en el backend | Hecha |
-| 3 | Room 10 a 11, ruta y puntos crudos locales | Pendiente |
+| 3 | Room 10 a 11, ruta y puntos crudos locales | Hecha |
 | 4 | Dominio con pruebas (filtro, distancia, parciales, Douglas-Peucker, polilínea, mejores esfuerzos) | Pendiente |
 | 5 | GPS en servicio en primer plano | Pendiente |
 | 6 | Pantallas de cardio | Pendiente |
@@ -25,3 +25,4 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 
 - 2026-12-01 | documentos | División 7 y 7c anotada en `10d`, `02`, bancos y esta memoria | Scripts en verde | Tarea 2
 - 2026-12-01 | backend | Migración 019: cardio_tracks (polilínea, parciales y mejores esfuerzos en JSON) y en workout_sessions temperatura, humedad, altitud y resultado | 77 pruebas en verde | Tarea 3
+- 2026-12-01 | android | Room 11: cardio_tracks sincronizada, gps_points y active_cardio locales, condiciones en workout_sessions; limpieza al cerrar sesión extraída a LocalDataCleaner | detekt, ktlint, pruebas, lint y APK en verde | Tarea 4
