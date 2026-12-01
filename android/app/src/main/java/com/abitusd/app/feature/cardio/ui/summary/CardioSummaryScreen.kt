@@ -70,6 +70,7 @@ fun CardioSummaryScreen(
             )
         }
         Hero(t, unit)
+        TestResultCard(s.session?.result, t)
         Details(t)
         PaceChart(t.profile, unit)
         ElevationChart(t.profile)

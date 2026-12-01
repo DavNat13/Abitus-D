@@ -77,7 +77,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.cardio.ActiveCardioEntity::class,
         com.abitusd.app.core.database.cardio.ActiveWeatherEntity::class,
     ],
-    version = 14,
+    version = 15,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
@@ -91,6 +91,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         AutoMigration(from = 11, to = 12),
         AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14),
+        AutoMigration(from = 14, to = 15),
     ],
 )
 @ColumnTypeConverters(StringListConverter::class)

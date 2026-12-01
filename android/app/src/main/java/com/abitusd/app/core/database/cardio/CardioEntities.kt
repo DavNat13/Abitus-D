@@ -71,6 +71,8 @@ data class ActiveCardioEntity(
     val pausedSinceMs: Long? = null,
     val autoPause: Boolean = true,
     val batterySaver: Boolean = false,
+    /** Field test in progress: "", "cooper" (ends at 12 minutes) or "5k" (ends at 5 km). */
+    @ColumnInfo(defaultValue = "") val test: String = "",
 )
 
 /** Weather samples of the activity in progress (local only), moved to the track when it ends. */

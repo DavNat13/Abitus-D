@@ -49,14 +49,15 @@ fun CardioHubScreen(
     val failed by viewModel.startFailed.collectAsStateWithLifecycle()
     var pending by remember { mutableStateOf<CardioActivity?>(null) }
     var denied by remember { mutableStateOf<CardioActivity?>(null) }
+    var pendingTest by remember { mutableStateOf("") }
     val gate =
         rememberLocationGate { granted ->
             val activity = pending
             pending = null
-            if (activity != null && granted) viewModel.start(activity, onLive) else denied = activity
+            if (activity != null && granted) viewModel.start(activity, onLive, pendingTest) else denied = activity
         }
     var explain by remember { mutableStateOf(false) }
-    val pick: (CardioActivity) -> Unit = { activity ->
+    val pick: (CardioActivity, String) -> Unit = { activity, test ->
         denied = null
         when {
             s.active != null -> {
@@ -64,11 +65,12 @@ fun CardioHubScreen(
             }
 
             gate.hasPermission() -> {
-                viewModel.start(activity, onLive)
+                viewModel.start(activity, onLive, test)
             }
 
             else -> {
                 pending = activity
+                pendingTest = test
                 explain = true
             }
         }
@@ -98,8 +100,10 @@ fun CardioHubScreen(
         }
         if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
         RecordsCard(s.records, onOpen)
+        PredictionCard(s.records, s.settings.unit)
         SectionTitle(stringResource(R.string.cardio_with_gps))
-        ActivityList(GPS) { pick(it) }
+        ActivityList(GPS) { pick(it, "") }
+        TestsCard { pick(CardioActivity.RUN, it.key) }
         SectionTitle(stringResource(R.string.cardio_manual))
         ActivityList(MANUAL) { onManual(it.key) }
         CardioSettingsCard(s.settings, viewModel::setSettings)

@@ -58,9 +58,10 @@ class CardioRecorder
             activity: CardioActivity,
             autoPause: Boolean,
             batterySaver: Boolean,
+            test: String = "",
         ) = mutex.withLock {
             if (dao.active() != null) return@withLock
-            val active = saver.open(activity, autoPause, batterySaver)
+            val active = saver.open(activity, autoPause, batterySaver, test)
             tracker = newTracker(active)
             resetRoute()
             live.value = CardioLive(active, tracker!!.stats(), 0)

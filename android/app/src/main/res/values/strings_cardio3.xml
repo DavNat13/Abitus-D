@@ -46,4 +46,15 @@
     <string name="map_style_bright">Calles</string>
     <string name="map_style_dark">Oscuro</string>
     <string name="map_style_fiord">Nocturno azul</string>
+    <string name="cardio_test_cooper">Test de Cooper</string>
+    <string name="cardio_test_5k">Prueba de 5 km</string>
+    <string name="cardio_test_cooper_hint">Corre lo más que puedas en 12 minutos; termina sola</string>
+    <string name="cardio_test_5k_hint">Corre 5 km lo más rápido posible; termina sola</string>
+    <string name="cardio_tests">Pruebas</string>
+    <string name="cardio_prediction">Predicción de tiempos</string>
+    <string name="cardio_marathon">Maratón</string>
+    <string name="cardio_vo2max">VO2máx estimado</string>
+    <string name="cardio_vo2_value">%1$.1f ml/kg/min</string>
+    <string name="cardio_source">Fórmula</string>
+    <string name="cardio_cooper_source">Cooper (1968)</string>
 </resources>

@@ -46,4 +46,15 @@
     <string name="map_style_bright">Streets</string>
     <string name="map_style_dark">Dark</string>
     <string name="map_style_fiord">Blue night</string>
+    <string name="cardio_test_cooper">Cooper test</string>
+    <string name="cardio_test_5k">5 km test</string>
+    <string name="cardio_test_cooper_hint">Run as far as you can in 12 minutes; ends on its own</string>
+    <string name="cardio_test_5k_hint">Run 5 km as fast as you can; ends on its own</string>
+    <string name="cardio_tests">Tests</string>
+    <string name="cardio_prediction">Race predictions</string>
+    <string name="cardio_marathon">Marathon</string>
+    <string name="cardio_vo2max">Estimated VO2max</string>
+    <string name="cardio_vo2_value">%1$.1f ml/kg/min</string>
+    <string name="cardio_source">Formula</string>
+    <string name="cardio_cooper_source">Cooper (1968)</string>
 </resources>

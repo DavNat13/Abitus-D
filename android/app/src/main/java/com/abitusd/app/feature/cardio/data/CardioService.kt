@@ -9,6 +9,8 @@ import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.abitusd.app.feature.cardio.domain.FieldTest
+import com.abitusd.app.feature.cardio.ui.live.elapsedS
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,7 +82,15 @@ class CardioService : Service() {
         scope.launch(Dispatchers.Main) {
             recorder.state.collect { live ->
                 val s = prefs.settings.value
-                if (live != null) voice.update(live, s.unit, s.voice)
+                if (live != null) {
+                    voice.update(live, s.unit, s.voice)
+                    val test = FieldTest.of(live.active.test)
+                    if (test != null &&
+                        test.done(live.active.elapsedS(System.currentTimeMillis()), live.stats.distanceM)
+                    ) {
+                        launch { recorder.finish() }
+                    }
+                }
             }
         }
         LocationSource.fixes(this, active.batterySaver).collect { recorder.onFix(it) }
