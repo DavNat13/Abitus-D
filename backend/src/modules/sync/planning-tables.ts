@@ -3,6 +3,7 @@
 // columns can ever be written by the generic sync (identifiers are never user input).
 import { z } from 'zod';
 import { ATHLETE_NUMERIC_COLUMNS, athleteSchemas } from './athlete-tables.js';
+import { CARDIO_NUMERIC_COLUMNS, cardioSchemas } from './cardio-tables.js';
 import { clockSchemas } from './clock-tables.js';
 import { PROGRESS_NUMERIC_COLUMNS, progressSchemas } from './progress-tables.js';
 
@@ -85,6 +86,7 @@ export const planningSchemas = {
   ...athleteSchemas,
   ...clockSchemas,
   ...progressSchemas,
+  ...cardioSchemas,
 } as const;
 
 export type PlanningTable = keyof typeof planningSchemas;
@@ -99,6 +101,7 @@ const NUMERIC_COLUMNS = new Set([
   ...PERIODIZATION_NUMERIC_COLUMNS,
   ...ATHLETE_NUMERIC_COLUMNS,
   ...PROGRESS_NUMERIC_COLUMNS,
+  ...CARDIO_NUMERIC_COLUMNS,
 ]);
 
 export const toSnake = (key: string): string => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

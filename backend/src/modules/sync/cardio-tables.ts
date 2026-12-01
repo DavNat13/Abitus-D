@@ -1,0 +1,49 @@
+// Phase 7 (02n): cardio track summaries. Joined into the generic sync by planning-tables.ts.
+// The polyline is the simplified route; raw GPS points are never sent to the server.
+import { z } from 'zod';
+
+const jsonArray = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .refine((s) => {
+      try {
+        return Array.isArray(JSON.parse(s));
+      } catch {
+        return false;
+      }
+    });
+
+export const cardioSchemas = {
+  cardio_tracks: z
+    .strictObject({
+      id: z.uuid(),
+      sessionExerciseId: z.uuid(),
+      source: z.enum(['gps', 'manual', 'health_connect']),
+      distanceM: z.number().min(0).max(1_000_000),
+      durationS: z.number().int().min(0).max(172_800),
+      movingDurationS: z.number().int().min(0).max(172_800),
+      avgPaceSPerKm: z.number().min(60).max(36_000).nullable(),
+      elevationGainM: z.number().min(0).max(20_000).nullable(),
+      elevationLossM: z.number().min(0).max(20_000).nullable(),
+      avgHr: z.number().int().min(30).max(250).nullable(),
+      maxHr: z.number().int().min(30).max(250).nullable(),
+      // Encoded polyline alphabet (ASCII 63 to 126).
+      polyline: z
+        .string()
+        .max(20_000)
+        .regex(/^[?-~]*$/),
+      pointsCount: z.number().int().min(0).max(10_000),
+      splits: jsonArray(8000),
+      bestEfforts: jsonArray(2000),
+      updatedAt: z.iso.datetime({ offset: true }),
+    })
+    .refine((r) => r.movingDurationS <= r.durationS),
+} as const;
+
+export const CARDIO_NUMERIC_COLUMNS = [
+  'avg_pace_s_per_km',
+  'elevation_gain_m',
+  'elevation_loss_m',
+  'temperature_c',
+];

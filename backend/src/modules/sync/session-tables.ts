@@ -21,6 +21,11 @@ export const sessionSchemas = {
     bodyweightKg: optionalNum(20, 400),
     // Phase 6b: short comma-separated tags; older clients omit it.
     tags: z.string().max(200).default(''),
+    // Phase 7: conditions noted by hand and a match result; older clients omit them.
+    temperatureC: optionalNum(-50, 60).default(null),
+    humidityPct: optionalInt(0, 100).default(null),
+    altitudeM: optionalInt(-500, 9000).default(null),
+    result: z.string().max(40).default(''),
     updatedAt: instant,
   }),
   session_exercises: z.strictObject({

@@ -13,7 +13,7 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 | N | Tarea | Estado |
 |---|---|---|
 | 1 | Documentos: división y criterio ajustado | Hecha |
-| 2 | Migración 019 y sincronización en el backend | Pendiente |
+| 2 | Migración 019 y sincronización en el backend | Hecha |
 | 3 | Room 10 a 11, ruta y puntos crudos locales | Pendiente |
 | 4 | Dominio con pruebas (filtro, distancia, parciales, Douglas-Peucker, polilínea, mejores esfuerzos) | Pendiente |
 | 5 | GPS en servicio en primer plano | Pendiente |
@@ -24,3 +24,4 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 ## Registro
 
 - 2026-12-01 | documentos | División 7 y 7c anotada en `10d`, `02`, bancos y esta memoria | Scripts en verde | Tarea 2
+- 2026-12-01 | backend | Migración 019: cardio_tracks (polilínea, parciales y mejores esfuerzos en JSON) y en workout_sessions temperatura, humedad, altitud y resultado | 77 pruebas en verde | Tarea 3
