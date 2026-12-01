@@ -13,6 +13,7 @@ Complemento de `06-LIBRERIAS.md`. Datos verificados el 2026-11-22; son una foto,
 | Room | Room 3.0 (`androidx.room3`), estable 3.0.x desde 2026-07: solo KSP, genera solo Kotlin, exige un `SQLiteDriver`, API de corrutinas; Room 2.8 sigue existiendo | Proyecto nuevo con Room 3 y driver incluido de AndroidX; sin KAPT |
 | Gráficos | Vico 3.x (3.1.0 trae gráfico circular experimental); un solo módulo `compose` | Vico para líneas y barras; Canvas para el mapa de calor y el cuerpo |
 | Health Connect | 1.1.0 estable; 1.2 en alfa | Usar 1.1.0; no depender de la alfa |
+| Play Services Location | 21.4.0 (25-06-2026, developers.google.com/android/guides/releases, verificado 2026-12-01). Servicio de tipo location: FOREGROUND_SERVICE_LOCATION y permiso fino o aproximado; sin ubicación en segundo plano si se inicia con la app visible | Usar 21.4.0; LocationManager de respaldo |
 | Inyección | Hilt sigue siendo el estándar de Android | Se mantiene Hilt con KSP |
 
 Notas de migración útiles para Claude Code:

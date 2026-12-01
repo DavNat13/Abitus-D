@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardio_run">Run</string>
+    <string name="cardio_walk">Walk</string>
+    <string name="cardio_hike">Hike</string>
+    <string name="cardio_ride">Ride</string>
+    <string name="cardio_row">Indoor rowing</string>
+    <string name="cardio_free">Free activity</string>
+    <string name="cardio_match">Match or competition</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_pace_km">/km</string>
+    <string name="cardio_pace_mi">/mi</string>
+    <string name="cardio_speed_km">km/h</string>
+    <string name="cardio_speed_mi">mph</string>
+    <string name="cardio_channel">GPS activity</string>
+    <string name="cardio_gps_waiting">Looking for GPS signal</string>
+    <string name="cardio_paused">Paused</string>
+    <string name="cardio_notification_text">%1$s %2$s · %3$s %4$s</string>
+</resources>
