@@ -27,6 +27,7 @@ import com.abitusd.app.core.designsystem.icon.CardioIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.domain.CardioActivity
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
@@ -50,14 +51,21 @@ fun CardioHubScreen(
     var pending by remember { mutableStateOf<CardioActivity?>(null) }
     var denied by remember { mutableStateOf<CardioActivity?>(null) }
     var pendingTest by remember { mutableStateOf("") }
+    var pendingWorkout by remember { mutableStateOf("") }
     val gate =
         rememberLocationGate { granted ->
             val activity = pending
             pending = null
-            if (activity != null && granted) viewModel.start(activity, onLive, pendingTest) else denied = activity
+            if (activity != null &&
+                granted
+            ) {
+                viewModel.start(activity, onLive, pendingTest, pendingWorkout)
+            } else {
+                denied = activity
+            }
         }
     var explain by remember { mutableStateOf(false) }
-    val pick: (CardioActivity, String) -> Unit = { activity, test ->
+    val pick: (CardioActivity, String, String) -> Unit = { activity, test, workout ->
         denied = null
         when {
             s.active != null -> {
@@ -65,12 +73,13 @@ fun CardioHubScreen(
             }
 
             gate.hasPermission() -> {
-                viewModel.start(activity, onLive, test)
+                viewModel.start(activity, onLive, test, workout)
             }
 
             else -> {
                 pending = activity
                 pendingTest = test
+                pendingWorkout = workout
                 explain = true
             }
         }
@@ -102,8 +111,9 @@ fun CardioHubScreen(
         RecordsCard(s.records, onOpen)
         PredictionCard(s.records, s.settings.unit)
         SectionTitle(stringResource(R.string.cardio_with_gps))
-        ActivityList(GPS) { pick(it, "") }
-        TestsCard { pick(CardioActivity.RUN, it.key) }
+        ActivityList(GPS) { pick(it, "", "") }
+        WorkoutsCard { pick(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }
+        TestsCard { pick(CardioActivity.RUN, it.key, "") }
         SectionTitle(stringResource(R.string.cardio_manual))
         ActivityList(MANUAL) { onManual(it.key) }
         ShoesCard()

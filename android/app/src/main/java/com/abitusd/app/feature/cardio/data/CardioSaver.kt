@@ -12,6 +12,7 @@ import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.FieldTest
 import com.abitusd.app.feature.cardio.domain.GeoPoint
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
 import javax.inject.Inject
@@ -37,6 +38,7 @@ class CardioSaver
             autoPause: Boolean,
             batterySaver: Boolean,
             test: String = "",
+            workout: String = "",
         ): ActiveCardioEntity {
             val slug = CardioExercises.SLUGS.getValue(activity)
             val exerciseId =
@@ -50,7 +52,9 @@ class CardioSaver
             val session =
                 WorkoutSessionEntity(
                     id = UUID.randomUUID().toString(),
-                    title = context.getString(FieldTest.of(test)?.label ?: CardioLabels.name(activity)),
+                    title =
+                        WorkoutLabels.title(context, workout)
+                            ?: context.getString(FieldTest.of(test)?.label ?: CardioLabels.name(activity)),
                     result = FieldTest.of(test)?.let { FieldTest.RESULT_PREFIX + it.key }.orEmpty(),
                     startedAt = now,
                     updatedAt = now,
@@ -75,6 +79,7 @@ class CardioSaver
                     autoPause = autoPause,
                     batterySaver = batterySaver,
                     test = test,
+                    workout = workout,
                 )
             database.withWriteTransaction {
                 sessions.upsertSessions(listOf(session))

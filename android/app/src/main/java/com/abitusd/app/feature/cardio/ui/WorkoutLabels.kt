@@ -1,0 +1,69 @@
+package com.abitusd.app.feature.cardio.ui
+
+import android.content.Context
+import com.abitusd.app.R
+import com.abitusd.app.feature.cardio.domain.WorkoutStep
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
+
+/** Names and step texts of running workouts. Distances in m, times in s. */
+object WorkoutLabels {
+    private val PRESETS =
+        mapOf(
+            "6x400" to R.string.workout_6x400,
+            "5x1000" to R.string.workout_5x1000,
+            "8x1min" to R.string.workout_8x1min,
+            "fartlek" to R.string.workout_fartlek,
+        )
+    private val PLAN = Regex("plan(\\d+)-w(\\d+)")
+
+    fun name(
+        context: Context,
+        key: String,
+    ): String {
+        val m = PLAN.matchEntire(key)
+        return when {
+            PRESETS[key] != null -> {
+                context.getString(PRESETS.getValue(key))
+            }
+
+            m != null -> {
+                context.getString(
+                    R.string.workout_plan_session,
+                    m.groupValues[1].toInt(),
+                    m.groupValues[2].toInt(),
+                )
+            }
+
+            else -> {
+                key
+            }
+        }
+    }
+
+    /** Session title for a workout JSON, or null when there is none. */
+    fun title(
+        context: Context,
+        workout: String,
+    ): String? = WorkoutTracker.decode(workout)?.let { name(context, it.key) }
+
+    /** Spoken and shown text of a step: "Trabajo, 400 m" or "Recuperación, 1:30". */
+    fun step(
+        context: Context,
+        step: WorkoutStep,
+    ): String {
+        val kind =
+            context.getString(
+                if (step.kind ==
+                    WorkoutTracker.WORK
+                ) {
+                    R.string.workout_work
+                } else {
+                    R.string.workout_easy
+                },
+            )
+        val amount =
+            step.durationS?.let { CardioFormat.duration(it.toLong()) }
+                ?: context.getString(R.string.cardio_meters, (step.distanceM ?: 0.0).toInt())
+        return context.getString(R.string.workout_step, kind, amount)
+    }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_6x400">Series 6 x 400 m</string>
+    <string name="workout_5x1000">Series 5 x 1 km</string>
+    <string name="workout_8x1min">Series 8 x 1 min</string>
+    <string name="workout_fartlek">Fartlek por sensación</string>
+    <string name="workout_plan_session">Plan %1$d km, semana %2$d</string>
+    <string name="workout_plan">Plan de %1$d km</string>
+    <string name="workout_plan_hint">%1$d semanas de correr y caminar, 3 salidas por semana</string>
+    <string name="workout_section">Entrenamientos</string>
+    <string name="workout_title">Entrenamiento</string>
+    <string name="workout_work">Trabajo</string>
+    <string name="workout_easy">Recuperación</string>
+    <string name="workout_step">%1$s, %2$s</string>
+    <string name="cardio_workout_done">Entrenamiento completo</string>
+    <string name="workout_left">Falta</string>
+    <string name="workout_step_number">Paso</string>
+    <string name="workout_step_of">%1$d de %2$d</string>
+</resources>

@@ -8,6 +8,8 @@ import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.GeoPoint
 import com.abitusd.app.feature.cardio.domain.LiveStats
 import com.abitusd.app.feature.cardio.domain.LiveTracker
+import com.abitusd.app.feature.cardio.domain.WorkoutStatus
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +24,7 @@ data class CardioLive(
     val active: ActiveCardioEntity,
     val stats: LiveStats,
     val fixes: Int,
+    val workout: WorkoutStatus? = null,
 )
 
 /**
@@ -41,28 +44,27 @@ class CardioRecorder
         private val dao = database.cardioDao()
         private val mutex = Mutex()
         private var tracker: LiveTracker? = null
+        private var steps: WorkoutTracker? = null
         private val live = MutableStateFlow<CardioLive?>(null)
         val state: StateFlow<CardioLive?> = live.asStateFlow()
-        private val route = ArrayList<GeoPoint>()
+        private val route = RouteBuffer()
 
         /** Copy of the accepted fixes of the activity in progress, for the live route trace. */
-        fun routeSnapshot(): List<GeoPoint> = synchronized(route) { route.toList() }
+        fun routeSnapshot(): List<GeoPoint> = route.snapshot()
 
-        private fun resetRoute(points: List<GeoPoint> = emptyList()) =
-            synchronized(route) {
-                route.clear()
-                route.addAll(points)
-            }
+        private fun resetRoute(points: List<GeoPoint> = emptyList()) = route.reset(points)
 
         suspend fun start(
             activity: CardioActivity,
             autoPause: Boolean,
             batterySaver: Boolean,
             test: String = "",
+            workout: String = "",
         ) = mutex.withLock {
             if (dao.active() != null) return@withLock
-            val active = saver.open(activity, autoPause, batterySaver, test)
+            val active = saver.open(activity, autoPause, batterySaver, test, workout)
             tracker = newTracker(active)
+            steps = WorkoutTracker.decode(active.workout)?.let(::WorkoutTracker)
             resetRoute()
             live.value = CardioLive(active, tracker!!.stats(), 0)
             CardioService.start(context)
@@ -75,7 +77,8 @@ class CardioRecorder
                 if (tracker == null) {
                     val t = newTracker(active)
                     val points = dao.points(active.sessionExerciseId)
-                    points.forEach { t.add(it.toGeo()) }
+                    steps = WorkoutTracker.decode(active.workout)?.let(::WorkoutTracker)
+                    points.forEach { p -> t.add(p.toGeo())?.second?.let { steps?.update(it.movingS, it.distanceM) } }
                     resetRoute(points.map { it.toGeo() })
                     tracker = t
                     live.value = CardioLive(active, t.stats(), points.size)
@@ -89,9 +92,14 @@ class CardioRecorder
                 val manual = current.active.pausedSinceMs != null
                 val (stored, stats) = tracker?.add(point.copy(paused = manual)) ?: return@withLock
                 dao.insertPoint(stored.toEntity(current.active.sessionExerciseId))
-                synchronized(route) { route.add(stored) }
+                route.add(stored)
                 weather.onFix(current.active, stored.lat, stored.lon, System.currentTimeMillis())
-                live.value = current.copy(stats = stats, fixes = current.fixes + 1)
+                live.value =
+                    current.copy(
+                        stats = stats,
+                        fixes = current.fixes + 1,
+                        workout = steps?.update(stats.movingS, stats.distanceM),
+                    )
             }
 
         suspend fun togglePause(now: Long = System.currentTimeMillis()) =

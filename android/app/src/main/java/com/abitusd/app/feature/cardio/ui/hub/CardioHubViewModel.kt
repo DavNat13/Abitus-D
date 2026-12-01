@@ -75,6 +75,7 @@ class CardioHubViewModel
             activity: CardioActivity,
             onStarted: () -> Unit,
             test: String = "",
+            workout: String = "",
         ) {
             viewModelScope.launch {
                 val s = prefs.settings.value
@@ -82,9 +83,10 @@ class CardioHubViewModel
                     runCatching {
                         recorder.start(
                             activity,
-                            s.autoPause && test.isEmpty(),
+                            s.autoPause && test.isEmpty() && workout.isEmpty(),
                             s.batterySaver,
                             test,
+                            workout,
                         )
                     }.isSuccess
                 failed.value = !ok

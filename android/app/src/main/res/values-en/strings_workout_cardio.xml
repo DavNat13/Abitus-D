@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_6x400">Intervals 6 x 400 m</string>
+    <string name="workout_5x1000">Intervals 5 x 1 km</string>
+    <string name="workout_8x1min">Intervals 8 x 1 min</string>
+    <string name="workout_fartlek">Fartlek by feel</string>
+    <string name="workout_plan_session">%1$d km plan, week %2$d</string>
+    <string name="workout_plan">%1$d km plan</string>
+    <string name="workout_plan_hint">%1$d weeks of run and walk, 3 runs a week</string>
+    <string name="workout_section">Workouts</string>
+    <string name="workout_title">Workout</string>
+    <string name="workout_work">Work</string>
+    <string name="workout_easy">Recovery</string>
+    <string name="workout_step">%1$s, %2$s</string>
+    <string name="cardio_workout_done">Workout complete</string>
+    <string name="workout_left">Left</string>
+    <string name="workout_step_number">Step</string>
+    <string name="workout_step_of">%1$d of %2$d</string>
+</resources>

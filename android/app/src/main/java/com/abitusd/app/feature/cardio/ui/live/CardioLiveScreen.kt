@@ -26,6 +26,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.TrackMetrics
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
@@ -72,6 +73,7 @@ fun CardioLiveScreen(
             )
         }
         LiveHero(live, ui.elapsedS, activity, unit, paused)
+        WorkoutStepCard(live.workout, WorkoutTracker.decode(live.active.workout)?.steps?.size ?: 0)
         ButtonRow(first = {
             AppButton(
                 stringResource(if (paused) R.string.clock_resume else R.string.clock_pause),

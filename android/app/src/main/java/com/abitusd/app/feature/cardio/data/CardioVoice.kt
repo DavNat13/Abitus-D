@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech
 import com.abitusd.app.R
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.UnitConversion
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 
 /**
  * Spoken split at every kilometer or mile (11c Avisos por voz de ritmo), with the device's
@@ -17,6 +18,7 @@ class CardioVoice(
     private val tts = TextToSpeech(context.applicationContext) {}
     private var announced = -1
     private var lastMark = 0.0
+    private var lastStep = -1
 
     /** Call after every update; speaks once per completed split. */
     fun update(
@@ -36,6 +38,26 @@ class CardioVoice(
         announced = done
         lastMark = live.stats.movingS
         if (enabled) tts.speak(phrase(done, live.stats.movingS, splitS, unit), TextToSpeech.QUEUE_FLUSH, null, "cardio")
+    }
+
+    /** Announces each new workout step ("Trabajo, 400 m"), also with the screen off. */
+    fun step(
+        live: CardioLive,
+        enabled: Boolean,
+    ) {
+        val status = live.workout ?: return
+        val index = if (status.done) Int.MAX_VALUE else status.index
+        if (index == lastStep) return
+        lastStep = index
+        val text =
+            if (status.done) {
+                context.getString(
+                    R.string.cardio_workout_done,
+                )
+            } else {
+                WorkoutLabels.step(context, status.step)
+            }
+        if (enabled) tts.speak(text, TextToSpeech.QUEUE_ADD, null, "workout")
     }
 
     fun shutdown() = tts.shutdown()

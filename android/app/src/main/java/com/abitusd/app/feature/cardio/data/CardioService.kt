@@ -84,6 +84,7 @@ class CardioService : Service() {
                 val s = prefs.settings.value
                 if (live != null) {
                     voice.update(live, s.unit, s.voice)
+                    voice.step(live, s.voice)
                     val test = FieldTest.of(live.active.test)
                     if (test != null &&
                         test.done(live.active.elapsedS(System.currentTimeMillis()), live.stats.distanceM)
