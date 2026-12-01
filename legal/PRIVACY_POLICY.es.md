@@ -1,6 +1,6 @@
 # Política de privacidad de Abitus-D
 
-Versión 2026-11. Fecha: 22 de noviembre de 2026.
+Versión 2026-12. Fecha: 1 de diciembre de 2026.
 
 Borrador de uso personal. Si la app se comparte fuera del círculo de amigos del autor, este texto debe revisarlo un profesional.
 
@@ -16,7 +16,10 @@ Abitus-D es una app personal y gratuita, sin fines comerciales. Contacto para cu
 - Dispositivos con sesión iniciada (nombre, versión de la app, fechas): proteger tu cuenta y avisarte de inicios de sesión nuevos.
 - Dirección IP, guardada solo como un valor cifrado de un solo sentido: limitar abusos.
 
-Más adelante la app podrá tratar rutas GPS simplificadas, resúmenes de frecuencia cardíaca y pasos, y mediciones corporales. Esos datos solo se usarán si das un consentimiento separado y revocable en el momento de activarlos.
+- Ubicación durante una actividad con GPS (solo si das el permiso del sistema, que puedes retirar): se mide distancia, ritmo y ruta. Los puntos crudos quedan en tu teléfono y se borran al terminar; solo se guarda y sincroniza la ruta simplificada y sus resúmenes (parciales, perfil de ritmo y altitud). Es un dato sensible: no se comparte con otros usuarios y nunca se escribe en registros.
+- Clima al iniciar la actividad (opcional, desactivable en Ajustes de cardio): temperatura, humedad, viento, estado del cielo y altitud.
+
+Más adelante la app podrá tratar resúmenes de frecuencia cardíaca y pasos. Esos datos solo se usarán si das un consentimiento separado y revocable en el momento de activarlos.
 
 ## 3. Base del tratamiento y consentimiento
 
@@ -29,6 +32,8 @@ Con nadie, salvo los proveedores técnicos que hacen funcionar el servicio:
 - Vercel: aloja el servidor.
 - Neon: aloja la base de datos (región São Paulo, Brasil).
 - Google (Gmail): envía los correos de la cuenta.
+- OpenFreeMap: entrega el mapa de fondo de la ruta. Recibe la zona del mapa que estás mirando, sin cuenta, clave ni cookies. Sin conexión se dibuja la ruta sin mapa.
+- Open-Meteo: entrega el clima al iniciar una actividad. Recibe una sola vez tu ubicación redondeada a unos 1 km; según sus términos puede guardarla en registros técnicos hasta 90 días, sin vincularla a tu identidad. Puedes desactivarlo.
 
 No hay publicidad, analítica de terceros ni venta de datos.
 

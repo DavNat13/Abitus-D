@@ -67,7 +67,7 @@ fun RouteTrace(
             val o = at(p)
             if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y)
         }
-        drawPath(path, colors.primary, style = Stroke(LINE.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        drawPath(path, colors.cardio, style = Stroke(LINE.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         drawCircle(colors.success, DOT.dp.toPx(), at(projected.first()))
         drawCircle(colors.ink, DOT.dp.toPx(), at(projected.last()))
     }

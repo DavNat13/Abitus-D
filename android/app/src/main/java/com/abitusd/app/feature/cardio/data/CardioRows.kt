@@ -40,6 +40,7 @@ object CardioRows {
         pointsCount = summary.pointsCount,
         splits = summary.splitsJson,
         bestEfforts = summary.bestEffortsJson,
+        profile = summary.profileJson,
         updatedAt = now,
         dirty = true,
     )

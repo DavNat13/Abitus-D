@@ -42,6 +42,17 @@ object CardioLabels {
         }
 }
 
+/** km/h or mph label. */
+@StringRes
+fun speedUnit(unit: DistanceUnit): Int =
+    if (unit ==
+        DistanceUnit.KM
+    ) {
+        R.string.cardio_speed_km
+    } else {
+        R.string.cardio_speed_mi
+    }
+
 object CardioFormat {
     private const val SECONDS_PER_MINUTE = 60
     private const val SECONDS_PER_HOUR = 3600

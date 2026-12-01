@@ -32,6 +32,17 @@ Cada ejercicio guarda su `source` y su `license` en la base de datos. No se incl
 
 Jetpack Compose, Material 3, Activity, Lifecycle, Navigation 3, Room 3, SQLite, DataStore y Hilt (Apache License 2.0, Google y AndroidX); Retrofit y OkHttp (Apache License 2.0, Square); kotlinx.serialization y kotlinx.coroutines (Apache License 2.0, JetBrains).
 
+## Mapas, ubicación y clima (Fase 7, 2026-12-01)
+
+| Componente | Uso | Licencia | Fuente |
+|---|---|---|---|
+| MapLibre Native Android 13.8.0 | Mapa de la ruta | BSD 2-Clause | github.com/maplibre/maplibre-native |
+| OpenFreeMap (estilo positron) | Mapa de fondo, sin clave | MIT (proyecto); datos © OpenMapTiles y © colaboradores de OpenStreetMap, ODbL | openfreemap.org, openstreetmap.org/copyright |
+| Open-Meteo | Clima al iniciar una actividad | Datos CC BY 4.0, API gratuita no comercial | open-meteo.com |
+| Google Play services Location 21.4.0 | Ubicación (FusedLocationProvider) | Términos de Google Play services | developers.google.com/android/guides/overview |
+
+MapLibre muestra en el mapa el botón de atribución con OpenFreeMap y OpenStreetMap; el crédito de Open-Meteo aparece junto a los datos del clima.
+
 ## Librerías del servidor
 
 Fastify y sus plugins, fastify-type-provider-zod, Zod, Kysely, node-postgres, jose, Nodemailer (MIT No Attribution), @node-rs/argon2, uuid, React y React Email. Todas con licencias MIT o compatibles con distribución gratuita.

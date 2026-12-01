@@ -1,6 +1,6 @@
 # Abitus-D privacy policy
 
-Version 2026-11. Date: November 22, 2026.
+Version 2026-12. Date: December 1, 2026.
 
 Draft for personal use. If the app is shared beyond the author's circle of friends, a professional must review this text.
 
@@ -16,7 +16,10 @@ Abitus-D is a personal and free app with no commercial purpose. Contact for any 
 - Devices with an active session (name, app version, dates): to protect your account and warn you about new sign-ins.
 - IP address, stored only as a one-way keyed hash: to limit abuse.
 
-Later the app may process simplified GPS routes, heart rate and step summaries, and body measurements. That data will only be used if you give a separate, revocable consent when you turn it on.
+- Location during a GPS activity (only if you grant the system permission, which you can withdraw): distance, pace and route are measured. Raw points stay on your phone and are deleted when you finish; only the simplified route and its summaries (splits, pace and elevation profile) are stored and synced. It is sensitive data: it is not shared with other users and never written to logs.
+- Weather at the start of an activity (optional, can be turned off in Cardio settings): temperature, humidity, wind, sky and altitude.
+
+Later the app may process heart rate and step summaries. That data will only be used if you give a separate, revocable consent when you turn it on.
 
 ## 3. Legal basis and consent
 
@@ -29,6 +32,8 @@ No one, except the technical providers that run the service:
 - Vercel: hosts the server.
 - Neon: hosts the database (Sao Paulo region, Brazil).
 - Google (Gmail): sends the account emails.
+- OpenFreeMap: serves the base map behind the route. It receives the map area you are viewing, with no account, key or cookies. Offline, the route is drawn without a map.
+- Open-Meteo: serves the weather when an activity starts. It receives your location rounded to about 1 km once; under its terms it may keep it in technical logs for up to 90 days, not linked to your identity. You can turn it off.
 
 There is no advertising, no third-party analytics and no sale of data.
 

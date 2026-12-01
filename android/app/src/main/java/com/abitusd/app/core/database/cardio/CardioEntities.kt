@@ -1,5 +1,6 @@
 package com.abitusd.app.core.database.cardio
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.Index
@@ -29,6 +30,8 @@ data class CardioTrackEntity(
     val pointsCount: Int = 0,
     val splits: String = "[]",
     val bestEfforts: String = "[]",
+    /** Samples for the pace and elevation charts (migration 020). */
+    @ColumnInfo(defaultValue = "[]") val profile: String = "[]",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

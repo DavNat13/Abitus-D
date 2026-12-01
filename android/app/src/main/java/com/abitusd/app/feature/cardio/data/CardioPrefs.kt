@@ -16,6 +16,7 @@ data class CardioSettings(
     val autoPause: Boolean = true,
     val batterySaver: Boolean = false,
     val voice: Boolean = true,
+    val weather: Boolean = true,
 )
 
 /** Remembers the cardio settings until the full Settings screen of phase 9 takes them over. */
@@ -40,6 +41,7 @@ class CardioPrefs
                     autoPause = prefs.getBoolean(AUTO_PAUSE, true),
                     batterySaver = prefs.getBoolean(SAVER, false),
                     voice = prefs.getBoolean(VOICE, true),
+                    weather = prefs.getBoolean(WEATHER, true),
                 ),
             )
         val settings: StateFlow<CardioSettings> = mutable.asStateFlow()
@@ -50,6 +52,7 @@ class CardioPrefs
                 putBoolean(AUTO_PAUSE, value.autoPause)
                 putBoolean(SAVER, value.batterySaver)
                 putBoolean(VOICE, value.voice)
+                putBoolean(WEATHER, value.weather)
             }
             mutable.value = value
         }
@@ -59,5 +62,6 @@ class CardioPrefs
             const val AUTO_PAUSE = "cardio_auto_pause"
             const val SAVER = "cardio_battery_saver"
             const val VOICE = "cardio_voice"
+            const val WEATHER = "cardio_weather"
         }
     }

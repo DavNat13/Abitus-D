@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardio_weather">Clima al iniciar</string>
+    <string name="cardio_weather_hint">Consulta Open-Meteo una vez con tu zona aproximada (1 km)</string>
+    <string name="cardio_weather_credit">Datos del clima: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="cardio_wind">Viento</string>
+    <string name="cardio_wind_value">%1$.1f m/s</string>
+    <string name="cardio_chart_pace">Ritmo por distancia</string>
+    <string name="cardio_chart_pace_description">Gráfico del ritmo a lo largo de la distancia; más alto es más rápido</string>
+    <string name="cardio_chart_elevation">Perfil de altitud</string>
+    <string name="cardio_chart_elevation_description">Gráfico de la altitud a lo largo de la distancia</string>
+    <string name="cardio_fastest">Más rápido</string>
+    <string name="weather_clear">Despejado</string>
+    <string name="weather_partly_cloudy">Parcialmente nublado</string>
+    <string name="weather_cloudy">Nublado</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_drizzle">Llovizna</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_storm">Tormenta</string>
+    <string name="cardio_voice_km">kilómetro</string>
+    <string name="cardio_voice_mi">milla</string>
+    <string name="cardio_voice_split">%1$d %2$s. Tiempo %3$s. Ritmo de este %5$s, %4$s.</string>
+    <string name="cardio_voice_time">%1$d minutos %2$d segundos</string>
+</resources>

@@ -22,7 +22,7 @@ import javax.inject.Singleton
 /** Versions of the legal documents bundled with this build (legal/). */
 object LegalVersions {
     const val TERMS = "2026-11"
-    const val PRIVACY = "2026-11"
+    const val PRIVACY = "2026-12"
 }
 
 /** Account access. Successful sign-ins store the session; everything else is passed through. */

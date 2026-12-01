@@ -18,6 +18,7 @@ data class CardioSummary(
     val pointsCount: Int,
     val splitsJson: String,
     val bestEffortsJson: String,
+    val profileJson: String,
 )
 
 object CardioSummaries {
@@ -45,8 +46,12 @@ object CardioSummaries {
             pointsCount = route.size,
             splitsJson = json.encodeToString(splits),
             bestEffortsJson = json.encodeToString(efforts),
+            profileJson = json.encodeToString(ActivityProfile.build(points, progress)),
         )
     }
+
+    fun decodeProfile(text: String): List<ProfilePoint> =
+        runCatching { json.decodeFromString<List<ProfilePoint>>(text) }.getOrDefault(emptyList())
 
     fun decode(text: String): List<MetersSeconds> =
         runCatching {

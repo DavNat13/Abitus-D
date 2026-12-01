@@ -32,6 +32,9 @@ data class WorkoutSessionEntity(
     val humidityPct: Int? = null,
     val altitudeM: Int? = null,
     @ColumnInfo(defaultValue = "") val result: String = "",
+    /** Weather at the start (Open-Meteo): wind in m/s and WMO weather code. */
+    val windMps: Double? = null,
+    val weatherCode: Int? = null,
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

@@ -1,26 +1,30 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.chart.RouteTrace
+import com.abitusd.app.core.database.cardio.CardioTrackEntity
 import com.abitusd.app.core.designsystem.component.FormScreen
-import com.abitusd.app.core.designsystem.component.SectionCard
-import com.abitusd.app.core.designsystem.component.StatTile
-import com.abitusd.app.core.designsystem.icon.CardioIcons
-import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.core.designsystem.component.GroupDivider
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.DistanceUnit
+import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.ui.CardioFormat
+import com.abitusd.app.feature.cardio.ui.CardioHero
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.Metric
+import com.abitusd.app.feature.cardio.ui.map.RouteMap
+import com.abitusd.app.feature.cardio.ui.speedUnit
+import java.time.Instant
+import java.time.ZoneId
 
-/** Summary of a cardio activity: totals, route, splits, best efforts and conditions. */
+/** Summary of a cardio activity: route on the map, main figures, charts, splits and conditions. */
 @Composable
 fun CardioSummaryScreen(
     sessionId: String,
@@ -34,38 +38,22 @@ fun CardioSummaryScreen(
     val s by viewModel.state.collectAsStateWithLifecycle()
     val row = s.row
     val unit = s.settings.unit
-    FormScreen(row?.title ?: stringResource(R.string.cardio_title), onBack = onBack) {
+    val date = row?.let { Instant.ofEpochMilli(it.startedAt).atZone(ZoneId.systemDefault()).toLocalDate() }
+    FormScreen(
+        row?.title ?: stringResource(R.string.cardio_title),
+        subtitle =
+            date?.let {
+                dayLabel(it)
+            },
+        onBack = onBack,
+    ) {
         if (row == null) return@FormScreen
         val t = row.track
-        val unitLabel = stringResource(CardioLabels.unit(unit))
-        val paceLabel = stringResource(CardioLabels.paceUnit(unit))
-        Pairs(
-            stringResource(R.string.cardio_distance) to "${CardioFormat.distance(t.distanceM, unit)} $unitLabel",
-            stringResource(R.string.cardio_moving_time) to CardioFormat.duration(t.movingDurationS.toLong()),
-        )
-        Pairs(
-            stringResource(R.string.cardio_pace_avg) to "${CardioFormat.pace(t.avgPaceSPerKm, unit)} $paceLabel",
-            stringResource(R.string.cardio_avg_speed) to
-                "${CardioFormat.speed(t.distanceM, t.movingDurationS.toDouble(), unit)} ${speedUnit(unit)}",
-        )
-        if (t.elevationGainM != null) {
-            Pairs(
-                stringResource(
-                    R.string.cardio_gain,
-                ) to stringResource(R.string.cardio_meters, t.elevationGainM.toInt()),
-                stringResource(R.string.cardio_loss) to
-                    stringResource(R.string.cardio_meters, (t.elevationLossM ?: 0.0).toInt()),
-            )
-        }
-        Pairs(
-            stringResource(R.string.cardio_total_time) to CardioFormat.duration(t.durationS.toLong()),
-            stringResource(R.string.cardio_route_points) to t.pointsCount.toString(),
-        )
-        if (s.route.size > 1) {
-            SectionCard(stringResource(R.string.cardio_route), icon = CardioIcons.Route) {
-                RouteTrace(s.route, stringResource(R.string.cardio_route_description))
-            }
-        }
+        if (s.route.size > 1) RouteMap(s.route, stringResource(R.string.cardio_route_description), follow = false)
+        Hero(t, unit)
+        Details(t)
+        PaceChart(t.profile, unit)
+        ElevationChart(t.profile)
         SplitsCard(t.splits, unit)
         BestEffortsCard(t.bestEfforts)
         ConditionsCard(s.session, viewModel::saveConditions)
@@ -73,24 +61,50 @@ fun CardioSummaryScreen(
 }
 
 @Composable
-private fun speedUnit(unit: DistanceUnit) =
-    stringResource(
-        if (unit ==
-            DistanceUnit.KM
-        ) {
-            R.string.cardio_speed_km
-        } else {
-            R.string.cardio_speed_mi
-        },
-    )
+private fun Hero(
+    t: CardioTrackEntity,
+    unit: DistanceUnit,
+) {
+    val moving = t.movingDurationS.toDouble()
+    CardioHero(
+        Metric(
+            stringResource(R.string.cardio_distance),
+            CardioFormat.distance(t.distanceM, unit),
+            stringResource(CardioLabels.unit(unit)),
+        ),
+        listOf(
+            Metric(stringResource(R.string.cardio_moving_time), CardioFormat.duration(t.movingDurationS.toLong())),
+            Metric(
+                stringResource(R.string.cardio_pace_avg),
+                CardioFormat.pace(t.avgPaceSPerKm, unit),
+                stringResource(CardioLabels.paceUnit(unit)),
+            ),
+            Metric(
+                stringResource(R.string.cardio_avg_speed),
+                CardioFormat.speed(t.distanceM, moving, unit),
+                stringResource(speedUnit(unit)),
+            ),
+        ),
+    ) {
+        if (t.source == "manual") InfoPill(stringResource(R.string.cardio_manual_subtitle))
+    }
+}
 
 @Composable
-private fun Pairs(
-    first: Pair<String, String>,
-    second: Pair<String, String>,
-) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        StatTile(first.first, first.second, Modifier.weight(1f))
-        StatTile(second.first, second.second, Modifier.weight(1f))
+private fun Details(t: CardioTrackEntity) {
+    GroupList {
+        GroupRow(stringResource(R.string.cardio_total_time), icon = AppIcons.Timer, trailing = {
+            Value(CardioFormat.duration(t.durationS.toLong()))
+        })
+        t.elevationGainM?.let {
+            GroupDivider()
+            GroupRow(stringResource(R.string.cardio_gain), icon = AppIcons.Progression, trailing = {
+                Value(stringResource(R.string.cardio_meters, it.toInt()))
+            })
+            GroupDivider()
+            GroupRow(stringResource(R.string.cardio_loss), icon = AppIcons.Regression, trailing = {
+                Value(stringResource(R.string.cardio_meters, (t.elevationLossM ?: 0.0).toInt()))
+            })
+        }
     }
 }

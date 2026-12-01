@@ -8,12 +8,15 @@ import com.abitusd.app.feature.cardio.data.CardioLive
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioService
+import com.abitusd.app.feature.cardio.domain.RouteSimplifier
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -54,6 +57,16 @@ class CardioLiveViewModel
                 LiveUi(live, live?.active?.elapsedS(now) ?: 0, restored)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), LiveUi())
 
+        /** Live route, simplified and refreshed every few seconds (no base map, 09c). */
+        val route =
+            flow {
+                while (true) {
+                    val points = RouteSimplifier.simplify(recorder.routeSnapshot())
+                    emit(points.map { it.lat to it.lon })
+                    delay(ROUTE_MS)
+                }
+            }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), emptyList())
+
         init {
             // Resumes an activity left running when the process died; the service is idempotent.
             viewModelScope.launch {
@@ -79,6 +92,7 @@ class CardioLiveViewModel
 
         private companion object {
             const val TICK_MS = 1000L
+            const val ROUTE_MS = 3000L
             const val STOP_MS = 5_000L
         }
     }

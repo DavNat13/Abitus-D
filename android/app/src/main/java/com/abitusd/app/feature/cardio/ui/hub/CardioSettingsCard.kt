@@ -34,6 +34,9 @@ fun CardioSettingsCard(
         Toggle(R.string.cardio_voice, R.string.cardio_voice_hint, settings.voice) {
             onChange(settings.copy(voice = it))
         }
+        Toggle(R.string.cardio_weather, R.string.cardio_weather_hint, settings.weather) {
+            onChange(settings.copy(weather = it))
+        }
     }
 }
 

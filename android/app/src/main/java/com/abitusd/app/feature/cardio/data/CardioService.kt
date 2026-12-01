@@ -11,6 +11,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -30,12 +31,14 @@ class CardioService : Service() {
     @Inject lateinit var prefs: CardioPrefs
 
     private val scope = CoroutineScope(SupervisorJob())
+    private val voice by lazy { CardioVoice(this) }
     private var job: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
         scope.cancel()
+        voice.shutdown()
         super.onDestroy()
     }
 
@@ -72,6 +75,12 @@ class CardioService : Service() {
         scope.launch {
             recorder.state.sample(NOTIFY_EVERY_MS).collect { live ->
                 if (live != null) CardioNotifications.show(this@CardioService, live, prefs.settings.value.unit)
+            }
+        }
+        scope.launch(Dispatchers.Main) {
+            recorder.state.collect { live ->
+                val s = prefs.settings.value
+                if (live != null) voice.update(live, s.unit, s.voice)
             }
         }
         LocationSource.fixes(this, active.batterySaver).collect { recorder.onFix(it) }

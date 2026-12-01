@@ -37,12 +37,23 @@ class CardioRecorder
         @param:ApplicationContext private val context: Context,
         private val database: AbitusDatabase,
         private val saver: CardioSaver,
+        private val weather: CardioWeather,
     ) {
         private val dao = database.cardioDao()
         private val mutex = Mutex()
         private var tracker: LiveTracker? = null
         private val live = MutableStateFlow<CardioLive?>(null)
         val state: StateFlow<CardioLive?> = live.asStateFlow()
+        private val route = ArrayList<GeoPoint>()
+
+        /** Copy of the accepted fixes of the activity in progress, for the live route trace. */
+        fun routeSnapshot(): List<GeoPoint> = synchronized(route) { route.toList() }
+
+        private fun resetRoute(points: List<GeoPoint> = emptyList()) =
+            synchronized(route) {
+                route.clear()
+                route.addAll(points)
+            }
 
         suspend fun start(
             activity: CardioActivity,
@@ -52,6 +63,7 @@ class CardioRecorder
             if (dao.active() != null) return@withLock
             val active = saver.open(activity, autoPause, batterySaver)
             tracker = newTracker(active)
+            resetRoute()
             live.value = CardioLive(active, tracker!!.stats(), 0)
             CardioService.start(context)
         }
@@ -64,6 +76,7 @@ class CardioRecorder
                     val t = newTracker(active)
                     val points = dao.points(active.sessionExerciseId)
                     points.forEach { t.add(it.toGeo()) }
+                    resetRoute(points.map { it.toGeo() })
                     tracker = t
                     live.value = CardioLive(active, t.stats(), points.size)
                 }
@@ -76,6 +89,8 @@ class CardioRecorder
                 val manual = current.active.pausedSinceMs != null
                 val (stored, stats) = tracker?.add(point.copy(paused = manual)) ?: return@withLock
                 dao.insertPoint(stored.toEntity(current.active.sessionExerciseId))
+                synchronized(route) { route.add(stored) }
+                if (current.fixes == 0) weather.fetchOnce(current.active.sessionId, stored.lat, stored.lon)
                 live.value = current.copy(stats = stats, fixes = current.fixes + 1)
             }
 
@@ -85,17 +100,8 @@ class CardioRecorder
                 val a = current.active
                 val since = a.pausedSinceMs
                 val next =
-                    if (since ==
-                        null
-                    ) {
-                        a.copy(pausedSinceMs = now)
-                    } else {
-                        a.copy(
-                            pausedSinceMs = null,
-                            pausedMs =
-                                a.pausedMs + now - since,
-                        )
-                    }
+                    since?.let { a.copy(pausedSinceMs = null, pausedMs = a.pausedMs + now - it) }
+                        ?: a.copy(pausedSinceMs = now)
                 dao.setActive(next)
                 live.value = current.copy(active = next)
             }
@@ -106,6 +112,7 @@ class CardioRecorder
                 val active = dao.active() ?: return@withLock null
                 saver.finish(active)
                 tracker = null
+                resetRoute()
                 live.value = null
                 CardioService.stop(context)
                 active.sessionId
@@ -116,6 +123,7 @@ class CardioRecorder
                 val active = dao.active() ?: return@withLock
                 saver.discard(active)
                 tracker = null
+                resetRoute()
                 live.value = null
                 CardioService.stop(context)
             }

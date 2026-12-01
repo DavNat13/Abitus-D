@@ -28,6 +28,7 @@ import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.map.RouteMap
 
 /** Live metrics of the GPS activity (09c): distance, time, current and average pace. */
 @Composable
@@ -38,6 +39,7 @@ fun CardioLiveScreen(
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val route by viewModel.route.collectAsStateWithLifecycle()
     var confirmFinish by remember { mutableStateOf(false) }
     var confirmDiscard by remember { mutableStateOf(false) }
     val live = ui.live
@@ -50,63 +52,8 @@ fun CardioLiveScreen(
         }
         val paused = live.active.pausedSinceMs != null
         if (live.fixes == 0) StatusBanner(stringResource(R.string.cardio_gps_waiting), StatusKind.Warning)
-        if (paused) InfoPill(stringResource(R.string.cardio_paused), emphasized = true)
-        if (live.stats.autoPaused) InfoPill(stringResource(R.string.cardio_auto_paused), emphasized = true)
-        val unitLabel = stringResource(CardioLabels.unit(unit))
-        val paceLabel = stringResource(CardioLabels.paceUnit(unit))
-        Tiles(
-            {
-                StatTile(
-                    stringResource(R.string.cardio_distance),
-                    "${CardioFormat.distance(live.stats.distanceM, unit)} $unitLabel",
-                    it,
-                )
-            },
-            { StatTile(stringResource(R.string.cardio_time), CardioFormat.duration(ui.elapsedS), it) },
-        )
-        val avg = TrackMetrics.paceSPerKm(live.stats.distanceM, live.stats.movingS)
-        if (activity == CardioActivity.RIDE) {
-            val speedLabel =
-                stringResource(
-                    if (unit ==
-                        com.abitusd.app.core.i18n.DistanceUnit.KM
-                    ) {
-                        R.string.cardio_speed_km
-                    } else {
-                        R.string.cardio_speed_mi
-                    },
-                )
-            Tiles({
-                StatTile(
-                    stringResource(R.string.cardio_avg_speed),
-                    "${CardioFormat.speed(live.stats.distanceM, live.stats.movingS, unit)} $speedLabel",
-                    it,
-                )
-            }, {
-                StatTile(
-                    stringResource(R.string.cardio_moving_time),
-                    CardioFormat.duration(live.stats.movingS.toLong()),
-                    it,
-                )
-            })
-        } else {
-            Tiles(
-                {
-                    StatTile(
-                        stringResource(R.string.cardio_pace_now),
-                        "${CardioFormat.pace(live.stats.paceSPerKm, unit)} $paceLabel",
-                        it,
-                    )
-                },
-                {
-                    StatTile(
-                        stringResource(R.string.cardio_pace_avg),
-                        "${CardioFormat.pace(avg, unit)} $paceLabel",
-                        it,
-                    )
-                },
-            )
-        }
+        if (route.isNotEmpty()) RouteMap(route, stringResource(R.string.cardio_route_description), follow = true)
+        LiveHero(live, ui.elapsedS, activity, unit, paused)
         ButtonRow(first = {
             AppButton(
                 stringResource(if (paused) R.string.clock_resume else R.string.clock_pause),
