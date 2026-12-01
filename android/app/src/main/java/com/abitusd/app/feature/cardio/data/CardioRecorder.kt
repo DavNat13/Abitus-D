@@ -3,7 +3,6 @@ package com.abitusd.app.feature.cardio.data
 import android.content.Context
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.cardio.ActiveCardioEntity
-import com.abitusd.app.core.database.cardio.GpsPointEntity
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.GeoPoint
@@ -37,7 +36,7 @@ class CardioRecorder
         @param:ApplicationContext private val context: Context,
         private val database: AbitusDatabase,
         private val saver: CardioSaver,
-        private val weather: CardioWeather,
+        private val weather: WeatherLog,
     ) {
         private val dao = database.cardioDao()
         private val mutex = Mutex()
@@ -90,7 +89,7 @@ class CardioRecorder
                 val (stored, stats) = tracker?.add(point.copy(paused = manual)) ?: return@withLock
                 dao.insertPoint(stored.toEntity(current.active.sessionExerciseId))
                 synchronized(route) { route.add(stored) }
-                if (current.fixes == 0) weather.fetchOnce(current.active.sessionId, stored.lat, stored.lon)
+                weather.onFix(current.active, stored.lat, stored.lon, System.currentTimeMillis())
                 live.value = current.copy(stats = stats, fixes = current.fixes + 1)
             }
 
@@ -111,6 +110,14 @@ class CardioRecorder
             mutex.withLock {
                 val active = dao.active() ?: return@withLock null
                 saver.finish(active)
+                routeSnapshot().lastOrNull()?.let {
+                    weather.onFinish(
+                        active,
+                        it.lat,
+                        it.lon,
+                        System.currentTimeMillis(),
+                    )
+                }
                 tracker = null
                 resetRoute()
                 live.value = null
@@ -130,17 +137,4 @@ class CardioRecorder
 
         private fun newTracker(active: ActiveCardioEntity) =
             LiveTracker(CardioActivity.of(active.activity), active.autoPause, CardioSummaries.KM)
-
-        private fun GpsPointEntity.toGeo() = GeoPoint(timeMs, lat, lon, altitudeM, accuracyM, paused)
-
-        private fun GeoPoint.toEntity(sessionExerciseId: String) =
-            GpsPointEntity(
-                sessionExerciseId = sessionExerciseId,
-                timeMs = timeMs,
-                lat = lat,
-                lon = lon,
-                altitudeM = altitudeM,
-                accuracyM = accuracyM,
-                paused = paused,
-            )
     }

@@ -1,11 +1,7 @@
 package com.abitusd.app.feature.cardio.data
 
-import com.abitusd.app.core.database.AbitusDatabase
-import com.abitusd.app.core.sync.SyncScheduler
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -30,52 +26,44 @@ private data class Forecast(
     val current: Current? = null,
 )
 
+/** One reading, already clamped to the ranges the server accepts (SI units). */
+data class WeatherReading(
+    val temperatureC: Double?,
+    val humidityPct: Int?,
+    val windMps: Double?,
+    val code: Int?,
+    val elevationM: Int?,
+)
+
 /**
- * Weather at the start of a GPS activity from Open-Meteo (free non-commercial API, no key,
- * data CC BY 4.0). One request per activity with the position rounded to 0.01 degrees (about
- * 1 km); Open-Meteo may keep coordinates in its server logs up to 90 days (legal/). Offline or
- * on error nothing happens and the fields stay editable by hand.
+ * Open-Meteo client (free non-commercial API, no key, data CC BY 4.0). The position is rounded to
+ * 0.01 degrees (about 1 km); Open-Meteo may keep coordinates in its server logs up to 90 days
+ * (legal/). Returns null offline or on any error.
  */
 @Singleton
 class CardioWeather
     @Inject
     constructor(
         private val client: OkHttpClient,
-        private val database: AbitusDatabase,
-        private val prefs: CardioPrefs,
-        private val sync: SyncScheduler,
     ) {
-        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val json = Json { ignoreUnknownKeys = true }
 
-        fun fetchOnce(
-            sessionId: String,
+        suspend fun now(
             lat: Double,
             lon: Double,
-        ) {
-            if (!prefs.settings.value.weather) return
-            scope.launch {
-                val forecast = runCatching { request(lat, lon) }.getOrNull() ?: return@launch
-                val now = forecast.current ?: return@launch
-                val dao = database.sessionDao()
-                val session = dao.session(sessionId) ?: return@launch
-                if (session.temperatureC != null) return@launch
-                dao.upsertSessions(
-                    listOf(
-                        session.copy(
-                            temperatureC = now.temperature?.coerceIn(MIN_C, MAX_C),
-                            humidityPct = now.humidity?.roundToInt()?.coerceIn(0, MAX_PCT),
-                            altitudeM = forecast.elevation?.roundToInt()?.coerceIn(MIN_ALT, MAX_ALT),
-                            windMps = now.wind?.coerceIn(0.0, MAX_WIND),
-                            weatherCode = now.code?.takeIf { it in 0..MAX_CODE },
-                            updatedAt = System.currentTimeMillis(),
-                            dirty = true,
-                        ),
-                    ),
-                )
-                sync.requestSync()
+        ): WeatherReading? =
+            withContext(Dispatchers.IO) {
+                runCatching { request(lat, lon) }.getOrNull()?.let { f ->
+                    val c = f.current ?: return@let null
+                    WeatherReading(
+                        c.temperature?.coerceIn(MIN_C, MAX_C),
+                        c.humidity?.roundToInt()?.coerceIn(0, MAX_PCT),
+                        c.wind?.coerceIn(0.0, MAX_WIND),
+                        c.code?.takeIf { it in 0..MAX_CODE },
+                        f.elevation?.roundToInt()?.coerceIn(MIN_ALT, MAX_ALT),
+                    )
+                }
             }
-        }
 
         private fun request(
             lat: Double,

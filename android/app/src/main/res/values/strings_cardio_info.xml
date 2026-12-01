@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_screen_cardio">Cardio</string>
+    <string name="info_screen_cardio_live">Actividad en curso</string>
+    <string name="info_screen_cardio_summary">Resumen de cardio</string>
+    <string name="info_screen_cardio_manual">Registro manual</string>
+    <string name="info_cardio_gps_t">Con GPS</string>
+    <string name="info_cardio_gps_d">Mide distancia, ritmo, ruta y desnivel en carrera, caminata, senderismo y ciclismo. La primera vez se pide el permiso de ubicación con una explicación.</string>
+    <string name="info_cardio_manual_t">Registro manual</string>
+    <string name="info_cardio_manual_d">Sin GPS o sin permiso de ubicación: anota duración, distancia y esfuerzo. También sirve para actividad libre y partidos.</string>
+    <string name="info_cardio_settings_t">Ajustes de cardio</string>
+    <string name="info_cardio_settings_d">Kilómetros o millas (solo cambia lo que ves, no los datos), pausa automática, modo ahorro de GPS, avisos por voz y clima automático.</string>
+    <string name="info_cardio_privacy_t">Tu ruta es privada</string>
+    <string name="info_cardio_privacy_d">Los puntos crudos quedan en tu teléfono y se borran al terminar. Solo se guarda la ruta simplificada en tu cuenta.</string>
+    <string name="info_cardio_live_t">Datos en vivo</string>
+    <string name="info_cardio_live_d">La distancia es el dato principal. El ritmo actual se suaviza con los últimos 20 segundos; el ritmo medio usa solo el tiempo en movimiento.</string>
+    <string name="info_cardio_pause_t">Pausas</string>
+    <string name="info_cardio_pause_d">La pausa automática se activa tras 5 segundos detenido y no suma tiempo ni distancia. La pausa manual tampoco cuenta lo que te muevas mientras dura.</string>
+    <string name="info_cardio_map_t">Mapa</string>
+    <string name="info_cardio_map_d">Mapa de OpenFreeMap que se actualiza solo. Acerca, aleja o agranda con los botones de la esquina. Sin conexión se dibuja la ruta sin mapa.</string>
+    <string name="info_cardio_screen_off_t">Con la pantalla apagada</string>
+    <string name="info_cardio_screen_off_d">Puedes apagar la pantalla: una notificación fija indica que el GPS sigue registrando y la voz avisa cada kilómetro o milla.</string>
+    <string name="info_cardio_charts_t">Gráficos</string>
+    <string name="info_cardio_charts_d">Ritmo por distancia (más alto es más rápido) y perfil de altitud. Toca un punto para ver su valor exacto.</string>
+    <string name="info_cardio_splits_t">Parciales</string>
+    <string name="info_cardio_splits_d">Una barra por kilómetro o milla: más larga es más rápida. El más rápido se marca con su nombre.</string>
+    <string name="info_cardio_efforts_t">Mejores esfuerzos</string>
+    <string name="info_cardio_efforts_d">Tu tiempo más rápido en 1, 5 y 10 km y media maratón dentro de esta actividad.</string>
+    <string name="info_cardio_weather_t">Clima</string>
+    <string name="info_cardio_weather_d">Se registra solo al iniciar, cada 15 minutos y al terminar, con datos de Open-Meteo y tu zona aproximada. Puedes editarlo o desactivarlo.</string>
+    <string name="info_cardio_manual_form_d">Duración en minutos y distancia en la unidad que elegiste. El nombre es opcional, por ejemplo el deporte o el rival.</string>
+    <string name="info_cardio_effort_t">Esfuerzo percibido</string>
+    <string name="info_cardio_effort_d">De 1 (muy suave) a 10 (máximo). Sirve para calcular tu carga interna en Progreso.</string>
+</resources>

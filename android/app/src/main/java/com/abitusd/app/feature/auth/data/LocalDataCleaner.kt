@@ -41,6 +41,7 @@ class LocalDataCleaner
             database.cardioDao().run {
                 clearActive()
                 clearPoints()
+                clearWeather()
                 clearTracks()
             }
             database.clockDao().run {

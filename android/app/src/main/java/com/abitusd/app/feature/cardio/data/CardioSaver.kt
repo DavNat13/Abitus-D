@@ -24,6 +24,7 @@ class CardioSaver
         @param:ApplicationContext private val context: Context,
         private val database: AbitusDatabase,
         private val sync: SyncScheduler,
+        private val weatherLog: WeatherLog,
     ) {
         private val dao = database.cardioDao()
         private val sessions = database.sessionDao()
@@ -81,13 +82,17 @@ class CardioSaver
         suspend fun finish(active: ActiveCardioEntity) {
             val activity = CardioActivity.of(active.activity)
             val points =
-                dao.points(active.sessionExerciseId).map {
-                    GeoPoint(it.timeMs, it.lat, it.lon, it.altitudeM, it.accuracyM, it.paused)
-                }
+                dao.points(active.sessionExerciseId).map { it.toGeo() }
             val summary = CardioSummaries.summarize(points, activity)
             val now = System.currentTimeMillis()
             val exercise = sessions.sessionExercise(active.sessionExerciseId) ?: return
-            val track = CardioRows.track(active.sessionExerciseId, summary, now)
+            val track =
+                CardioRows
+                    .track(
+                        active.sessionExerciseId,
+                        summary,
+                        now,
+                    ).copy(weather = weatherLog.takeSamples(active.sessionExerciseId))
             val set = CardioRows.set(exercise, summary.totals.movingS, summary.totals.distanceM, now)
             database.withWriteTransaction {
                 dao.upsertTracks(listOf(track))
@@ -97,6 +102,7 @@ class CardioSaver
                 }
                 dao.deletePoints(active.sessionExerciseId)
                 dao.clearActive()
+                dao.clearWeather()
             }
             sync.requestSync()
         }
@@ -114,6 +120,7 @@ class CardioSaver
                 }
                 dao.deletePoints(active.sessionExerciseId)
                 dao.clearActive()
+                dao.clearWeather()
             }
             sync.requestSync()
         }

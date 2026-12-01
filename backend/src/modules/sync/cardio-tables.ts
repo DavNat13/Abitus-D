@@ -38,6 +38,8 @@ export const cardioSchemas = {
       bestEfforts: jsonArray(2000),
       // Added by migration 020; older clients omit it.
       profile: jsonArray(12000).default('[]'),
+      // Added by migration 021: weather samples during the activity.
+      weather: jsonArray(4000).default('[]'),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),

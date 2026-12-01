@@ -94,7 +94,7 @@ class CardioRouteTest {
         val results = points.map { tracker.add(it)!! }
         val stopped = results[69].second
         assertTrue(stopped.autoPaused)
-        assertTrue(results[69].first.paused)
+        assertTrue(results[69].first.autoPaused)
         assertEquals(180.0, stopped.distanceM, 0.5)
         val end = results.last().second
         assertFalse(end.autoPaused)

@@ -16,6 +16,7 @@ import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.component.Stepper
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.cardio.domain.CardioActivity
+import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 
 private const val MIN_EFFORT = 1
@@ -33,7 +34,17 @@ fun ManualCardioScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val activity = CardioActivity.of(activityKey)
     val name = stringResource(CardioLabels.name(activity))
-    FormScreen(name, subtitle = stringResource(R.string.cardio_manual_subtitle), onBack = onBack) {
+    FormScreen(
+        name,
+        subtitle = stringResource(R.string.cardio_manual_subtitle),
+        onBack = onBack,
+        info = {
+            com.abitusd.app.core.designsystem.component.InfoButton(
+                R.string.info_screen_cardio_manual,
+                CardioInfo.manual,
+            )
+        },
+    ) {
         if (f.error) StatusBanner(stringResource(R.string.cardio_manual_error), StatusKind.Error)
         if (f.catalogMissing) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
         AppTextField(f.title, { v ->

@@ -22,31 +22,16 @@ object TrackMetrics {
     private const val MIN_PACE_DISTANCE_M = 10.0
     private const val METERS_PER_KM = 1000.0
 
-    /**
-     * Distance and moving time along the route. A segment counts when its end is not paused and
-     * its speed is at or above the stop speed of the activity.
-     */
+    /** Cumulative distance and moving time at each fix, with the same rules as the live tracker. */
     fun progress(
         points: List<GeoPoint>,
         stopSpeedMps: Double,
     ): List<Progress> {
-        if (points.isEmpty()) return emptyList()
-        val out = ArrayList<Progress>(points.size)
-        var distance = 0.0
-        var moving = 0.0
-        out += Progress(0.0, 0.0)
-        for (i in 1 until points.size) {
-            val a = points[i - 1]
-            val b = points[i]
-            val dt = (b.timeMs - a.timeMs) / MS_PER_S
-            val d = GeoMath.distanceM(a, b)
-            if (!b.paused && dt > 0 && d / dt >= stopSpeedMps) {
-                distance += d
-                moving += dt
-            }
-            out += Progress(distance, moving)
+        val acc = DistanceAccumulator(stopSpeedMps)
+        return points.map {
+            acc.add(it)
+            Progress(acc.distanceM, acc.movingS)
         }
-        return out
     }
 
     fun totals(

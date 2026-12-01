@@ -32,6 +32,8 @@ data class CardioTrackEntity(
     val bestEfforts: String = "[]",
     /** Samples for the pace and elevation charts (migration 020). */
     @ColumnInfo(defaultValue = "[]") val profile: String = "[]",
+    /** Weather samples during the activity (migration 021). */
+    @ColumnInfo(defaultValue = "[]") val weather: String = "[]",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,
@@ -51,6 +53,7 @@ data class GpsPointEntity(
     val altitudeM: Double? = null,
     val accuracyM: Float,
     val paused: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val autoPaused: Boolean = false,
 )
 
 /**
@@ -68,6 +71,14 @@ data class ActiveCardioEntity(
     val pausedSinceMs: Long? = null,
     val autoPause: Boolean = true,
     val batterySaver: Boolean = false,
+)
+
+/** Weather samples of the activity in progress (local only), moved to the track when it ends. */
+@Entity(tableName = "active_weather")
+data class ActiveWeatherEntity(
+    @PrimaryKey val sessionExerciseId: String,
+    val samples: String = "[]",
+    val askedMs: Long? = null,
 )
 
 /** A track with the session it belongs to, for the history and the summary. */

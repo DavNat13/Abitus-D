@@ -11,17 +11,21 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.abitusd.app.core.designsystem.theme.AbitusTheme
 import com.abitusd.app.core.designsystem.theme.ThemeMode
 import com.abitusd.app.core.designsystem.theme.ThemePreference
 import com.abitusd.app.core.i18n.AppLanguage
 import com.abitusd.app.core.navigation.AppNavigation
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject lateinit var themePreference: ThemePreference
+
+    @Inject lateinit var cardio: com.abitusd.app.feature.cardio.data.CardioRecorder
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -65,6 +69,17 @@ class MainActivity : ComponentActivity() {
             } ?: return super.onKeyDown(keyCode, event)
         action()
         return true
+    }
+
+    /** Resumes a GPS activity left running when the process died; the app is visible here. */
+    override fun onResume() {
+        super.onResume()
+        lifecycleScope.launch {
+            if (cardio.restore() != null) {
+                com.abitusd.app.feature.cardio.data.CardioService
+                    .start(this@MainActivity)
+            }
+        }
     }
 
     override fun onNewIntent(intent: android.content.Intent) {

@@ -62,6 +62,17 @@ interface CardioDao {
     )
     fun bySession(sessionId: String): Flow<CardioHistoryRow?>
 
+    @Upsert suspend fun setWeather(row: ActiveWeatherEntity)
+
+    @Query("SELECT * FROM active_weather WHERE sessionExerciseId = :sessionExerciseId")
+    suspend fun weather(sessionExerciseId: String): ActiveWeatherEntity?
+
+    @Query("DELETE FROM active_weather")
+    suspend fun clearWeather()
+
+    @Query("SELECT * FROM cardio_tracks WHERE sessionExerciseId = :sessionExerciseId AND deletedAt IS NULL LIMIT 1")
+    suspend fun trackOnce(sessionExerciseId: String): CardioTrackEntity?
+
     @Query("DELETE FROM cardio_tracks")
     suspend fun clearTracks()
 

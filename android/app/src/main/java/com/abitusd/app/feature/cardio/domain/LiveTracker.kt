@@ -22,9 +22,8 @@ class LiveTracker(
     private val stopAfterS: Double = 5.0,
 ) {
     private val filter = PointFilter(activity.maxSpeedMps)
+    private val acc = DistanceAccumulator(activity.stopSpeedMps)
     private var last: GeoPoint? = null
-    private var distance = 0.0
-    private var moving = 0.0
     private var slowSince: Long? = null
     private var autoPaused = false
     private val window = ArrayDeque<Pair<Double, Double>>()
@@ -34,18 +33,23 @@ class LiveTracker(
         if (!filter.accept(point)) return null
         val previous = last
         last = point
-        if (previous != null && !point.paused) step(previous, point)
-        val stored = point.copy(paused = point.paused || autoPaused)
+        if (previous != null && !point.paused) detectStop(previous, point)
+        val stored = point.copy(autoPaused = !point.paused && autoPaused)
+        val (meters, seconds) = acc.add(stored)
+        if (seconds > 0 || meters > 0) {
+            window.addLast(seconds to meters)
+            var windowTime = window.sumOf { it.first }
+            while (windowTime > windowS && window.size > 1) windowTime -= window.removeFirst().first
+        }
         return stored to stats()
     }
 
-    private fun step(
+    private fun detectStop(
         a: GeoPoint,
         b: GeoPoint,
     ) {
         val dt = (b.timeMs - a.timeMs) / MS_PER_S
-        val d = GeoMath.distanceM(a, b)
-        val slow = d / dt < activity.stopSpeedMps
+        val slow = GeoMath.distanceM(a, b) / dt < activity.stopSpeedMps
         if (autoPause && slow) {
             val since = slowSince ?: a.timeMs.also { slowSince = it }
             if ((b.timeMs - since) / MS_PER_S >= stopAfterS) autoPaused = true
@@ -53,17 +57,11 @@ class LiveTracker(
             slowSince = null
             autoPaused = false
         }
-        if (autoPaused || slow) return
-        distance += d
-        moving += dt
-        window.addLast(dt to d)
-        var windowTime = window.sumOf { it.first }
-        while (windowTime > windowS && window.size > 1) windowTime -= window.removeFirst().first
     }
 
     fun stats(): LiveStats {
         val pace = TrackMetrics.paceSPerKm(window.sumOf { it.second }, window.sumOf { it.first })
-        return LiveStats(distance, moving, pace, autoPaused, (distance / splitUnitM).toInt())
+        return LiveStats(acc.distanceM, acc.movingS, pace, autoPaused, (acc.distanceM / splitUnitM).toInt())
     }
 
     private companion object {

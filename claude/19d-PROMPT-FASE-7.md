@@ -27,7 +27,7 @@ Las fases 6 y 6b están cerradas. Sigue la Fase 7 (`claude/10d-FASES-DE-TRABAJO-
 
 ### Fase 7c: rendimiento y deportes (etiqueta `fase-7c`)
 - Récords de running y consistencia de ritmo (con lo guardado en 7).
-- Calzado con kilómetros (tabla nueva, migración `021`; la 020 la usó el perfil y el clima de la Fase 7).
+- Calzado con kilómetros (tabla nueva, migración `022`; la 020 y la 021 las usaron el perfil y el clima de la Fase 7).
 - Zonas de ritmo, predictor de tiempos, pruebas de Cooper y 5 km (fórmulas citadas con su fuente).
 - Intervalos y fartlek (reutilizar el motor `feature/clock/domain/ClockEngine.kt`), plan de 5 o 10 km.
 - Podómetro y cadencia, métricas propias de ciclismo y remo, brick, ritmo ajustado por pendiente.

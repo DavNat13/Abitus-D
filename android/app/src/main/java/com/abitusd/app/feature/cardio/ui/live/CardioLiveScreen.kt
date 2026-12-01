@@ -27,6 +27,7 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import com.abitusd.app.feature.cardio.ui.CardioFormat
+import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.map.RouteMap
 
@@ -45,7 +46,16 @@ fun CardioLiveScreen(
     val live = ui.live
     val activity = live?.let { CardioActivity.of(it.active.activity) } ?: CardioActivity.RUN
     val unit = settings.unit
-    FormScreen(stringResource(CardioLabels.name(activity)), onBack = onBack) {
+    FormScreen(
+        stringResource(CardioLabels.name(activity)),
+        onBack = onBack,
+        info = {
+            com.abitusd.app.core.designsystem.component.InfoButton(
+                R.string.info_screen_cardio_live,
+                CardioInfo.live,
+            )
+        },
+    ) {
         if (live == null) {
             if (ui.restored) StatusBanner(stringResource(R.string.cardio_none_active), StatusKind.Warning)
             return@FormScreen

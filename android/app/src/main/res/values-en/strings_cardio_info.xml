@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_screen_cardio">Cardio</string>
+    <string name="info_screen_cardio_live">Activity in progress</string>
+    <string name="info_screen_cardio_summary">Cardio summary</string>
+    <string name="info_screen_cardio_manual">Manual log</string>
+    <string name="info_cardio_gps_t">With GPS</string>
+    <string name="info_cardio_gps_d">Measures distance, pace, route and elevation for running, walking, hiking and cycling. Location permission is asked the first time, with an explanation.</string>
+    <string name="info_cardio_manual_t">Manual log</string>
+    <string name="info_cardio_manual_d">Without GPS or location permission: log duration, distance and effort. Also for free activities and matches.</string>
+    <string name="info_cardio_settings_t">Cardio settings</string>
+    <string name="info_cardio_settings_d">Kilometers or miles (only changes what you see, not the data), auto pause, GPS battery saver, voice prompts and automatic weather.</string>
+    <string name="info_cardio_privacy_t">Your route is private</string>
+    <string name="info_cardio_privacy_d">Raw points stay on your phone and are deleted when you finish. Only the simplified route is stored in your account.</string>
+    <string name="info_cardio_live_t">Live data</string>
+    <string name="info_cardio_live_d">Distance is the main figure. Current pace is smoothed over the last 20 seconds; average pace uses moving time only.</string>
+    <string name="info_cardio_pause_t">Pauses</string>
+    <string name="info_cardio_pause_d">Auto pause starts after 5 seconds stopped and adds no time or distance. Manual pause does not count any movement while it lasts either.</string>
+    <string name="info_cardio_map_t">Map</string>
+    <string name="info_cardio_map_d">OpenFreeMap map that updates on its own. Zoom in, out or enlarge it with the corner buttons. Offline, the route is drawn without a map.</string>
+    <string name="info_cardio_screen_off_t">With the screen off</string>
+    <string name="info_cardio_screen_off_d">You can turn the screen off: a persistent notification shows GPS is still recording and the voice announces every kilometer or mile.</string>
+    <string name="info_cardio_charts_t">Charts</string>
+    <string name="info_cardio_charts_d">Pace by distance (higher is faster) and elevation profile. Tap a point to see its exact value.</string>
+    <string name="info_cardio_splits_t">Splits</string>
+    <string name="info_cardio_splits_d">One bar per kilometer or mile: longer is faster. The fastest is marked by name.</string>
+    <string name="info_cardio_efforts_t">Best efforts</string>
+    <string name="info_cardio_efforts_d">Your fastest time over 1, 5 and 10 km and the half marathon within this activity.</string>
+    <string name="info_cardio_weather_t">Weather</string>
+    <string name="info_cardio_weather_d">Recorded on its own at the start, every 15 minutes and at the end, with Open-Meteo data and your approximate area. You can edit or turn it off.</string>
+    <string name="info_cardio_manual_form_d">Duration in minutes and distance in your chosen unit. The name is optional, for example the sport or the opponent.</string>
+    <string name="info_cardio_effort_t">Perceived effort</string>
+    <string name="info_cardio_effort_d">From 1 (very easy) to 10 (maximal). Used to compute your internal load in Progress.</string>
+</resources>

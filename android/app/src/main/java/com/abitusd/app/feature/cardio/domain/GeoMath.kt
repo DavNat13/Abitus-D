@@ -5,7 +5,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** One GPS fix in the domain. Time is epoch milliseconds; paused fixes add no distance. */
+/**
+ * One GPS fix in the domain. Time is epoch milliseconds. [paused] is a manual pause and
+ * [autoPaused] the automatic one; neither adds distance (see DistanceAccumulator).
+ */
 data class GeoPoint(
     val timeMs: Long,
     val lat: Double,
@@ -13,6 +16,7 @@ data class GeoPoint(
     val altitudeM: Double? = null,
     val accuracyM: Float = 0f,
     val paused: Boolean = false,
+    val autoPaused: Boolean = false,
 )
 
 /** Distances on the mean Earth sphere. Haversine stays within 0.5 % of Vincenty at running scale. */

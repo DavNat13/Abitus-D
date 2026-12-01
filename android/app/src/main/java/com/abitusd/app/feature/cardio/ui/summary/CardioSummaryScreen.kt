@@ -17,6 +17,7 @@ import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioHero
+import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.Metric
 import com.abitusd.app.feature.cardio.ui.map.RouteMap
@@ -46,6 +47,12 @@ fun CardioSummaryScreen(
                 dayLabel(it)
             },
         onBack = onBack,
+        info = {
+            com.abitusd.app.core.designsystem.component.InfoButton(
+                R.string.info_screen_cardio_summary,
+                CardioInfo.summary,
+            )
+        },
     ) {
         if (row == null) return@FormScreen
         val t = row.track
@@ -56,7 +63,7 @@ fun CardioSummaryScreen(
         ElevationChart(t.profile)
         SplitsCard(t.splits, unit)
         BestEffortsCard(t.bestEfforts)
-        ConditionsCard(s.session, viewModel::saveConditions)
+        ConditionsCard(s.session, t.weather, viewModel::saveConditions)
     }
 }
 

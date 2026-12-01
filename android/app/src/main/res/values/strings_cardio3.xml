@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cardio_weather">Clima al iniciar</string>
-    <string name="cardio_weather_hint">Consulta Open-Meteo una vez con tu zona aproximada (1 km)</string>
+    <string name="cardio_weather">Clima automático</string>
+    <string name="cardio_weather_hint">Consulta Open-Meteo al iniciar, cada 15 minutos y al terminar, con tu zona aproximada (1 km)</string>
     <string name="cardio_weather_credit">Datos del clima: Open-Meteo.com (CC BY 4.0)</string>
     <string name="cardio_wind">Viento</string>
     <string name="cardio_wind_value">%1$.1f m/s</string>
@@ -26,4 +26,14 @@
     <string name="cardio_map_zoom_out">Alejar el mapa</string>
     <string name="cardio_map_expand">Agrandar el mapa</string>
     <string name="cardio_map_collapse">Achicar el mapa</string>
+    <string name="cardio_edit_conditions">Editar condiciones</string>
+    <string name="cardio_temperature_label">Temperatura</string>
+    <string name="cardio_humidity_label">Humedad</string>
+    <string name="cardio_altitude_label">Altitud</string>
+    <string name="cardio_chart_temperature">Gráfico de la temperatura durante la actividad</string>
+    <string name="cardio_unit_celsius">°C</string>
+    <string name="cardio_unit_mps">m/s</string>
+    <string name="cardio_value_unit">%1$s %2$s</string>
+    <string name="cardio_value_range">%1$s → %2$s %3$s</string>
+    <string name="cardio_unit_percent" formatted="false">%</string>
 </resources>

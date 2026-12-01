@@ -28,6 +28,7 @@ import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.ui.CardioFormat
+import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import java.time.Instant
 import java.time.ZoneId
@@ -76,6 +77,10 @@ fun CardioHubScreen(
         stringResource(R.string.cardio_title),
         subtitle = stringResource(R.string.cardio_subtitle),
         onBack = onBack,
+        info = {
+            com.abitusd.app.core.designsystem.component
+                .InfoButton(R.string.info_screen_cardio, CardioInfo.hub)
+        },
     ) {
         s.active?.let {
             HeroCard(
