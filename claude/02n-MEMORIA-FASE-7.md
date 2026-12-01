@@ -15,7 +15,7 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 | 1 | Documentos: división y criterio ajustado | Hecha |
 | 2 | Migración 019 y sincronización en el backend | Hecha |
 | 3 | Room 10 a 11, ruta y puntos crudos locales | Hecha |
-| 4 | Dominio con pruebas (filtro, distancia, parciales, Douglas-Peucker, polilínea, mejores esfuerzos) | Pendiente |
+| 4 | Dominio con pruebas (filtro, distancia, parciales, Douglas-Peucker, polilínea, mejores esfuerzos) | Hecha |
 | 5 | GPS en servicio en primer plano | Pendiente |
 | 6 | Pantallas de cardio | Pendiente |
 | 7 | Voz de ritmo y actividades manuales | Pendiente |
@@ -26,3 +26,4 @@ Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
 - 2026-12-01 | documentos | División 7 y 7c anotada en `10d`, `02`, bancos y esta memoria | Scripts en verde | Tarea 2
 - 2026-12-01 | backend | Migración 019: cardio_tracks (polilínea, parciales y mejores esfuerzos en JSON) y en workout_sessions temperatura, humedad, altitud y resultado | 77 pruebas en verde | Tarea 3
 - 2026-12-01 | android | Room 11: cardio_tracks sincronizada, gps_points y active_cardio locales, condiciones en workout_sessions; limpieza al cerrar sesión extraída a LocalDataCleaner | detekt, ktlint, pruebas, lint y APK en verde | Tarea 4
+- 2026-12-01 | dominio | `feature/cardio/domain`: filtro (precisión peor de 25 m, saltos sobre la velocidad máxima de la actividad), haversine, tiempo en movimiento, desnivel con umbral de 3 m, ritmo suavizado en 20 s, pausa automática tras 5 s bajo la velocidad de parada, parciales por km (millas derivadas al mostrar), mejores esfuerzos 1, 5, 10 km y media, Douglas-Peucker con 5 m y polilínea 1e-5 | 12 pruebas; ruta de 30 min (1800 puntos) en menos de 4000 bytes y reconstrucción dentro de 6,5 m | Tarea 5
