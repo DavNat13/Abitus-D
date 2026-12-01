@@ -52,6 +52,7 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
     pointsCount: 3,
     splits: '[{"m":1000,"s":318}]',
     bestEfforts: '[{"m":1000,"s":301},{"m":5000,"s":1610}]',
+    profile: '[{"m":0,"s":0,"a":550},{"m":100,"s":31.5,"a":551.2}]',
     updatedAt,
   });
 
@@ -68,6 +69,7 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
       { ...track(), bestEfforts: 'nope' },
       { ...track(), source: 'satellite' },
       { ...track(), movingDurationS: 2000 },
+      { ...track(), profile: '{}' },
     ];
     for (const row of bad) expect((await push('cardio_tracks', row)).statusCode).toBe(400);
   });
@@ -99,6 +101,8 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
       humidityPct: 60,
       altitudeM: 520,
       result: '3-1',
+      windMps: 3.5,
+      weatherCode: 2,
     };
     const old = { ...base, id: randomUUID() };
     expect((await push('workout_sessions', full)).statusCode).toBe(200);
@@ -108,6 +112,8 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
       humidityPct: 60,
       altitudeM: 520,
       result: '3-1',
+      windMps: 3.5,
+      weatherCode: 2,
     });
     expect(await pull('workout_sessions', old.id)).toMatchObject({
       temperatureC: null,

@@ -36,6 +36,8 @@ export const cardioSchemas = {
       pointsCount: z.number().int().min(0).max(10_000),
       splits: jsonArray(8000),
       bestEfforts: jsonArray(2000),
+      // Added by migration 020; older clients omit it.
+      profile: jsonArray(12000).default('[]'),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),
@@ -46,4 +48,5 @@ export const CARDIO_NUMERIC_COLUMNS = [
   'elevation_gain_m',
   'elevation_loss_m',
   'temperature_c',
+  'wind_mps',
 ];

@@ -26,6 +26,8 @@ export const sessionSchemas = {
     humidityPct: optionalInt(0, 100).default(null),
     altitudeM: optionalInt(-500, 9000).default(null),
     result: z.string().max(40).default(''),
+    windMps: optionalNum(0, 100).default(null),
+    weatherCode: optionalInt(0, 99).default(null),
     updatedAt: instant,
   }),
   session_exercises: z.strictObject({
