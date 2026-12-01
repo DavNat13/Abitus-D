@@ -60,9 +60,9 @@ interface CardioDao {
         """SELECT t.*, s.id AS sessionId, s.title AS title, s.startedAt AS startedAt, e.exerciseId AS exerciseId
         FROM cardio_tracks t
         JOIN session_exercises e ON e.id = t.sessionExerciseId JOIN workout_sessions s ON s.id = e.sessionId
-        WHERE s.id = :sessionId AND t.deletedAt IS NULL LIMIT 1""",
+        WHERE s.id = :sessionId AND t.deletedAt IS NULL ORDER BY e.position""",
     )
-    fun bySession(sessionId: String): Flow<CardioHistoryRow?>
+    fun bySession(sessionId: String): Flow<List<CardioHistoryRow>>
 
     @Upsert suspend fun setWeather(row: ActiveWeatherEntity)
 

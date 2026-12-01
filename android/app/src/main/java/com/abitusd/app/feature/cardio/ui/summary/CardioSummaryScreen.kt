@@ -33,6 +33,7 @@ import java.time.ZoneId
 fun CardioSummaryScreen(
     sessionId: String,
     onBack: () -> Unit,
+    onLive: () -> Unit = {},
     viewModel: CardioSummaryViewModel =
         hiltViewModel<CardioSummaryViewModel, CardioSummaryViewModel.Factory>(
             key = "cardio-$sessionId",
@@ -59,6 +60,7 @@ fun CardioSummaryScreen(
     ) {
         if (row == null) return@FormScreen
         val t = row.track
+        BrickTabs(s.disciplines, s.selected, viewModel::select)
         if (s.route.size >
             1
         ) {
@@ -80,6 +82,7 @@ fun CardioSummaryScreen(
         BestEffortsCard(t.bestEfforts)
         ConditionsCard(s.session, t.weather, viewModel::saveConditions)
         if (s.route.size > 1) GpxButton(row)
+        BrickButton(sessionId, s.disciplines, onLive)
     }
 }
 

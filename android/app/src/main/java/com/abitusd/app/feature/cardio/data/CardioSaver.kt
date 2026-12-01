@@ -40,6 +40,7 @@ class CardioSaver
             batterySaver: Boolean,
             test: String = "",
             workout: String = "",
+            brickOf: String? = null,
         ): ActiveCardioEntity {
             val slug = CardioExercises.SLUGS.getValue(activity)
             val exerciseId =
@@ -50,8 +51,10 @@ class CardioSaver
                     ?.id
             checkNotNull(exerciseId) { "catalog without $slug" }
             val now = System.currentTimeMillis()
+            val previous = brickOf?.let { sessions.session(it) }
+            val position = brickOf?.let { sessions.sessionExercisesOnce(it).size } ?: 0
             val session =
-                WorkoutSessionEntity(
+                previous?.copy(endedAt = null, updatedAt = now, dirty = true) ?: WorkoutSessionEntity(
                     id = UUID.randomUUID().toString(),
                     title =
                         WorkoutLabels.title(context, workout)
@@ -66,7 +69,7 @@ class CardioSaver
                     UUID.randomUUID().toString(),
                     session.id,
                     exerciseId,
-                    0,
+                    position,
                     updatedAt = now,
                     dirty = true,
                 )

@@ -22,4 +22,5 @@
     <string name="cardio_gap">Grade adjusted pace</string>
     <string name="cardio_gap_hint">Equivalent flat pace (Minetti 2002)</string>
     <string name="cardio_row_split">Pace per 500 m</string>
+    <string name="cardio_brick">Continue with %1$s (brick)</string>
 </resources>

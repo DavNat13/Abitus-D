@@ -76,6 +76,7 @@ class CardioHubViewModel
             onStarted: () -> Unit,
             test: String = "",
             workout: String = "",
+            brickOf: String? = null,
         ) {
             viewModelScope.launch {
                 val s = prefs.settings.value
@@ -87,6 +88,7 @@ class CardioHubViewModel
                             s.batterySaver,
                             test,
                             workout,
+                            brickOf,
                         )
                     }.isSuccess
                 failed.value = !ok

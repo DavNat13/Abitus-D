@@ -20,9 +20,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Records one GPS activity: writes each accepted fix to Room first (offline-first, survives
- * process death) and keeps the live stats. After a restart the tracker is rebuilt by replaying
- * the stored fixes. Saving the summary is in [CardioSaver].
+ * Records one GPS activity: each accepted fix goes to Room first (survives process death); after a
+ * restart the trackers are rebuilt by replaying the stored fixes. Saving is in [CardioSaver].
  */
 @Singleton
 class CardioRecorder
@@ -52,9 +51,10 @@ class CardioRecorder
             batterySaver: Boolean,
             test: String = "",
             workout: String = "",
+            brickOf: String? = null,
         ) = mutex.withLock {
             if (dao.active() != null) return@withLock
-            val active = saver.open(activity, autoPause, batterySaver, test, workout)
+            val active = saver.open(activity, autoPause, batterySaver, test, workout, brickOf)
             tracker = newTracker(active)
             steps = WorkoutTracker.decode(active.workout)?.let(::WorkoutTracker)
             resetRoute()

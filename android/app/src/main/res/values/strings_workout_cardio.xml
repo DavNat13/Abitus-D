@@ -22,4 +22,5 @@
     <string name="cardio_gap">Ritmo ajustado por pendiente</string>
     <string name="cardio_gap_hint">Ritmo equivalente en llano (Minetti 2002)</string>
     <string name="cardio_row_split">Ritmo por 500 m</string>
+    <string name="cardio_brick">Seguir con %1$s (brick)</string>
 </resources>

@@ -26,6 +26,9 @@ data class CardioSummaryState(
     val route: List<Pair<Double, Double>> = emptyList(),
     val settings: CardioSettings = CardioSettings(),
     val isRow: Boolean = false,
+    /** Disciplines of the session's tracks; more than one is a brick. */
+    val disciplines: List<CardioActivity> = emptyList(),
+    val selected: Int = 0,
 )
 
 /** Conditions noted by hand (11f): temperature in Celsius, humidity in percent, altitude in m. */
@@ -45,34 +48,54 @@ class CardioSummaryViewModel
         prefs: CardioPrefs,
     ) : ViewModel() {
         private val sessions = database.sessionDao()
-        private val rowIds =
+
+        /** Activity of each catalog exercise behind a GPS or manual track. */
+        private val activities =
             kotlinx.coroutines.flow.flow {
+                val ids = database.libraryDao().idsBySlug(CardioExercises.SLUGS.values.toList())
                 emit(
-                    database
-                        .libraryDao()
-                        .idsBySlug(
-                            listOf(CardioExercises.SLUGS.getValue(CardioActivity.ROW)),
-                        ).map { it.id }
-                        .toSet(),
+                    ids.associate { id ->
+                        id.id to
+                            CardioExercises.SLUGS.entries
+                                .first { it.value == id.slug }
+                                .key
+                    },
                 )
             }
+        private val selected = kotlinx.coroutines.flow.MutableStateFlow(0)
+
+        fun select(index: Int) {
+            selected.value = index
+        }
+
         val state =
             combine(
                 database.cardioDao().bySession(sessionId),
                 sessions.sessionFlow(sessionId),
                 prefs.settings,
-                rowIds,
-            ) { row, s, st, rows ->
+                activities,
+                selected,
+            ) {
+                tracks,
+                s,
+                st,
+                acts,
+                sel,
+                ->
+                val row = tracks.getOrNull(sel.coerceIn(0, (tracks.size - 1).coerceAtLeast(0)))
                 CardioSummaryState(
-                    row,
-                    s,
-                    row
-                        ?.track
-                        ?.polyline
-                        ?.let(PolylineCodec::decode)
-                        .orEmpty(),
-                    st,
-                    row?.exerciseId in rows,
+                    row = row,
+                    session = s,
+                    route =
+                        row
+                            ?.track
+                            ?.polyline
+                            ?.let(PolylineCodec::decode)
+                            .orEmpty(),
+                    settings = st,
+                    isRow = acts[row?.exerciseId] == CardioActivity.ROW,
+                    disciplines = tracks.map { acts[it.exerciseId] ?: CardioActivity.FREE },
+                    selected = sel,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), CardioSummaryState())
 

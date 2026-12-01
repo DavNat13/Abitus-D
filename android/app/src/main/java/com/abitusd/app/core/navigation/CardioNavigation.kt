@@ -40,7 +40,12 @@ fun EntryProviderScope<NavKey>.cardioEntries(
             stack.add(CardioSummaryRoute(id))
         })
     }
-    entry<CardioSummaryRoute> { key -> CardioSummaryScreen(key.sessionId, onBack = back) }
+    entry<CardioSummaryRoute> { key ->
+        CardioSummaryScreen(key.sessionId, onBack = back, onLive = {
+            stack.removeAll { it is CardioSummaryRoute }
+            stack.add(CardioLiveRoute)
+        })
+    }
     entry<ManualCardioRoute> { key ->
         ManualCardioScreen(key.activity, onBack = back, onSaved = { id, track ->
             stack.removeAll { it is ManualCardioRoute }
