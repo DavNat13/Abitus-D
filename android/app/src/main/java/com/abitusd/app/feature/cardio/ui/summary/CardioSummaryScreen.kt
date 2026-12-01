@@ -77,6 +77,13 @@ fun CardioSummaryScreen(
         SplitsCard(t.splits, unit)
         BestEffortsCard(t.bestEfforts)
         ConditionsCard(s.session, t.weather, viewModel::saveConditions)
+        if (s.route.size > 1) {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val chooser = stringResource(R.string.cardio_share_gpx)
+            com.abitusd.app.core.designsystem.component.AppButton(chooser, {
+                shareGpx(context, row, chooser)
+            }, style = com.abitusd.app.core.designsystem.component.AppButtonStyle.Tonal, icon = AppIcons.Share)
+        }
     }
 }
 

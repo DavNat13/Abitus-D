@@ -1,0 +1,36 @@
+package com.abitusd.app.feature.cardio.ui.summary
+
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.FileProvider
+import com.abitusd.app.core.database.cardio.CardioHistoryRow
+import com.abitusd.app.feature.cardio.domain.CardioSummaries
+import com.abitusd.app.feature.cardio.domain.GpxWriter
+import com.abitusd.app.feature.cardio.domain.PolylineCodec
+import java.io.File
+
+/** Writes the route as GPX in the cache and opens the share sheet (no intermediate platform). */
+fun shareGpx(
+    context: Context,
+    row: CardioHistoryRow,
+    chooserTitle: String,
+) {
+    val gpx =
+        GpxWriter.write(
+            row.title,
+            row.startedAt,
+            PolylineCodec.decode(row.track.polyline),
+            CardioSummaries.decodeProfile(row.track.profile),
+        )
+    val dir = File(context.cacheDir, "gpx").apply { mkdirs() }
+    val file = File(dir, "abitus-${row.sessionId.take(SHORT_ID)}.gpx").apply { writeText(gpx) }
+    val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
+    val send =
+        Intent(Intent.ACTION_SEND)
+            .setType("application/gpx+xml")
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    context.startActivity(Intent.createChooser(send, chooserTitle))
+}
+
+private const val SHORT_ID = 8
