@@ -24,7 +24,7 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
-| 2026-12-01 | Mapa MapLibre + OpenFreeMap (en prueba) y clima Open-Meteo con ubicación redondeada, desactivable; rediseño de cardio con tokens `cardio` (`05f`) | Pedido del autor; Google Maps exige tarjeta (`06b`, `02n`) |
+| 2026-12-01 | Mapa MapLibre + OpenFreeMap (aprobado, se queda por ahora; con zoom y agrandar) y clima Open-Meteo con ubicación redondeada, desactivable; rediseño de cardio con tokens `cardio` (`05f`) | Pedido del autor; Google Maps exige tarjeta (`06b`, `02n`) |
 | 2026-12-01 | Fase 7 en dos partes (7 núcleo y 7c rendimiento); prueba con pantalla apagada de 5 min simulados en emulador, 30 min en teléfono real pendiente | Decisión del autor (`19d`, `02n`) |
 | 2026-11-25 | Salud: pregunta propia sí/no, aviso profesional y enlace al PAR-Q+ oficial si responde sí; paso omitible y lista de molestias o lesiones | Decisión del autor; no integrar ni adaptar PAR-Q+ |
 | 2026-11-29 | Rediseño global de la app (`19c`) antes de seguir con 6 y 6b: evolución del estilo aprobado, solo capa de presentación | Decisión del autor, para que las pantallas nuevas nazcan con el diseño final |

@@ -25,6 +25,7 @@ internal object RouteLayer {
     private const val DOT = 6f
     private const val PADDING = 48
     private const val FOLLOW_ZOOM = 16.0
+    private const val MIN_KEPT_ZOOM = 10.0
 
     fun install(
         style: Style,
@@ -65,7 +66,9 @@ internal object RouteLayer {
         val last = points.lastOrNull() ?: return
         val distinct = points.distinct()
         if (follow || distinct.size < 2) {
-            map.easeCamera(CameraUpdateFactory.newLatLngZoom(LatLng(last.first, last.second), FOLLOW_ZOOM))
+            // Keeps the zoom the runner chose; the first time it jumps from the world view to the street.
+            val zoom = map.cameraPosition.zoom.takeIf { it >= MIN_KEPT_ZOOM } ?: FOLLOW_ZOOM
+            map.easeCamera(CameraUpdateFactory.newLatLngZoom(LatLng(last.first, last.second), zoom))
         } else {
             val bounds = LatLngBounds.Builder().includes(distinct.map { LatLng(it.first, it.second) }).build()
             map.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds, PADDING))

@@ -22,4 +22,8 @@
     <string name="cardio_voice_mi">mile</string>
     <string name="cardio_voice_split">%2$s %1$d. Time %3$s. Pace for this %5$s, %4$s.</string>
     <string name="cardio_voice_time">%1$d minutes %2$d seconds</string>
+    <string name="cardio_map_zoom_in">Zoom in</string>
+    <string name="cardio_map_zoom_out">Zoom out</string>
+    <string name="cardio_map_expand">Enlarge map</string>
+    <string name="cardio_map_collapse">Shrink map</string>
 </resources>

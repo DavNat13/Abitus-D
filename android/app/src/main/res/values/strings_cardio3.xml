@@ -22,4 +22,8 @@
     <string name="cardio_voice_mi">milla</string>
     <string name="cardio_voice_split">%1$d %2$s. Tiempo %3$s. Ritmo de este %5$s, %4$s.</string>
     <string name="cardio_voice_time">%1$d minutos %2$d segundos</string>
+    <string name="cardio_map_zoom_in">Acercar el mapa</string>
+    <string name="cardio_map_zoom_out">Alejar el mapa</string>
+    <string name="cardio_map_expand">Agrandar el mapa</string>
+    <string name="cardio_map_collapse">Achicar el mapa</string>
 </resources>
