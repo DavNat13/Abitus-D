@@ -94,7 +94,7 @@ Los ejercicios propios del usuario se sincronizan; los del catálogo no.
 La desnormalización de `user_id`, `exercise_id` y `performed_at` evita uniones en las consultas de progreso.
 
 ### cardio_tracks
-`id`, `session_exercise_id`, `user_id`, `distance_m`, `duration_s`, `moving_duration_s`, `avg_pace_s_per_km`, `elevation_gain_m`, `avg_hr`, `max_hr`, `polyline` (texto codificado y simplificado), `points_count`, `source`.
+`id`, `session_exercise_id`, `user_id`, `source` (gps, manual, health_connect), `distance_m`, `duration_s`, `moving_duration_s`, `avg_pace_s_per_km`, `elevation_gain_m`, `elevation_loss_m`, `avg_hr`, `max_hr`, `polyline` (texto codificado y simplificado), `points_count`, `splits`, `best_efforts` y `profile` (JSON pequeños en m y s). Migraciones 019 y 020. `workout_sessions` suma `temperature_c`, `humidity_pct`, `altitude_m`, `wind_mps`, `weather_code` y `result`. Los puntos crudos viven solo en el teléfono (`gps_points`).
 
 ### body_measurements
 `id`, `user_id`, `measured_at`, `weight_kg`, `body_fat_pct`, `notes`.

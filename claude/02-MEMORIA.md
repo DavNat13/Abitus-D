@@ -5,7 +5,7 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fase 7 (núcleo) en curso, luego 7c y 7b; plan en `19d`, memoria en `02n`.
+- Fase actual: Fase 7 cerrada (fase-7, 2026-12-01; detalle en `02n`). Siguiente: 7c y luego 7b (`19d`).
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
 - Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
@@ -16,18 +16,7 @@ Fase 1: tareas 1 a 9 hechas y verificadas (etiqueta `fase-1`); detalle en `02d-M
 
 Fase 2: tareas 1 a 9 hechas y verificadas (etiqueta `fase-2`); detalle en `02e-MEMORIA-FASE-2.md`.
 
-## Plan de la Fase 3 (2026-11-22)
-
-| N | Tarea | Estado |
-|---|---|---|
-| 1 | Migración 012 de planificación y sincronización genérica por tabla en el backend | Hecha |
-| 2 | Room v3 con las tablas de planificación y motor de sincronización genérico | Hecha |
-| 3 | Repositorios de rutinas, programas y calendario; plantillas; volumen planificado | Hecha |
-| 4 | Pestaña Entrenar: rutinas (editor, carpetas, duplicar, archivar), programas, calendario, ICS | Hecha |
-| 5 | Perfiles de equipo que filtran la biblioteca | Hecha |
-| 6 | Verificación sin conexión en emulador, memoria y etiqueta `fase-3` | Hecha |
-
-Detalle y aplazamientos en `02f-MEMORIA-FASE-3.md`.
+Fase 3: tareas 1 a 6 hechas (etiqueta `fase-3`); plan y detalle en `02f-MEMORIA-FASE-3.md`.
 
 Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, edad, unidades) está en `02b-MEMORIA-DECISIONES-2.md` y prevalece sobre lo que aquí contradiga.
 
@@ -35,6 +24,7 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
+| 2026-12-01 | Mapa MapLibre + OpenFreeMap (en prueba) y clima Open-Meteo con ubicación redondeada, desactivable; rediseño de cardio con tokens `cardio` (`05f`) | Pedido del autor; Google Maps exige tarjeta (`06b`, `02n`) |
 | 2026-12-01 | Fase 7 en dos partes (7 núcleo y 7c rendimiento); prueba con pantalla apagada de 5 min simulados en emulador, 30 min en teléfono real pendiente | Decisión del autor (`19d`, `02n`) |
 | 2026-11-25 | Salud: pregunta propia sí/no, aviso profesional y enlace al PAR-Q+ oficial si responde sí; paso omitible y lista de molestias o lesiones | Decisión del autor; no integrar ni adaptar PAR-Q+ |
 | 2026-11-29 | Rediseño global de la app (`19c`) antes de seguir con 6 y 6b: evolución del estilo aprobado, solo capa de presentación | Decisión del autor, para que las pantallas nuevas nazcan con el diseño final |
@@ -114,6 +104,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
 - 2026-11-29 | diseño | Rediseño 19c completo (todas las pantallas, incluidas acceso y sesión activa), selectores en hoja inferior, días del programa con nombre propio, cierre de sesión que ya no se cancela; cuenta de prueba local en `.env` (DEV_TEST_ACCOUNT_*, backend local con Mailpit) | Android completo, contraste y scripts en verde; antes y después por grupo | Retomar 19b
+- 2026-12-01 | cardio | Fase 7 cerrada: GPS con servicio de ubicación, pantallas, mapa, clima, gráficos, voz y registro manual (`02n`) | Backend 77, Android y scripts en verde; 5 min con pantalla apagada (-3,4 % de distancia, pendiente teléfono real) | Fase 7c
 - 2026-12-01 | documentación | Fase 7 dividida en 7 y 7c en `10d`, bancos y `02n` | Scripts en verde | Migración 019
 - 2026-11-30 | progreso | Fase 6b cerrada: Actividad (búsqueda, etiquetas, calendario anual, horario), carga interna, cumplimiento, evaluaciones, volumen por patrón, densidad y eficiencia (`02m`) | Android completo, búsqueda 45-113 ms, scripts en verde | Fase 7
 - 2026-11-30 | progreso | Fase 6 cerrada: historial con calendario, nivel y récords en Perfil, récords de peso corporal, paleta para daltonismo, celebración de récord, hojas de ayuda; criterios medidos con 2 años de datos (`02m`) | Android completo, contraste y scripts en verde | Fase 6b

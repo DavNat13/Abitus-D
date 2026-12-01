@@ -18,7 +18,8 @@ Para cada dependencia nueva fuera de esta lista: justificar propósito, mantenim
 | Retrofit y OkHttp | Cliente HTTP | Interceptor de autenticación con renovación de token |
 | kotlinx.serialization | JSON | |
 | Gráficos para Compose (por ejemplo Vico) | Gráficos de evolución y volumen | VERIFICAR mantenimiento; alternativa: dibujar con Canvas |
-| Play Services Location | GPS (FusedLocationProvider) | Plan B sin servicios de Google para dispositivos que no los tengan (LocationManager) |
+| Play Services Location 21.4.0 | GPS (FusedLocationProvider) | Plan B sin servicios de Google para dispositivos que no los tengan (LocationManager) |
+| MapLibre Native Android 13.8.0 (BSD 2-Clause) | Mapa de la ruta con estilo de OpenFreeMap (gratis, sin clave ni tarjeta) | Aprobado por el autor el 2026-12-01 como prueba; sin red, trazado sin mapa |
 | Health Connect client (androidx.health.connect) | Lectura de pasos, frecuencia cardíaca, sesiones | Versión estable vigente; la 1.2 estaba en alfa en 2026-11 |
 | AndroidX WebKit (WebViewAssetLoader) | Cargar el visor 3D desde assets locales | Sin red, sin CDN |
 | Three.js (empaquetado en assets) | Cuerpo 3D | Archivos locales; no cargar desde internet |

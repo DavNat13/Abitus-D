@@ -1,0 +1,24 @@
+# 05f - UI del apartado de cardio (Fase 7, 2026-12-01)
+
+Complemento de `05b` (tokens) y `05d` (dirección visual). Rediseño pedido por el autor: más color, gráficos y detalle al nivel de las apps de running, usando la skill ui-ux-pro-max (paleta para "Running & Cycling GPS": naranja energético con verde para el ritmo), adaptada a la marca.
+
+## Tokens nuevos (AppColors, contraste en `tools/check-contrast`)
+
+| Token | Claro | Oscuro | Uso |
+|---|---|---|---|
+| cardio | #C2410C | #FB923C | Ruta, gráfico de ritmo, parcial más rápido |
+| cardioContainer | #FFEDD5 | #43200C | Fondos suaves de cardio |
+| onCardioContainer | #7C2D12 | #FED7AA | Texto sobre cardioContainer |
+| heroStart, heroEnd | Navy, Primary | #14204F, #243A80 | Degradado de la tarjeta principal |
+| onHero | Blanco | Lavender | Números sobre el degradado |
+| heroAccent | #FDBA74 | #FDBA74 | Etiquetas y unidades sobre el degradado |
+
+Todos los pares pasan AA (4,5:1) en ambos temas.
+
+## Patrones
+
+- Tarjeta principal (`CardioHero`): el dato principal (distancia) en `displayNumeric` con su unidad en el acento; debajo hasta tres datos en columnas. Valor y unidad separados para que la unidad no parta el número; cada dato se lee como una frase en el lector de pantalla.
+- Mapa (`RouteMap`): MapLibre con el estilo `positron` de OpenFreeMap, ruta en `cardio` y punto actual. En vivo sigue la posición; en el resumen encuadra la ruta. Sin red o si el estilo falla, dibuja `RouteTrace` sin mapa.
+- Gráficos (`LineChart` propio): ritmo por distancia (se dibuja negado para que más rápido sea más alto, como en las apps de running; la etiqueta muestra el ritmo real) y perfil de altitud en `success`. Valor exacto al tocar.
+- Parciales en barras: más larga es más rápida; el más rápido en `cardio` y además con la palabra "Más rápido" (no solo color).
+- Clima: estado del cielo en pastilla, viento, campos editables y el crédito "Datos del clima: Open-Meteo.com (CC BY 4.0)" con enlace junto al dato.

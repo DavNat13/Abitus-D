@@ -14,6 +14,8 @@ Complemento de `06-LIBRERIAS.md`. Datos verificados el 2026-11-22; son una foto,
 | Gráficos | Vico 3.x (3.1.0 trae gráfico circular experimental); un solo módulo `compose` | Vico para líneas y barras; Canvas para el mapa de calor y el cuerpo |
 | Health Connect | 1.1.0 estable; 1.2 en alfa | Usar 1.1.0; no depender de la alfa |
 | Play Services Location | 21.4.0 (25-06-2026, developers.google.com/android/guides/releases, verificado 2026-12-01). Servicio de tipo location: FOREGROUND_SERVICE_LOCATION y permiso fino o aproximado; sin ubicación en segundo plano si se inicia con la app visible | Usar 21.4.0; LocationManager de respaldo |
+| MapLibre y servicios de mapa | MapLibre 13.8.0 en Maven Central (2026-11). Google Maps SDK exige facturación con tarjeta: descartado. OpenFreeMap: sin clave, sin límite de vistas, atribución OpenStreetMap. tile.openstreetmap.org prohíbe uso fuera de línea. osmdroid archivado (2024-11). MapTiler Free: 5.000 sesiones al mes. Verificado 2026-12-01 | MapLibre + OpenFreeMap |
+| Open-Meteo | API gratuita no comercial sin clave ni tarjeta; menos de 10.000 llamadas al día; datos CC BY 4.0 con crédito junto al dato; registros con coordenadas hasta 90 días. Verificado 2026-12-01 en open-meteo.com/en/terms | Una consulta por actividad con ubicación redondeada a 0,01 grados |
 | Inyección | Hilt sigue siendo el estándar de Android | Se mantiene Hilt con KSP |
 
 Notas de migración útiles para Claude Code:

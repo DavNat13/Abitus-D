@@ -73,7 +73,7 @@ Unos 5 pasos con tarjetas; cada paso se puede omitir y todo se edita después en
 | Estado de sincronización visible | Cambios pendientes, última sincronización y botón para reintentar | B | A | Hecha |
 | Calculadora de discos gráfica | Barra dibujada con los discos recomendados por lado, en colores y tamaños según el peso, con el total y lo que falta si no se llega exacto; usa el juego de discos configurado | B | A | Hecha |
 | Cumplimiento del plan | Sesiones y series planificadas contra hechas, por semana y por bloque | B | A | Hecha en parte en 6b (sesiones; faltan series) |
-| Condiciones de la sesión | Temperatura, humedad o altitud anotadas a mano, sin servicio de clima externo | B | M | 7 |
+| Condiciones de la sesión | Temperatura, humedad, viento, cielo y altitud desde Open-Meteo al iniciar (desactivable, decisión del autor 2026-12-01) y editables a mano | B | M | 7 |
 | Búsqueda global | Ejercicios, rutinas, sesiones y notas en un solo buscador | M | A | 9 |
 | Varias sesiones en un día | Mañana y tarde en el calendario | B | M | Hecha |
 | Pausas activas | Aviso opcional tras horas sin moverse, con horario de silencio | B | M | 12 |

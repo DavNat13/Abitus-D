@@ -27,11 +27,11 @@ Las fases 6 y 6b están cerradas. Sigue la Fase 7 (`claude/10d-FASES-DE-TRABAJO-
 
 ### Fase 7c: rendimiento y deportes (etiqueta `fase-7c`)
 - Récords de running y consistencia de ritmo (con lo guardado en 7).
-- Calzado con kilómetros (tabla nueva, migración `020`).
+- Calzado con kilómetros (tabla nueva, migración `021`; la 020 la usó el perfil y el clima de la Fase 7).
 - Zonas de ritmo, predictor de tiempos, pruebas de Cooper y 5 km (fórmulas citadas con su fuente).
 - Intervalos y fartlek (reutilizar el motor `feature/clock/domain/ClockEngine.kt`), plan de 5 o 10 km.
 - Podómetro y cadencia, métricas propias de ciclismo y remo, brick, ritmo ajustado por pendiente.
-- Exportar y compartir GPX. La polilínea no guarda hora por punto: se decide al empezar 7c si el GPX va solo con la ruta o se guardan tiempos.
+- Exportar y compartir GPX. La polilínea no guarda hora por punto; el perfil de la Fase 7 guarda tiempo y altitud cada 100 m, útil para estimar tiempos del GPX. Se decide al empezar 7c.
 
 ### Reutilización
 - Unidades y ritmo: `core/i18n/UnitConversion.kt` (km, millas).

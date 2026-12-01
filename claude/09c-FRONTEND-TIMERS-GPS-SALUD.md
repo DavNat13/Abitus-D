@@ -23,7 +23,9 @@ Tipos: descanso (cuenta regresiva), intervalos (EMOM, Tabata, trabajo y descanso
 - Pausa manual y pausa automática opcional.
 - Puntos crudos en Room mientras dura la sesión. Al finalizar: simplificar la ruta (algoritmo de Douglas-Peucker), codificarla como polilínea, guardarla en `cardio_tracks` y borrar los puntos crudos tras sincronizar.
 - Dispositivos sin servicios de Google: usar `LocationManager` como respaldo.
-- Sin mapa de fondo de pago: la ruta se dibuja como trazo sobre fondo neutro con los tokens del tema.
+- Mapa de fondo gratuito (decisión del autor, 2026-12-01): MapLibre con OpenFreeMap; sin red o si falla, la ruta se dibuja como trazo sobre fondo neutro con los tokens del tema. Ruta visible en vivo. Diseño en `05f`.
+- Clima al iniciar (Open-Meteo, desactivable): una consulta con la ubicación redondeada a 0,01 grados; rellena temperatura, humedad, viento, estado del cielo y altitud, siempre editables. Sin red no bloquea nada.
+- Perfil compacto al terminar (una muestra cada 100 m, máximo 200) para los gráficos de ritmo y altitud, porque los puntos crudos se borran.
 
 ## Natación
 
