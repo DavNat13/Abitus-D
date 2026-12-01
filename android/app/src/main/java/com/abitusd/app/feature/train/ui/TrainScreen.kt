@@ -40,7 +40,9 @@ fun TrainScreen(
 ) {
     var selected by rememberSaveable { mutableIntStateOf(0) }
     val colors = AppTheme.colors
-    val top: @Composable () -> Unit = { TodayWorkoutCard(workout.onStart, workout.onContinue, workout.onHistory) }
+    val top: @Composable () -> Unit = {
+        TodayWorkoutCard(workout.onStart, workout.onContinue, workout.onHistory, workout.onCardio)
+    }
     val tabRow: @Composable () -> Unit = {
         Box(Modifier.fillMaxWidth().background(colors.background).padding(vertical = AppSpacing.xs)) {
             SegmentedTabs(tabs.map { stringResource(it) }, selected, { selected = it })
@@ -78,4 +80,5 @@ data class WorkoutActions(
     val onContinue: () -> Unit,
     val onHistory: () -> Unit,
     val onOpenSession: (String) -> Unit = {},
+    val onCardio: () -> Unit = {},
 )

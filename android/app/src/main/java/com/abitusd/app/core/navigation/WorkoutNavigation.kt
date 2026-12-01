@@ -34,6 +34,7 @@ fun EntryProviderScope<NavKey>.workoutEntries(
             }
         })
     }
+    cardioEntries(stack, back)
     entry<HistoryRoute> {
         HistoryScreen(onBack = back, onOpen = { id -> stack.add(SessionSummaryRoute(id, finished = true)) })
     }

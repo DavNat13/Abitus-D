@@ -88,7 +88,7 @@ class CardioSaver
             val now = System.currentTimeMillis()
             val exercise = sessions.sessionExercise(active.sessionExerciseId) ?: return
             val track = CardioRows.track(active.sessionExerciseId, summary, now)
-            val set = CardioRows.set(exercise, summary, now)
+            val set = CardioRows.set(exercise, summary.totals.movingS, summary.totals.distanceM, now)
             database.withWriteTransaction {
                 dao.upsertTracks(listOf(track))
                 sessions.upsertSets(listOf(set))

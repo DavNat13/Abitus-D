@@ -1,5 +1,6 @@
 package com.abitusd.app.core.database.cardio
 
+import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
@@ -64,4 +65,12 @@ data class ActiveCardioEntity(
     val pausedSinceMs: Long? = null,
     val autoPause: Boolean = true,
     val batterySaver: Boolean = false,
+)
+
+/** A track with the session it belongs to, for the history and the summary. */
+data class CardioHistoryRow(
+    @Embedded val track: CardioTrackEntity,
+    val sessionId: String,
+    val title: String,
+    val startedAt: Long,
 )

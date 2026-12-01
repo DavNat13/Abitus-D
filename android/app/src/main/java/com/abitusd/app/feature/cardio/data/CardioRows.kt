@@ -5,6 +5,7 @@ import com.abitusd.app.core.database.session.SessionExerciseEntity
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.CardioSummary
+import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import java.util.UUID
 
 /** Catalog exercise behind each GPS activity (database/seeds/exercises/running.jsonl and others). */
@@ -43,9 +44,27 @@ object CardioRows {
         dirty = true,
     )
 
+    fun manualTrack(
+        sessionExerciseId: String,
+        distanceM: Double,
+        durationS: Int,
+        now: Long,
+    ) = CardioTrackEntity(
+        id = UUID.randomUUID().toString(),
+        sessionExerciseId = sessionExerciseId,
+        source = "manual",
+        distanceM = distanceM,
+        durationS = durationS,
+        movingDurationS = durationS,
+        avgPaceSPerKm = TrackMetrics.paceSPerKm(distanceM, durationS.toDouble())?.coerceIn(MIN_PACE, MAX_PACE),
+        updatedAt = now,
+        dirty = true,
+    )
+
     fun set(
         exercise: SessionExerciseEntity,
-        summary: CardioSummary,
+        durationS: Int,
+        distanceM: Double,
         now: Long,
     ) = SetEntity(
         id = UUID.randomUUID().toString(),
@@ -53,10 +72,13 @@ object CardioRows {
         exerciseId = exercise.exerciseId,
         performedAt = now,
         setIndex = 0,
-        durationS = summary.totals.movingS,
-        distanceM = summary.totals.distanceM,
+        durationS = durationS,
+        distanceM = distanceM,
         completedAt = now,
         updatedAt = now,
         dirty = true,
     )
+
+    private const val MIN_PACE = 60.0
+    private const val MAX_PACE = 36_000.0
 }

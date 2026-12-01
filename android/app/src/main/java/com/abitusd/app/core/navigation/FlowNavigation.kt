@@ -19,8 +19,6 @@ import com.abitusd.app.feature.legal.LegalDocument
 import com.abitusd.app.feature.legal.LegalDocumentScreen
 import com.abitusd.app.feature.library.ui.detail.ExerciseDetailScreen
 import com.abitusd.app.feature.library.ui.form.OwnExerciseFormScreen
-import com.abitusd.app.feature.onboarding.ui.AthleteScreen
-import com.abitusd.app.feature.profile.ui.ProfileScreen
 import com.abitusd.app.feature.train.ui.WorkoutActions
 import com.abitusd.app.feature.train.ui.programs.ProgramEditorScreen
 import com.abitusd.app.feature.train.ui.routines.RoutineEditorScreen
@@ -108,7 +106,9 @@ private fun MainEntries(
                 workout =
                     WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
                         stack.add(ActiveSessionRoute)
-                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }),
+                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }, {
+                        stack.add(CardioHubRoute)
+                    }),
             )
         }
         entry<ExerciseDetailRoute> { key ->
@@ -134,17 +134,7 @@ private fun MainEntries(
         entry<ProgramEditorRoute> { key -> ProgramEditorScreen(key.id, onBack = back) }
         workoutEntries(stack, back)
         clockEntries(back)
-        entry<ProfileRoute> {
-            ProfileScreen(
-                onBack = back,
-                onOpenAthlete = { stack.add(AthleteRoute) },
-                onOpenGlossary = { stack.add(GlossaryRoute) },
-                onOpenPrivacy = { stack.add(LegalRoute(LegalDocument.PRIVACY)) },
-                onOpenTerms = { stack.add(LegalRoute(LegalDocument.TERMS)) },
-                onOpenCredits = { stack.add(LegalRoute(LegalDocument.CREDITS)) },
-            )
-        }
-        entry<AthleteRoute> { AthleteScreen(onDone = back) }
+        profileEntries(stack, back)
         entry<LegalRoute> { key -> LegalDocumentScreen(document = key.document, onBack = back) }
     }
 }
