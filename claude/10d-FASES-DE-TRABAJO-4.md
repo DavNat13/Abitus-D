@@ -12,8 +12,10 @@ Entregables:
 - Zonas de ritmo calculadas con una marca reciente; condiciones de la sesión (temperatura, humedad, altitud) anotadas a mano.
 - Exportar y compartir rutas en GPX.
 
+División (decisión del autor, 2026-12-01; plan en `19d`): **7** núcleo (GPS, métricas en vivo, parciales, pausa automática, ruta simplificada, voz de ritmo, desnivel, condiciones de sesión, actividad libre, partidos, caminata y registro manual de ciclismo y remo) y **7c** rendimiento y deportes (récords, consistencia, calzado, zonas, predictor, pruebas, intervalos, fartlek, plan, podómetro, métricas de ciclismo y remo, brick, ritmo ajustado por pendiente y GPX). Orden: 7, 7c y 7b.
+
 Criterios de aceptación:
-- Una carrera de 30 minutos con pantalla apagada se registra completa.
+- Una carrera de 30 minutos con pantalla apagada se registra completa. Ajuste del autor: se verifica con 5 minutos simulados en el emulador; los 30 minutos en teléfono real quedan pendientes para la Fase 10.
 - La ruta guardada ocupa poco y se reconstruye bien.
 - Ritmos y distancias respetan la unidad elegida (km o millas).
 

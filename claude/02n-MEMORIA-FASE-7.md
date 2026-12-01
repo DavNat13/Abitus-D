@@ -1,0 +1,26 @@
+# 02n - Memoria de la Fase 7 (running y cardio, núcleo)
+
+Plan aprobado el 2026-12-01 en `19d`. Fases en `10d`; diseño en `09c`.
+
+## Decisiones del autor (2026-12-01)
+
+- La Fase 7 se entrega en dos partes: **7** (núcleo, etiqueta `fase-7`) y **7c** (rendimiento y deportes, etiqueta `fase-7c`). Orden: 7, 7c y 7b.
+- La prueba con pantalla apagada se hace con 5 minutos simulados en el emulador (el criterio pide 30). Los 30 minutos en teléfono real quedan pendientes para la Fase 10.
+- Columna Fase de los bancos (`11c`, `11d`, `11f`) marcada con 7, 7c o "7 y 7c".
+
+## Tareas
+
+| N | Tarea | Estado |
+|---|---|---|
+| 1 | Documentos: división y criterio ajustado | Hecha |
+| 2 | Migración 019 y sincronización en el backend | Pendiente |
+| 3 | Room 10 a 11, ruta y puntos crudos locales | Pendiente |
+| 4 | Dominio con pruebas (filtro, distancia, parciales, Douglas-Peucker, polilínea, mejores esfuerzos) | Pendiente |
+| 5 | GPS en servicio en primer plano | Pendiente |
+| 6 | Pantallas de cardio | Pendiente |
+| 7 | Voz de ritmo y actividades manuales | Pendiente |
+| 8 | Privacidad y legal | Pendiente |
+
+## Registro
+
+- 2026-12-01 | documentos | División 7 y 7c anotada en `10d`, `02`, bancos y esta memoria | Scripts en verde | Tarea 2

@@ -5,11 +5,10 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 6 y 6b cerradas (fase-6 y fase-6b, 2026-11-30; detalle en `02m`). Siguiente: Fase 7.
+- Fase actual: Fase 7 (núcleo) en curso, luego 7c y 7b; plan en `19d`, memoria en `02n`.
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
 - Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
-- Pedido del autor para la Fase 4 (2026-11-23): en programas y calendario, cada día se elige como entrenamiento, descanso o descanso activo (hoy solo existe descanso con un aviso). Requiere un tipo de día en program_days (migración en servidor y Room, sincronización), el selector en el editor de programas y que Inicio y Calendario muestren el descanso activo con su sugerencia. Pendiente al final: Vercel, Neon, keystore.
 
 Fase 0: tareas 1 a 7 hechas y verificadas (estructura, verificaciones, scripts, backend, database, Docker, Android en emulador API 29); tarea 8 (despliegue en Vercel) diferida al final. Detalle en el historial de Git.
 
@@ -36,6 +35,7 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
+| 2026-12-01 | Fase 7 en dos partes (7 núcleo y 7c rendimiento); prueba con pantalla apagada de 5 min simulados en emulador, 30 min en teléfono real pendiente | Decisión del autor (`19d`, `02n`) |
 | 2026-11-25 | Salud: pregunta propia sí/no, aviso profesional y enlace al PAR-Q+ oficial si responde sí; paso omitible y lista de molestias o lesiones | Decisión del autor; no integrar ni adaptar PAR-Q+ |
 | 2026-11-29 | Rediseño global de la app (`19c`) antes de seguir con 6 y 6b: evolución del estilo aprobado, solo capa de presentación | Decisión del autor, para que las pantallas nuevas nazcan con el diseño final |
 | 2026-11-29 | Mapa 2D con `Jsplice/MuscleMap` (MIT): cuerpo realista en gris con músculos encima, hombre o mujer según el sexo del perfil; sustituye a body-muscles, muscle-graph y Wikimedia, rechazados por el autor | El autor rechazó los estilos por facetas, robotizado y poco realista; aprobó MuscleMap con frente y espalda de ambos sexos |
@@ -114,10 +114,10 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
 - 2026-11-29 | diseño | Rediseño 19c completo (todas las pantallas, incluidas acceso y sesión activa), selectores en hoja inferior, días del programa con nombre propio, cierre de sesión que ya no se cancela; cuenta de prueba local en `.env` (DEV_TEST_ACCOUNT_*, backend local con Mailpit) | Android completo, contraste y scripts en verde; antes y después por grupo | Retomar 19b
+- 2026-12-01 | documentación | Fase 7 dividida en 7 y 7c en `10d`, bancos y `02n` | Scripts en verde | Migración 019
 - 2026-11-30 | progreso | Fase 6b cerrada: Actividad (búsqueda, etiquetas, calendario anual, horario), carga interna, cumplimiento, evaluaciones, volumen por patrón, densidad y eficiencia (`02m`) | Android completo, búsqueda 45-113 ms, scripts en verde | Fase 7
 - 2026-11-30 | progreso | Fase 6 cerrada: historial con calendario, nivel y récords en Perfil, récords de peso corporal, paleta para daltonismo, celebración de récord, hojas de ayuda; criterios medidos con 2 años de datos (`02m`) | Android completo, contraste y scripts en verde | Fase 6b
 - 2026-11-26 | progreso | Importación body-muscles Apache-2.0, atribución y licencia en Créditos; rediseño inicial de mapa y tarjetas | Backend 69/69 y Android completo en verde ejecutados con menos concurrencia; scripts OK | Capturas pendientes por caídas del emulador; cobertura 20/21 (sin romboides), detalle en `02k`; fases sin cerrar
-
 - 2026-11-22 | documentación | Creada la carpeta `claude/` y el archivo `CLAUDE.md` | Sin código aún | Cerrar decisiones pendientes y arrancar Fase 0
 - 2026-11-22 | entorno | SDK de Android por línea de comandos (licencias aceptadas con autorización del autor), AVD `abitusd_api29` | Paquetes instalados | -
 - 2026-11-22 | tools | check-no-emoji y check-file-length | Probados con casos positivos y negativos; pasan | -

@@ -32,7 +32,7 @@ Unos 5 pasos con tarjetas; cada paso se puede omitir y todo se edita después en
 | Ficha editable | Datos, experiencia, objetivos, disciplinas, lesiones activas y perfiles de equipo | M | A | Hecha |
 | Nivel y edad de entrenamiento | Calculados con el historial, con el dato que los sustenta | M | M | Hecha |
 | Récords destacados | Los mejores del atleta en su perfil | B | M | Hecha |
-| Zonas de ritmo | Calculadas con una marca reciente de carrera | M | A | 7 |
+| Zonas de ritmo | Calculadas con una marca reciente de carrera | M | A | 7c |
 | Frecuencia cardíaca máxima y en reposo | Medidas o estimadas con fórmula y su margen, para las zonas | B | A | 7b |
 | Foto de perfil local | Guardada solo en el teléfono | B | B | 9 |
 

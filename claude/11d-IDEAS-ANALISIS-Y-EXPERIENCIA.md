@@ -21,7 +21,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 | Eficiencia de entrenamiento | Progreso por hora entrenada | M | M | Hecha (6b) |
 | Duración y densidad | Volumen por minuto de sesión | B | M | Hecha (6b) |
 | Mapa de calor semanal por hora | Cuándo entrenas más | B | M | Hecha (6b) |
-| Consistencia de ritmo | Variación entre parciales en una salida | M | M | 7 |
+| Consistencia de ritmo | Variación entre parciales en una salida | M | M | 7c |
 | Cuadro de mandos configurable | Eliges qué tarjetas ves en Inicio | A | A | 13 |
 | Predicción de 1RM futuro | Tendencia con márgenes y aviso de incertidumbre | A | M | 13 |
 | Alertas de desbalance | Pecho contra espalda, cuádriceps contra isquiotibiales | M | A | Hecha (6b) |
@@ -75,7 +75,7 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b` (E esfuerzo, 
 |---|---|---|---|---|
 | Tarjeta de resumen de sesión | Imagen generada en el teléfono para compartir | M | M | 13 |
 | Reto privado por código | Dos amigos comparan un ejercicio sin ranking público | A | M | 13 |
-| Compartir una ruta GPX | Archivo, sin plataforma intermedia | B | M | 7 |
+| Compartir una ruta GPX | Archivo, sin plataforma intermedia | B | M | 7c |
 | Rutinas de amigos | Importar desde un archivo que te envían | M | A | 9 |
 
 ## Propuestas del 2026-11-24

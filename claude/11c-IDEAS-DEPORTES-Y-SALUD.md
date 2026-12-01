@@ -6,28 +6,28 @@ Banco de ideas, no compromisos. Mismas reglas y columnas que `11b-IDEAS-REGISTRO
 
 | Idea | Detalle | E | V | Fase |
 |---|---|---|---|---|
-| Intervalos para correr | Series por distancia o tiempo con ritmo objetivo | M | A | 7 |
+| Intervalos para correr | Series por distancia o tiempo con ritmo objetivo | M | A | 7c |
 | Zonas de frecuencia cardíaca | Tiempo en cada zona durante la sesión | M | A | 7b |
 | Avisos por voz de ritmo | "Vas 10 segundos más lento por kilómetro" | M | A | 7 |
 | Parciales automáticos | Por kilómetro o por milla | B | A | 7 |
 | Pausa automática | Al detenerte en un semáforo | M | A | 7 |
-| Récords de running | Mejores 1, 5 y 10 km y media maratón dentro de cualquier salida | M | A | 7 |
-| Calzado | Asignar zapatillas y ver el desgaste en kilómetros | B | A | 7 |
-| Plan de 5 o 10 km | Plantilla progresiva de correr y caminar | M | A | 7 |
-| Predictor de tiempos de carrera | Estimado a partir de tus mejores marcas | M | M | 7 |
-| Desnivel y ritmo ajustado por pendiente | Con altitud del GPS | M | M | 7 |
-| Fartlek y rodajes progresivos | Plantillas con cambios de ritmo por sensación | B | M | 7 |
-| Pruebas estandarizadas | Test de Cooper y test de 5 km con seguimiento | B | M | 7 |
+| Récords de running | Mejores 1, 5 y 10 km y media maratón dentro de cualquier salida | M | A | 7c |
+| Calzado | Asignar zapatillas y ver el desgaste en kilómetros | B | A | 7c |
+| Plan de 5 o 10 km | Plantilla progresiva de correr y caminar | M | A | 7c |
+| Predictor de tiempos de carrera | Estimado a partir de tus mejores marcas | M | M | 7c |
+| Desnivel y ritmo ajustado por pendiente | Con altitud del GPS | M | M | 7 y 7c |
+| Fartlek y rodajes progresivos | Plantillas con cambios de ritmo por sensación | B | M | 7c |
+| Pruebas estandarizadas | Test de Cooper y test de 5 km con seguimiento | B | M | 7c |
 | Marcador de vueltas en pista | Contador de vueltas de 400 m | B | M | Hecha |
 | Rutas repetidas | Detecta un recorrido habitual y compara tus tiempos | M | A | 12 |
 | Trazado sin mapa base | Ruta dibujada sin proveedor de mapas de pago | M | M | 7 |
 | Modo ahorro de GPS | Menos frecuencia de ubicación para ahorrar batería | M | A | 7 |
 | Bandas de frecuencia cardíaca por Bluetooth | Sensores estándar sin servicios de pago | A | A | 12 |
 | Estimación de VO2 máx | Orientativa, con aviso de su margen | M | M | 12 |
-| Podómetro y cadencia | Pasos por minuto desde el sensor del teléfono | M | M | 7 |
-| Ciclismo | Velocidad media, desnivel, cadencia manual y rodillo | M | M | 7 |
-| Remo en ergómetro | Metros, ritmo por 500 m y golpes por minuto | B | M | 7 |
-| Brick | Dos disciplinas seguidas como una sola sesión | M | M | 7 |
+| Podómetro y cadencia | Pasos por minuto desde el sensor del teléfono | M | M | 7c |
+| Ciclismo | Velocidad media, desnivel, cadencia manual y rodillo | M | M | 7 y 7c |
+| Remo en ergómetro | Metros, ritmo por 500 m y golpes por minuto | B | M | 7 y 7c |
+| Brick | Dos disciplinas seguidas como una sola sesión | M | M | 7c |
 | Actividad libre | Fútbol, tenis, escalada, artes marciales: duración, esfuerzo y notas | B | A | 7 |
 
 ## Natación

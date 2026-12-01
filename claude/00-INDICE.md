@@ -36,6 +36,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 02k-MEMORIA-FASE-6.md | Plan aprobado y memoria de la Fase 6 (analítica núcleo) | Al trabajar en Progreso, medidas o la Fase 6 |
 | 02l-MEMORIA-FASE-6B.md | Plan aprobado y memoria de la Fase 6b (comparar y hábitos) | Al trabajar en la Fase 6b |
 | 02m-MEMORIA-CIERRE-FASE-6.md | Cierre de la Fase 6: entregado, criterios medidos y arreglos | Al revisar la Fase 6 o empezar la 6b |
+| 02n-MEMORIA-FASE-7.md | Plan, decisiones y memoria de la Fase 7 (running y cardio) | Al trabajar en cardio o la Fase 7 |
 | `10f-FASE-4-Y-4B.md` | Fase 4 (registro en varias pantallas) y Fase 4b (planificación avanzada), acordadas el 2026-11-23 |
 | 11-IDEAS-Y-FUTURO.md | Ideas, mejoras futuras y lo que está fuera de alcance | Al proponer funciones nuevas |
 | 11b-IDEAS-REGISTRO-Y-PROGRAMACION.md | Ideas de registro, calentamiento, programación y hábitos | Al planificar funciones de entrenamiento |
