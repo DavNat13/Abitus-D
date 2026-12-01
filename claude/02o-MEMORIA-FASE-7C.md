@@ -12,15 +12,20 @@ Plan base en `19d`; el autor pidió empezarla el 2026-12-01. Etiqueta `fase-7c`.
 
 | N | Tarea | Estado |
 |---|---|---|
-| 1 | Récords de running en el historial y consistencia de ritmo | Pendiente |
-| 2 | Selector de tipo de mapa | Pendiente |
-| 3 | Calzado con kilómetros (migración 022) | Pendiente |
-| 4 | Zonas de ritmo, predictor (Riegel) y pruebas de Cooper y 5 km, con fuente citada | Pendiente |
+| 1 | Récords de running en el historial y consistencia de ritmo | Hecha |
+| 2 | Selector de tipo de mapa | Hecha |
+| 3 | Calzado con kilómetros (migración 022) | Hecha |
+| 4 | Predictor (Riegel 1981) y pruebas de Cooper (1968) y 5 km que terminan solas; zonas de ritmo PENDIENTE de fuente | Hecha |
 | 5 | Intervalos, fartlek y plan de 5 o 10 km con el motor del reloj | Pendiente |
 | 6 | Podómetro y cadencia, ciclismo y remo, brick, ritmo ajustado por pendiente | Pendiente |
-| 7 | Exportar y compartir GPX | Pendiente |
+| 7 | Exportar y compartir GPX | Hecha |
 | 8 | Verificación, memoria y etiqueta | Pendiente |
 
 ## Registro
 
 - 2026-12-01 | plan | Plan de la 7c escrito | - | Tarea 1
+- 2026-12-01 | distancia | Desvío corregido de -3,4 % a 0,0 % (840,0 m de 840, pantalla apagada): acumulador con ancla (umbral por precisión, recorrido acotado a 1,5 veces la recta) y GPS directo antes que el proveedor fusionado, que suavizaba y recortaba esquinas | Pruebas DistanceTest y emulador | -
+- 2026-12-01 | robustez | El servicio GPS se reanuda al abrir la app si el sistema la cerró (antes solo al abrir la pantalla en vivo) | Emulador | -
+- 2026-12-01 | clima | Muestras de Open-Meteo al iniciar, cada 15 min y al terminar (migración 021, tabla local active_weather, Room 14); tarjeta de condiciones automática con gráfico de temperatura | WeatherScheduleTest | -
+- 2026-12-01 | 7c | Récords y consistencia, selector de mapa (5 estilos), Cooper y 5 km, predicción Riegel, GPX con tiempos del perfil, calzado (migración 022, Room 16), botón de información en las 4 pantallas | Android y backend en verde | Tareas 5 y 6
+- 2026-12-01 | verificación | El autor pidió no hacer la carrera de 30 min y usar pruebas cortas; queda para teléfono real (Fase 10) | - | -
