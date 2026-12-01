@@ -34,3 +34,18 @@ fun shareGpx(
 }
 
 private const val SHORT_ID = 8
+
+/** Button that shares this activity's route as GPX. */
+@androidx.compose.runtime.Composable
+fun GpxButton(row: CardioHistoryRow) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val chooser =
+        androidx.compose.ui.res
+            .stringResource(com.abitusd.app.R.string.cardio_share_gpx)
+    com.abitusd.app.core.designsystem.component.AppButton(
+        chooser,
+        { shareGpx(context, row, chooser) },
+        style = com.abitusd.app.core.designsystem.component.AppButtonStyle.Tonal,
+        icon = com.abitusd.app.core.designsystem.icon.AppIcons.Share,
+    )
+}

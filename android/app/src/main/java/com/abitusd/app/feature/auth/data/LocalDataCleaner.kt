@@ -44,6 +44,7 @@ class LocalDataCleaner
                 clearWeather()
                 clearTracks()
             }
+            database.shoeDao().clearShoes()
             database.clockDao().run {
                 clearFavorites()
                 clearProfiles()

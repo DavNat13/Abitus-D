@@ -10,6 +10,7 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
     val dao = database.measurementDao()
     val tests = database.assessmentDao()
     val cardio = database.cardioDao()
+    val shoes = database.shoeDao()
     return listOf(
         PlanningSyncAdapter(
             PlanningTableAccess(
@@ -49,6 +50,17 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
                 cardio::findTrack,
                 cardio::upsertTracks,
                 cardio::cleanTrack,
+            ),
+        ),
+        PlanningSyncAdapter(
+            PlanningTableAccess(
+                "shoes",
+                com.abitusd.app.core.database.cardio.ShoeEntity
+                    .serializer(),
+                shoes::dirtyShoes,
+                shoes::findShoe,
+                shoes::upsertShoes,
+                shoes::cleanShoe,
             ),
         ),
     )

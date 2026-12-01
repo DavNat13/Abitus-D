@@ -40,9 +40,18 @@ export const cardioSchemas = {
       profile: jsonArray(12000).default('[]'),
       // Added by migration 021: weather samples during the activity.
       weather: jsonArray(4000).default('[]'),
+      // Added by migration 022.
+      shoeId: z.uuid().nullable().default(null),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),
+  shoes: z.strictObject({
+    id: z.uuid(),
+    name: z.string().trim().min(1).max(40),
+    startDistanceM: z.number().min(0).max(5_000_000),
+    retired: z.boolean(),
+    updatedAt: z.iso.datetime({ offset: true }),
+  }),
 } as const;
 
 export const CARDIO_NUMERIC_COLUMNS = [
@@ -50,5 +59,6 @@ export const CARDIO_NUMERIC_COLUMNS = [
   'elevation_gain_m',
   'elevation_loss_m',
   'temperature_c',
+  'start_distance_m',
   'wind_mps',
 ];

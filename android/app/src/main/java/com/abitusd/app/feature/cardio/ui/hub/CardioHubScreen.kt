@@ -106,6 +106,7 @@ fun CardioHubScreen(
         TestsCard { pick(CardioActivity.RUN, it.key) }
         SectionTitle(stringResource(R.string.cardio_manual))
         ActivityList(MANUAL) { onManual(it.key) }
+        ShoesCard()
         CardioSettingsCard(s.settings, viewModel::setSettings)
         SectionTitle(stringResource(R.string.cardio_history))
         if (s.history.isEmpty()) InlineEmpty(CardioIcons.Route, stringResource(R.string.cardio_history_empty))

@@ -76,6 +76,21 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
     for (const row of bad) expect((await push('cardio_tracks', row)).statusCode).toBe(400);
   });
 
+  it('round trips a shoe and a track that uses it', async () => {
+    const shoe = {
+      id: randomUUID(),
+      name: 'Pegasus',
+      startDistanceM: 120000,
+      retired: false,
+      updatedAt,
+    };
+    expect((await push('shoes', shoe)).json<PushResult>().accepted).toContain(shoe.id);
+    expect(await pull('shoes', shoe.id)).toMatchObject(shoe);
+    const t = { ...track(), shoeId: shoe.id };
+    await push('cardio_tracks', t);
+    expect(await pull('cardio_tracks', t.id)).toMatchObject({ shoeId: shoe.id });
+  });
+
   it('never exposes a track to another user', async () => {
     const t = track();
     await push('cardio_tracks', t);

@@ -26,6 +26,7 @@ class CardioSaver
         private val database: AbitusDatabase,
         private val sync: SyncScheduler,
         private val weatherLog: WeatherLog,
+        private val prefs: CardioPrefs,
     ) {
         private val dao = database.cardioDao()
         private val sessions = database.sessionDao()
@@ -96,7 +97,7 @@ class CardioSaver
                         active.sessionExerciseId,
                         summary,
                         now,
-                    ).copy(weather = weatherLog.takeSamples(active.sessionExerciseId))
+                    ).copy(weather = weatherLog.takeSamples(active.sessionExerciseId), shoeId = shoeFor(activity))
             val set = CardioRows.set(exercise, summary.totals.movingS, summary.totals.distanceM, now)
             database.withWriteTransaction {
                 dao.upsertTracks(listOf(track))
@@ -110,6 +111,11 @@ class CardioSaver
             }
             sync.requestSync()
         }
+
+        /** Default shoe for foot activities; rides and rowing have none. */
+        private fun shoeFor(activity: CardioActivity) =
+            prefs.settings.value.defaultShoe
+                .takeIf { activity in FOOT }
 
         suspend fun discard(active: ActiveCardioEntity) {
             val now = System.currentTimeMillis()
@@ -127,5 +133,9 @@ class CardioSaver
                 dao.clearWeather()
             }
             sync.requestSync()
+        }
+
+        private companion object {
+            val FOOT = setOf(CardioActivity.RUN, CardioActivity.WALK, CardioActivity.HIKE)
         }
     }

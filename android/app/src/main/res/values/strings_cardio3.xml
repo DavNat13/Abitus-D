@@ -58,4 +58,13 @@
     <string name="cardio_source">Fórmula</string>
     <string name="cardio_cooper_source">Cooper (1968)</string>
     <string name="cardio_share_gpx">Compartir ruta en GPX</string>
+    <string name="cardio_shoes">Calzado</string>
+    <string name="cardio_shoe_add">Agregar</string>
+    <string name="cardio_shoe">Zapatillas</string>
+    <string name="cardio_shoe_none">Sin asignar</string>
+    <string name="cardio_shoe_default">Por defecto en carrera, caminata y senderismo</string>
+    <string name="cardio_shoe_make_default">Toca para usarla por defecto</string>
+    <string name="cardio_shoe_name">Nombre o modelo</string>
+    <string name="cardio_shoe_start">Distancia previa (%1$s)</string>
+    <string name="cardio_shoe_hint">Muchas zapatillas de running se cambian entre 500 y 800 km; revisa el desgaste de la suela.</string>
 </resources>

@@ -58,4 +58,13 @@
     <string name="cardio_source">Formula</string>
     <string name="cardio_cooper_source">Cooper (1968)</string>
     <string name="cardio_share_gpx">Share route as GPX</string>
+    <string name="cardio_shoes">Shoes</string>
+    <string name="cardio_shoe_add">Add</string>
+    <string name="cardio_shoe">Shoes</string>
+    <string name="cardio_shoe_none">Not assigned</string>
+    <string name="cardio_shoe_default">Default for runs, walks and hikes</string>
+    <string name="cardio_shoe_make_default">Tap to make it the default</string>
+    <string name="cardio_shoe_name">Name or model</string>
+    <string name="cardio_shoe_start">Previous distance (%1$s)</string>
+    <string name="cardio_shoe_hint">Many running shoes are replaced between 500 and 800 km; check the sole wear.</string>
 </resources>

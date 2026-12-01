@@ -34,6 +34,8 @@ data class CardioTrackEntity(
     @ColumnInfo(defaultValue = "[]") val profile: String = "[]",
     /** Weather samples during the activity (migration 021). */
     @ColumnInfo(defaultValue = "[]") val weather: String = "[]",
+    /** Shoe used in the activity (migration 022). */
+    val shoeId: String? = null,
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,
