@@ -6,8 +6,10 @@ import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.cardio.CardioHistoryRow
 import com.abitusd.app.core.database.session.WorkoutSessionEntity
 import com.abitusd.app.core.sync.SyncScheduler
+import com.abitusd.app.feature.cardio.data.CardioExercises
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioSettings
+import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.PolylineCodec
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -23,6 +25,7 @@ data class CardioSummaryState(
     val session: WorkoutSessionEntity? = null,
     val route: List<Pair<Double, Double>> = emptyList(),
     val settings: CardioSettings = CardioSettings(),
+    val isRow: Boolean = false,
 )
 
 /** Conditions noted by hand (11f): temperature in Celsius, humidity in percent, altitude in m. */
@@ -42,12 +45,24 @@ class CardioSummaryViewModel
         prefs: CardioPrefs,
     ) : ViewModel() {
         private val sessions = database.sessionDao()
+        private val rowIds =
+            kotlinx.coroutines.flow.flow {
+                emit(
+                    database
+                        .libraryDao()
+                        .idsBySlug(
+                            listOf(CardioExercises.SLUGS.getValue(CardioActivity.ROW)),
+                        ).map { it.id }
+                        .toSet(),
+                )
+            }
         val state =
             combine(
                 database.cardioDao().bySession(sessionId),
                 sessions.sessionFlow(sessionId),
                 prefs.settings,
-            ) { row, s, st ->
+                rowIds,
+            ) { row, s, st, rows ->
                 CardioSummaryState(
                     row,
                     s,
@@ -57,6 +72,7 @@ class CardioSummaryViewModel
                         ?.let(PolylineCodec::decode)
                         .orEmpty(),
                     st,
+                    row?.exerciseId in rows,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), CardioSummaryState())
 

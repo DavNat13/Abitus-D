@@ -35,7 +35,12 @@ fun rememberLocationGate(onResult: (Boolean) -> Unit): LocationGate {
             )
         }
     return LocationGate({ CardioService.hasPermission(context) }) {
-        val asked = mutableListOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        val asked =
+            mutableListOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACTIVITY_RECOGNITION,
+            )
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             asked += Manifest.permission.POST_NOTIFICATIONS
         }

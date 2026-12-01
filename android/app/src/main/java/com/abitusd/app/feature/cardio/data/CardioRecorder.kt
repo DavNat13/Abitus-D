@@ -19,14 +19,6 @@ import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Live view of the GPS activity in progress. */
-data class CardioLive(
-    val active: ActiveCardioEntity,
-    val stats: LiveStats,
-    val fixes: Int,
-    val workout: WorkoutStatus? = null,
-)
-
 /**
  * Records one GPS activity: writes each accepted fix to Room first (offline-first, survives
  * process death) and keeps the live stats. After a restart the tracker is rebuilt by replaying
@@ -100,6 +92,15 @@ class CardioRecorder
                         fixes = current.fixes + 1,
                         workout = steps?.update(stats.movingS, stats.distanceM),
                     )
+            }
+
+        /** Step counter reading (counts since boot); the first one is the baseline. */
+        suspend fun onSteps(value: Int) =
+            mutex.withLock {
+                val current = live.value ?: return@withLock
+                val next = current.active.copy(stepBase = current.active.stepBase ?: value, stepLast = value)
+                dao.setActive(next)
+                live.value = current.copy(active = next)
             }
 
         suspend fun togglePause(now: Long = System.currentTimeMillis()) =

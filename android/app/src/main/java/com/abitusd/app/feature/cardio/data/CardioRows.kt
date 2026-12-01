@@ -1,10 +1,12 @@
 package com.abitusd.app.feature.cardio.data
 
+import com.abitusd.app.core.database.cardio.ActiveCardioEntity
 import com.abitusd.app.core.database.cardio.CardioTrackEntity
 import com.abitusd.app.core.database.session.SessionExerciseEntity
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.CardioSummary
+import com.abitusd.app.feature.cardio.domain.GradePace
 import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import java.util.UUID
 
@@ -82,4 +84,19 @@ object CardioRows {
 
     private const val MIN_PACE = 60.0
     private const val MAX_PACE = 36_000.0
+
+    private val FOOT = setOf(CardioActivity.RUN, CardioActivity.WALK, CardioActivity.HIKE)
+
+    /** Default shoe for foot activities; rides and rowing have none. */
+    fun shoeFor(
+        activity: CardioActivity,
+        defaultShoe: String?,
+    ) = defaultShoe.takeIf { activity in FOOT }
+}
+
+/** Steps and cadence from the step counter readings kept in the active row. */
+fun CardioTrackEntity.withSteps(a: ActiveCardioEntity): CardioTrackEntity {
+    val base = a.stepBase ?: return this
+    val steps = (a.stepLast ?: base) - base
+    return if (steps <= 0) this else copy(steps = steps, avgCadenceSpm = GradePace.cadence(steps, movingDurationS))
 }

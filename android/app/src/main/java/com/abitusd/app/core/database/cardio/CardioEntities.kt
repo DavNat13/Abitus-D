@@ -36,6 +36,9 @@ data class CardioTrackEntity(
     @ColumnInfo(defaultValue = "[]") val weather: String = "[]",
     /** Shoe used in the activity (migration 022). */
     val shoeId: String? = null,
+    /** Steps and average cadence from the step counter (migration 023). */
+    val steps: Int? = null,
+    val avgCadenceSpm: Int? = null,
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,
@@ -77,6 +80,9 @@ data class ActiveCardioEntity(
     @ColumnInfo(defaultValue = "") val test: String = "",
     /** Workout in progress as JSON (intervals, fartlek or plan session), or empty. */
     @ColumnInfo(defaultValue = "") val workout: String = "",
+    /** Step counter value at the start and the latest one (counts since boot). */
+    val stepBase: Int? = null,
+    val stepLast: Int? = null,
 )
 
 /** Weather samples of the activity in progress (local only), moved to the track when it ends. */
@@ -93,6 +99,7 @@ data class CardioHistoryRow(
     val sessionId: String,
     val title: String,
     val startedAt: Long,
+    val exerciseId: String = "",
 )
 
 /** Best efforts of one activity, for the running records. */

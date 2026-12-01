@@ -16,4 +16,10 @@
     <string name="workout_left">Falta</string>
     <string name="workout_step_number">Paso</string>
     <string name="workout_step_of">%1$d de %2$d</string>
+    <string name="cardio_cadence">Cadencia media</string>
+    <string name="cardio_spm">%1$d pasos/min</string>
+    <string name="cardio_steps">Pasos</string>
+    <string name="cardio_gap">Ritmo ajustado por pendiente</string>
+    <string name="cardio_gap_hint">Ritmo equivalente en llano (Minetti 2002)</string>
+    <string name="cardio_row_split">Ritmo por 500 m</string>
 </resources>

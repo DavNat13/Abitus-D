@@ -49,14 +49,16 @@ interface CardioDao {
     suspend fun clearActive()
 
     @Query(
-        """SELECT t.*, s.id AS sessionId, s.title AS title, s.startedAt AS startedAt FROM cardio_tracks t
+        """SELECT t.*, s.id AS sessionId, s.title AS title, s.startedAt AS startedAt, e.exerciseId AS exerciseId
+        FROM cardio_tracks t
         JOIN session_exercises e ON e.id = t.sessionExerciseId JOIN workout_sessions s ON s.id = e.sessionId
         WHERE t.deletedAt IS NULL AND s.deletedAt IS NULL ORDER BY s.startedAt DESC""",
     )
     fun history(): Flow<List<CardioHistoryRow>>
 
     @Query(
-        """SELECT t.*, s.id AS sessionId, s.title AS title, s.startedAt AS startedAt FROM cardio_tracks t
+        """SELECT t.*, s.id AS sessionId, s.title AS title, s.startedAt AS startedAt, e.exerciseId AS exerciseId
+        FROM cardio_tracks t
         JOIN session_exercises e ON e.id = t.sessionExerciseId JOIN workout_sessions s ON s.id = e.sessionId
         WHERE s.id = :sessionId AND t.deletedAt IS NULL LIMIT 1""",
     )

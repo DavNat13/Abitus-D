@@ -94,6 +94,7 @@ class CardioService : Service() {
                 }
             }
         }
+        scope.launch { StepCounter.steps(this@CardioService).collect { recorder.onSteps(it) } }
         LocationSource.fixes(this, active.batterySaver).collect { recorder.onFix(it) }
     }
 

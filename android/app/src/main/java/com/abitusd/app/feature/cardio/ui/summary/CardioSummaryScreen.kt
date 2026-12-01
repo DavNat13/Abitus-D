@@ -72,6 +72,7 @@ fun CardioSummaryScreen(
         Hero(t, unit)
         TestResultCard(s.session?.result, t)
         Details(t)
+        ExtraMetrics(t, unit, s.isRow)
         ShoeSelector(t)
         PaceChart(t.profile, unit)
         ElevationChart(t.profile)

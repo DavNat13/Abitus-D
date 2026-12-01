@@ -42,6 +42,9 @@ export const cardioSchemas = {
       weather: jsonArray(4000).default('[]'),
       // Added by migration 022.
       shoeId: z.uuid().nullable().default(null),
+      // Added by migration 023.
+      steps: z.number().int().min(0).max(500_000).nullable().default(null),
+      avgCadenceSpm: z.number().int().min(0).max(300).nullable().default(null),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),

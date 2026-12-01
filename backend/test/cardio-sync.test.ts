@@ -53,6 +53,8 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
     splits: '[{"m":1000,"s":318}]',
     bestEfforts: '[{"m":1000,"s":301},{"m":5000,"s":1610}]',
     profile: '[{"m":0,"s":0,"a":550},{"m":100,"s":31.5,"a":551.2}]',
+    steps: 4800,
+    avgCadenceSpm: 172,
     weather: '[{"t":0,"c":17,"h":83,"w":0.6,"k":0},{"t":900,"c":18.2,"h":80,"w":1.1,"k":1}]',
     updatedAt,
   });

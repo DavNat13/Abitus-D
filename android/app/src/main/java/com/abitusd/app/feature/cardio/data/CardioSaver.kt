@@ -11,6 +11,7 @@ import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.FieldTest
 import com.abitusd.app.feature.cardio.domain.GeoPoint
+import com.abitusd.app.feature.cardio.domain.GradePace
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -102,7 +103,10 @@ class CardioSaver
                         active.sessionExerciseId,
                         summary,
                         now,
-                    ).copy(weather = weatherLog.takeSamples(active.sessionExerciseId), shoeId = shoeFor(activity))
+                    ).copy(
+                        weather = weatherLog.takeSamples(active.sessionExerciseId),
+                        shoeId = CardioRows.shoeFor(activity, prefs.settings.value.defaultShoe),
+                    ).withSteps(active)
             val set = CardioRows.set(exercise, summary.totals.movingS, summary.totals.distanceM, now)
             database.withWriteTransaction {
                 dao.upsertTracks(listOf(track))
@@ -116,11 +120,6 @@ class CardioSaver
             }
             sync.requestSync()
         }
-
-        /** Default shoe for foot activities; rides and rowing have none. */
-        private fun shoeFor(activity: CardioActivity) =
-            prefs.settings.value.defaultShoe
-                .takeIf { activity in FOOT }
 
         suspend fun discard(active: ActiveCardioEntity) {
             val now = System.currentTimeMillis()
@@ -138,9 +137,5 @@ class CardioSaver
                 dao.clearWeather()
             }
             sync.requestSync()
-        }
-
-        private companion object {
-            val FOOT = setOf(CardioActivity.RUN, CardioActivity.WALK, CardioActivity.HIKE)
         }
     }
