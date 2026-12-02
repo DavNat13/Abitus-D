@@ -44,4 +44,35 @@ fun PoolHero(
     }
 }
 
+/** Current repetition of the swim set, meters left and the countdown to the next start. */
+@Composable
+fun SetCard(
+    s: PoolState,
+    now: Long,
+) {
+    val set = s.set ?: return
+    val st = PoolSwim.setStatus(set, PoolSwim.totals(s.laps, s.poolM).distanceM, now - s.startedMs)
+    com.abitusd.app.core.designsystem.component.SectionCard(
+        stringResource(R.string.swim_set),
+        icon = com.abitusd.app.core.designsystem.icon.AppIcons.Timer,
+    ) {
+        if (st.done) {
+            InfoPill(stringResource(R.string.cardio_workout_done), emphasized = true)
+            return@SectionCard
+        }
+        com.abitusd.app.feature.cardio.ui.summary.Line(
+            stringResource(R.string.workout_step_number),
+            stringResource(R.string.workout_step_of, st.rep, set.reps),
+        )
+        com.abitusd.app.feature.cardio.ui.summary.Line(
+            stringResource(R.string.workout_left),
+            stringResource(R.string.cardio_meters, st.leftM.toInt()),
+        )
+        com.abitusd.app.feature.cardio.ui.summary.Line(
+            stringResource(R.string.swim_next_start),
+            CardioFormat.duration(st.nextStartS),
+        )
+    }
+}
+
 private const val MS = 1000L

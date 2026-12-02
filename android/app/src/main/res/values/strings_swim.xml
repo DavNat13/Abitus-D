@@ -41,4 +41,8 @@
     <string name="swim_pool_of">Piscina de %1$d %2$s</string>
     <string name="swim_length_description">Largo %1$d, %2$s, %3$s</string>
     <string name="cardio_swim_open">Aguas abiertas</string>
+    <string name="swim_set">Serie</string>
+    <string name="swim_set_none">Nado libre</string>
+    <string name="swim_set_label">%1$d x %2$d m cada %3$s</string>
+    <string name="swim_next_start">Próxima salida en</string>
 </resources>

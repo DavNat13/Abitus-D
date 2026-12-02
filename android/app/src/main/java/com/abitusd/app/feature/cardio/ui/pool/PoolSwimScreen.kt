@@ -57,6 +57,7 @@ fun PoolSwimScreen(
             return@FormScreen
         }
         PoolHero(s, ui.now, settings.swimYards)
+        SetCard(s, ui.now)
         AppDropdown(
             stringResource(R.string.swim_stroke),
             PoolSwim.STROKES.map {

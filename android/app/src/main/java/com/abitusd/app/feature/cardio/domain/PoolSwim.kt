@@ -10,6 +10,22 @@ data class SwimLap(
     val k: String,
 )
 
+/** Swim set (11c Series de natación): [reps] x [repM] meters, starting every [sendOffS] seconds. */
+@Serializable
+data class SwimSet(
+    val reps: Int,
+    val repM: Double,
+    val sendOffS: Int,
+)
+
+/** Where the swimmer is in the set: repetition from 1, meters left in it and seconds to the next start. */
+data class SetStatus(
+    val rep: Int,
+    val leftM: Double,
+    val nextStartS: Long,
+    val done: Boolean,
+)
+
 /** Totals of a pool swim. Distance in m, times in s; pace per 100 m or per 100 yd. */
 data class PoolTotals(
     val laps: Int,
@@ -61,4 +77,25 @@ object PoolSwim {
         }.getOrDefault(emptyList())
 
     private const val YARD_100_M = 91.44
+    private const val MS = 1000L
+
+    /** Saved sets offered when starting: 8 x 100 every 2:00, 4 x 200 every 4:00, 10 x 50 every 1:00. */
+    val SETS = listOf(SwimSet(8, 100.0, 120), SwimSet(4, 200.0, 240), SwimSet(10, 50.0, 60))
+
+    /** Status of a set from the distance swum and the time since the start (send-offs are fixed). */
+    fun setStatus(
+        set: SwimSet,
+        distanceM: Double,
+        elapsedMs: Long,
+    ): SetStatus {
+        val rep = (distanceM / set.repM).toInt()
+        val done = rep >= set.reps
+        val nextStart = (minOf(rep, set.reps - 1) + 1) * set.sendOffS * MS - elapsedMs
+        return SetStatus(
+            minOf(rep + 1, set.reps),
+            set.repM - distanceM % set.repM,
+            (nextStart / MS).coerceAtLeast(0),
+            done,
+        )
+    }
 }

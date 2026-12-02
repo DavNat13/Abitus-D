@@ -23,6 +23,8 @@ import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.cardio.domain.PoolSwim
+import com.abitusd.app.feature.cardio.domain.SwimSet
+import com.abitusd.app.feature.cardio.ui.CardioFormat
 
 private const val CUSTOM = 3
 private const val MIN_POOL = 10.0
@@ -30,11 +32,14 @@ private const val MAX_POOL = 100.0
 
 /** Pool length, first stroke and equipment before swimming (09c Natación). */
 @Composable
-fun PoolSetup(onStart: (poolM: Double, stroke: String, equipment: List<String>, yards: Boolean) -> Unit) {
+fun PoolSetup(
+    onStart: (poolM: Double, stroke: String, equipment: List<String>, yards: Boolean, set: SwimSet?) -> Unit,
+) {
     var length by rememberSaveable { mutableIntStateOf(0) }
     var custom by rememberSaveable { mutableStateOf<Double?>(null) }
     var stroke by rememberSaveable { mutableStateOf(PoolSwim.STROKES.first()) }
     var gear by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var setIndex by rememberSaveable { mutableIntStateOf(-1) }
     SectionCard(stringResource(R.string.swim_pool_length), icon = AppIcons.Setup) {
         SegmentedTabs(
             listOf(
@@ -68,6 +73,23 @@ fun PoolSetup(onStart: (poolM: Double, stroke: String, equipment: List<String>, 
             }
         },
     )
+    AppDropdown(
+        stringResource(R.string.swim_set),
+        PoolSwim.SETS.mapIndexed { i, set ->
+            ChoiceOption(
+                i,
+                stringResource(
+                    R.string.swim_set_label,
+                    set.reps,
+                    set.repM.toInt(),
+                    CardioFormat.duration(set.sendOffS.toLong()),
+                ),
+            )
+        },
+        setIndex.takeIf { it >= 0 },
+        { setIndex = it ?: -1 },
+        noneLabel = stringResource(R.string.swim_set_none),
+    )
     GroupList {
         PoolSwim.EQUIPMENT.forEachIndexed { i, key ->
             if (i > 0) GroupDivider()
@@ -88,7 +110,7 @@ fun PoolSetup(onStart: (poolM: Double, stroke: String, equipment: List<String>, 
     val pool = if (length == CUSTOM) custom?.takeIf { it in MIN_POOL..MAX_POOL } else PoolSwim.POOL_LENGTHS_M[length]
     AppButton(
         stringResource(R.string.swim_start),
-        { pool?.let { onStart(it, stroke, gear, length == 2) } },
+        { pool?.let { onStart(it, stroke, gear, length == 2, PoolSwim.SETS.getOrNull(setIndex)) } },
         enabled =
             pool != null,
         icon = AppIcons.Start,

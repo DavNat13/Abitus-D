@@ -45,9 +45,10 @@ class PoolViewModel
             stroke: String,
             equipment: List<String>,
             yards: Boolean,
+            set: com.abitusd.app.feature.cardio.domain.SwimSet?,
         ) {
             prefs.set(prefs.settings.value.copy(swimYards = yards))
-            session.start(poolM, stroke, equipment)
+            session.start(poolM, stroke, equipment, set)
         }
 
         fun lap() = session.lap()

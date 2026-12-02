@@ -31,4 +31,19 @@ class PoolSwimTest {
         assertEquals(laps, PoolSwim.decode(PoolSwim.encode(laps)))
         assertEquals(null, PoolSwim.totals(emptyList(), 25.0).pacePer100M)
     }
+
+    @Test
+    fun setTracksRepetitionAndSendOff() {
+        val set =
+            com.abitusd.app.feature.cardio.domain
+                .SwimSet(8, 100.0, 120)
+        val first = PoolSwim.setStatus(set, 50.0, 40_000)
+        assertEquals(1, first.rep)
+        assertEquals(50.0, first.leftM, 1e-9)
+        assertEquals(80L, first.nextStartS)
+        val third = PoolSwim.setStatus(set, 200.0, 250_000)
+        assertEquals(3, third.rep)
+        assertEquals(110L, third.nextStartS)
+        assertEquals(true, PoolSwim.setStatus(set, 800.0, 960_000).done)
+    }
 }

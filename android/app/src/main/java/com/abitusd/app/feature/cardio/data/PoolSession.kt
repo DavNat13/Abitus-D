@@ -3,6 +3,7 @@ package com.abitusd.app.feature.cardio.data
 import android.content.Context
 import androidx.core.content.edit
 import com.abitusd.app.feature.cardio.domain.SwimLap
+import com.abitusd.app.feature.cardio.domain.SwimSet
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +27,7 @@ data class PoolState(
     val laps: List<SwimLap> = emptyList(),
     val lapStartMs: Long = startedMs,
     val restSinceMs: Long? = null,
+    val set: SwimSet? = null,
 )
 
 @Singleton
@@ -53,8 +55,9 @@ class PoolSession
             poolM: Double,
             stroke: String,
             equipment: List<String>,
+            set: SwimSet? = null,
             now: Long = System.currentTimeMillis(),
-        ) = save(PoolState(now, poolM, stroke, equipment))
+        ) = save(PoolState(now, poolM, stroke, equipment, set = set))
 
         /** One more length with the time since the previous tap (or since resuming). */
         fun lap(now: Long = System.currentTimeMillis()) {
