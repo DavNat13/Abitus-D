@@ -5,6 +5,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { sql } from 'kysely';
 import { registerAccountRoutes } from '../modules/account/account.routes.js';
+import { registerDataRoutes } from '../modules/account/data.routes.js';
 import { registerAuthRoutes } from '../modules/auth/auth.routes.js';
 import { registerSessionRoutes } from '../modules/auth/session.routes.js';
 import { registerHealthRoutes } from '../modules/health/health.routes.js';
@@ -52,6 +53,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   registerAuthRoutes(app, deps);
   registerSessionRoutes(app, deps);
   registerAccountRoutes(app, deps);
+  registerDataRoutes(app, deps);
   registerCatalogRoutes(app, deps);
   registerSyncRoutes(app, deps);
   registerJobRoutes(app, deps);
