@@ -12,7 +12,8 @@ export type AuditEvent =
   | 'logout_all'
   | 'device_revoked'
   | 'password_reset'
-  | 'password_change';
+  | 'password_change'
+  | 'health_key_saved';
 
 export interface AuditEntry {
   readonly userId: string | null;

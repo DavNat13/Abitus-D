@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sealedSchema } from './sealed.js';
 
 const optionalInt = (min: number, max: number) => z.number().int().min(min).max(max).nullable();
 const goals = z.enum(['general', 'strength', 'hypertrophy', 'endurance', 'skill']).nullable();
@@ -27,6 +28,7 @@ export const athleteSchemas = {
       pullUps: optionalInt(0, 1000),
       plankDurationS: optionalInt(0, 86400),
       onboardingDone: z.boolean(),
+      sealed: sealedSchema(8000),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.healthConsent || (r.healthLimited === null && r.injuries === '')),

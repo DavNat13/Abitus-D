@@ -9,6 +9,13 @@ type NullableTimestamp = ColumnType<
   Date | string | null
 >;
 
+export interface UserHealthKeysTable {
+  user_id: string;
+  salt: string;
+  wrapped: string;
+  updated_at: Timestamp;
+}
+
 export interface UsersTable {
   id: string;
   email: string;
@@ -113,6 +120,7 @@ export interface RateLimitEventsTable {
 
 export interface Database extends CatalogDatabase {
   users: UsersTable;
+  user_health_keys: UserHealthKeysTable;
   user_preferences: UserPreferencesTable;
   devices: DevicesTable;
   refresh_tokens: RefreshTokensTable;

@@ -1,6 +1,7 @@
 // Phase 7 (02n): cardio track summaries. Joined into the generic sync by planning-tables.ts.
 // The polyline is the simplified route; raw GPS points are never sent to the server.
 import { z } from 'zod';
+import { sealedSchema } from './sealed.js';
 
 const jsonArray = (max: number) =>
   z
@@ -55,6 +56,7 @@ export const cardioSchemas = {
         .default(''),
       // Added by migration 025: seconds in each heart rate zone.
       hrZones: jsonArray(200).default('[]'),
+      sealed: sealedSchema(4000),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),

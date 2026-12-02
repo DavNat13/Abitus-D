@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sealedSchema } from './sealed.js';
 
 const meters = (min: number, max: number) => z.number().min(min).max(max).nullable();
 
@@ -13,6 +14,7 @@ export const progressSchemas = {
     armM: meters(0.1, 1),
     thighM: meters(0.2, 1.5),
     note: z.string().max(200),
+    sealed: sealedSchema(4000),
     updatedAt: z.iso.datetime({ offset: true }),
   }),
   // Phase 6b: periodic assessments (results as a small JSON object) and training pauses.
