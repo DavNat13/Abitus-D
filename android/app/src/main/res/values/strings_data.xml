@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_export_sets">Exportar series (CSV)</string>
+    <string name="data_export_sets_note">Cada serie con su sesión y ejercicio, en kg, metros y segundos</string>
+    <string name="data_export_cardio">Exportar actividades (CSV)</string>
+    <string name="data_export_cardio_note">Distancia, tiempo, ritmo, desnivel y pulso de cada actividad</string>
+    <string name="data_export_gpx">Exportar rutas (GPX)</string>
+    <string name="data_export_gpx_note">Un archivo ZIP con la ruta de cada actividad con GPS</string>
+    <string name="data_import_sets">Importar series (CSV)</string>
+    <string name="data_import_sets_note">Un CSV exportado desde Abitus-D; lo que ya tienes no se duplica</string>
+    <string name="data_saved">Archivo guardado.</string>
+    <string name="data_not_ours">Ese archivo no es un CSV de series de Abitus-D.</string>
+    <string name="data_failed">No se pudo completar. Inténtalo de nuevo.</string>
+    <plurals name="data_imported">
+        <item quantity="one">Se importó %1$d sesión.</item>
+        <item quantity="other">Se importaron %1$d sesiones.</item>
+    </plurals>
+    <string name="data_imported_detail">Series nuevas: %1$d. Omitidas por repetidas o no válidas: %2$d.</string>
+</resources>

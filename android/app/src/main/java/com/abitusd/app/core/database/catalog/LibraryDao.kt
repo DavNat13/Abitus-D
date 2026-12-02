@@ -129,4 +129,7 @@ interface LibraryDao {
 
     @Query("SELECT COUNT(*) FROM exercises WHERE isOwn = 0")
     fun catalogCount(): Flow<Int>
+
+    @Query("SELECT id FROM exercises WHERE id IN (:ids)")
+    suspend fun existingIds(ids: List<String>): List<String>
 }

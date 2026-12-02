@@ -51,4 +51,22 @@ interface WorkoutHistoryDao {
         """,
     )
     suspend fun search(pattern: String): List<String>
+
+    /** Every live set with its session and exercise, for the CSV export (Phase 9). */
+    @Query(
+        """
+        SELECT w.id AS sessionId, w.title AS sessionTitle, w.startedAt AS startedAt, w.endedAt AS endedAt,
+        e.id AS sessionExerciseId, e.exerciseId AS exerciseId, e.position AS position,
+        COALESCE((SELECT t.name FROM exercise_texts t WHERE t.exerciseId = e.exerciseId AND t.locale = :locale),
+            (SELECT t.name FROM exercise_texts t WHERE t.exerciseId = e.exerciseId AND t.locale = 'en'), '') AS exerciseName,
+        s.id AS setId, s.setIndex AS setIndex, s.setType AS setType, s.side AS side, s.reps AS reps,
+        s.loadKg AS loadKg, s.addedLoadKg AS addedLoadKg, s.durationS AS durationS, s.distanceM AS distanceM,
+        s.rpe AS rpe, s.rir AS rir, s.restS AS restS, s.performedAt AS performedAt, s.completedAt AS completedAt,
+        s.notes AS notes
+        FROM sets s JOIN session_exercises e ON e.id = s.sessionExerciseId JOIN workout_sessions w ON w.id = e.sessionId
+        WHERE s.deletedAt IS NULL AND e.deletedAt IS NULL AND w.deletedAt IS NULL
+        ORDER BY w.startedAt, e.position, s.setIndex
+        """,
+    )
+    suspend fun exportSets(locale: String): List<SetExportRow>
 }

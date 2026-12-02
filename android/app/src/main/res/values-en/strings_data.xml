@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_export_sets">Export sets (CSV)</string>
+    <string name="data_export_sets_note">Every set with its session and exercise, in kg, meters and seconds</string>
+    <string name="data_export_cardio">Export activities (CSV)</string>
+    <string name="data_export_cardio_note">Distance, time, pace, elevation and heart rate of each activity</string>
+    <string name="data_export_gpx">Export routes (GPX)</string>
+    <string name="data_export_gpx_note">A ZIP file with the route of every GPS activity</string>
+    <string name="data_import_sets">Import sets (CSV)</string>
+    <string name="data_import_sets_note">A CSV exported from Abitus-D; what you already have is not duplicated</string>
+    <string name="data_saved">File saved.</string>
+    <string name="data_not_ours">That file is not an Abitus-D sets CSV.</string>
+    <string name="data_failed">It could not be completed. Try again.</string>
+    <plurals name="data_imported">
+        <item quantity="one">%1$d session imported.</item>
+        <item quantity="other">%1$d sessions imported.</item>
+    </plurals>
+    <string name="data_imported_detail">New sets: %1$d. Skipped as repeated or invalid: %2$d.</string>
+</resources>
