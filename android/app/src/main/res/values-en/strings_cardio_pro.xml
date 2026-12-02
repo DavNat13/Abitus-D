@@ -21,4 +21,19 @@
     <string name="cardio_form_building">Building fitness</string>
     <string name="cardio_form_tired">High fatigue: consider resting</string>
     <string name="cardio_effort_hint">1 very easy, 10 maximal</string>
+    <string name="cardio_this_week">This week</string>
+    <string name="cardio_goal">Weekly goal</string>
+    <string name="cardio_goal_edit">Change goal</string>
+    <string name="cardio_goal_field">Distance per week (%1$s); empty to remove it</string>
+    <string name="cardio_activities">Activities</string>
+    <string name="cardio_streak">Streak</string>
+    <string name="cardio_streak_weeks">%1$d weeks in a row</string>
+    <string name="cardio_progress">Progress</string>
+    <string name="cardio_period_week">Weeks</string>
+    <string name="cardio_period_month">Months</string>
+    <string name="cardio_period_year">Years</string>
+    <string name="cardio_total">Total</string>
+    <string name="cardio_gear_settings">Shoes and settings</string>
+    <string name="cardio_show_more">Show more</string>
+    <string name="cardio_show_less">Show less</string>
 </resources>

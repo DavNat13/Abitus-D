@@ -19,6 +19,7 @@ data class CardioSettings(
     val weather: Boolean = true,
     val mapStyle: String = "positron",
     val defaultShoe: String? = null,
+    val weeklyGoalM: Double? = null,
 )
 
 /** Remembers the cardio settings until the full Settings screen of phase 9 takes them over. */
@@ -46,6 +47,7 @@ class CardioPrefs
                     weather = prefs.getBoolean(WEATHER, true),
                     mapStyle = prefs.getString(MAP_STYLE, null) ?: "positron",
                     defaultShoe = prefs.getString(DEFAULT_SHOE, null),
+                    weeklyGoalM = prefs.getFloat(WEEKLY_GOAL, 0f).takeIf { it > 0 }?.toDouble(),
                 ),
             )
         val settings: StateFlow<CardioSettings> = mutable.asStateFlow()
@@ -59,6 +61,7 @@ class CardioPrefs
                 putBoolean(WEATHER, value.weather)
                 putString(MAP_STYLE, value.mapStyle)
                 putString(DEFAULT_SHOE, value.defaultShoe)
+                putFloat(WEEKLY_GOAL, value.weeklyGoalM?.toFloat() ?: 0f)
             }
             mutable.value = value
         }
@@ -71,5 +74,6 @@ class CardioPrefs
             const val WEATHER = "cardio_weather"
             const val MAP_STYLE = "cardio_map_style"
             const val DEFAULT_SHOE = "cardio_default_shoe"
+            const val WEEKLY_GOAL = "cardio_weekly_goal_m"
         }
     }

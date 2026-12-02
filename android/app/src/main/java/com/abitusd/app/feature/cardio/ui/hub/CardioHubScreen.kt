@@ -67,21 +67,15 @@ fun CardioHubScreen(
     var explain by remember { mutableStateOf(false) }
     val pick: (CardioActivity, String, String) -> Unit = { activity, test, workout ->
         denied = null
-        when {
-            s.active != null -> {
-                onLive()
-            }
-
-            gate.hasPermission() -> {
-                viewModel.start(activity, onLive, test, workout)
-            }
-
-            else -> {
-                pending = activity
-                pendingTest = test
-                pendingWorkout = workout
-                explain = true
-            }
+        if (s.active != null) {
+            onLive()
+        } else if (gate.hasPermission()) {
+            viewModel.start(activity, onLive, test, workout)
+        } else {
+            pending = activity
+            pendingTest = test
+            pendingWorkout = workout
+            explain = true
         }
     }
     FormScreen(
@@ -108,17 +102,20 @@ fun CardioHubScreen(
             }, style = AppButtonStyle.Tonal, icon = AppIcons.Edit)
         }
         if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
+        WeekCard()
         FormCard()
+        PeriodsCard()
         RecordsCard(s.records, onOpen)
         PredictionCard(s.records, s.settings.unit)
         SectionTitle(stringResource(R.string.cardio_with_gps))
         ActivityList(GPS) { pick(it, "", "") }
         WorkoutsCard { pick(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }
         TestsCard { pick(CardioActivity.RUN, it.key, "") }
-        SectionTitle(stringResource(R.string.cardio_manual))
-        ActivityList(MANUAL) { onManual(it.key) }
-        ShoesCard()
-        CardioSettingsCard(s.settings, viewModel::setSettings)
+        Collapsible(stringResource(R.string.cardio_manual)) { ActivityList(MANUAL) { onManual(it.key) } }
+        Collapsible(stringResource(R.string.cardio_gear_settings)) {
+            ShoesCard()
+            CardioSettingsCard(s.settings, viewModel::setSettings)
+        }
         SectionTitle(stringResource(R.string.cardio_history))
         if (s.history.isEmpty()) InlineEmpty(CardioIcons.Route, stringResource(R.string.cardio_history_empty))
         s.history.forEach { HistoryItem(it, s.settings.unit) { onOpen(it.sessionId) } }

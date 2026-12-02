@@ -21,4 +21,19 @@
     <string name="cardio_form_building">Construyendo condición</string>
     <string name="cardio_form_tired">Fatiga alta: considera descansar</string>
     <string name="cardio_effort_hint">1 muy suave, 10 máximo</string>
+    <string name="cardio_this_week">Esta semana</string>
+    <string name="cardio_goal">Meta semanal</string>
+    <string name="cardio_goal_edit">Cambiar meta</string>
+    <string name="cardio_goal_field">Distancia por semana (%1$s); vacío para quitarla</string>
+    <string name="cardio_activities">Actividades</string>
+    <string name="cardio_streak">Racha</string>
+    <string name="cardio_streak_weeks">%1$d semanas seguidas</string>
+    <string name="cardio_progress">Progreso</string>
+    <string name="cardio_period_week">Semanas</string>
+    <string name="cardio_period_month">Meses</string>
+    <string name="cardio_period_year">Años</string>
+    <string name="cardio_total">Total</string>
+    <string name="cardio_gear_settings">Calzado y ajustes</string>
+    <string name="cardio_show_more">Ver más</string>
+    <string name="cardio_show_less">Ver menos</string>
 </resources>
