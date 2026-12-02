@@ -16,3 +16,9 @@ data class SaveHealthKeyRequest(
     val salt: String,
     val wrapped: String,
 )
+
+/** Password confirmation for destructive account actions. */
+@Serializable
+data class PasswordRequest(
+    val password: String,
+)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_export">Exportar mis datos</string>
+    <string name="account_export_note">Un archivo JSON con todo lo guardado en tu cuenta</string>
+    <string name="account_delete">Eliminar cuenta</string>
+    <string name="account_delete_short">Borra la cuenta y todos sus datos para siempre</string>
+    <string name="account_delete_warning">Se borrarán tu cuenta, tus entrenamientos, rutinas, medidas y actividades del servidor y de este teléfono. No se puede deshacer. Si quieres conservar una copia, exporta tus datos antes.</string>
+    <string name="account_password">Contraseña actual</string>
+    <string name="account_delete_confirm">Eliminar para siempre</string>
+    <string name="account_wrong_password">La contraseña no es correcta.</string>
+</resources>

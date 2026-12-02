@@ -8,7 +8,7 @@ Ya existía: idioma, tema claro, oscuro o del sistema, nombres en inglés, fórm
 
 | N | Tarea | Estado |
 |---|---|---|
-| 1 | Cuenta: exportar todos mis datos (JSON) y eliminar la cuenta con contraseña (backend, pruebas de que no queda nada, pantalla) | Backend hecho; pantalla pendiente |
+| 1 | Cuenta: exportar todos mis datos (JSON) y eliminar la cuenta con contraseña (backend, pruebas de que no queda nada, pantalla) | Hecho |
 | 2 | Pantalla Ajustes: general (idioma, tema con negro puro, unidades de peso, distancia y natación, primer día de la semana), entrenamiento (fórmula de 1RM, pantalla encendida en la sesión), notificaciones por tipo con horario de silencio, privacidad (clima, Health Connect) y almacenamiento | Pendiente |
 | 3 | Seguridad local: bloqueo opcional con huella o PIN del sistema, recordar correo y medidor de fortaleza de contraseña | Pendiente |
 | 4 | Datos locales: exportar CSV, JSON y GPX al teléfono; importar CSV sin duplicados; respaldo local cifrado | Pendiente |
@@ -30,3 +30,4 @@ Ya existía: idioma, tema claro, oscuro o del sistema, nombres en inglés, fórm
 - Restablecer la contraseña sin ningún dispositivo con la clave deja ilegibles los datos de salud anteriores (se avisa en la app).
 - 2026-12-02 | cifrado local | Room con SQLCipher 4.21.0 (driver oficial para Room 3, BSD 3); clave aleatoria de 32 bytes envuelta por el Keystore; migración de instalaciones previas con sqlcipher_export sin perder filas | Emulador: archivo ilegible sin clave, Progreso igual que antes | -
 - 2026-12-02 | extremo a extremo | Pulso y zonas (cardio), medidas corporales, peso, limitaciones y lesiones del perfil se cifran en el teléfono (AES-256-GCM, datos asociados tabla:id) y viajan en `sealed`; clave de datos envuelta con PBKDF2-HMAC-SHA256 600000 iteraciones (OWASP) y guardada en `user_health_keys` (migración 026) solo si el servidor valida la contraseña; filas antiguas reenviadas selladas | Servidor local: 6 actividades, 1 medida y 1 perfil sellados, 0 en claro; pruebas JVM y 90 de backend en verde | Cambio de contraseña en Ajustes debe llamar a HealthKeys.rewrap
+- 2026-12-02 | cuenta | Perfil > Cuenta: exportar (descarga GET /v1/me/export, abre en el teléfono los datos de salud sellados con ExportOpener y comparte el JSON) y eliminar cuenta (hoja con contraseña; al confirmar borra los datos locales y cierra la sesión) | Emulador: exportación con 311 sesiones y salud legible, sin texto cifrado; contraseña errónea rechazada con mensaje propio. El borrado real lo cubren las pruebas del backend, no se ejecutó con la cuenta de prueba | Tarea 2

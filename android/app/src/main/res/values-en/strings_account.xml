@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_export">Export my data</string>
+    <string name="account_export_note">A JSON file with everything stored in your account</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_short">Removes the account and all its data for good</string>
+    <string name="account_delete_warning">Your account, workouts, routines, measurements and activities will be removed from the server and from this phone. This cannot be undone. If you want to keep a copy, export your data first.</string>
+    <string name="account_password">Current password</string>
+    <string name="account_delete_confirm">Delete for good</string>
+    <string name="account_wrong_password">The password is not correct.</string>
+</resources>

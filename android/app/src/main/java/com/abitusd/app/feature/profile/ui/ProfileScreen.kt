@@ -100,6 +100,7 @@ fun ProfileScreen(
             GroupRow(stringResource(R.string.profile_credits), onClick = onOpenCredits)
         }
         SectionTitle(stringResource(R.string.profile_account))
+        AccountDataCard()
         AppCard {
             Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
                 Text(

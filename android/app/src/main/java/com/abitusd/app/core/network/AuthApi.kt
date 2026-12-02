@@ -67,4 +67,12 @@ interface AccountApi {
     suspend fun saveHealthKey(
         @Body body: com.abitusd.app.core.network.dto.SaveHealthKeyRequest,
     ): retrofit2.Response<Unit>
+
+    @GET("v1/me/export")
+    suspend fun export(): okhttp3.ResponseBody
+
+    @retrofit2.http.HTTP(method = "DELETE", path = "v1/me", hasBody = true)
+    suspend fun deleteAccount(
+        @Body body: com.abitusd.app.core.network.dto.PasswordRequest,
+    )
 }
