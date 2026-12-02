@@ -58,6 +58,7 @@
     <string name="error_invalid_code">The code is not correct. Check it and try again.</string>
     <string name="error_code_expired">The code expired or was tried too many times. Request a new one.</string>
     <string name="error_weak_password">Choose a stronger password: at least 10 characters and not a common one.</string>
+    <string name="error_email_domain">For now only Gmail accounts are accepted.</string>
     <string name="error_rate_limited">Too many attempts. Wait a few minutes and try again.</string>
     <string name="error_offline">No connection. Check your network and try again.</string>
     <string name="error_unexpected">Something went wrong. Try again in a moment.</string>

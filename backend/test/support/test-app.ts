@@ -57,7 +57,7 @@ export async function createTestApp(): Promise<TestContext> {
     JOBS_SECRET: secret(),
     SMTP_HOST: 'localhost',
     SMTP_PORT: '1025',
-    MAIL_FROM: 'test@example.test',
+    MAIL_FROM: 'test@gmail.com',
   });
   const db = createDatabase(config.databaseUrl);
   const mailer = new RecordingMailer();
@@ -80,5 +80,5 @@ export function randomIp(): string {
 }
 
 export function uniqueEmail(prefix = 'user'): string {
-  return `${prefix}.${randomBytes(6).toString('hex')}@example.test`;
+  return `${prefix}.${randomBytes(6).toString('hex')}@gmail.com`;
 }

@@ -7,6 +7,7 @@ import { AppError } from '../../shared/errors.js';
 import { AUTH_LIMITS } from './auth-limits.js';
 import type { DeviceInput, RegisterInput, TokensResponse } from './auth.schemas.js';
 import { CodeService } from './code.service.js';
+import { isAllowedEmail } from './email-domain.js';
 import { assertStrongPassword } from './password-policy.js';
 import { SessionService } from './session.service.js';
 import { UserRepository } from './user.repository.js';
@@ -25,6 +26,7 @@ export class RegistrationService {
   async register(input: RegisterInput, ipHash: string): Promise<void> {
     await this.deps.limiter.consume(AUTH_LIMITS.registerPerIp, ipHash);
     await this.deps.limiter.consume(AUTH_LIMITS.registerPerEmail, input.email);
+    if (!isAllowedEmail(input.email)) throw new AppError('AUTH_EMAIL_DOMAIN');
     assertStrongPassword(input.password, input.email);
     const passwordHash = await hashPassword(input.password);
     const existing = await this.users.findByEmail(input.email);

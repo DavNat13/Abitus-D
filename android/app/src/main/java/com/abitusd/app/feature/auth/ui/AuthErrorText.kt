@@ -28,6 +28,7 @@ fun ApiResult<*>.errorText(): Int? =
                 "AUTH_INVALID_CODE" -> R.string.error_invalid_code
                 "AUTH_CODE_EXPIRED" -> R.string.error_code_expired
                 "AUTH_WEAK_PASSWORD" -> R.string.error_weak_password
+                "AUTH_EMAIL_DOMAIN" -> R.string.error_email_domain
                 "RATE_LIMITED", "AUTH_RESEND_TOO_SOON" -> R.string.error_rate_limited
                 "VALIDATION_FAILED" -> R.string.error_validation
                 else -> R.string.error_unexpected

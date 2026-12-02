@@ -60,6 +60,7 @@
     <string name="error_invalid_code">El código no es correcto. Revísalo e inténtalo otra vez.</string>
     <string name="error_code_expired">El código venció o se usó demasiadas veces. Pide uno nuevo.</string>
     <string name="error_weak_password">Elige una contraseña más segura: al menos 10 caracteres y que no sea común.</string>
+    <string name="error_email_domain">Por ahora solo se aceptan cuentas de Gmail.</string>
     <string name="error_rate_limited">Demasiados intentos. Espera unos minutos y vuelve a intentarlo.</string>
     <string name="error_offline">Sin conexión. Revisa tu red y vuelve a intentarlo.</string>
     <string name="error_unexpected">Algo salió mal. Vuelve a intentarlo en un momento.</string>
