@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_general">General</string>
+    <string name="settings_security">Account and security</string>
+    <string name="settings_your_data">Your data</string>
+    <string name="settings_done">Done</string>
+    <string name="settings_password">Change password</string>
+    <string name="settings_password_short">Signs you out on your other devices</string>
+    <string name="settings_password_note">Changing it signs you out on your other devices and we let you know by email. Your health data stays protected with the new password.</string>
+    <string name="settings_password_new">New password</string>
+    <string name="settings_password_repeat">Repeat the new password</string>
+    <string name="settings_password_rule">At least 10 characters and not a common one</string>
+    <string name="settings_password_mismatch">The passwords do not match.</string>
+    <string name="settings_password_save">Save password</string>
+    <string name="settings_password_done">Password changed. Use the new one to sign in on your other devices.</string>
+    <string name="settings_devices">Active devices</string>
+    <string name="settings_devices_short">Where your account is open</string>
+    <string name="settings_devices_note">If you do not recognize one, sign it out and change your password.</string>
+    <string name="settings_device_current">This device</string>
+    <string name="settings_device_seen">Last seen: %1$s</string>
+    <string name="settings_device_revoke">Sign out</string>
+    <string name="settings_sign_out_all">Sign out everywhere</string>
+</resources>

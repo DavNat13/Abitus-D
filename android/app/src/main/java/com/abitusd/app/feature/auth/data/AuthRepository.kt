@@ -13,6 +13,7 @@ import com.abitusd.app.core.network.dto.RegisterRequest
 import com.abitusd.app.core.network.dto.ResetPasswordRequest
 import com.abitusd.app.core.network.dto.TokensDto
 import com.abitusd.app.core.network.dto.VerifyEmailRequest
+import com.abitusd.app.core.network.toUnit
 import com.abitusd.app.core.session.SessionManager
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -121,14 +122,6 @@ class AuthRepository
                 name = "${Build.MANUFACTURER} ${Build.MODEL}".trim().take(MAX_DEVICE_NAME),
                 appVersion = BuildConfig.VERSION_NAME,
             )
-
-        private fun <T> ApiResult<T>.toUnit(): ApiResult<Unit> =
-            when (this) {
-                is ApiResult.Success -> ApiResult.Success(Unit)
-                is ApiResult.Problem -> this
-                ApiResult.Offline -> ApiResult.Offline
-                ApiResult.Unexpected -> ApiResult.Unexpected
-            }
 
         private companion object {
             const val MAX_DEVICE_NAME = 80

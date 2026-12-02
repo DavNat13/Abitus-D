@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_general">General</string>
+    <string name="settings_security">Cuenta y seguridad</string>
+    <string name="settings_your_data">Tus datos</string>
+    <string name="settings_done">Listo</string>
+    <string name="settings_password">Cambiar contraseña</string>
+    <string name="settings_password_short">Cierra la sesión en tus otros dispositivos</string>
+    <string name="settings_password_note">Al cambiarla se cierra la sesión en tus otros dispositivos y te avisamos por correo. Tus datos de salud siguen protegidos con la contraseña nueva.</string>
+    <string name="settings_password_new">Contraseña nueva</string>
+    <string name="settings_password_repeat">Repite la contraseña nueva</string>
+    <string name="settings_password_rule">Al menos 10 caracteres y que no sea común</string>
+    <string name="settings_password_mismatch">Las contraseñas no coinciden.</string>
+    <string name="settings_password_save">Guardar contraseña</string>
+    <string name="settings_password_done">Contraseña cambiada. Usa la nueva al iniciar sesión en tus otros dispositivos.</string>
+    <string name="settings_devices">Dispositivos activos</string>
+    <string name="settings_devices_short">Dónde está abierta tu cuenta</string>
+    <string name="settings_devices_note">Si no reconoces alguno, cierra su sesión y cambia tu contraseña.</string>
+    <string name="settings_device_current">Este dispositivo</string>
+    <string name="settings_device_seen">Última vez: %1$s</string>
+    <string name="settings_device_revoke">Cerrar sesión</string>
+    <string name="settings_sign_out_all">Cerrar sesión en todos</string>
+</resources>

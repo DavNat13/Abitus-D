@@ -6,6 +6,7 @@ import androidx.navigation3.runtime.NavKey
 import com.abitusd.app.feature.legal.LegalDocument
 import com.abitusd.app.feature.onboarding.ui.AthleteScreen
 import com.abitusd.app.feature.profile.ui.ProfileScreen
+import com.abitusd.app.feature.settings.ui.SettingsScreen
 
 /** Profile and athlete profile on the signed-in stack. */
 fun EntryProviderScope<NavKey>.profileEntries(
@@ -17,10 +18,12 @@ fun EntryProviderScope<NavKey>.profileEntries(
             onBack = back,
             onOpenAthlete = { stack.add(AthleteRoute) },
             onOpenGlossary = { stack.add(GlossaryRoute) },
+            onOpenSettings = { stack.add(SettingsRoute) },
             onOpenPrivacy = { stack.add(LegalRoute(LegalDocument.PRIVACY)) },
             onOpenTerms = { stack.add(LegalRoute(LegalDocument.TERMS)) },
             onOpenCredits = { stack.add(LegalRoute(LegalDocument.CREDITS)) },
         )
     }
     entry<AthleteRoute> { AthleteScreen(onDone = back) }
+    entry<SettingsRoute> { SettingsScreen(onBack = back) }
 }

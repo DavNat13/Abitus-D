@@ -58,7 +58,7 @@ class ProfileViewModel
         }
     }
 
-/** Profile in cards: preferences, legal documents and account. Full settings arrive in Phase 9. */
+/** Profile in cards: athlete, sync, settings entry, legal documents and sign-out. */
 @Composable
 fun ProfileScreen(
     onBack: () -> Unit,
@@ -67,6 +67,7 @@ fun ProfileScreen(
     onOpenCredits: () -> Unit,
     onOpenAthlete: () -> Unit,
     onOpenGlossary: () -> Unit,
+    onOpenSettings: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val signingOut by viewModel.signingOut.collectAsStateWithLifecycle()
@@ -83,13 +84,8 @@ fun ProfileScreen(
         SectionTitle(stringResource(R.string.sync_title))
         SyncStatusCard()
         HealthEncryptionCard()
-        SectionTitle(stringResource(R.string.profile_preferences))
-        AppCard {
-            Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
-                LanguagePicker()
-                ThemePicker()
-                EnglishNamesPicker()
-            }
+        GroupList {
+            GroupRow(stringResource(R.string.settings_title), icon = AppIcons.Setup, onClick = onOpenSettings)
         }
         SectionTitle(stringResource(R.string.profile_legal))
         GroupList {
@@ -100,7 +96,6 @@ fun ProfileScreen(
             GroupRow(stringResource(R.string.profile_credits), onClick = onOpenCredits)
         }
         SectionTitle(stringResource(R.string.profile_account))
-        AccountDataCard()
         AppCard {
             Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
                 Text(

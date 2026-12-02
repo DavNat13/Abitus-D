@@ -48,3 +48,12 @@ suspend fun <T> apiCall(block: suspend () -> T): ApiResult<T> =
 private fun debugLog(error: Exception) {
     if (BuildConfig.DEBUG) Log.w("ApiResult", "request failed: ${error.javaClass.name}")
 }
+
+/** Drops the value of a successful result, keeping failures as they are. */
+fun <T> ApiResult<T>.toUnit(): ApiResult<Unit> =
+    when (this) {
+        is ApiResult.Success -> ApiResult.Success(Unit)
+        is ApiResult.Problem -> this
+        ApiResult.Offline -> ApiResult.Offline
+        ApiResult.Unexpected -> ApiResult.Unexpected
+    }

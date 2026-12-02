@@ -68,6 +68,22 @@ interface AccountApi {
         @Body body: com.abitusd.app.core.network.dto.SaveHealthKeyRequest,
     ): retrofit2.Response<Unit>
 
+    @GET("v1/me/devices")
+    suspend fun devices(): List<com.abitusd.app.core.network.dto.ActiveDeviceDto>
+
+    @retrofit2.http.DELETE("v1/me/devices/{id}")
+    suspend fun revokeDevice(
+        @retrofit2.http.Path("id") id: String,
+    )
+
+    @POST("v1/auth/logout-all")
+    suspend fun logoutAll(): AcceptedDto
+
+    @POST("v1/auth/password/change")
+    suspend fun changePassword(
+        @Body body: com.abitusd.app.core.network.dto.ChangePasswordRequest,
+    ): AcceptedDto
+
     @GET("v1/me/export")
     suspend fun export(): okhttp3.ResponseBody
 

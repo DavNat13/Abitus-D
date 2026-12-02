@@ -86,7 +86,7 @@
     <string name="info_form_basics_d">Name and notes. If a similar one exists, we show it so you do not duplicate it.</string>
     <string name="info_form_type_d">Discipline, what you log, movement type and difficulty, in dropdowns.</string>
     <string name="info_form_muscles_d">Main muscles (required), secondary ones and equipment; you can pick several.</string>
-    <string name="info_profile_prefs_d">App language, light or dark theme, and disciplines with exercise names in English.</string>
+    <string name="info_profile_prefs_d">Language, theme, English names, password, active devices, exporting your data and deleting the account.</string>
     <string name="info_profile_legal_d">Privacy policy, terms of use and source credits.</string>
     <string name="info_profile_account_d">Signing out deletes your data from this device; it stays in your account.</string>
 </resources>
