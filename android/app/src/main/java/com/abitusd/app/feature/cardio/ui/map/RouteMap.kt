@@ -50,6 +50,7 @@ fun RouteMap(
     follow: Boolean,
     modifier: Modifier = Modifier,
     style: MapStyle = MapStyle.POSITRON,
+    colors: List<Int>? = null,
 ) {
     var failed by remember { mutableStateOf(false) }
     if (failed) {
@@ -59,6 +60,8 @@ fun RouteMap(
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val color = AppTheme.colors.cardio.toArgb()
+    // The default light map follows the dark theme on its own.
+    val dark = AppTheme.colors.isDark
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
     var loaded by remember { mutableStateOf<Style?>(null) }
     var expanded by remember { mutableStateOf(false) }
@@ -96,14 +99,15 @@ fun RouteMap(
     }
     LaunchedEffect(expanded) { map?.let { RouteLayer.frame(it, points, follow) } }
     LaunchedEffect(map, style) {
-        map?.setStyle(Style.Builder().fromUri(style.url)) { s ->
+        val shown = if (dark && style == MapStyle.POSITRON) MapStyle.DARK else style
+        map?.setStyle(Style.Builder().fromUri(shown.url)) { s ->
             RouteLayer.install(s, color)
             loaded = s
         }
     }
-    LaunchedEffect(points, loaded) {
+    LaunchedEffect(points, loaded, colors) {
         val s = loaded ?: return@LaunchedEffect
-        RouteLayer.update(s, points)
+        RouteLayer.update(s, points, colors)
         map?.let { RouteLayer.frame(it, points, follow) }
     }
     Box(

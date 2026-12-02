@@ -9,11 +9,14 @@ import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
 import org.maplibre.geojson.LineString
 import org.maplibre.geojson.Point
 
@@ -25,6 +28,8 @@ internal object RouteLayer {
     private const val DOT = 6f
     private const val PADDING = 48
     private const val FOLLOW_ZOOM = 16.0
+    private const val COLOR = "c"
+    private const val RGB = 0xFFFFFF
     private const val MIN_KEPT_ZOOM = 10.0
 
     fun install(
@@ -49,12 +54,29 @@ internal object RouteLayer {
         )
     }
 
+    /** [colors], one ARGB per segment, paints the route by pace (11g A3); null keeps one color. */
     fun update(
         style: Style,
         points: List<Pair<Double, Double>>,
+        colors: List<Int>? = null,
     ) {
         val geo = points.map { (lat, lon) -> Point.fromLngLat(lon, lat) }
-        if (geo.size > 1) style.getSourceAs<GeoJsonSource>(LINE)?.setGeoJson(LineString.fromLngLats(geo))
+        val source = style.getSourceAs<GeoJsonSource>(LINE)
+        if (colors != null && colors.size == geo.size - 1) {
+            val features =
+                geo.zipWithNext().mapIndexed { i, (a, b) ->
+                    Feature.fromGeometry(LineString.fromLngLats(listOf(a, b))).apply {
+                        addStringProperty(COLOR, String.format("#%06X", colors[i] and RGB))
+                    }
+                }
+            source?.setGeoJson(FeatureCollection.fromFeatures(features))
+            style
+                .getLayerAs<LineLayer>(
+                    LINE,
+                )?.setProperties(PropertyFactory.lineColor(Expression.toColor(Expression.get(COLOR))))
+        } else if (geo.size > 1) {
+            source?.setGeoJson(LineString.fromLngLats(geo))
+        }
         geo.lastOrNull()?.let { style.getSourceAs<GeoJsonSource>(HEAD)?.setGeoJson(it) }
     }
 

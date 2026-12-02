@@ -23,7 +23,6 @@ import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.Metric
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
-import com.abitusd.app.feature.cardio.ui.map.RouteMap
 import com.abitusd.app.feature.cardio.ui.speedUnit
 import java.time.Instant
 import java.time.ZoneId
@@ -61,16 +60,7 @@ fun CardioSummaryScreen(
         if (row == null) return@FormScreen
         val t = row.track
         BrickTabs(s.disciplines, s.selected, viewModel::select)
-        if (s.route.size >
-            1
-        ) {
-            RouteMap(
-                s.route,
-                stringResource(R.string.cardio_route_description),
-                follow = false,
-                style = MapStyle.of(s.settings.mapStyle),
-            )
-        }
+        if (s.route.size > 1) PaceMap(s.route, t.profile, MapStyle.of(s.settings.mapStyle))
         Hero(t, unit)
         TestResultCard(s.session?.result, t)
         Details(t)
