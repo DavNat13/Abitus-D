@@ -57,4 +57,4 @@ Objetivo: responder "estoy progresando o no".
 ### Modelo 3D: requisitos y riesgo
 - Piezas separadas por grupo muscular y nombres que coincidan con `mesh_key`.
 - Licencia que permita uso y redistribución en una app gratuita; atribución si la exige. Registrar la fuente y la licencia en `distribution/THIRD_PARTY.md`.
-- Si no hay modelo adecuado, el 2D se mantiene como producto final y el 3D queda pendiente (ver decisiones).
+- Si no hay modelo adecuado, el 2D se mantiene como producto final y el 3D queda pendiente (ver decisiones). Estado 2026-12-01: Fase 8 cerrada con el 2D por decisión del autor; BodyParts3D (CC BY 4.0) es el candidato si se retoma.

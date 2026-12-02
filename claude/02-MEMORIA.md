@@ -5,7 +5,7 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 7, 7c y 7b cerradas (fase-7, fase-7c y fase-7b, 2026-12-01; detalle en `02n`, `02o` y `02p`). Siguiente: Fase 8 (cuerpo 3D).
+- Fase actual: Fases 7, 7c, 7b y 8 cerradas (2026-12-01; la 8 con el 2D, sin 3D). Siguiente: Fase 9 (ajustes, cuenta y datos).
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
 - Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
@@ -24,6 +24,7 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
+| 2026-12-01 | Fase 8 cerrada con el mapa 2D (MuscleMap); sin cuerpo 3D por ahora. Opciones estudiadas: BodyParts3D (CC BY 4.0, OBJ de 62 MB, cláusula de contacto con el licenciante) y Z-Anatomy (CC BY-SA 4.0, Blender) | Decisión del autor; criterio de la Fase 8 en `10d` |
 | 2026-12-01 | Mapa MapLibre + OpenFreeMap (aprobado, se queda por ahora; con zoom y agrandar) y clima Open-Meteo con ubicación redondeada, desactivable; rediseño de cardio con tokens `cardio` (`05f`) | Pedido del autor; Google Maps exige tarjeta (`06b`, `02n`) |
 | 2026-12-01 | Fase 7 en dos partes (7 núcleo y 7c rendimiento); prueba con pantalla apagada de 5 min simulados en emulador, 30 min en teléfono real pendiente | Decisión del autor (`19d`, `02n`) |
 | 2026-11-25 | Salud: pregunta propia sí/no, aviso profesional y enlace al PAR-Q+ oficial si responde sí; paso omitible y lista de molestias o lesiones | Decisión del autor; no integrar ni adaptar PAR-Q+ |

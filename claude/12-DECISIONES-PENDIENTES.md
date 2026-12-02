@@ -9,7 +9,6 @@ Las decisiones de la ronda del 2026-11-22 (nombre, applicationId, hosting, corre
 | Tema | Pregunta | Provisional | Fase |
 |---|---|---|---|
 | Verificación de desarrolladores | En Chile no aplica aún; llegará en 2027 sin fecha (`02c`). ¿Registramos `com.abitusd.app` en una cuenta gratuita de distribución limitada (hasta 50 dispositivos)? | Sí, antes de la Fase 10 | 10 |
-| Modelo 3D | ¿De dónde sale el modelo con músculos separados y qué licencia tiene? | Empezar con 2D | 8 |
 | Ilustraciones de ejercicios | ¿Hay imágenes o solo texto e iconos? | Solo texto e iconos | 2 |
 | Límites de Vercel y Neon | Confirmar tiempo de función, cómputo mensual y borrado por inactividad con el uso real | Medir en Fase 10 | 10 |
 | Uso no comercial de Vercel | Si la app se comparte más allá de amigos o se monetiza, cambiar de hosting | Mantener uso personal | 10 |

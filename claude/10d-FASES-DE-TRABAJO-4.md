@@ -44,6 +44,8 @@ Criterios de aceptación:
 - Si el modelo falla al cargar, se usa el mapa 2D sin error visible.
 - Si no hay modelo con licencia adecuada, la fase se cierra con el 2D y se registra la decisión.
 
+Cierre (2026-12-01): el autor eligió cerrar la Fase 8 con el mapa 2D (MuscleMap). Candidatos estudiados para retomarla: BodyParts3D (CC BY 4.0) y Z-Anatomy (CC BY-SA 4.0); detalle en `02`.
+
 ## Fase 9 - Ajustes, cuenta y datos
 
 Entregables:
