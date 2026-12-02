@@ -100,7 +100,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.room3.runtime)
-    implementation(libs.androidx.sqlite.bundled)
+    implementation(libs.sqlcipher.android)
     ksp(libs.androidx.room3.compiler)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.hilt.android)

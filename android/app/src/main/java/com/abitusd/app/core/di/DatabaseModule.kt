@@ -2,17 +2,19 @@ package com.abitusd.app.core.di
 
 import android.content.Context
 import androidx.room3.Room
-import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.SyncStateDao
 import com.abitusd.app.core.database.catalog.CatalogWriteDao
 import com.abitusd.app.core.database.catalog.LibraryDao
 import com.abitusd.app.core.database.planning.PlanningDao
+import com.abitusd.app.core.security.DatabaseEncryption
+import com.abitusd.app.core.security.TokenCipher
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import net.zetetic.database.sqlcipher.driver.SQLCipherDriver
 import javax.inject.Singleton
 
 @Module
@@ -22,11 +24,15 @@ object DatabaseModule {
     @Singleton
     fun database(
         @ApplicationContext context: Context,
-    ): AbitusDatabase =
-        Room
+        cipher: TokenCipher,
+    ): AbitusDatabase {
+        // Encrypted at rest with SQLCipher (Phase 9); the passphrase never leaves the Keystore wrap.
+        val password = DatabaseEncryption.prepare(context, AbitusDatabase.NAME, cipher)
+        return Room
             .databaseBuilder(context, AbitusDatabase::class.java, AbitusDatabase.NAME)
-            .setDriver(BundledSQLiteDriver())
+            .setDriver(SQLCipherDriver(password, null, null))
             .build()
+    }
 
     @Provides
     fun syncStateDao(database: AbitusDatabase): SyncStateDao = database.syncStateDao()
