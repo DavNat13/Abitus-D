@@ -11,4 +11,14 @@
     <string name="cardio_chart_pace_elevation">Pace and elevation</string>
     <string name="cardio_pace_label">Pace</string>
     <string name="cardio_split_detail">%1$s · %2$+d m</string>
+    <string name="cardio_form_title">Fitness and fatigue</string>
+    <string name="cardio_form_chart">Chart of your fitness over the last 90 days</string>
+    <string name="cardio_fitness">Fitness (42 days)</string>
+    <string name="cardio_fatigue">Fatigue (7 days)</string>
+    <string name="cardio_form">Form</string>
+    <string name="cardio_form_source">Banister (1975) with sRPE load</string>
+    <string name="cardio_form_fresh">Rested</string>
+    <string name="cardio_form_building">Building fitness</string>
+    <string name="cardio_form_tired">High fatigue: consider resting</string>
+    <string name="cardio_effort_hint">1 very easy, 10 maximal</string>
 </resources>

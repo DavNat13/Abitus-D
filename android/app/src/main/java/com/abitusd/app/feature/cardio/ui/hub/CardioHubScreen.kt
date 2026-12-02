@@ -108,6 +108,7 @@ fun CardioHubScreen(
             }, style = AppButtonStyle.Tonal, icon = AppIcons.Edit)
         }
         if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
+        FormCard()
         RecordsCard(s.records, onOpen)
         PredictionCard(s.records, s.settings.unit)
         SectionTitle(stringResource(R.string.cardio_with_gps))

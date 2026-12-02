@@ -11,4 +11,14 @@
     <string name="cardio_chart_pace_elevation">Ritmo y altitud</string>
     <string name="cardio_pace_label">Ritmo</string>
     <string name="cardio_split_detail">%1$s · %2$+d m</string>
+    <string name="cardio_form_title">Forma y fatiga</string>
+    <string name="cardio_form_chart">Gráfico de tu condición en los últimos 90 días</string>
+    <string name="cardio_fitness">Condición (42 días)</string>
+    <string name="cardio_fatigue">Fatiga (7 días)</string>
+    <string name="cardio_form">Forma</string>
+    <string name="cardio_form_source">Banister (1975) con carga sRPE</string>
+    <string name="cardio_form_fresh">Descansado</string>
+    <string name="cardio_form_building">Construyendo condición</string>
+    <string name="cardio_form_tired">Fatiga alta: considera descansar</string>
+    <string name="cardio_effort_hint">1 muy suave, 10 máximo</string>
 </resources>

@@ -63,6 +63,7 @@ fun CardioSummaryScreen(
         if (s.route.size > 1) PaceMap(s.route, t.profile, MapStyle.of(s.settings.mapStyle))
         Hero(t, unit)
         TestResultCard(s.session?.result, t)
+        EffortCard(s.session, viewModel::saveEffort)
         Details(t)
         ExtraMetrics(t, unit, s.isRow)
         ShoeSelector(t)

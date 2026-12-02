@@ -99,6 +99,18 @@ class CardioSummaryViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), CardioSummaryState())
 
+        fun saveEffort(effort: Int) {
+            viewModelScope.launch {
+                val s = sessions.session(sessionId) ?: return@launch
+                sessions.upsertSessions(
+                    listOf(
+                        s.copy(sessionRpe = effort.toDouble(), updatedAt = System.currentTimeMillis(), dirty = true),
+                    ),
+                )
+                sync.requestSync()
+            }
+        }
+
         fun saveConditions(c: Conditions) {
             viewModelScope.launch {
                 val s = sessions.session(sessionId) ?: return@launch
