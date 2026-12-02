@@ -19,7 +19,8 @@ Abitus-D es una app personal y gratuita, sin fines comerciales. Contacto para cu
 - Ubicación durante una actividad con GPS (solo si das el permiso del sistema, que puedes retirar): se mide distancia, ritmo y ruta. Los puntos crudos quedan en tu teléfono y se borran al terminar; solo se guarda y sincroniza la ruta simplificada y sus resúmenes (parciales, perfil de ritmo y altitud). Es un dato sensible: no se comparte con otros usuarios y nunca se escribe en registros.
 - Clima al iniciar la actividad (opcional, desactivable en Ajustes de cardio): temperatura, humedad, viento, estado del cielo y altitud.
 
-Más adelante la app podrá tratar resúmenes de frecuencia cardíaca y pasos. Esos datos solo se usarán si das un consentimiento separado y revocable en el momento de activarlos.
+- Health Connect (solo si lo conectas y das los permisos, que puedes quitar cuando quieras): se leen pulso, pasos, sueño y pulso en reposo. Se guardan solo resúmenes (media, máxima y minutos por zona de cada actividad; pasos, horas de sueño y pulso en reposo del día). Nunca se guardan las series crudas, no se escribe nada en Health Connect y no se comparte con terceros.
+- Pasos durante una actividad con el contador del teléfono (permiso de actividad física): solo el total y la cadencia media.
 
 ## 3. Base del tratamiento y consentimiento
 

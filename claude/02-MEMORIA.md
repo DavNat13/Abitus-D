@@ -5,7 +5,7 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 7 y 7c cerradas (fase-7 y fase-7c, 2026-12-01; detalle en `02n` y `02o`). Siguiente: 7b (natación y Health Connect).
+- Fase actual: Fases 7, 7c y 7b cerradas (fase-7, fase-7c y fase-7b, 2026-12-01; detalle en `02n`, `02o` y `02p`). Siguiente: Fase 8 (cuerpo 3D).
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
 - Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
@@ -104,6 +104,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
 - 2026-11-29 | diseño | Rediseño 19c completo (todas las pantallas, incluidas acceso y sesión activa), selectores en hoja inferior, días del programa con nombre propio, cierre de sesión que ya no se cancela; cuenta de prueba local en `.env` (DEV_TEST_ACCOUNT_*, backend local con Mailpit) | Android completo, contraste y scripts en verde; antes y después por grupo | Retomar 19b
+- 2026-12-01 | natación y salud | Fase 7b cerrada: piscina, series, aguas abiertas, Health Connect con zonas, sueño, pasos y reposo (`02p`) | Android en verde, emulador | Fase 8
 - 2026-12-01 | cardio | Plan pro `11g` hecho (análisis tipo Strava gratis: intensidad, forma y fatiga, mapa por ritmo, progreso, mismo recorrido, imagen) | Android en verde, emulador | Fase 7b
 - 2026-12-01 | cardio | Fase 7c cerrada: récords, mapa por estilos, pruebas, Riegel, GPX, calzado, entrenamientos y planes, cadencia, pendiente, remo y brick; distancia con desvío 0,0 % (`02o`) | Android y backend en verde | Fase 7b
 - 2026-12-01 | cardio | Fase 7 cerrada: GPS con servicio de ubicación, pantallas, mapa, clima, gráficos, voz y registro manual (`02n`) | Backend 77, Android y scripts en verde; 5 min con pantalla apagada (-3,4 % de distancia, pendiente teléfono real) | Fase 7c

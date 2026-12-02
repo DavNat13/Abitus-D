@@ -19,7 +19,8 @@ Abitus-D is a personal and free app with no commercial purpose. Contact for any 
 - Location during a GPS activity (only if you grant the system permission, which you can withdraw): distance, pace and route are measured. Raw points stay on your phone and are deleted when you finish; only the simplified route and its summaries (splits, pace and elevation profile) are stored and synced. It is sensitive data: it is not shared with other users and never written to logs.
 - Weather at the start of an activity (optional, can be turned off in Cardio settings): temperature, humidity, wind, sky and altitude.
 
-Later the app may process heart rate and step summaries. That data will only be used if you give a separate, revocable consent when you turn it on.
+- Health Connect (only if you connect it and grant the permissions, which you can remove at any time): heart rate, steps, sleep and resting heart rate are read. Only summaries are kept (average, maximum and minutes per zone of each activity; steps, sleep hours and resting heart rate of the day). Raw series are never stored, nothing is written to Health Connect and nothing is shared with third parties.
+- Steps during an activity from the phone step counter (physical activity permission): only the total and the average cadence.
 
 ## 3. Legal basis and consent
 
