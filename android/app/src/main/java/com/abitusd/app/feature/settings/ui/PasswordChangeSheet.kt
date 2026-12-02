@@ -40,6 +40,8 @@ fun PasswordChangeSheet(
             isPassword = true,
             supportingText = stringResource(R.string.settings_password_rule),
         )
+        com.abitusd.app.feature.auth.ui
+            .PasswordStrengthMeter(new)
         AppTextField(
             repeat,
             { repeat = it },

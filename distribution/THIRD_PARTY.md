@@ -30,7 +30,7 @@ Cada ejercicio guarda su `source` y su `license` en la base de datos. No se incl
 
 ## Librerías de la app Android
 
-Jetpack Compose, Material 3, Activity, Lifecycle, Navigation 3, Room 3, SQLite, DataStore y Hilt (Apache License 2.0, Google y AndroidX); Retrofit y OkHttp (Apache License 2.0, Square); kotlinx.serialization y kotlinx.coroutines (Apache License 2.0, JetBrains).
+Jetpack Compose, Material 3, Activity, Fragment, Biometric, Lifecycle, Navigation 3, Room 3, SQLite, DataStore y Hilt (Apache License 2.0, Google y AndroidX); Retrofit y OkHttp (Apache License 2.0, Square); kotlinx.serialization y kotlinx.coroutines (Apache License 2.0, JetBrains).
 
 ## Mapas, ubicación y clima (Fase 7, 2026-12-01)
 

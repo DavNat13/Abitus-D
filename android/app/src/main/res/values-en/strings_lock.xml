@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Abitus-D is locked</string>
+    <string name="lock_note">Unlock it with your fingerprint, your face or the phone screen lock.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_setting">App lock</string>
+    <string name="lock_setting_hint">Asks for your fingerprint or the phone PIN when opening it and after 30 seconds away</string>
+    <string name="lock_unavailable">Set a screen lock on the phone to use it</string>
+    <string name="login_remember">Remember email</string>
+</resources>

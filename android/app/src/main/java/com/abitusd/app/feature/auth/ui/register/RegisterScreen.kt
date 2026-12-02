@@ -33,6 +33,7 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.auth.domain.PasswordStrength
 import com.abitusd.app.feature.auth.ui.LabeledCheckbox
+import com.abitusd.app.feature.auth.ui.PasswordStrengthMeter
 
 @Composable
 fun RegisterScreen(
@@ -65,7 +66,7 @@ fun RegisterScreen(
             isPassword = true,
             imeAction = ImeAction.Done,
         )
-        if (state.password.isNotEmpty()) PasswordStrengthText(state.strength)
+        PasswordStrengthMeter(state.password)
         LabeledCheckbox(stringResource(R.string.register_age), state.ageConfirmed, viewModel::onAge)
         LabeledCheckbox(stringResource(R.string.register_legal), state.legalAccepted, viewModel::onLegal)
         FlowRow {
@@ -82,37 +83,3 @@ fun RegisterScreen(
         )
     }
 }
-
-@Composable
-private fun PasswordStrengthText(strength: PasswordStrength) {
-    val colors = AppTheme.colors
-    val (text, color) =
-        when (strength) {
-            PasswordStrength.WEAK -> R.string.password_strength_weak to colors.error
-            PasswordStrength.MEDIUM -> R.string.password_strength_medium to colors.warning
-            PasswordStrength.STRONG -> R.string.password_strength_strong to colors.successText
-        }
-    val filled = strength.ordinal + 1
-    // Three segments plus the word, so strength never relies on color alone (05-UI-UX).
-    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
-            repeat(STRENGTH_STEPS) { i ->
-                Box(
-                    Modifier.weight(1f).height(AppSizes.sheetHandle).background(
-                        if (i <
-                            filled
-                        ) {
-                            color
-                        } else {
-                            colors.outline
-                        },
-                        AppShapes.pill,
-                    ),
-                )
-            }
-        }
-        Text(text = stringResource(text), style = AppTheme.typography.caption, color = color)
-    }
-}
-
-private const val STRENGTH_STEPS = 3

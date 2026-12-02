@@ -26,6 +26,7 @@ class AccountData
         private val healthKeys: HealthKeys,
         private val localData: LocalDataCleaner,
         private val sessions: SessionManager,
+        private val rememberedEmail: com.abitusd.app.core.security.RememberedEmail,
     ) {
         /** Downloads every row of the account, opens the health data and writes it to the share cache. */
         suspend fun export(): ApiResult<File> =
@@ -44,6 +45,7 @@ class AccountData
                 apiCall { api.deleteAccount(PasswordRequest(password)) }.also {
                     if (it is ApiResult.Success) {
                         localData.clear()
+                        rememberedEmail.clear()
                         sessions.clear()
                     }
                 }

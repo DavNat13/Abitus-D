@@ -3,7 +3,6 @@ package com.abitusd.app
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,11 +21,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : androidx.fragment.app.FragmentActivity() {
     @Inject lateinit var themePreference: ThemePreference
 
     /** Injected early so weekly views read the chosen first day from the start. */
     @Inject lateinit var weekStart: com.abitusd.app.core.i18n.WeekStartPreference
+
+    @Inject lateinit var appLock: com.abitusd.app.core.security.AppLock
 
     @Inject lateinit var cardio: com.abitusd.app.feature.cardio.data.CardioRecorder
 
@@ -55,7 +56,13 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             AbitusTheme(darkTheme = dark, pureBlack = mode == ThemeMode.BLACK) {
-                AppNavigation()
+                val locked by appLock.locked.collectAsStateWithLifecycle()
+                if (locked) {
+                    com.abitusd.app.core.security
+                        .LockScreen(appLock::unlock)
+                } else {
+                    AppNavigation()
+                }
             }
         }
     }
@@ -73,6 +80,16 @@ class MainActivity : ComponentActivity() {
             } ?: return super.onKeyDown(keyCode, event)
         action()
         return true
+    }
+
+    override fun onStart() {
+        super.onStart()
+        appLock.onForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        appLock.onBackground()
     }
 
     /** Resumes a GPS activity left running when the process died; the app is visible here. */

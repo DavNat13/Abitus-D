@@ -34,6 +34,8 @@ fun SecurityCard(viewModel: SecurityViewModel = hiltViewModel()) {
             icon = AppIcons.Devices,
             onClick = { devices = true },
         )
+        GroupDivider()
+        AppLockRow()
     }
     if (password) {
         PasswordChangeSheet(ui, viewModel::changePassword) {

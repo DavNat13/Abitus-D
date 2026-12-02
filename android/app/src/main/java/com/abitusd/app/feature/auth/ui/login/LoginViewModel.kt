@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.network.ApiResult
+import com.abitusd.app.core.security.RememberedEmail
 import com.abitusd.app.feature.auth.data.AuthRepository
 import com.abitusd.app.feature.auth.domain.CredentialRules
 import com.abitusd.app.feature.auth.ui.errorText
@@ -25,6 +26,7 @@ data class LoginState(
     @param:StringRes val passwordError: Int? = null,
     @param:StringRes val error: Int? = null,
     val submitting: Boolean = false,
+    val remember: Boolean = true,
 )
 
 /** Sign in. On success the session starts and the root switches to the app. */
@@ -33,8 +35,9 @@ class LoginViewModel
     @Inject
     constructor(
         private val repository: AuthRepository,
+        private val rememberedEmail: RememberedEmail,
     ) : ViewModel() {
-        private val mutableState = MutableStateFlow(LoginState())
+        private val mutableState = MutableStateFlow(LoginState(email = rememberedEmail.get().orEmpty()))
         val state: StateFlow<LoginState> = mutableState.asStateFlow()
 
         private val verifyChannel = Channel<String>(Channel.BUFFERED)
@@ -47,6 +50,8 @@ class LoginViewModel
         fun onPassword(value: String) =
             mutableState.update { it.copy(password = value, passwordError = null, error = null) }
 
+        fun onRemember(value: Boolean) = mutableState.update { it.copy(remember = value) }
+
         fun submit() {
             val current = state.value
             val emailError = if (CredentialRules.isValidEmail(current.email)) null else R.string.validation_email
@@ -58,6 +63,7 @@ class LoginViewModel
             mutableState.update { it.copy(submitting = true, error = null) }
             viewModelScope.launch {
                 val result = repository.login(current.email, current.password)
+                if (result is ApiResult.Success) rememberedEmail.remember(current.email, current.remember)
                 mutableState.update { it.copy(submitting = false, error = result.errorText()) }
                 if (result is ApiResult.Problem && result.code == "AUTH_EMAIL_NOT_VERIFIED") {
                     repository.resendCode(current.email)

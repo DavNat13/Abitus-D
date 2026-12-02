@@ -53,7 +53,16 @@ fun LoginScreen(
             onImeAction = viewModel::submit,
         )
         // Forms without wrapper cards; the recovery link sits under the password (redesign 19c).
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
+            com.abitusd.app.feature.auth.ui.LabeledCheckbox(
+                stringResource(R.string.login_remember),
+                state.remember,
+                viewModel::onRemember,
+            )
             CompactTextButton(stringResource(R.string.login_forgot), onForgotPassword)
         }
         state.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }

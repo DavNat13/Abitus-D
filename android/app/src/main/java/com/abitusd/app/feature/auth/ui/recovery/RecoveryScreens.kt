@@ -84,6 +84,8 @@ fun ResetPasswordScreen(
             imeAction = ImeAction.Done,
             onImeAction = viewModel::submit,
         )
+        com.abitusd.app.feature.auth.ui
+            .PasswordStrengthMeter(state.password)
         state.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         AppButton(
             text = stringResource(R.string.reset_submit),

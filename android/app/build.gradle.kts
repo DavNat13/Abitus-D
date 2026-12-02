@@ -88,6 +88,8 @@ ktlint {
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.fragment)
     implementation(libs.zxing.android.embedded)
     implementation(libs.play.services.location)
     implementation(libs.maplibre.android)

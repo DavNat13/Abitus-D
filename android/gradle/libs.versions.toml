@@ -1,5 +1,8 @@
 # Single source of versions. Verified on 2026-11-22 (claude/02c-MEMORIA-VERIFICACIONES.md).
 [versions]
+# Verified 2026-12-02 on dl.google.com/android/maven2 (latest stable); Apache 2.0.
+biometric = "1.1.0"
+fragment = "1.9.1"
 # Verified 2026-11-26 on Maven Central; Apache 2.0 (github.com/journeyapps/zxing-android-embedded).
 zxingEmbedded = "4.3.0"
 # Verified 2026-12-01 on developers.google.com/android/guides/releases (June 25, 2026).
@@ -32,6 +35,8 @@ turbine = "1.2.1"
 work = "2.12.0"
 
 [libraries]
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+androidx-fragment = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }

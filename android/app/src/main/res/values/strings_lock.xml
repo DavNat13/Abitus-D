@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Abitus-D está bloqueada</string>
+    <string name="lock_note">Desbloquéala con tu huella, tu rostro o el bloqueo de pantalla del teléfono.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_setting">Bloqueo de la app</string>
+    <string name="lock_setting_hint">Pide tu huella o el PIN del teléfono al abrirla y tras 30 segundos fuera</string>
+    <string name="lock_unavailable">Configura un bloqueo de pantalla en el teléfono para usarlo</string>
+    <string name="login_remember">Recordar correo</string>
+</resources>
