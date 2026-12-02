@@ -74,6 +74,7 @@ fun CardioSummaryScreen(
         SameRouteCard(sessionId)
         ConditionsCard(s.session, t.weather, viewModel::saveConditions)
         if (s.route.size > 1) GpxButton(row)
+        ShareImageButton(row, unit, date?.let { dayLabel(it) }.orEmpty())
         BrickButton(sessionId, s.disciplines, onLive)
     }
 }

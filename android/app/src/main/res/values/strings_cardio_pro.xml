@@ -44,4 +44,7 @@
     <string name="cardio_same_route">Mismo recorrido</string>
     <string name="cardio_same_route_chart">Tiempo en este recorrido a lo largo del tiempo</string>
     <string name="cardio_prediction_chart">Evolución de tu predicción de 5 km; más alto es más rápido</string>
+    <string name="cardio_band_share">%1$s %2$d %%</string>
+    <string name="cardio_replay">Repetir el recorrido</string>
+    <string name="cardio_share_image">Compartir como imagen</string>
 </resources>

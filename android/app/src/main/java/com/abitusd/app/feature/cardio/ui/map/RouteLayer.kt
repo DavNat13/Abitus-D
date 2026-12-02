@@ -80,6 +80,14 @@ internal object RouteLayer {
         geo.lastOrNull()?.let { style.getSourceAs<GeoJsonSource>(HEAD)?.setGeoJson(it) }
     }
 
+    /** Moves the position dot, used by the route replay (11g A6). */
+    fun marker(
+        style: Style,
+        p: Pair<Double, Double>,
+    ) {
+        style.getSourceAs<GeoJsonSource>(HEAD)?.setGeoJson(Point.fromLngLat(p.second, p.first))
+    }
+
     fun frame(
         map: MapLibreMap,
         points: List<Pair<Double, Double>>,

@@ -39,6 +39,7 @@ private const val GAP = 2
 private const val MIN_BAR = 0.2f
 private const val ALT_ALPHA = 0.18f
 private const val ALT_SCALE = 0.5
+private const val PERCENT = 100
 
 /**
  * Intensity by stretches (11g A1): one bar per stretch, taller is faster, colored and named by the
@@ -107,7 +108,14 @@ fun IntensityChart(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
-            Band.entries.forEach { LegendDot(bandColor(it, c), stringResource(bandLabel(it))) }
+            val share = IntensityAnalysis.timeShare(stretches)
+            Band.entries.forEach {
+                val pct = Math.round((share[it] ?: 0.0) * PERCENT).toInt()
+                LegendDot(
+                    bandColor(it, c),
+                    stringResource(R.string.cardio_band_share, stringResource(bandLabel(it)), pct),
+                )
+            }
         }
         val s = stretches[picked]
         val paceUnit = stringResource(CardioLabels.paceUnit(unit))

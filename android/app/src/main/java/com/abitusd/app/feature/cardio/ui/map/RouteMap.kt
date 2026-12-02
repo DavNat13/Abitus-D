@@ -51,6 +51,7 @@ fun RouteMap(
     modifier: Modifier = Modifier,
     style: MapStyle = MapStyle.POSITRON,
     colors: List<Int>? = null,
+    marker: Pair<Double, Double>? = null,
 ) {
     var failed by remember { mutableStateOf(false) }
     if (failed) {
@@ -109,6 +110,10 @@ fun RouteMap(
         val s = loaded ?: return@LaunchedEffect
         RouteLayer.update(s, points, colors)
         map?.let { RouteLayer.frame(it, points, follow) }
+    }
+    LaunchedEffect(marker, loaded) {
+        val s = loaded ?: return@LaunchedEffect
+        marker?.let { RouteLayer.marker(s, it) }
     }
     Box(
         modifier

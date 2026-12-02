@@ -2,6 +2,7 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
 import com.abitusd.app.core.database.cardio.CardioHistoryRow
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
@@ -49,3 +50,53 @@ fun GpxButton(row: CardioHistoryRow) {
         icon = com.abitusd.app.core.designsystem.icon.AppIcons.Share,
     )
 }
+
+/** Button that shares the activity as an image card (11g A8). */
+@androidx.compose.runtime.Composable
+fun ShareImageButton(
+    row: CardioHistoryRow,
+    unit: com.abitusd.app.core.i18n.DistanceUnit,
+    date: String,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val c = com.abitusd.app.core.designsystem.theme.AppTheme.colors
+    val chooser =
+        androidx.compose.ui.res
+            .stringResource(com.abitusd.app.R.string.cardio_share_image)
+    val t = row.track
+    val figures =
+        listOf(
+            androidx.compose.ui.res
+                .stringResource(com.abitusd.app.R.string.cardio_distance) to
+                "${com.abitusd.app.feature.cardio.ui.CardioFormat.distance(t.distanceM, unit)} " +
+                androidx.compose.ui.res
+                    .stringResource(
+                        com.abitusd.app.feature.cardio.ui.CardioLabels
+                            .unit(unit),
+                    ),
+            androidx.compose.ui.res
+                .stringResource(com.abitusd.app.R.string.cardio_time) to
+                com.abitusd.app.feature.cardio.ui.CardioFormat
+                    .duration(t.movingDurationS.toLong()),
+            androidx.compose.ui.res
+                .stringResource(com.abitusd.app.R.string.cardio_pace_label) to
+                com.abitusd.app.feature.cardio.ui.CardioFormat
+                    .pace(t.avgPaceSPerKm, unit),
+        )
+    val colors =
+        ShareColors(
+            c.heroStart.toArgbInt(),
+            c.heroEnd.toArgbInt(),
+            c.onHero.toArgbInt(),
+            c.heroAccent.toArgbInt(),
+            c.heroAccent.toArgbInt(),
+        )
+    com.abitusd.app.core.designsystem.component.AppButton(
+        chooser,
+        { ShareImage.share(context, ShareCard(row.title, date, figures, t.polyline), colors, chooser) },
+        style = com.abitusd.app.core.designsystem.component.AppButtonStyle.Tonal,
+        icon = com.abitusd.app.core.designsystem.icon.AppIcons.Share,
+    )
+}
+
+private fun androidx.compose.ui.graphics.Color.toArgbInt() = toArgb()
