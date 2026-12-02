@@ -92,7 +92,6 @@ fun IntensityChart(
             }
             stretches.forEachIndexed { i, s ->
                 val share = (fast / s.paceSPerKm).toFloat().coerceAtLeast(MIN_BAR)
-                    }
                 val x = (s.startM / total * size.width).toFloat()
                 val w = ((s.endM - s.startM) / total * size.width).toFloat() - GAP.dp.toPx()
                 val h = size.height * share
