@@ -106,7 +106,7 @@ fun CardioHubScreen(
         FormCard()
         PeriodsCard()
         RecordsCard(s.records, onOpen)
-        PredictionCard(s.records, s.settings.unit)
+        PredictionCard(s.records, s.settings.unit, s.fiveK)
         SectionTitle(stringResource(R.string.cardio_with_gps))
         ActivityList(GPS) { pick(it, "", "") }
         WorkoutsCard { pick(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }

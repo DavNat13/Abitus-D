@@ -71,6 +71,7 @@ fun CardioSummaryScreen(
         SplitsCard(t.splits, unit, t.profile)
         PaceElevationChart(t.profile, unit)
         BestEffortsCard(t.bestEfforts)
+        SameRouteCard(sessionId)
         ConditionsCard(s.session, t.weather, viewModel::saveConditions)
         if (s.route.size > 1) GpxButton(row)
         BrickButton(sessionId, s.disciplines, onLive)

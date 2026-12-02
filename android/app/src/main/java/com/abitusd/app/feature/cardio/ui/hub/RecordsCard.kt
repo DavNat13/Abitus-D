@@ -38,11 +38,20 @@ fun RecordsCard(
     }
 }
 
-/** Name of a standard distance (1, 5 and 10 km and half marathon). */
+/** Name of a standard distance (11g B4). */
 fun effortName(m: Double): Int =
-    when (m) {
-        CardioFormat.KM_1 -> R.string.cardio_effort_1k
-        CardioFormat.KM_5 -> R.string.cardio_effort_5k
-        CardioFormat.KM_10 -> R.string.cardio_effort_10k
-        else -> R.string.cardio_effort_half
-    }
+    EFFORT_NAMES.entries.firstOrNull { kotlin.math.abs(it.key - m) < 1 }?.value ?: R.string.cardio_effort_half
+
+private val EFFORT_NAMES =
+    mapOf(
+        400.0 to R.string.cardio_effort_400,
+        1000.0 to R.string.cardio_effort_1k,
+        1609.344 to R.string.cardio_effort_mile,
+        3218.688 to R.string.cardio_effort_2mile,
+        5000.0 to R.string.cardio_effort_5k,
+        10_000.0 to R.string.cardio_effort_10k,
+        15_000.0 to R.string.cardio_effort_15k,
+        20_000.0 to R.string.cardio_effort_20k,
+        21_097.5 to R.string.cardio_effort_half,
+        42_195.0 to R.string.cardio_marathon,
+    )

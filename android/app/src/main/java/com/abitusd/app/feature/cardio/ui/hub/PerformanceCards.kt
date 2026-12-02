@@ -21,11 +21,20 @@ import com.abitusd.app.feature.cardio.ui.summary.Value
 fun PredictionCard(
     records: List<RunRecord>,
     unit: DistanceUnit,
+    fiveK: List<Pair<Long, Double>> = emptyList(),
 ) {
     val predictions = RacePredictor.predict(records)
     if (predictions.isEmpty()) return
     val pace = stringResource(CardioLabels.paceUnit(unit))
     SectionTitle(stringResource(R.string.cardio_prediction))
+    if (fiveK.size > 1) {
+        com.abitusd.app.core.designsystem.chart.LineChart(
+            fiveK.map { it.first to -it.second },
+            { CardioFormat.duration(Math.round(-it)) },
+            stringResource(R.string.cardio_prediction_chart),
+            color = com.abitusd.app.core.designsystem.theme.AppTheme.colors.cardio,
+        )
+    }
     GroupList {
         predictions.forEachIndexed { i, (m, s) ->
             if (i > 0) GroupDivider()

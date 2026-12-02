@@ -14,8 +14,9 @@ data class BestEffort(
 )
 
 object SplitsAndEfforts {
-    /** 1, 5 and 10 km and the half marathon (21.0975 km, World Athletics). */
-    val EFFORT_DISTANCES_M = listOf(1000.0, 5000.0, 10_000.0, 21_097.5)
+    /** 400 m, 1 km, 1 and 2 miles, 5, 10, 15 and 20 km, half and full marathon (World Athletics). */
+    val EFFORT_DISTANCES_M =
+        listOf(400.0, 1000.0, 1609.344, 3218.688, 5000.0, 10_000.0, 15_000.0, 20_000.0, 21_097.5, 42_195.0)
     private const val MIN_PARTIAL_M = 50.0
 
     /** Splits every [unitM] meters (1000 or 1609.344); the last one may be partial. */

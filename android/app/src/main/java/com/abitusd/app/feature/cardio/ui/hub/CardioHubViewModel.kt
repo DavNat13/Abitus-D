@@ -10,6 +10,8 @@ import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioSettings
 import com.abitusd.app.feature.cardio.domain.CardioActivity
+import com.abitusd.app.feature.cardio.domain.PastRoute
+import com.abitusd.app.feature.cardio.domain.RouteHistory
 import com.abitusd.app.feature.cardio.domain.RunRecord
 import com.abitusd.app.feature.cardio.domain.RunningRecords
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,6 +31,8 @@ data class CardioHubState(
     val settings: CardioSettings = CardioSettings(),
     val history: List<CardioHistoryRow> = emptyList(),
     val records: List<RunRecord> = emptyList(),
+    /** Predicted 5 km time after each run that improved the records (11g B6). */
+    val fiveK: List<Pair<Long, Double>> = emptyList(),
 )
 
 @HiltViewModel
@@ -52,7 +56,14 @@ class CardioHubViewModel
                         ).map { it.id },
                 )
             }.flatMapLatest { ids -> dao.efforts(ids) }
-                .map { rows -> RunningRecords.records(rows.map { Triple(it.sessionId, it.startedAt, it.bestEfforts) }) }
+                .map { rows ->
+                    val records =
+                        RunningRecords.records(
+                            rows.map { Triple(it.sessionId, it.startedAt, it.bestEfforts) },
+                        )
+                    val runs = rows.map { PastRoute(it.sessionId, it.startedAt, 0.0, 0, null, null, it.bestEfforts) }
+                    records to RouteHistory.fiveKOverTime(runs)
+                }
 
         val state =
             combine(
@@ -60,7 +71,7 @@ class CardioHubViewModel
                 prefs.settings,
                 dao.history(),
                 records,
-            ) { a, s, h, r -> CardioHubState(a, s, h, r) }
+            ) { a, s, h, r -> CardioHubState(a, s, h, r.first, r.second) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), CardioHubState())
 
         private val failed = MutableStateFlow(false)

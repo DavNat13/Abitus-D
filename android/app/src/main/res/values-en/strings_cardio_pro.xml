@@ -36,4 +36,12 @@
     <string name="cardio_gear_settings">Shoes and settings</string>
     <string name="cardio_show_more">Show more</string>
     <string name="cardio_show_less">Show less</string>
+    <string name="cardio_effort_400">400 m</string>
+    <string name="cardio_effort_mile">1 mile</string>
+    <string name="cardio_effort_2mile">2 miles</string>
+    <string name="cardio_effort_15k">15 km</string>
+    <string name="cardio_effort_20k">20 km</string>
+    <string name="cardio_same_route">Same route</string>
+    <string name="cardio_same_route_chart">Time on this route over time</string>
+    <string name="cardio_prediction_chart">Your 5 km prediction over time; higher is faster</string>
 </resources>

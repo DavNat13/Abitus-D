@@ -84,7 +84,9 @@ class CardioDomainTest {
         val points = Routes.north(List(360) { 1000.0 / 360 } + List(240) { 1000.0 / 240 })
         val progress = TrackMetrics.progress(points, CardioActivity.RUN.stopSpeedMps)
         val efforts = SplitsAndEfforts.bestEfforts(progress)
-        assertEquals(1, efforts.size)
-        assertEquals(240.0, efforts.first().seconds, 0.5)
+        // 2 km covers 400 m, 1 km and 1 mile.
+        assertEquals(listOf(400.0, 1000.0, 1609.344), efforts.map { it.distanceM })
+        assertEquals(240.0, efforts[1].seconds, 0.5)
+        assertEquals(96.0, efforts[0].seconds, 0.5)
     }
 }
