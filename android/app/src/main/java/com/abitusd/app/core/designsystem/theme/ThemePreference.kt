@@ -18,6 +18,7 @@ enum class ThemeMode(
     LIGHT(R.string.theme_light),
     DARK(R.string.theme_dark),
     SYSTEM(R.string.theme_system),
+    BLACK(R.string.theme_black),
 }
 
 /** Remembers the theme on this device. */

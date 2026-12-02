@@ -3,6 +3,7 @@ package com.abitusd.app.feature.progress.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.core.database.AbitusDatabase
+import com.abitusd.app.core.i18n.WeekStart
 import com.abitusd.app.feature.progress.data.activeBlockPeriods
 import com.abitusd.app.feature.progress.domain.Adherence
 import com.abitusd.app.feature.progress.domain.Compliance
@@ -44,7 +45,7 @@ class LoadViewModel
     ) : ViewModel() {
         private val zone = ZoneId.systemDefault()
         private val today = LocalDate.now()
-        private val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        private val monday = WeekStart.of(today)
         private val scheduled =
             database.planningDao().scheduledBetween(today.minusYears(1).toString(), today.toString())
 

@@ -28,6 +28,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.i18n.WeekStart
 import com.abitusd.app.core.i18n.dayLabel
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -62,7 +63,7 @@ fun MonthCalendar(
     val weeks =
         remember(month) {
             val first = month.atDay(1)
-            val offset = first.dayOfWeek.value - 1
+            val offset = WeekStart.index(first.dayOfWeek)
             (0 until WEEKS_SHOWN * DAYS).map { first.plusDays((it - offset).toLong()) }.chunked(DAYS).filter { w ->
                 w.any {
                     it.month ==
@@ -95,7 +96,7 @@ fun MonthCalendar(
             }
         }
         Row {
-            DayOfWeek.entries.forEach {
+            WeekStart.days().forEach {
                 Text(
                     it.getDisplayName(TextStyle.NARROW, locale),
                     style = AppTheme.typography.caption,

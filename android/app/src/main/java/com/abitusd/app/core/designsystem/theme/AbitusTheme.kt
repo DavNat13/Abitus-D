@@ -32,11 +32,17 @@ object AppTheme {
 @Composable
 fun AbitusTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    pureBlack: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colors = if (darkTheme) DarkAppColors else LightAppColors
+    val colors =
+        when {
+            darkTheme && pureBlack -> PureBlackAppColors
+            darkTheme -> DarkAppColors
+            else -> LightAppColors
+        }
     val material =
-        remember(darkTheme) {
+        remember(darkTheme, pureBlack) {
             (if (darkTheme) darkColorScheme() else lightColorScheme()).copy(
                 primary = colors.primary,
                 onPrimary = colors.onPrimary,

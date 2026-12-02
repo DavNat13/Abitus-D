@@ -28,6 +28,8 @@ fun SettingsScreen(onBack: () -> Unit) {
                 EnglishNamesPicker()
             }
         }
+        SectionTitle(stringResource(R.string.settings_units))
+        UnitsCard()
         SectionTitle(stringResource(R.string.settings_security))
         SecurityCard()
         SectionTitle(stringResource(R.string.settings_your_data))

@@ -90,6 +90,16 @@ val LightAppColors =
         isDark = false,
     )
 
+/** Dark theme on true black for OLED screens; surfaces stay a step lighter so cards still read. */
+val PureBlackAppColors by lazy {
+    DarkAppColors.copy(
+        background = Color.Black,
+        surface = Color(0xFF111318),
+        surfaceSoft = Color(0xFF1B1D24),
+        outline = Color(0xFF2A2D36),
+    )
+}
+
 val DarkAppColors =
     AppColors(
         background = Ink,

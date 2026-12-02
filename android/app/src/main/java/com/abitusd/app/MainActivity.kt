@@ -25,6 +25,9 @@ import javax.inject.Inject
 class MainActivity : ComponentActivity() {
     @Inject lateinit var themePreference: ThemePreference
 
+    /** Injected early so weekly views read the chosen first day from the start. */
+    @Inject lateinit var weekStart: com.abitusd.app.core.i18n.WeekStartPreference
+
     @Inject lateinit var cardio: com.abitusd.app.feature.cardio.data.CardioRecorder
 
     override fun attachBaseContext(newBase: Context) {
@@ -38,7 +41,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val mode by themePreference.mode.collectAsStateWithLifecycle()
-            val dark = mode == ThemeMode.DARK || (mode == ThemeMode.SYSTEM && isSystemInDarkTheme())
+            val dark =
+                mode == ThemeMode.DARK || mode == ThemeMode.BLACK || (mode == ThemeMode.SYSTEM && isSystemInDarkTheme())
             LaunchedEffect(dark) {
                 val style =
                     if (dark) {
@@ -50,7 +54,7 @@ class MainActivity : ComponentActivity() {
                     }
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            AbitusTheme(darkTheme = dark) {
+            AbitusTheme(darkTheme = dark, pureBlack = mode == ThemeMode.BLACK) {
                 AppNavigation()
             }
         }

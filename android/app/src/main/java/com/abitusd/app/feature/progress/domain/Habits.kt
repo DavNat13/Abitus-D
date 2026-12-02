@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.progress.domain
 
+import com.abitusd.app.core.i18n.WeekStart
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -26,7 +27,7 @@ object Habits {
         goal: Int,
         today: LocalDate,
     ): Streaks {
-        val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val monday = WeekStart.of(today)
         val met = { week: LocalDate -> trainingDays.count { it >= week && it < week.plusWeeks(1) } >= goal }
         val paused = { week: LocalDate -> pauses.any { it.start < week.plusWeeks(1) && it.end > week } }
         val current = trainingDays.count { it >= monday && it < monday.plusWeeks(1) }

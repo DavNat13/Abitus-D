@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.cardio.domain
 
+import com.abitusd.app.core.i18n.WeekStart
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -30,7 +31,7 @@ object CardioPeriods {
         period: Period,
     ): LocalDate =
         when (period) {
-            Period.WEEK -> date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+            Period.WEEK -> WeekStart.of(date)
             Period.MONTH -> date.withDayOfMonth(1)
             Period.YEAR -> date.withDayOfYear(1)
         }

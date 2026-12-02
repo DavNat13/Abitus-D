@@ -3,6 +3,7 @@ package com.abitusd.app.feature.home.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.core.database.planning.ScheduledWorkoutEntity
+import com.abitusd.app.core.i18n.WeekStart
 import com.abitusd.app.feature.train.data.CalendarRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,7 +41,7 @@ class HomeViewModel
         routines: RoutineRepository,
     ) : ViewModel() {
         private val today = LocalDate.now()
-        private val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        private val weekStart = WeekStart.of(today)
 
         val state: StateFlow<HomeState> =
             combine(calendar.between(weekStart, today.plusDays(LOOKAHEAD_DAYS)), routines.routines()) { rows, list ->

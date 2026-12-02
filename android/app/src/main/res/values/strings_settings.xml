@@ -21,4 +21,7 @@
     <string name="settings_device_seen">Última vez: %1$s</string>
     <string name="settings_device_revoke">Cerrar sesión</string>
     <string name="settings_sign_out_all">Cerrar sesión en todos</string>
+    <string name="settings_units">Semana y unidades</string>
+    <string name="settings_week_start">Primer día de la semana</string>
+    <string name="settings_distance">Distancia</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.progress.domain
 
+import com.abitusd.app.core.i18n.WeekStart
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -23,7 +24,7 @@ object Periods {
     ): Period =
         when (unit) {
             PeriodUnit.WEEK -> {
-                val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(offset.toLong())
+                val monday = WeekStart.of(today).minusWeeks(offset.toLong())
                 Period(monday, monday.plusWeeks(1))
             }
 

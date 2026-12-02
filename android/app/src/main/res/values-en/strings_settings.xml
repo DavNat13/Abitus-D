@@ -21,4 +21,7 @@
     <string name="settings_device_seen">Last seen: %1$s</string>
     <string name="settings_device_revoke">Sign out</string>
     <string name="settings_sign_out_all">Sign out everywhere</string>
+    <string name="settings_units">Week and units</string>
+    <string name="settings_week_start">First day of the week</string>
+    <string name="settings_distance">Distance</string>
 </resources>

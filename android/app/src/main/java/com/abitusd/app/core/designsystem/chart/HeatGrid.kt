@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.i18n.WeekStart
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -38,7 +39,7 @@ fun HeatGrid(
 ) {
     val colors = AppTheme.colors
     val start =
-        remember(today) { today.minusWeeks(WEEKS - 1L).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) }
+        remember(today) { WeekStart.of(today.minusWeeks(WEEKS - 1L)) }
     var picked by remember(counts) { mutableStateOf<LocalDate?>(null) }
     Column(modifier.fillMaxWidth()) {
         Canvas(
