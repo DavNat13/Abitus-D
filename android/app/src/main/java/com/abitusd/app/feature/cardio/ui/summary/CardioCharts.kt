@@ -27,6 +27,7 @@ import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.UnitConversion
 import com.abitusd.app.feature.cardio.domain.ActivityProfile
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
+import com.abitusd.app.feature.cardio.domain.IntensityAnalysis
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 
@@ -72,8 +73,10 @@ fun ElevationChart(profileJson: String) {
 fun SplitsCard(
     json: String,
     unit: DistanceUnit,
+    profileJson: String = "[]",
 ) {
     val km = CardioSummaries.decode(json)
+    val profile = CardioSummaries.decodeProfile(profileJson)
     if (km.isEmpty()) return
     val unitM = if (unit == DistanceUnit.KM) CardioSummaries.KM else UnitConversion.METERS_PER_MILE
     val splits = CardioSummaries.splitsIn(km, unitM)
@@ -113,7 +116,25 @@ fun SplitsCard(
                 }
                 Text(text, style = AppTheme.typography.label, color = c.textPrimary)
             }
+            SplitDetail(split, splits, profile)
             if (isBest) InfoPill(fastest, emphasized = true)
         }
     }
+}
+
+/** Time and elevation change of one split under its bar (11g A7). */
+@Composable
+private fun SplitDetail(
+    split: com.abitusd.app.feature.cardio.domain.Split,
+    all: List<com.abitusd.app.feature.cardio.domain.Split>,
+    profile: List<com.abitusd.app.feature.cardio.domain.ProfilePoint>,
+) {
+    val start = all.takeWhile { it.index < split.index }.sumOf { it.distanceM }
+    val end = start + split.distanceM
+    val a = if (profile.size > 1) IntensityAnalysis.at(profile, start).a else null
+    val b = if (profile.size > 1) IntensityAnalysis.at(profile, end).a else null
+    val climb = if (a != null && b != null) (b - a).toInt() else null
+    val time = CardioFormat.duration(Math.round(split.seconds))
+    val text = climb?.let { stringResource(R.string.cardio_split_detail, time, it) } ?: time
+    Text(text, style = AppTheme.typography.caption, color = AppTheme.colors.textSecondary)
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardio_intensity">Intensity by stretches</string>
+    <string name="cardio_intensity_description">Bars per stretch: taller is faster, with elevation behind</string>
+    <string name="cardio_band_faster">Faster</string>
+    <string name="cardio_band_steady">Steady</string>
+    <string name="cardio_band_slower">Slower</string>
+    <string name="cardio_stretch">Stretch</string>
+    <string name="cardio_stretch_range">%1$s to %2$s %3$s</string>
+    <string name="cardio_climb">Stretch elevation</string>
+    <string name="cardio_chart_pace_elevation">Pace and elevation</string>
+    <string name="cardio_pace_label">Pace</string>
+    <string name="cardio_split_detail">%1$s · %2$+d m</string>
+</resources>

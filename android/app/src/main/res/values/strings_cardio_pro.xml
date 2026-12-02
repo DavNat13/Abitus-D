@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardio_intensity">Intensidad por tramos</string>
+    <string name="cardio_intensity_description">Barras por tramo: más alta es más rápida, con la altitud de fondo</string>
+    <string name="cardio_band_faster">Más rápido</string>
+    <string name="cardio_band_steady">En tu ritmo</string>
+    <string name="cardio_band_slower">Más lento</string>
+    <string name="cardio_stretch">Tramo</string>
+    <string name="cardio_stretch_range">%1$s a %2$s %3$s</string>
+    <string name="cardio_climb">Desnivel del tramo</string>
+    <string name="cardio_chart_pace_elevation">Ritmo y altitud</string>
+    <string name="cardio_pace_label">Ritmo</string>
+    <string name="cardio_split_detail">%1$s · %2$+d m</string>
+</resources>
