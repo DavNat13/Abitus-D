@@ -20,3 +20,11 @@ Ya existía: idioma, tema claro, oscuro o del sistema, nombres en inglés, fórm
 
 - 2026-12-01 | plan | Plan de la Fase 9 escrito | - | Tarea 1
 - 2026-12-01 | cuenta | GET /v1/me/export (todas las tablas del usuario, sin secretos ni installation_id) y DELETE /v1/me con contraseña (borra códigos por correo y el usuario en cascada) | Prueba: no queda ninguna fila con user_id; 82 pruebas en verde | Pantalla Android
+- 2026-12-02 | gmail | Registration accepts only gmail.com and googlemail.com (AUTH_EMAIL_DOMAIN, es/en text in the app); test emails now use @gmail.com | 84 tests green | -
+- 2026-12-02 | security | Two audits (backend and Android) plus a live attack on the local backend with two accounts. Fixed: pending-registration takeover (code tied to the pending hash), parallel code guessing (atomic attempt reservation), trustProxy limited to one hop, exercise upsert with owner check before child tables, error logs without DB values, full export of own exercises, local data wiped when another account signs in, shared files removed on sign-out, release builds without Log, TLS required to the DB in production | SQL injection, IDOR, JWT, refresh reuse, enumeration, headers, CORS, body size, prototype pollution and DB exposure: PASS. No backdoors: only documented routes; internal jobs with a 32+ char secret compared in constant time | Encryption plan
+
+## Security notes
+
+- Per-IP limits trust one proxy hop: on Vercel the proxy overwrites X-Forwarded-For. If the backend ever runs without that proxy, pin trust to the proxy IP. Per-email and per-user limits do not depend on the IP.
+- Known trade-off: 10 failed logins per email in 15 min temporarily block that email's login.
+- Room is not encrypted yet (pending plan); backups are off and the app sandbox protects it.

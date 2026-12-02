@@ -52,6 +52,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     throw new Error(`Invalid or missing environment variables: ${names}`);
   }
   const e = parsed.data;
+  // Production never talks to the database without TLS (Neon requires it; golden rule).
+  if (e.NODE_ENV === 'production' && !/[?&]sslmode=(require|verify-full)(&|$)/.test(e.DATABASE_URL)) {
+    throw new Error('DATABASE_URL must use sslmode=require or verify-full in production');
+  }
   return {
     env: e.NODE_ENV,
     port: e.PORT,
