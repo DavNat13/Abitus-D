@@ -43,6 +43,8 @@ data class CardioTrackEntity(
     @ColumnInfo(defaultValue = "[]") val swimLaps: String = "[]",
     val poolLengthM: Double? = null,
     @ColumnInfo(defaultValue = "") val equipment: String = "",
+    /** Seconds in each of the 5 heart rate zones (migration 025). */
+    @ColumnInfo(defaultValue = "[]") val hrZones: String = "[]",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

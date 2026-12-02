@@ -68,6 +68,8 @@ fun CardioSummaryScreen(
         EffortCard(s.session, viewModel::saveEffort)
         Details(t)
         ExtraMetrics(t, unit, s.isRow)
+        com.abitusd.app.feature.cardio.ui.health
+            .HeartCard(row, s.session?.endedAt)
         ShoeSelector(t)
         IntensityChart(t.profile, unit)
         SplitsCard(t.splits, unit, t.profile)

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_title">Health Connect</string>
+    <string name="health_unavailable">Health Connect is not available on this phone; the rest of the app works the same.</string>
+    <string name="health_install_why">Install Health Connect to bring heart rate, steps and sleep from your watch or band.</string>
+    <string name="health_install">Install Health Connect</string>
+    <string name="health_why">Connect to import heart rate of your activities, steps, sleep and resting heart rate. Only summaries are kept.</string>
+    <string name="health_connect">Connect</string>
+    <string name="health_sleep">Last night sleep</string>
+    <string name="health_hours">%1$d h %2$d min</string>
+    <string name="health_resting">Resting heart rate</string>
+    <string name="health_bpm">%1$d bpm</string>
+    <string name="health_heart">Heart rate</string>
+    <string name="health_import">Import heart rate from Health Connect</string>
+    <string name="health_avg">Average</string>
+    <string name="health_max">Maximum</string>
+    <string name="health_zone">Zone</string>
+    <string name="health_zone_n">Z%1$d</string>
+    <string name="health_zone_description">Zone %1$d, %2$d to %3$d %% of maximum, %4$s, %5$d %% of the time</string>
+    <string name="health_heart_settings">Heart rate</string>
+    <string name="health_max_measured">Measured maximum (bpm)</string>
+    <string name="health_rest_measured">Resting (bpm)</string>
+    <string name="health_max_estimated">Estimated maximum %1$d bpm (+-%2$d), Tanaka 2001</string>
+    <string name="health_max_unknown">Add your birth year in the profile or your measured maximum</string>
+    <string name="health_rationale_title">Abitus-D and Health Connect</string>
+    <string name="health_rationale_what">Abitus-D reads heart rate, steps, sleep and resting heart rate. It writes nothing to Health Connect.</string>
+    <string name="health_rationale_why">They are used to show heart rate and zones of your activities and a daily summary.</string>
+    <string name="health_rationale_keep">Only summaries (average, maximum and minutes per zone) are kept in your account; never shared with third parties.</string>
+    <string name="health_rationale_revoke">You can remove access at any time from Health Connect.</string>
+</resources>

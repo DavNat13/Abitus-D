@@ -105,6 +105,8 @@ fun CardioHubScreen(
         }
         if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
         WeekCard()
+        com.abitusd.app.feature.cardio.ui.health
+            .HealthCard()
         FormCard()
         PeriodsCard()
         RecordsCard(s.records, onOpen)
@@ -118,6 +120,8 @@ fun CardioHubScreen(
         Collapsible(stringResource(R.string.cardio_gear_settings)) {
             ShoesCard()
             CardioSettingsCard(s.settings, viewModel::setSettings)
+            com.abitusd.app.feature.cardio.ui.health
+                .HeartSettings(s.settings, viewModel::setSettings)
         }
         SectionTitle(stringResource(R.string.cardio_history))
         if (s.history.isEmpty()) InlineEmpty(CardioIcons.Route, stringResource(R.string.cardio_history_empty))

@@ -53,6 +53,8 @@ export const cardioSchemas = {
         .max(100)
         .regex(/^[a-z_,]*$/)
         .default(''),
+      // Added by migration 025: seconds in each heart rate zone.
+      hrZones: jsonArray(200).default('[]'),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),

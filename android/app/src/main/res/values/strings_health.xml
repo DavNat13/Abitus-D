@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_title">Health Connect</string>
+    <string name="health_unavailable">Health Connect no está disponible en este teléfono; el resto de la app funciona igual.</string>
+    <string name="health_install_why">Instala Health Connect para traer pulso, pasos y sueño de tu reloj o pulsera.</string>
+    <string name="health_install">Instalar Health Connect</string>
+    <string name="health_why">Conecta para importar el pulso de tus actividades, tus pasos, sueño y pulso en reposo. Solo se guardan resúmenes.</string>
+    <string name="health_connect">Conectar</string>
+    <string name="health_sleep">Sueño de anoche</string>
+    <string name="health_hours">%1$d h %2$d min</string>
+    <string name="health_resting">Pulso en reposo</string>
+    <string name="health_bpm">%1$d lpm</string>
+    <string name="health_heart">Frecuencia cardíaca</string>
+    <string name="health_import">Importar pulso de Health Connect</string>
+    <string name="health_avg">Media</string>
+    <string name="health_max">Máxima</string>
+    <string name="health_zone">Zona</string>
+    <string name="health_zone_n">Z%1$d</string>
+    <string name="health_zone_description">Zona %1$d, %2$d a %3$d %% de la máxima, %4$s, %5$d %% del tiempo</string>
+    <string name="health_heart_settings">Frecuencia cardíaca</string>
+    <string name="health_max_measured">Máxima medida (lpm)</string>
+    <string name="health_rest_measured">En reposo (lpm)</string>
+    <string name="health_max_estimated">Máxima estimada %1$d lpm (+-%2$d), Tanaka 2001</string>
+    <string name="health_max_unknown">Agrega tu año de nacimiento en el perfil o tu máxima medida</string>
+    <string name="health_rationale_title">Abitus-D y Health Connect</string>
+    <string name="health_rationale_what">Abitus-D lee pulso, pasos, sueño y pulso en reposo. No escribe nada en Health Connect.</string>
+    <string name="health_rationale_why">Se usan para mostrar el pulso y las zonas de tus actividades y un resumen diario.</string>
+    <string name="health_rationale_keep">Solo se guardan resúmenes (media, máxima y minutos por zona) en tu cuenta; nunca se comparten con terceros.</string>
+    <string name="health_rationale_revoke">Puedes quitar el permiso cuando quieras desde Health Connect.</string>
+</resources>

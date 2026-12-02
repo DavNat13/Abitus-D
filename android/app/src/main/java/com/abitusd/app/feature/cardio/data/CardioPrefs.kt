@@ -21,6 +21,9 @@ data class CardioSettings(
     val defaultShoe: String? = null,
     val weeklyGoalM: Double? = null,
     val swimYards: Boolean = false,
+    /** Measured maximum and resting heart rate; null means estimated or unknown. */
+    val hrMax: Int? = null,
+    val hrRest: Int? = null,
 )
 
 /** Remembers the cardio settings until the full Settings screen of phase 9 takes them over. */
@@ -50,6 +53,8 @@ class CardioPrefs
                     defaultShoe = prefs.getString(DEFAULT_SHOE, null),
                     weeklyGoalM = prefs.getFloat(WEEKLY_GOAL, 0f).takeIf { it > 0 }?.toDouble(),
                     swimYards = prefs.getBoolean(SWIM_YARDS, false),
+                    hrMax = prefs.getInt(HR_MAX, 0).takeIf { it > 0 },
+                    hrRest = prefs.getInt(HR_REST, 0).takeIf { it > 0 },
                 ),
             )
         val settings: StateFlow<CardioSettings> = mutable.asStateFlow()
@@ -65,6 +70,8 @@ class CardioPrefs
                 putString(DEFAULT_SHOE, value.defaultShoe)
                 putFloat(WEEKLY_GOAL, value.weeklyGoalM?.toFloat() ?: 0f)
                 putBoolean(SWIM_YARDS, value.swimYards)
+                putInt(HR_MAX, value.hrMax ?: 0)
+                putInt(HR_REST, value.hrRest ?: 0)
             }
             mutable.value = value
         }
@@ -79,5 +86,7 @@ class CardioPrefs
             const val DEFAULT_SHOE = "cardio_default_shoe"
             const val WEEKLY_GOAL = "cardio_weekly_goal_m"
             const val SWIM_YARDS = "cardio_swim_yards"
+            const val HR_MAX = "cardio_hr_max"
+            const val HR_REST = "cardio_hr_rest"
         }
     }

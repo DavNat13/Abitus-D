@@ -84,6 +84,9 @@ describe('phase 7c and 7b sync: shoes and pool swims', () => {
       swimLaps: '[{"s":32.5,"k":"freestyle"},{"s":34.1,"k":"freestyle"}]',
       poolLengthM: 25,
       equipment: 'pull_buoy,fins',
+      avgHr: 142,
+      maxHr: 171,
+      hrZones: '[60,300,900,420,30]',
     };
     expect((await push('cardio_tracks', t)).json<PushResult>().accepted).toContain(t.id);
     expect(await pull('cardio_tracks', t.id)).toMatchObject(t);

@@ -12,6 +12,9 @@ interface AthleteDao {
     @Query("SELECT * FROM athlete_profiles WHERE id = :id AND deletedAt IS NULL")
     fun observe(id: String): Flow<AthleteProfileEntity?>
 
+    @Query("SELECT * FROM athlete_profiles WHERE deletedAt IS NULL LIMIT 1")
+    suspend fun profileOnce(): AthleteProfileEntity?
+
     @Query("SELECT * FROM athlete_profiles WHERE id = :id")
     suspend fun find(id: String): AthleteProfileEntity?
 
