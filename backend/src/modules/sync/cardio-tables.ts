@@ -19,7 +19,7 @@ export const cardioSchemas = {
     .strictObject({
       id: z.uuid(),
       sessionExerciseId: z.uuid(),
-      source: z.enum(['gps', 'manual', 'health_connect']),
+      source: z.enum(['gps', 'manual', 'health_connect', 'pool']),
       distanceM: z.number().min(0).max(1_000_000),
       durationS: z.number().int().min(0).max(172_800),
       movingDurationS: z.number().int().min(0).max(172_800),
@@ -45,6 +45,14 @@ export const cardioSchemas = {
       // Added by migration 023.
       steps: z.number().int().min(0).max(500_000).nullable().default(null),
       avgCadenceSpm: z.number().int().min(0).max(300).nullable().default(null),
+      // Added by migration 024: pool swimming.
+      swimLaps: jsonArray(20000).default('[]'),
+      poolLengthM: z.number().min(10).max(100).nullable().default(null),
+      equipment: z
+        .string()
+        .max(100)
+        .regex(/^[a-z_,]*$/)
+        .default(''),
       updatedAt: z.iso.datetime({ offset: true }),
     })
     .refine((r) => r.movingDurationS <= r.durationS),
@@ -63,5 +71,6 @@ export const CARDIO_NUMERIC_COLUMNS = [
   'elevation_loss_m',
   'temperature_c',
   'start_distance_m',
+  'pool_length_m',
   'wind_mps',
 ];

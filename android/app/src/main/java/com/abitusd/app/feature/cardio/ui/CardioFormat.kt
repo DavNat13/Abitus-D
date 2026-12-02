@@ -17,6 +17,7 @@ object CardioLabels {
             CardioActivity.HIKE -> R.string.cardio_hike
             CardioActivity.RIDE -> R.string.cardio_ride
             CardioActivity.ROW -> R.string.cardio_row
+            CardioActivity.SWIM -> R.string.cardio_swim_open
             CardioActivity.FREE -> R.string.cardio_free
             CardioActivity.MATCH -> R.string.cardio_match
         }

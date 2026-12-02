@@ -15,6 +15,7 @@ import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
+import com.abitusd.app.feature.cardio.data.PoolSaver
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.RunningRecords
 import com.abitusd.app.feature.cardio.ui.CardioFormat
@@ -23,6 +24,7 @@ import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.Metric
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
+import com.abitusd.app.feature.cardio.ui.pool.PoolSummary
 import com.abitusd.app.feature.cardio.ui.speedUnit
 import java.time.Instant
 import java.time.ZoneId
@@ -61,7 +63,7 @@ fun CardioSummaryScreen(
         val t = row.track
         BrickTabs(s.disciplines, s.selected, viewModel::select)
         if (s.route.size > 1) PaceMap(s.route, t.profile, MapStyle.of(s.settings.mapStyle))
-        Hero(t, unit)
+        if (t.source == PoolSaver.SOURCE) PoolSummary(t, s.settings.swimYards) else Hero(t, unit)
         TestResultCard(s.session?.result, t)
         EffortCard(s.session, viewModel::saveEffort)
         Details(t)

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="swim_pool">Natación en piscina</string>
+    <string name="swim_pool_hint">Cuenta largos con un toque, sin GPS</string>
+    <string name="swim_pool_length">Largo de la piscina</string>
+    <string name="swim_25m">25 m</string>
+    <string name="swim_50m">50 m</string>
+    <string name="swim_25yd">25 yd</string>
+    <string name="swim_custom">Otro</string>
+    <string name="swim_custom_m">Largo en metros (10 a 100)</string>
+    <string name="swim_stroke">Estilo</string>
+    <string name="swim_start">Empezar a nadar</string>
+    <string name="swim_freestyle">Crol</string>
+    <string name="swim_backstroke">Espalda</string>
+    <string name="swim_breaststroke">Pecho</string>
+    <string name="swim_butterfly">Mariposa</string>
+    <string name="swim_medley">Combinado</string>
+    <string name="swim_freestyle_short">Crol</string>
+    <string name="swim_backstroke_short">Espalda</string>
+    <string name="swim_breaststroke_short">Pecho</string>
+    <string name="swim_butterfly_short">Mariposa</string>
+    <string name="swim_medley_short">Comb.</string>
+    <string name="swim_pull_buoy">Pull buoy</string>
+    <string name="swim_paddles">Paletas</string>
+    <string name="swim_fins">Aletas</string>
+    <string name="swim_kickboard">Tabla</string>
+    <string name="swim_lap">Largo</string>
+    <string name="swim_rest">Descanso</string>
+    <string name="swim_resume">Seguir</string>
+    <string name="swim_undo">Deshacer largo</string>
+    <string name="swim_finish_message">Se guardan los largos, el tiempo nadando y el material.</string>
+    <string name="swim_unit_yd">yd</string>
+    <string name="swim_unit_m">m</string>
+    <string name="swim_lengths">Largos</string>
+    <string name="swim_pace">Ritmo</string>
+    <string name="swim_per_100yd">/100 yd</string>
+    <string name="swim_per_100m">/100 m</string>
+    <string name="swim_resting">Descansando</string>
+    <string name="swim_last_length">Último largo %1$s</string>
+    <string name="swim_swim_time">Tiempo nadando</string>
+    <string name="swim_pool_of">Piscina de %1$d %2$s</string>
+    <string name="swim_length_description">Largo %1$d, %2$s, %3$s</string>
+    <string name="cardio_swim_open">Aguas abiertas</string>
+</resources>

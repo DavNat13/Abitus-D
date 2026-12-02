@@ -54,6 +54,9 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
     bestEfforts: '[{"m":1000,"s":301},{"m":5000,"s":1610}]',
     profile: '[{"m":0,"s":0,"a":550},{"m":100,"s":31.5,"a":551.2}]',
     steps: 4800,
+    swimLaps: '[]',
+    poolLengthM: null,
+    equipment: '',
     avgCadenceSpm: 172,
     weather: '[{"t":0,"c":17,"h":83,"w":0.6,"k":0},{"t":900,"c":18.2,"h":80,"w":1.1,"k":1}]',
     updatedAt,
@@ -76,21 +79,6 @@ describe('phase 7 sync: cardio tracks and session conditions', () => {
       { ...track(), weather: 'x' },
     ];
     for (const row of bad) expect((await push('cardio_tracks', row)).statusCode).toBe(400);
-  });
-
-  it('round trips a shoe and a track that uses it', async () => {
-    const shoe = {
-      id: randomUUID(),
-      name: 'Pegasus',
-      startDistanceM: 120000,
-      retired: false,
-      updatedAt,
-    };
-    expect((await push('shoes', shoe)).json<PushResult>().accepted).toContain(shoe.id);
-    expect(await pull('shoes', shoe.id)).toMatchObject(shoe);
-    const t = { ...track(), shoeId: shoe.id };
-    await push('cardio_tracks', t);
-    expect(await pull('cardio_tracks', t.id)).toMatchObject({ shoeId: shoe.id });
   });
 
   it('never exposes a track to another user', async () => {

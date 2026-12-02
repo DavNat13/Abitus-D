@@ -34,7 +34,8 @@ import com.abitusd.app.feature.cardio.ui.CardioLabels
 import java.time.Instant
 import java.time.ZoneId
 
-private val GPS = listOf(CardioActivity.RUN, CardioActivity.WALK, CardioActivity.HIKE, CardioActivity.RIDE)
+private val GPS =
+    listOf(CardioActivity.RUN, CardioActivity.WALK, CardioActivity.HIKE, CardioActivity.RIDE, CardioActivity.SWIM)
 private val MANUAL = CardioActivity.entries
 
 /** Cardio from Train (phase 7): start with GPS, log by hand, settings and history. */
@@ -43,6 +44,7 @@ fun CardioHubScreen(
     onBack: () -> Unit,
     onLive: () -> Unit,
     onManual: (String) -> Unit,
+    onPool: () -> Unit = {},
     onOpen: (String) -> Unit,
     viewModel: CardioHubViewModel = hiltViewModel(),
 ) {
@@ -109,6 +111,7 @@ fun CardioHubScreen(
         PredictionCard(s.records, s.settings.unit, s.fiveK)
         SectionTitle(stringResource(R.string.cardio_with_gps))
         ActivityList(GPS) { pick(it, "", "") }
+        PoolRow(onPool)
         WorkoutsCard { pick(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }
         TestsCard { pick(CardioActivity.RUN, it.key, "") }
         Collapsible(stringResource(R.string.cardio_manual)) { ActivityList(MANUAL) { onManual(it.key) } }
@@ -128,18 +131,5 @@ fun CardioHubScreen(
             explain = false
             pending = null
         })
-    }
-}
-
-@Composable
-private fun ActivityList(
-    items: List<CardioActivity>,
-    onPick: (CardioActivity) -> Unit,
-) {
-    GroupList {
-        items.forEachIndexed { i, a ->
-            if (i > 0) GroupDivider()
-            GroupRow(stringResource(CardioLabels.name(a)), icon = CardioIcons.of(a.key), onClick = { onPick(a) })
-        }
     }
 }

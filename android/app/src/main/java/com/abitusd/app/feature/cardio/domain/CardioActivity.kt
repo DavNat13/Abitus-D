@@ -16,6 +16,7 @@ enum class CardioActivity(
     WALK("walk", true, 4.0, 0.3),
     HIKE("hike", true, 4.0, 0.25),
     RIDE("ride", true, 25.0, 1.5),
+    SWIM("swim", true, 3.0, 0.2),
     ROW("row", false, 8.0, 0.0),
     FREE("free", false, 0.0, 0.0),
     MATCH("match", false, 0.0, 0.0),

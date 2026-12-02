@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="swim_pool">Pool swim</string>
+    <string name="swim_pool_hint">Count lengths with one tap, no GPS</string>
+    <string name="swim_pool_length">Pool length</string>
+    <string name="swim_25m">25 m</string>
+    <string name="swim_50m">50 m</string>
+    <string name="swim_25yd">25 yd</string>
+    <string name="swim_custom">Other</string>
+    <string name="swim_custom_m">Length in meters (10 to 100)</string>
+    <string name="swim_stroke">Stroke</string>
+    <string name="swim_start">Start swimming</string>
+    <string name="swim_freestyle">Freestyle</string>
+    <string name="swim_backstroke">Backstroke</string>
+    <string name="swim_breaststroke">Breaststroke</string>
+    <string name="swim_butterfly">Butterfly</string>
+    <string name="swim_medley">Individual medley</string>
+    <string name="swim_freestyle_short">Free</string>
+    <string name="swim_backstroke_short">Back</string>
+    <string name="swim_breaststroke_short">Breast</string>
+    <string name="swim_butterfly_short">Fly</string>
+    <string name="swim_medley_short">IM</string>
+    <string name="swim_pull_buoy">Pull buoy</string>
+    <string name="swim_paddles">Paddles</string>
+    <string name="swim_fins">Fins</string>
+    <string name="swim_kickboard">Kickboard</string>
+    <string name="swim_lap">Length</string>
+    <string name="swim_rest">Rest</string>
+    <string name="swim_resume">Resume</string>
+    <string name="swim_undo">Undo length</string>
+    <string name="swim_finish_message">Lengths, swim time and equipment are saved.</string>
+    <string name="swim_unit_yd">yd</string>
+    <string name="swim_unit_m">m</string>
+    <string name="swim_lengths">Lengths</string>
+    <string name="swim_pace">Pace</string>
+    <string name="swim_per_100yd">/100 yd</string>
+    <string name="swim_per_100m">/100 m</string>
+    <string name="swim_resting">Resting</string>
+    <string name="swim_last_length">Last length %1$s</string>
+    <string name="swim_swim_time">Swim time</string>
+    <string name="swim_pool_of">%1$d %2$s pool</string>
+    <string name="swim_length_description">Length %1$d, %2$s, %3$s</string>
+    <string name="cardio_swim_open">Open water swim</string>
+</resources>

@@ -19,6 +19,7 @@ object CardioExercises {
             CardioActivity.HIKE to "hiking",
             CardioActivity.RIDE to "road_cycling",
             CardioActivity.ROW to "rowing_machine",
+            CardioActivity.SWIM to "open_water_swim",
         )
 }
 

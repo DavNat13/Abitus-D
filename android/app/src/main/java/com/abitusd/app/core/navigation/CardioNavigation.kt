@@ -13,6 +13,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object CardioLiveRoute : NavKey
 
+@Serializable data object PoolSwimRoute : NavKey
+
 @Serializable data class CardioSummaryRoute(
     val sessionId: String,
 ) : NavKey
@@ -31,6 +33,7 @@ fun EntryProviderScope<NavKey>.cardioEntries(
             onBack = back,
             onLive = { stack.add(CardioLiveRoute) },
             onManual = { stack.add(ManualCardioRoute(it)) },
+            onPool = { stack.add(PoolSwimRoute) },
             onOpen = { stack.add(CardioSummaryRoute(it)) },
         )
     }
@@ -44,6 +47,12 @@ fun EntryProviderScope<NavKey>.cardioEntries(
         CardioSummaryScreen(key.sessionId, onBack = back, onLive = {
             stack.removeAll { it is CardioSummaryRoute }
             stack.add(CardioLiveRoute)
+        })
+    }
+    entry<PoolSwimRoute> {
+        com.abitusd.app.feature.cardio.ui.pool.PoolSwimScreen(onBack = back, onSaved = { id ->
+            stack.removeAll { it is PoolSwimRoute }
+            stack.add(CardioSummaryRoute(id))
         })
     }
     entry<ManualCardioRoute> { key ->

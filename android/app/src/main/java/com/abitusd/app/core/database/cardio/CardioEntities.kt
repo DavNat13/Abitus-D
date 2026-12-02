@@ -39,6 +39,10 @@ data class CardioTrackEntity(
     /** Steps and average cadence from the step counter (migration 023). */
     val steps: Int? = null,
     val avgCadenceSpm: Int? = null,
+    /** Pool swimming (migration 024): lengths, pool length in m and equipment keys. */
+    @ColumnInfo(defaultValue = "[]") val swimLaps: String = "[]",
+    val poolLengthM: Double? = null,
+    @ColumnInfo(defaultValue = "") val equipment: String = "",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,
