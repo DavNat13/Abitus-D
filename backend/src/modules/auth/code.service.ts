@@ -1,5 +1,6 @@
 // Six-digit codes: stored as HMAC, valid 10 minutes, 5 attempts, 60 s between sends,
 // daily cap per email. Only the latest code of an email and purpose is valid.
+// An optional binding (the pending password hash) ties a code to one registration.
 import { sql } from 'kysely';
 import type { Db } from '../../shared/database.js';
 import type { CodePurpose } from '../../shared/database-types.js';
@@ -19,7 +20,7 @@ export class CodeService {
   ) {}
 
   /** Creates a new code. Throws AUTH_RESEND_TOO_SOON or RATE_LIMITED when not allowed. */
-  async issue(email: string, purpose: CodePurpose, ipHash: string): Promise<string> {
+  async issue(email: string, purpose: CodePurpose, ipHash: string, bind = ''): Promise<string> {
     const stats = await this.db
       .selectFrom('verification_codes')
       .select((eb) => [
@@ -46,7 +47,7 @@ export class CodeService {
         id: newId(),
         email,
         purpose,
-        code_hash: this.hash(email, purpose, code),
+        code_hash: this.hash(email, purpose, code, bind),
         expires_at: new Date(Date.now() + CODE_TTL_MS),
         ip_hash: ipHash,
       })
@@ -55,25 +56,26 @@ export class CodeService {
   }
 
   /** Consumes the code or throws AUTH_INVALID_CODE / AUTH_CODE_EXPIRED. */
-  async consume(email: string, purpose: CodePurpose, code: string): Promise<void> {
+  async consume(email: string, purpose: CodePurpose, code: string, bind = ''): Promise<void> {
     const row = await this.db
       .selectFrom('verification_codes')
-      .select(['id', 'code_hash', 'attempts', 'expires_at', 'consumed_at'])
+      .select(['id', 'code_hash', 'expires_at', 'consumed_at'])
       .where('email', '=', email)
       .where('purpose', '=', purpose)
       .orderBy('created_at', 'desc')
       .limit(1)
       .executeTakeFirst();
     if (row === undefined || row.consumed_at !== null) throw new AppError('AUTH_INVALID_CODE');
-    if (row.expires_at.getTime() < Date.now() || row.attempts >= MAX_ATTEMPTS) {
-      throw new AppError('AUTH_CODE_EXPIRED');
-    }
-    if (!hashesEqual(row.code_hash, this.hash(email, purpose, code))) {
-      await this.db
-        .updateTable('verification_codes')
-        .set((eb) => ({ attempts: eb('attempts', '+', 1) }))
-        .where('id', '=', row.id)
-        .execute();
+    if (row.expires_at.getTime() < Date.now()) throw new AppError('AUTH_CODE_EXPIRED');
+    // Reserve the attempt atomically before comparing, so parallel guesses cannot exceed it.
+    const reserved = await this.db
+      .updateTable('verification_codes')
+      .set((eb) => ({ attempts: eb('attempts', '+', 1) }))
+      .where('id', '=', row.id)
+      .where('attempts', '<', MAX_ATTEMPTS)
+      .executeTakeFirst();
+    if (reserved.numUpdatedRows !== 1n) throw new AppError('AUTH_CODE_EXPIRED');
+    if (!hashesEqual(row.code_hash, this.hash(email, purpose, code, bind))) {
       throw new AppError('AUTH_INVALID_CODE');
     }
     const result = await this.db
@@ -85,7 +87,7 @@ export class CodeService {
     if (result.numUpdatedRows !== 1n) throw new AppError('AUTH_INVALID_CODE');
   }
 
-  private hash(email: string, purpose: CodePurpose, code: string): string {
-    return keyedHash(this.pepper, `${purpose}:${email}:${code}`);
+  private hash(email: string, purpose: CodePurpose, code: string, bind: string): string {
+    return keyedHash(this.pepper, `${purpose}:${email}:${code}:${bind}`);
   }
 }

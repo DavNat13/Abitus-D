@@ -35,7 +35,9 @@ export function registerErrorHandler(app: FastifyInstance): void {
         .type(PROBLEM_TYPE)
         .send({ status: error.statusCode, code: 'VALIDATION_FAILED' });
     }
-    request.log.error({ err: error }, 'unhandled error');
+    // Database errors carry row values in `detail`; log only stable identifiers.
+    const { code, constraint } = error as { code?: string; constraint?: string };
+    request.log.error({ name: error.name, code, constraint, stack: error.stack }, 'unhandled error');
     return reply
       .code(HTTP_INTERNAL)
       .type(PROBLEM_TYPE)

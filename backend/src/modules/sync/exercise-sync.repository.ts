@@ -47,13 +47,16 @@ export class ExerciseSyncRepository {
         updated_at: updatedAt,
         deleted_at: null,
       };
-      await trx
+      const owned = await trx
         .insertInto('exercises')
         .values({ id: row.id, owner_user_id: userId, ...values })
         .onConflict((oc) =>
           oc.column('id').doUpdateSet(values).where('exercises.owner_user_id', '=', userId),
         )
-        .execute();
+        .returning('id')
+        .executeTakeFirst();
+      // Not ours (catalog or another user): never touch the child tables.
+      if (owned === undefined) return;
       await trx.deleteFrom('exercise_translations').where('exercise_id', '=', row.id).execute();
       await trx
         .insertInto('exercise_translations')

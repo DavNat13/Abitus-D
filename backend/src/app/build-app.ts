@@ -37,7 +37,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({
     logger: { level: deps.config.logLevel, redact: REDACTED_PATHS },
     bodyLimit: BODY_LIMIT_BYTES,
-    trustProxy: true,
+    // One reverse proxy in front (hosting); never trust client supplied X-Forwarded-For chains.
+    trustProxy: (_address: string, hop: number) => hop < 1,
   });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);

@@ -14,6 +14,7 @@ import { PLANNING_TABLES } from '../sync/planning-tables.js';
 
 /** User-owned tables outside the sync list that belong in an export. */
 const EXTRA_TABLES = ['user_preferences', 'consents', 'devices'] as const;
+const EXERCISE_CHILDREN = ['exercise_translations', 'exercise_muscles', 'exercise_equipment'];
 const DEVICE_SAFE = ['id', 'name', 'platform', 'app_version', 'first_seen_at', 'last_seen_at'];
 
 const omit = (row: Record<string, unknown>, key: string) =>
@@ -40,6 +41,12 @@ export function registerDataRoutes(server: FastifyInstance, deps: AppDeps): void
     const own = await sql<Record<string, unknown>>`
       select * from exercises where owner_user_id = ${userId}`.execute(deps.db);
     tables.exercises = own.rows.map((r) => omit(r, 'owner_user_id'));
+    for (const child of EXERCISE_CHILDREN) {
+      const rows = await sql<Record<string, unknown>>`
+        select c.* from ${sql.table(child)} c join exercises e on e.id = c.exercise_id
+        where e.owner_user_id = ${userId}`.execute(deps.db);
+      tables[child] = rows.rows;
+    }
     const user = await users.findById(userId);
     void reply.header('content-disposition', 'attachment; filename="abitus-d-export.json"');
     return { exportedAt: new Date().toISOString(), account: { email: user?.email }, tables };

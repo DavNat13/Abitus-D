@@ -33,7 +33,7 @@ export class RegistrationService {
     if (existing?.verified === true) return;
     const userId = await this.users.savePending({ ...input, passwordHash }, existing?.id);
     await writeAudit(this.deps.db, { userId, event: 'register', ipHash });
-    await this.sendCode(input.email, input.locale, userId, ipHash);
+    await this.sendCode(input.email, input.locale, userId, ipHash, passwordHash);
   }
 
   async verifyEmail(
@@ -43,9 +43,10 @@ export class RegistrationService {
     ipHash: string,
   ): Promise<TokensResponse> {
     await this.deps.limiter.consume(AUTH_LIMITS.verifyPerIp, ipHash);
-    await this.codes.consume(email, 'verify_email', code);
     const user = await this.users.findByEmail(email);
-    if (user === undefined) throw new AppError('AUTH_INVALID_CODE');
+    if (user === undefined || user.verified) throw new AppError('AUTH_INVALID_CODE');
+    // A later registration of the same pending email replaces the hash and voids older codes.
+    await this.codes.consume(email, 'verify_email', code, user.passwordHash);
     await this.users.markVerified(user.id);
     const { tokens } = await this.sessions.open(user.id, device);
     await writeAudit(this.deps.db, {
@@ -68,7 +69,7 @@ export class RegistrationService {
     await this.deps.limiter.consume(AUTH_LIMITS.resendPerIp, ipHash);
     const user = await this.users.findByEmail(email);
     if (user === undefined || user.verified) return;
-    await this.sendCode(user.email, user.locale, user.id, ipHash);
+    await this.sendCode(user.email, user.locale, user.id, ipHash, user.passwordHash);
   }
 
   /** Issues and mails a code. Cooldown and daily cap are silent to avoid enumeration. */
@@ -77,10 +78,11 @@ export class RegistrationService {
     locale: 'es' | 'en',
     userId: string,
     ipHash: string,
+    passwordHash: string,
   ): Promise<void> {
     let code: string;
     try {
-      code = await this.codes.issue(email, 'verify_email', ipHash);
+      code = await this.codes.issue(email, 'verify_email', ipHash, passwordHash);
     } catch (error) {
       if (error instanceof AppError) return;
       throw error;
