@@ -16,6 +16,7 @@ class LocalDataCleaner
         private val ownExercises: OwnExerciseRepository,
         private val syncScheduler: SyncScheduler,
         private val clockStore: ClockStore,
+        private val shareCache: ShareCache,
     ) {
         suspend fun clear() {
             syncScheduler.cancel()
@@ -51,5 +52,6 @@ class LocalDataCleaner
             }
             clockStore.clearAll()
             database.syncStateDao().clear()
+            shareCache.clear()
         }
     }

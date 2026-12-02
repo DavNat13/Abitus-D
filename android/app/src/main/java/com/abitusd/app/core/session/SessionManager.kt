@@ -62,4 +62,6 @@ class SessionManager
         }
 
         suspend fun installationId(): String = store.installationId()
+
+        suspend fun lastOwner(): String? = store.lastOwner()
     }

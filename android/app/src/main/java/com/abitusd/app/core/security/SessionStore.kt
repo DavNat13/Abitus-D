@@ -41,8 +41,14 @@ class SessionStore
 
         suspend fun write(session: StoredSession) {
             val encrypted = cipher.encrypt(json.encodeToString(StoredSession.serializer(), session))
-            context.sessionDataStore.edit { it[SESSION_KEY] = encrypted }
+            context.sessionDataStore.edit {
+                it[SESSION_KEY] = encrypted
+                it[OWNER_KEY] = session.userId
+            }
         }
+
+        /** Account whose data the local database holds; survives sign-out on purpose. */
+        suspend fun lastOwner(): String? = context.sessionDataStore.data.first()[OWNER_KEY]
 
         suspend fun clear() {
             context.sessionDataStore.edit { it.remove(SESSION_KEY) }
@@ -61,5 +67,6 @@ class SessionStore
         private companion object {
             val SESSION_KEY = stringPreferencesKey("session_encrypted")
             val INSTALLATION_KEY = stringPreferencesKey("installation_id")
+            val OWNER_KEY = stringPreferencesKey("data_owner")
         }
     }

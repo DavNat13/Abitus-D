@@ -84,6 +84,9 @@ class AuthRepository
         private suspend fun signIn(call: suspend () -> TokensDto): ApiResult<Unit> =
             when (val result = apiCall { call() }) {
                 is ApiResult.Success -> {
+                    // A forced sign-out keeps rows; never show or sync them under another account.
+                    val owner = sessions.lastOwner()
+                    if (owner != null && owner != result.value.userId) localData.clear()
                     sessions.save(result.value)
                     ApiResult.Success(Unit)
                 }
