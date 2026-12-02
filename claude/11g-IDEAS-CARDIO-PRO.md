@@ -1,4 +1,4 @@
-# 11g - Ideas de cardio tipo "pro" (propuesta 2026-12-01, pendiente de aprobación)
+# 11g - Ideas de cardio tipo "pro" (aprobado y hecho el 2026-12-01)
 
 Pedido del autor: analizar actividades como Strava, Garmin, adidas o Nike, incluir gratis lo que esas apps cobran y mejorar el diseño de cardio antes de la Fase 7b. Fuentes leídas el 2026-12-01: strava.com/subscribe (5 USD/mes o 59,99/año, "análisis avanzado"), artículo de Strava "Pace/Speed", nike.com/nrc-app y runna.com (19,99 USD/mes, planes). Garmin y adidas no se pudieron leer (404 y 403): sus funciones no están verificadas.
 
@@ -45,3 +45,7 @@ Restricción: sin pulsómetro (solo GPS, pasos, altitud, clima y el esfuerzo per
 6. A4, A6 y A8.
 
 Cada bloque: pruebas unitarias, prueba corta en emulador, commit y memoria. Sin migraciones para A1, A2, A3, A6, A7 y B (salen de los datos guardados); A5 usa el esfuerzo de la sesión que ya existe; B5 necesita guardar la meta (preferencia local o tabla nueva).
+
+## Estado (2026-12-01)
+
+Hecho todo el plan: A1 a A8, B1 a B6 y C. Cambio pedido por el autor durante la ejecución: intensidad y parciales como tabla de barras horizontales (Km, Ritmo, barra, Altitud) al estilo de Strava. Lectura de la forma relativa a la condición (+5 % descansado, -30 % fatiga alta): orientativa, PENDIENTE de revisión. Planes de 5 y 10 km: progresión genérica PENDIENTE de revisión.

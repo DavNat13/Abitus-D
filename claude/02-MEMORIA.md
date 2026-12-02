@@ -104,6 +104,7 @@ Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versio
 Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la verificación | siguiente paso`.
 
 - 2026-11-29 | diseño | Rediseño 19c completo (todas las pantallas, incluidas acceso y sesión activa), selectores en hoja inferior, días del programa con nombre propio, cierre de sesión que ya no se cancela; cuenta de prueba local en `.env` (DEV_TEST_ACCOUNT_*, backend local con Mailpit) | Android completo, contraste y scripts en verde; antes y después por grupo | Retomar 19b
+- 2026-12-01 | cardio | Plan pro `11g` hecho (análisis tipo Strava gratis: intensidad, forma y fatiga, mapa por ritmo, progreso, mismo recorrido, imagen) | Android en verde, emulador | Fase 7b
 - 2026-12-01 | cardio | Fase 7c cerrada: récords, mapa por estilos, pruebas, Riegel, GPX, calzado, entrenamientos y planes, cadencia, pendiente, remo y brick; distancia con desvío 0,0 % (`02o`) | Android y backend en verde | Fase 7b
 - 2026-12-01 | cardio | Fase 7 cerrada: GPS con servicio de ubicación, pantallas, mapa, clima, gráficos, voz y registro manual (`02n`) | Backend 77, Android y scripts en verde; 5 min con pantalla apagada (-3,4 % de distancia, pendiente teléfono real) | Fase 7c
 - 2026-12-01 | documentación | Fase 7 dividida en 7 y 7c en `10d`, bancos y `02n` | Scripts en verde | Migración 019
