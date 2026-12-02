@@ -56,7 +56,7 @@ fun WeekCard(viewModel: PeriodsViewModel = hiltViewModel()) {
         }
         Line(stringResource(R.string.cardio_activities), week.count.toString())
         Line(stringResource(R.string.cardio_moving_time), CardioFormat.duration(week.movingS.toLong()))
-        Line(stringResource(R.string.cardio_streak), stringResource(R.string.cardio_streak_weeks, s.streak))
+        Line(stringResource(R.string.cardio_streak), s.streak.toString())
         CompactTextButton(stringResource(R.string.cardio_goal_edit), { editing = true })
     }
     if (editing) {

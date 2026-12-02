@@ -73,7 +73,13 @@ fun FormCard(viewModel: FormViewModel = hiltViewModel()) {
     SectionCard(stringResource(R.string.cardio_form_title), icon = AppIcons.Progression) {
         InfoPill(stringResource(formLabel(today)), emphasized = true)
         LineChart(
-            days.mapIndexed { i, d -> i.toLong() to d.fitness },
+            days
+                .mapIndexed {
+                    i,
+                    d,
+                    ->
+                    i.toLong() to d.fitness
+                }.filterIndexed { i, _ -> (days.lastIndex - i) % WEEK == 0 },
             { it.roundToInt().toString() },
             stringResource(R.string.cardio_form_chart),
             color = AppTheme.colors.cardio,
@@ -99,4 +105,5 @@ private fun formLabel(d: FitnessDay): Int {
 }
 
 private const val REST_SHARE = 0.05
+private const val WEEK = 7
 private const val TIRED_SHARE = -0.3

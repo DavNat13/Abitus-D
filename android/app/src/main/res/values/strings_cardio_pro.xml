@@ -26,8 +26,7 @@
     <string name="cardio_goal_edit">Cambiar meta</string>
     <string name="cardio_goal_field">Distancia por semana (%1$s); vacío para quitarla</string>
     <string name="cardio_activities">Actividades</string>
-    <string name="cardio_streak">Racha</string>
-    <string name="cardio_streak_weeks">%1$d semanas seguidas</string>
+    <string name="cardio_streak">Racha (semanas seguidas)</string>
     <string name="cardio_progress">Progreso</string>
     <string name="cardio_period_week">Semanas</string>
     <string name="cardio_period_month">Meses</string>

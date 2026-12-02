@@ -58,7 +58,6 @@ fun IntensityChart(
     var picked by remember(stretches) { mutableIntStateOf(stretches.indices.maxBy { -stretches[it].paceSPerKm }) }
     val total = stretches.last().endM
     val fast = stretches.minOf { it.paceSPerKm }
-    val slow = stretches.maxOf { it.paceSPerKm }
     val alts = profile.mapNotNull { p -> p.a?.let { p.m to it } }
     val description = stringResource(R.string.cardio_intensity_description)
     SectionCard(stringResource(R.string.cardio_intensity), icon = AppIcons.Progression) {
@@ -92,13 +91,7 @@ fun IntensityChart(
                 drawPath(path, c.success.copy(alpha = ALT_ALPHA))
             }
             stretches.forEachIndexed { i, s ->
-                val share =
-                    if (slow ==
-                        fast
-                    ) {
-                        1f
-                    } else {
-                        MIN_BAR + (1 - MIN_BAR) * ((slow - s.paceSPerKm) / (slow - fast)).toFloat()
+                val share = (fast / s.paceSPerKm).toFloat().coerceAtLeast(MIN_BAR)
                     }
                 val x = (s.startM / total * size.width).toFloat()
                 val w = ((s.endM - s.startM) / total * size.width).toFloat() - GAP.dp.toPx()
