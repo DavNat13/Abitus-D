@@ -34,13 +34,18 @@ class AuthRepository
         private val accountApi: AccountApi,
         private val sessions: SessionManager,
         private val localData: LocalDataCleaner,
+        private val healthEncryption: HealthEncryption,
     ) {
+        /** Kept in memory only between registering and verifying, to set up the health key. */
+        @Volatile private var pendingPassword: String? = null
+
         suspend fun register(
             email: String,
             password: String,
             locale: String,
         ): ApiResult<Unit> =
             apiCall {
+                pendingPassword = password
                 publicApi.register(
                     RegisterRequest(email.trim(), password, locale, true, LegalVersions.TERMS, LegalVersions.PRIVACY),
                 )
@@ -49,7 +54,8 @@ class AuthRepository
         suspend fun verifyEmail(
             email: String,
             code: String,
-        ): ApiResult<Unit> = signIn { publicApi.verifyEmail(VerifyEmailRequest(email.trim(), code, device())) }
+        ): ApiResult<Unit> =
+            signIn(pendingPassword) { publicApi.verifyEmail(VerifyEmailRequest(email.trim(), code, device())) }
 
         suspend fun resendCode(email: String): ApiResult<Unit> =
             apiCall { publicApi.resendCode(EmailRequest(email.trim())) }.toUnit()
@@ -57,7 +63,7 @@ class AuthRepository
         suspend fun login(
             email: String,
             password: String,
-        ): ApiResult<Unit> = signIn { publicApi.login(LoginRequest(email.trim(), password, device())) }
+        ): ApiResult<Unit> = signIn(password) { publicApi.login(LoginRequest(email.trim(), password, device())) }
 
         suspend fun forgotPassword(email: String): ApiResult<Unit> =
             apiCall { publicApi.forgotPassword(EmailRequest(email.trim())) }.toUnit()
@@ -81,13 +87,18 @@ class AuthRepository
                 sessions.clear()
             }
 
-        private suspend fun signIn(call: suspend () -> TokensDto): ApiResult<Unit> =
+        private suspend fun signIn(
+            password: String?,
+            call: suspend () -> TokensDto,
+        ): ApiResult<Unit> =
             when (val result = apiCall { call() }) {
                 is ApiResult.Success -> {
                     // A forced sign-out keeps rows; never show or sync them under another account.
                     val owner = sessions.lastOwner()
                     if (owner != null && owner != result.value.userId) localData.clear()
                     sessions.save(result.value)
+                    pendingPassword = null
+                    password?.let { healthEncryption.enable(it) }
                     ApiResult.Success(Unit)
                 }
 

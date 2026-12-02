@@ -17,6 +17,7 @@ class LocalDataCleaner
         private val syncScheduler: SyncScheduler,
         private val clockStore: ClockStore,
         private val shareCache: ShareCache,
+        private val healthKeys: com.abitusd.app.core.security.HealthKeys,
     ) {
         suspend fun clear() {
             syncScheduler.cancel()
@@ -53,5 +54,6 @@ class LocalDataCleaner
             clockStore.clearAll()
             database.syncStateDao().clear()
             shareCache.clear()
+            healthKeys.clear()
         }
     }

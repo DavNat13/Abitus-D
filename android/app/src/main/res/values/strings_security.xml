@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e2e_title">Cifrado de datos de salud</string>
+    <string name="e2e_on">Activado de extremo a extremo. Solo tus dispositivos pueden leerlos.</string>
+    <string name="e2e_off">Pendiente. Toca para activarlo con tu contraseña.</string>
+    <string name="e2e_explain">Tu pulso, tus medidas y tus lesiones se cifran en el teléfono antes de enviarse. El servidor guarda solo texto cifrado. Si restableces la contraseña desde otro dispositivo sin este, esos datos guardados antes no se podrán leer.</string>
+    <string name="e2e_password">Contraseña de tu cuenta</string>
+    <string name="e2e_enable">Activar</string>
+    <string name="e2e_failed">No se pudo activar. Revisa la contraseña y la conexión.</string>
+    <string name="e2e_reset">Se creó una clave nueva. Los datos de salud cifrados con la clave anterior no se pueden leer.</string>
+</resources>

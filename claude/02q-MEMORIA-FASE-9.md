@@ -27,4 +27,6 @@ Ya existía: idioma, tema claro, oscuro o del sistema, nombres en inglés, fórm
 
 - Los límites por IP confían en un salto de proxy: en Vercel el proxy sobrescribe X-Forwarded-For. Si el backend se ejecuta sin ese proxy, fijar la confianza a la IP del proxy. Los límites por correo y por usuario no dependen de la IP.
 - Compensación conocida: 10 intentos fallidos por correo en 15 min bloquean temporalmente el inicio de sesión de ese correo.
-- Room aún no está cifrada (plan pendiente); las copias de seguridad están desactivadas y el sandbox de la app la protege.
+- Restablecer la contraseña sin ningún dispositivo con la clave deja ilegibles los datos de salud anteriores (se avisa en la app).
+- 2026-12-02 | cifrado local | Room con SQLCipher 4.21.0 (driver oficial para Room 3, BSD 3); clave aleatoria de 32 bytes envuelta por el Keystore; migración de instalaciones previas con sqlcipher_export sin perder filas | Emulador: archivo ilegible sin clave, Progreso igual que antes | -
+- 2026-12-02 | extremo a extremo | Pulso y zonas (cardio), medidas corporales, peso, limitaciones y lesiones del perfil se cifran en el teléfono (AES-256-GCM, datos asociados tabla:id) y viajan en `sealed`; clave de datos envuelta con PBKDF2-HMAC-SHA256 600000 iteraciones (OWASP) y guardada en `user_health_keys` (migración 026) solo si el servidor valida la contraseña; filas antiguas reenviadas selladas | Servidor local: 6 actividades, 1 medida y 1 perfil sellados, 0 en claro; pruebas JVM y 90 de backend en verde | Cambio de contraseña en Ajustes debe llamar a HealthKeys.rewrap

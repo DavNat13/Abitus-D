@@ -40,14 +40,16 @@ class PlanningTableAccess<T : SyncRow>(
 /** Generic adapter for flat planning rows: last write wins, pending local edits are kept. */
 class PlanningSyncAdapter<T : SyncRow>(
     private val access: PlanningTableAccess<T>,
+    private val sealer: WireSealer? = null,
 ) : SyncTableAdapter {
     override val table: String = access.table
 
     override suspend fun pending(): List<PendingChange> =
-        access.dirty().map { row ->
+        access.dirty().mapNotNull { row ->
             val wire = PlanningCodec.toWire(access.serializer, row)
             val op = if (row.deletedAt != null) "delete" else "upsert"
-            val body = if (op == "delete") pickDeleteFields(wire) else wire
+            // Health rows wait for the data key; they are never sent in clear.
+            val body = if (op == "delete") pickDeleteFields(wire) else outgoing(wire) ?: return@mapNotNull null
             PendingChange(PushChangeDto(table, op, body), row.id, row.updatedAt)
         }
 
@@ -66,12 +68,14 @@ class PlanningSyncAdapter<T : SyncRow>(
                 val local = access.find(id)
                 val remoteTime = PlanningCodec.updatedAtOf(change.row)
                 val keepLocal = local != null && local.dirty && local.updatedAt > remoteTime
-                if (keepLocal) {
+                // A sealed row this device cannot open keeps the local copy.
+                val row = if (change.op == "delete") change.row else incoming(change.row)
+                if (keepLocal || row == null) {
                     null
                 } else {
                     PlanningCodec.fromWire(
                         access.serializer,
-                        change.row,
+                        row,
                         change.serverSeq,
                         change.op == "delete",
                     )
@@ -79,6 +83,10 @@ class PlanningSyncAdapter<T : SyncRow>(
             }
         if (rows.isNotEmpty()) access.upsert(rows)
     }
+
+    private fun outgoing(wire: kotlinx.serialization.json.JsonObject) = if (sealer == null) wire else sealer.seal(wire)
+
+    private fun incoming(row: kotlinx.serialization.json.JsonObject) = if (sealer == null) row else sealer.open(row)
 
     private fun pickDeleteFields(wire: kotlinx.serialization.json.JsonObject) =
         kotlinx.serialization.json.JsonObject(wire.filterKeys { it == "id" || it == "updatedAt" })

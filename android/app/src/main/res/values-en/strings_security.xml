@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e2e_title">Health data encryption</string>
+    <string name="e2e_on">End-to-end encryption on. Only your devices can read it.</string>
+    <string name="e2e_off">Pending. Tap to turn it on with your password.</string>
+    <string name="e2e_explain">Your heart rate, measurements and injuries are encrypted on the phone before they are sent. The server keeps only encrypted text. If you reset your password from another device without this one, the data saved before cannot be read.</string>
+    <string name="e2e_password">Your account password</string>
+    <string name="e2e_enable">Turn on</string>
+    <string name="e2e_failed">Could not turn it on. Check the password and the connection.</string>
+    <string name="e2e_reset">A new key was created. Health data encrypted with the previous key cannot be read.</string>
+</resources>

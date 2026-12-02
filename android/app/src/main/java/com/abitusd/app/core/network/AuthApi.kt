@@ -12,6 +12,7 @@ import com.abitusd.app.core.network.dto.VerifyEmailRequest
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 /** Public endpoints: no access token. */
 interface PublicAuthApi {
@@ -58,4 +59,12 @@ interface AccountApi {
 
     @POST("v1/auth/logout")
     suspend fun logout(): AcceptedDto
+
+    @GET("v1/me/health-key")
+    suspend fun healthKey(): com.abitusd.app.core.network.dto.HealthKeyDto
+
+    @PUT("v1/me/health-key")
+    suspend fun saveHealthKey(
+        @Body body: com.abitusd.app.core.network.dto.SaveHealthKeyRequest,
+    ): retrofit2.Response<Unit>
 }

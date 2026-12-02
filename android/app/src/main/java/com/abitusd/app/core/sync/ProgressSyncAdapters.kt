@@ -5,12 +5,15 @@ import com.abitusd.app.core.database.cardio.CardioTrackEntity
 import com.abitusd.app.core.database.progress.AssessmentEntity
 import com.abitusd.app.core.database.progress.BodyMeasurementEntity
 import com.abitusd.app.core.database.progress.TrainingPauseEntity
+import com.abitusd.app.core.security.HealthKeys
 
-fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
+fun progressAdapters(
+    database: AbitusDatabase,
+    keys: HealthKeys,
+): List<SyncTableAdapter> {
     val dao = database.measurementDao()
     val tests = database.assessmentDao()
     val cardio = database.cardioDao()
-    val shoes = database.shoeDao()
     return listOf(
         PlanningSyncAdapter(
             PlanningTableAccess(
@@ -21,6 +24,7 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
                 dao::upsert,
                 dao::clean,
             ),
+            WireSealer("body_measurements", WireSealer.MEASUREMENTS, keys::current),
         ),
         PlanningSyncAdapter(
             PlanningTableAccess(
@@ -51,17 +55,23 @@ fun progressAdapters(database: AbitusDatabase): List<SyncTableAdapter> {
                 cardio::upsertTracks,
                 cardio::cleanTrack,
             ),
+            WireSealer("cardio_tracks", WireSealer.CARDIO, keys::current),
         ),
-        PlanningSyncAdapter(
-            PlanningTableAccess(
-                "shoes",
-                com.abitusd.app.core.database.cardio.ShoeEntity
-                    .serializer(),
-                shoes::dirtyShoes,
-                shoes::findShoe,
-                shoes::upsertShoes,
-                shoes::cleanShoe,
-            ),
+        shoeAdapter(database),
+    )
+}
+
+private fun shoeAdapter(database: AbitusDatabase): SyncTableAdapter {
+    val shoes = database.shoeDao()
+    return PlanningSyncAdapter(
+        PlanningTableAccess(
+            "shoes",
+            com.abitusd.app.core.database.cardio.ShoeEntity
+                .serializer(),
+            shoes::dirtyShoes,
+            shoes::findShoe,
+            shoes::upsertShoes,
+            shoes::cleanShoe,
         ),
     )
 }

@@ -43,6 +43,7 @@ object SyncAdaptersModule {
     fun adapters(
         database: AbitusDatabase,
         ownExercises: OwnExerciseRepository,
+        healthKeys: com.abitusd.app.core.security.HealthKeys,
     ): List<SyncTableAdapter> {
         val dao = database.planningDao()
         return listOf(
@@ -97,7 +98,7 @@ object SyncAdaptersModule {
                     dao::cleanScheduled,
                 ),
             ),
-        ) + sessionAdapters(database) + periodizationAdapters(database) + athleteAdapter(database) +
-            clockAdapters(database) + progressAdapters(database)
+        ) + sessionAdapters(database) + periodizationAdapters(database) + athleteAdapter(database, healthKeys) +
+            clockAdapters(database) + progressAdapters(database, healthKeys)
     }
 }

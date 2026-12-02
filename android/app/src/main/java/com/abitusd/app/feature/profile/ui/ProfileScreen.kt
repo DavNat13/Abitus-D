@@ -82,6 +82,7 @@ fun ProfileScreen(
         TrainingCard()
         SectionTitle(stringResource(R.string.sync_title))
         SyncStatusCard()
+        HealthEncryptionCard()
         SectionTitle(stringResource(R.string.profile_preferences))
         AppCard {
             Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
