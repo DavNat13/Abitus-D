@@ -20,11 +20,11 @@ Ya existía: idioma, tema claro, oscuro o del sistema, nombres en inglés, fórm
 
 - 2026-12-01 | plan | Plan de la Fase 9 escrito | - | Tarea 1
 - 2026-12-01 | cuenta | GET /v1/me/export (todas las tablas del usuario, sin secretos ni installation_id) y DELETE /v1/me con contraseña (borra códigos por correo y el usuario en cascada) | Prueba: no queda ninguna fila con user_id; 82 pruebas en verde | Pantalla Android
-- 2026-12-02 | gmail | Registration accepts only gmail.com and googlemail.com (AUTH_EMAIL_DOMAIN, es/en text in the app); test emails now use @gmail.com | 84 tests green | -
-- 2026-12-02 | security | Two audits (backend and Android) plus a live attack on the local backend with two accounts. Fixed: pending-registration takeover (code tied to the pending hash), parallel code guessing (atomic attempt reservation), trustProxy limited to one hop, exercise upsert with owner check before child tables, error logs without DB values, full export of own exercises, local data wiped when another account signs in, shared files removed on sign-out, release builds without Log, TLS required to the DB in production | SQL injection, IDOR, JWT, refresh reuse, enumeration, headers, CORS, body size, prototype pollution and DB exposure: PASS. No backdoors: only documented routes; internal jobs with a 32+ char secret compared in constant time | Encryption plan
+- 2026-12-02 | gmail | El registro solo acepta gmail.com y googlemail.com (AUTH_EMAIL_DOMAIN, texto es/en en la app); los correos de prueba usan @gmail.com | 84 pruebas en verde | -
+- 2026-12-02 | seguridad | Dos auditorías (backend y Android) y un ataque en vivo al backend local con dos cuentas. Corregido: toma de cuentas pendientes (código atado al hash pendiente), adivinar códigos en paralelo (reserva atómica del intento), trustProxy de un salto, comprobación de dueño antes de tocar tablas hijas de ejercicios, logs de error sin valores de la base, exportación completa de ejercicios propios, borrado de datos locales al entrar otra cuenta, archivos compartidos borrados al cerrar sesión, release sin Log, TLS obligatorio hacia la base en producción | Inyección SQL, acceso a otras cuentas, JWT, reuso de refresh, enumeración, cabeceras, CORS, tamaño de cuerpo, contaminación de prototipo y exposición de la base: SUPERADO. Sin puertas traseras: solo las rutas documentadas; las tareas internas piden un secreto de 32 o más caracteres comparado en tiempo constante | Plan de cifrado
 
-## Security notes
+## Notas de seguridad
 
-- Per-IP limits trust one proxy hop: on Vercel the proxy overwrites X-Forwarded-For. If the backend ever runs without that proxy, pin trust to the proxy IP. Per-email and per-user limits do not depend on the IP.
-- Known trade-off: 10 failed logins per email in 15 min temporarily block that email's login.
-- Room is not encrypted yet (pending plan); backups are off and the app sandbox protects it.
+- Los límites por IP confían en un salto de proxy: en Vercel el proxy sobrescribe X-Forwarded-For. Si el backend se ejecuta sin ese proxy, fijar la confianza a la IP del proxy. Los límites por correo y por usuario no dependen de la IP.
+- Compensación conocida: 10 intentos fallidos por correo en 15 min bloquean temporalmente el inicio de sesión de ese correo.
+- Room aún no está cifrada (plan pendiente); las copias de seguridad están desactivadas y el sandbox de la app la protege.
