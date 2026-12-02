@@ -44,5 +44,8 @@ fun SettingsScreen(onBack: () -> Unit) {
         AccountDataCard()
         com.abitusd.app.feature.data.ui
             .LocalDataCard()
+        SectionTitle(stringResource(R.string.backup_title))
+        com.abitusd.app.feature.data.ui
+            .BackupCard()
     }
 }

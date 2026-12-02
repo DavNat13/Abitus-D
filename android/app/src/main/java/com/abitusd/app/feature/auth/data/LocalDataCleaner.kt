@@ -19,6 +19,7 @@ class LocalDataCleaner
         private val shareCache: ShareCache,
         private val healthKeys: com.abitusd.app.core.security.HealthKeys,
         private val appLock: com.abitusd.app.core.security.AppLock,
+        @param:dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
     ) {
         suspend fun clear() {
             syncScheduler.cancel()
@@ -57,5 +58,12 @@ class LocalDataCleaner
             shareCache.clear()
             healthKeys.clear()
             appLock.setEnabled(false)
+            // The weekly backup folder belonged to this account; stop writing there.
+            com.abitusd.app.feature.data.data.BackupWorker
+                .cancel(context)
+            runCatching {
+                com.abitusd.app.feature.data.data.BackupFolder
+                    .set(context, null)
+            }
         }
     }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Respaldo cifrado</string>
+    <string name="backup_save">Guardar respaldo</string>
+    <string name="backup_save_note">Todo lo de este teléfono en un archivo cifrado con la clave de tu cuenta</string>
+    <string name="backup_restore">Restaurar respaldo</string>
+    <string name="backup_restore_note">Solo abre respaldos de tu propia cuenta</string>
+    <string name="backup_restore_warning">Los datos de este teléfono se reemplazarán por los del respaldo y la app se reiniciará. Lo que no esté en el respaldo vuelve desde tu cuenta al sincronizar.</string>
+    <string name="backup_restore_confirm">Restaurar</string>
+    <string name="backup_weekly">Respaldo semanal</string>
+    <string name="backup_weekly_note">Una vez por semana en la carpeta que elijas; reemplaza el anterior</string>
+    <string name="backup_saved">Respaldo guardado.</string>
+    <string name="backup_wrong_account">Ese archivo no es un respaldo de tu cuenta.</string>
+    <string name="backup_newer">Ese respaldo viene de una versión más nueva de la app. Actualízala primero.</string>
+    <string name="backup_unavailable">Para usar respaldos, activa antes el cifrado de datos de salud en Perfil.</string>
+</resources>

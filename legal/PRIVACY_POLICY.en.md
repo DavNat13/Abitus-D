@@ -48,7 +48,7 @@ You can access, correct and export your data, withdraw consents and delete your 
 
 ## 7. Security
 
-We use encrypted connections, Argon2id passwords, a phone database encrypted with AES-256 and end-to-end encryption for your health data (heart rate, measurements and injuries): the server only keeps encrypted text it cannot read. We also use per-device sessions you can end and rotating tokens. No measure is infallible, but we protect your data as well as we can.
+We use encrypted connections, Argon2id passwords, a phone database encrypted with AES-256 and end-to-end encryption for your health data (heart rate, measurements and injuries): the server only keeps encrypted text it cannot read. Local backups you save are encrypted with your account key and stay where you choose; we never receive them. We also use per-device sessions you can end and rotating tokens. No measure is infallible, but we protect your data as well as we can.
 
 ## 8. Minimum age
 

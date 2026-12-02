@@ -48,7 +48,7 @@ Puedes acceder a tus datos, corregirlos, exportarlos, retirar consentimientos y 
 
 ## 7. Seguridad
 
-Usamos conexión cifrada, contraseñas con Argon2id, la base de datos del teléfono cifrada con AES-256 y cifrado de extremo a extremo para tus datos de salud (pulso, medidas y lesiones): el servidor solo guarda texto cifrado que no puede leer. Además usamos sesiones por dispositivo que puedes cerrar y tokens que se renuevan. Ninguna medida es infalible, pero cuidamos tus datos lo mejor posible.
+Usamos conexión cifrada, contraseñas con Argon2id, la base de datos del teléfono cifrada con AES-256 y cifrado de extremo a extremo para tus datos de salud (pulso, medidas y lesiones): el servidor solo guarda texto cifrado que no puede leer. Los respaldos locales que guardes se cifran con la clave de tu cuenta y quedan donde tú elijas; no los recibimos. Además usamos sesiones por dispositivo que puedes cerrar y tokens que se renuevan. Ninguna medida es infalible, pero cuidamos tus datos lo mejor posible.
 
 ## 8. Edad mínima
 

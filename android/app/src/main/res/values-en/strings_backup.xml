@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Encrypted backup</string>
+    <string name="backup_save">Save backup</string>
+    <string name="backup_save_note">Everything on this phone in one file encrypted with your account key</string>
+    <string name="backup_restore">Restore backup</string>
+    <string name="backup_restore_note">Only opens backups of your own account</string>
+    <string name="backup_restore_warning">The data on this phone will be replaced by the backup and the app will restart. Anything not in the backup comes back from your account when it syncs.</string>
+    <string name="backup_restore_confirm">Restore</string>
+    <string name="backup_weekly">Weekly backup</string>
+    <string name="backup_weekly_note">Once a week in the folder you pick; replaces the previous one</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_wrong_account">That file is not a backup of your account.</string>
+    <string name="backup_newer">That backup comes from a newer version of the app. Update it first.</string>
+    <string name="backup_unavailable">To use backups, first turn on health data encryption in Profile.</string>
+</resources>
