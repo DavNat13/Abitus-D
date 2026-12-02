@@ -35,7 +35,7 @@
     <string name="progress_record_time">Longest time: %1$s</string>
     <string name="progress_top">Top 10 sets</string>
     <string name="progress_settings_title">Analysis settings</string>
-    <string name="progress_settings_note">Saved on this phone. They will move to Settings in Phase 9.</string>
+    <string name="progress_settings_note">Stored on this phone. You can also find them in Settings.</string>
     <string name="progress_formula">1RM formula</string>
     <string name="progress_window">Verdict window (weeks)</string>
     <string name="progress_threshold">Change threshold every 4 weeks</string>

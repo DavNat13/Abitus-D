@@ -27,6 +27,9 @@ class AbitusApp :
             .createChannel(this)
         com.abitusd.app.core.timer.WorkoutReminders
             .createChannel(this)
+        // Created up front so Settings can open its system page before the first activity.
+        com.abitusd.app.feature.cardio.data.CardioNotifications
+            .createChannel(this)
     }
 
     override val workManagerConfiguration: Configuration

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_training">Entrenamiento</string>
+    <string name="settings_keep_on">Pantalla encendida en la sesión</string>
+    <string name="settings_keep_on_hint">La pantalla no se apaga mientras registras series</string>
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="settings_notify_reminders">Recordatorios de entrenamiento</string>
+    <string name="settings_notify_rest">Fin del descanso</string>
+    <string name="settings_notify_cardio">Actividad en curso</string>
+    <string name="settings_notify_clock">Reloj y temporizadores</string>
+    <string name="settings_quiet">Horario de silencio</string>
+    <string name="settings_quiet_hint">Los recordatorios llegan sin sonido en estas horas</string>
+    <string name="settings_quiet_from">Desde</string>
+    <string name="settings_quiet_to">Hasta</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_storage">Almacenamiento</string>
+    <string name="settings_storage_db">Datos cifrados en el teléfono</string>
+    <string name="settings_storage_cache">Caché</string>
+    <string name="settings_storage_clear">Vaciar</string>
+</resources>

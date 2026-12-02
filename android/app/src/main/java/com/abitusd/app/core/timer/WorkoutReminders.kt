@@ -102,7 +102,11 @@ class WorkoutReminders
                         .setContentText(title)
                         .setAutoCancel(true)
                         .setContentIntent(open)
-                        .build()
+                        // Quiet hours (Phase 9 settings): the reminder still arrives, without sound.
+                        .setSilent(
+                            com.abitusd.app.feature.settings.data.QuietHours
+                                .isQuiet(context),
+                        ).build()
                 notifyIfAllowed(context, NOTIFICATION_ID, notification)
             }
         }

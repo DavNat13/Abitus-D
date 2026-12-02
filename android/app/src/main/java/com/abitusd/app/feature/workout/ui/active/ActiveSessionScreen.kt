@@ -50,6 +50,8 @@ fun ActiveSessionScreen(
         return
     }
     val session = s.session
+    com.abitusd.app.feature.settings.ui
+        .SessionKeepScreenOn()
     Box(
         Modifier
             .fillMaxSize()

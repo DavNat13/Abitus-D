@@ -37,7 +37,7 @@
     <string name="progress_record_time">Mayor tiempo: %1$s</string>
     <string name="progress_top">Mejores 10 series</string>
     <string name="progress_settings_title">Ajustes del análisis</string>
-    <string name="progress_settings_note">Se guardan en este teléfono. En la Fase 9 pasarán a Ajustes.</string>
+    <string name="progress_settings_note">Se guardan en este teléfono. También los encuentras en Ajustes.</string>
     <string name="progress_formula">Fórmula de 1RM</string>
     <string name="progress_window">Ventana del veredicto (semanas)</string>
     <string name="progress_threshold">Umbral de cambio cada 4 semanas</string>
