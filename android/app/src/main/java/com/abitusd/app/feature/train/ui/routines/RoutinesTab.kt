@@ -77,6 +77,10 @@ fun RoutinesTab(
                 },
             )
         }
+        item {
+            com.abitusd.app.feature.data.ui
+                .ImportRoutineButton()
+        }
         message?.let { item { StatusBanner(stringResource(it), StatusKind.Success) } }
         if (routines.isEmpty()) item { EmptyState(AppIcons.Train, stringResource(R.string.train_no_routines)) }
         groups.forEach { (folder, list) ->

@@ -99,7 +99,11 @@ fun RoutineEditorScreen(
         }
         s.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         AppButton(stringResource(R.string.routine_save), viewModel::save, icon = AppIcons.Check)
-        if (!s.isNew) RoutineActions(s.routine.archived, viewModel) { confirmDelete = true }
+        if (!s.isNew) {
+            com.abitusd.app.feature.data.ui
+                .ShareRoutineButton(s.routine.id)
+            RoutineActions(s.routine.archived, viewModel) { confirmDelete = true }
+        }
     }
     if (confirmDelete) {
         ConfirmDialog(

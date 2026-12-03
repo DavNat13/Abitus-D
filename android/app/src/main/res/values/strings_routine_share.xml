@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="routine_share">Compartir rutina</string>
+    <string name="routine_import">Importar rutina de un archivo</string>
+    <string name="routine_imported">Se agregó la rutina %1$s.</string>
+    <string name="routine_imported_partial">Se agregó la rutina %1$s. Se omitieron %2$d ejercicios que no existen en tu biblioteca.</string>
+    <string name="routine_import_duplicate">Ya tienes la rutina %1$s con los mismos ejercicios; no se duplicó.</string>
+    <string name="routine_import_invalid">Ese archivo no es una rutina de Abitus-D.</string>
+</resources>
