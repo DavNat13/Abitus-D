@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Trash</string>
+    <string name="trash_note">Deleted sessions and routines; they can be restored for 30 days</string>
+    <string name="trash_sessions">Sessions</string>
+    <string name="trash_routines">Routines</string>
+    <string name="trash_empty">The trash is empty. Anything you delete stays here for 30 days.</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_untitled">Untitled</string>
+    <string name="trash_move">Move to trash</string>
+    <string name="trash_move_note">The session no longer counts in your progress. You can restore it from Settings, Trash, for 30 days.</string>
+    <string name="trash_move_confirm">Move</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">Deleted for good in %1$d day</item>
+        <item quantity="other">Deleted for good in %1$d days</item>
+    </plurals>
+</resources>

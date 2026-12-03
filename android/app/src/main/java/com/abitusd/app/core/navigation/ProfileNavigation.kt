@@ -25,5 +25,9 @@ fun EntryProviderScope<NavKey>.profileEntries(
         )
     }
     entry<AthleteRoute> { AthleteScreen(onDone = back) }
-    entry<SettingsRoute> { SettingsScreen(onBack = back) }
+    entry<SettingsRoute> { SettingsScreen(onBack = back, onOpenTrash = { stack.add(TrashRoute) }) }
+    entry<TrashRoute> {
+        com.abitusd.app.feature.data.ui
+            .TrashScreen(onBack = back)
+    }
 }

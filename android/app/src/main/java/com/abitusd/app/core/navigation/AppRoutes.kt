@@ -36,6 +36,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SettingsRoute : NavKey
 
+@Serializable data object TrashRoute : NavKey
+
 @Serializable data object ClockRoute : NavKey
 
 @Serializable data object GlossaryRoute : NavKey

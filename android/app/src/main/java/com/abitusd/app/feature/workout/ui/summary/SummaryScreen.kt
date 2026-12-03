@@ -84,7 +84,11 @@ fun SummaryScreen(
                 }
             }
         }
-        if (finished) AppButton(stringResource(R.string.history_repeat), viewModel::repeat, icon = AppIcons.Start)
+        if (finished) {
+            AppButton(stringResource(R.string.history_repeat), viewModel::repeat, icon = AppIcons.Start)
+            com.abitusd.app.feature.data.ui
+                .TrashSessionButton(sessionId, onBack)
+        }
         if (!finished) {
             SectionCard(stringResource(R.string.summary_notes), icon = AppIcons.Notes) {
                 val rpe = (1..MAX_RPE).map { ChoiceOption(it, it.toString()) }

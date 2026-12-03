@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Papelera</string>
+    <string name="trash_note">Sesiones y rutinas borradas; se recuperan durante 30 días</string>
+    <string name="trash_sessions">Sesiones</string>
+    <string name="trash_routines">Rutinas</string>
+    <string name="trash_empty">La papelera está vacía. Lo que borres se guarda aquí 30 días.</string>
+    <string name="trash_restore">Restaurar</string>
+    <string name="trash_untitled">Sin título</string>
+    <string name="trash_move">Mover a la papelera</string>
+    <string name="trash_move_note">La sesión deja de contar en tu progreso. Podrás restaurarla desde Ajustes, Papelera, durante 30 días.</string>
+    <string name="trash_move_confirm">Mover</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">Se elimina en %1$d día</item>
+        <item quantity="other">Se elimina en %1$d días</item>
+    </plurals>
+</resources>

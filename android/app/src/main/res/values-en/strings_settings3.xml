@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_general_about">How the app looks: the language of its texts, light or dark colors and which disciplines show exercises with their English name.</string>
+    <string name="settings_units_about">How weeks and distances are shown. Your data is always stored the same way; changing this does not alter anything you logged.</string>
+    <string name="settings_training_about">What happens during your sessions and how your estimated 1RM and the progress verdict are worked out.</string>
+    <string name="settings_notifications_about">Tap a type of alert to choose its sound or turn it off in Android. Quiet hours keep reminders silent.</string>
+    <string name="settings_privacy_about">Which outside data the app uses: the weather of your approximate area and what you share from Health Connect.</string>
+    <string name="settings_storage_about">How much space the app takes on the phone. The cache holds temporary files; clearing it deletes nothing of yours.</string>
+    <string name="settings_security_about">Protects access to your account: your password, where your session is open and the app lock.</string>
+    <string name="settings_your_data_about">Take your data whenever you want, as JSON, CSV or GPX, get back what you deleted or delete your account.</string>
+    <string name="backup_about">A full copy of what is on this phone, encrypted with your account key, to restore it if you change phones or something goes wrong.</string>
+</resources>
