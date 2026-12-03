@@ -54,7 +54,7 @@ fun BackupCard(viewModel: BackupViewModel = hiltViewModel()) {
             onClick = if (ui.busy) null else ({ open.launch(arrayOf("*/*")) }),
         )
         GroupDivider()
-        SettingToggle(R.string.backup_weekly, R.string.backup_weekly_note, ui.weekly) { on ->
+        SettingToggle(R.string.backup_weekly, R.string.backup_weekly_note, ui.weekly, AppIcons.Calendar) { on ->
             if (on) folder.launch(null) else viewModel.weekly(null)
         }
     }

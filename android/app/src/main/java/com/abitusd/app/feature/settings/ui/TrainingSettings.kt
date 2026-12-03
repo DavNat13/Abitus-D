@@ -41,6 +41,7 @@ fun TrainingSettings(viewModel: TrainingSettingsViewModel = hiltViewModel()) {
             R.string.settings_keep_on,
             R.string.settings_keep_on_hint,
             values.keepScreenOn,
+            com.abitusd.app.core.designsystem.icon.AppIcons.Timer,
             viewModel::keepScreenOn,
         )
     }

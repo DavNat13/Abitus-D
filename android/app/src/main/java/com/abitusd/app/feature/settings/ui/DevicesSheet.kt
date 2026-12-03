@@ -8,6 +8,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.CompactTextButton
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
@@ -44,12 +45,12 @@ fun DevicesSheet(
                             null
                         } else {
                             {
-                                AppButton(
-                                    stringResource(R.string.settings_device_revoke),
-                                    onClick = { onRevoke(device.id) },
-                                    style = AppButtonStyle.Text,
-                                    loading = ui.revoking == device.id,
-                                )
+                                // Compact so the device name keeps the row width; hidden while it signs out.
+                                if (ui.revoking != device.id) {
+                                    CompactTextButton(stringResource(R.string.settings_device_revoke)) {
+                                        onRevoke(device.id)
+                                    }
+                                }
                             }
                         },
                 )

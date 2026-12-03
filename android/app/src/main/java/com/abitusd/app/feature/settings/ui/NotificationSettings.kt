@@ -20,6 +20,7 @@ import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.settings.data.AppSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -43,10 +44,10 @@ class NotificationSettingsViewModel
 /** Channel id and its title; each opens the system page where its sound and display are chosen. */
 private val CHANNELS =
     listOf(
-        "workout_reminder" to R.string.settings_notify_reminders,
-        "rest_done" to R.string.settings_notify_rest,
-        "cardio_live" to R.string.settings_notify_cardio,
-        "clock_live" to R.string.settings_notify_clock,
+        Triple("workout_reminder", R.string.settings_notify_reminders, AppIcons.Calendar),
+        Triple("rest_done", R.string.settings_notify_rest, AppIcons.Timer),
+        Triple("cardio_live", R.string.settings_notify_cardio, AppIcons.Steps),
+        Triple("clock_live", R.string.settings_notify_clock, AppIcons.History),
     )
 
 /** Notifications by type (system channel pages) and quiet hours for reminders. */
@@ -55,13 +56,19 @@ fun NotificationSettings(viewModel: NotificationSettingsViewModel = hiltViewMode
     val values by viewModel.values.collectAsStateWithLifecycle()
     val context = LocalContext.current
     GroupList {
-        CHANNELS.forEachIndexed { index, (channel, title) ->
+        CHANNELS.forEachIndexed { index, (channel, title, icon) ->
             if (index > 0) GroupDivider()
-            GroupRow(stringResource(title), onClick = { openChannel(context, channel) })
+            GroupRow(stringResource(title), icon = icon, onClick = { openChannel(context, channel) })
         }
     }
     GroupList {
-        SettingToggle(R.string.settings_quiet, R.string.settings_quiet_hint, values.quietHours, viewModel::quiet)
+        SettingToggle(
+            R.string.settings_quiet,
+            R.string.settings_quiet_hint,
+            values.quietHours,
+            AppIcons.Rest,
+            viewModel::quiet,
+        )
         if (values.quietHours) {
             val hours = (0 until HOURS).map { ChoiceOption(it, "%02d:00".format(it)) }
             Row(Modifier.padding(AppSpacing.md), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {

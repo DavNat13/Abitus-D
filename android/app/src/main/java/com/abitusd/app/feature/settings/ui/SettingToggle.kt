@@ -14,10 +14,11 @@ fun SettingToggle(
     title: Int,
     hint: Int,
     value: Boolean,
+    @androidx.annotation.DrawableRes icon: Int? = null,
     onChange: (Boolean) -> Unit,
 ) {
     val label = stringResource(title)
-    GroupRow(label, supporting = stringResource(hint), onClick = { onChange(!value) }) {
+    GroupRow(label, supporting = stringResource(hint), icon = icon, onClick = { onChange(!value) }) {
         Switch(value, onChange, Modifier.semantics { contentDescription = label })
     }
 }

@@ -36,6 +36,7 @@ fun AppLockRow(viewModel: AppLockViewModel = hiltViewModel()) {
         R.string.lock_setting,
         if (available) R.string.lock_setting_hint else R.string.lock_unavailable,
         enabled,
+        com.abitusd.app.core.designsystem.icon.AppIcons.Safety,
     ) { on ->
         when {
             !on -> viewModel.set(false)

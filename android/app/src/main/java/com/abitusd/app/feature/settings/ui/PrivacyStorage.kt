@@ -13,8 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
 import com.abitusd.app.core.database.AbitusDatabase
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.CompactTextButton
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
@@ -75,7 +74,13 @@ class PrivacyStorageViewModel
 fun PrivacySettings(viewModel: PrivacyStorageViewModel = hiltViewModel()) {
     val cardio by viewModel.cardioSettings.collectAsStateWithLifecycle()
     GroupList {
-        SettingToggle(R.string.cardio_weather, R.string.cardio_weather_hint, cardio.weather, viewModel::weather)
+        SettingToggle(
+            R.string.cardio_weather,
+            R.string.cardio_weather_hint,
+            cardio.weather,
+            AppIcons.Today,
+            viewModel::weather,
+        )
     }
     HealthCard()
 }
@@ -97,11 +102,8 @@ fun StorageSettings(viewModel: PrivacyStorageViewModel = hiltViewModel()) {
             supporting = Formatter.formatShortFileSize(context, storage.cache),
             icon = AppIcons.Archive,
         ) {
-            AppButton(
-                stringResource(R.string.settings_storage_clear),
-                viewModel::clearCache,
-                style = AppButtonStyle.Text,
-            )
+            // Compact on purpose: a full button in the trailing slot squeezes the title.
+            CompactTextButton(stringResource(R.string.settings_storage_clear), viewModel::clearCache)
         }
     }
 }
