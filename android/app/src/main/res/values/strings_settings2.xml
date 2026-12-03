@@ -17,4 +17,10 @@
     <string name="settings_storage_db">Datos cifrados en el teléfono</string>
     <string name="settings_storage_cache">Caché</string>
     <string name="settings_storage_clear">Vaciar</string>
+    <string name="settings_none">Ninguna</string>
+    <string name="settings_all">Todas</string>
+    <plurals name="settings_disciplines">
+        <item quantity="one">%1$d disciplina</item>
+        <item quantity="other">%1$d disciplinas</item>
+    </plurals>
 </resources>

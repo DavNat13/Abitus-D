@@ -137,4 +137,12 @@ object AppIcons {
     @DrawableRes val Lap = R.drawable.ic_flag
 
     @DrawableRes val Weight = R.drawable.ic_weight
+
+    @DrawableRes val Language = R.drawable.ic_language
+
+    @DrawableRes val Theme = R.drawable.ic_contrast
+
+    @DrawableRes val Distance = R.drawable.ic_straighten
+
+    @DrawableRes val Week = R.drawable.ic_calendar_view_week
 }

@@ -12,22 +12,13 @@ import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.profile.ui.AccountDataCard
-import com.abitusd.app.feature.profile.ui.EnglishNamesPicker
-import com.abitusd.app.feature.profile.ui.LanguagePicker
-import com.abitusd.app.feature.profile.ui.ThemePicker
 
 /** Settings by section (Phase 9): general preferences, account and security. */
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
     FormScreen(title = stringResource(R.string.settings_title), onBack = onBack) {
         SectionTitle(stringResource(R.string.settings_general))
-        AppCard {
-            Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
-                LanguagePicker()
-                ThemePicker()
-                EnglishNamesPicker()
-            }
-        }
+        GeneralSettings()
         SectionTitle(stringResource(R.string.settings_units))
         UnitsCard()
         SectionTitle(stringResource(R.string.settings_training))
