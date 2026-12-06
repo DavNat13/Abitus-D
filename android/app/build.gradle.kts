@@ -30,8 +30,8 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:3000/\"")
         }
         release {
-            // PENDIENTE: final Vercel URL once the project is deployed (14-INFRAESTRUCTURA.md).
-            buildConfigField("String", "API_BASE_URL", "\"https://abitus-d.vercel.app/\"")
+            // Production backend on Vercel (São Paulo), deployed 2026-12-06.
+            buildConfigField("String", "API_BASE_URL", "\"https://abitus-d-six.vercel.app/\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
