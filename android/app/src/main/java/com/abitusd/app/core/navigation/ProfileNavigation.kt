@@ -19,12 +19,18 @@ fun EntryProviderScope<NavKey>.profileEntries(
             onOpenAthlete = { stack.add(AthleteRoute) },
             onOpenGlossary = { stack.add(GlossaryRoute) },
             onOpenSettings = { stack.add(SettingsRoute) },
+            onOpenAbout = { stack.add(AboutRoute) },
+        )
+    }
+    entry<AthleteRoute> { AthleteScreen(onDone = back) }
+    entry<AboutRoute> {
+        com.abitusd.app.feature.profile.ui.AboutScreen(
+            onBack = back,
             onOpenPrivacy = { stack.add(LegalRoute(LegalDocument.PRIVACY)) },
             onOpenTerms = { stack.add(LegalRoute(LegalDocument.TERMS)) },
             onOpenCredits = { stack.add(LegalRoute(LegalDocument.CREDITS)) },
         )
     }
-    entry<AthleteRoute> { AthleteScreen(onDone = back) }
     entry<SettingsRoute> { SettingsScreen(onBack = back, onOpenTrash = { stack.add(TrashRoute) }) }
     entry<SearchRoute> {
         com.abitusd.app.feature.search.GlobalSearchScreen(

@@ -29,7 +29,7 @@ class AppLockViewModel
 @Composable
 fun AppLockRow(viewModel: AppLockViewModel = hiltViewModel()) {
     val enabled by viewModel.enabled.collectAsStateWithLifecycle()
-    val activity = LocalContext.current as FragmentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as FragmentActivity
     val available = LockPrompt.available(activity)
     val title = stringResource(R.string.lock_title)
     SettingToggle(

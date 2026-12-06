@@ -40,11 +40,11 @@ No hay publicidad, analítica de terceros ni venta de datos.
 
 ## 5. Dónde y por cuánto tiempo
 
-Tus datos se guardan en tu teléfono y en la base de datos del servicio mientras tengas una cuenta. Los códigos de verificación vencen a los 10 minutos y los registros técnicos de seguridad se borran periódicamente. Si eliminas tu cuenta, se borran tus datos del servidor. Los respaldos se depuran según su ciclo de retención.
+Tus datos se guardan en tu teléfono y en la base de datos del servicio mientras tengas una cuenta. Los códigos de verificación vencen a los 10 minutos y los registros técnicos de seguridad se borran periódicamente. Lo que borras en la app pasa a una papelera durante 30 días y después se elimina. Si eliminas tu cuenta, se borran al instante todos tus datos del servidor; te enviamos un correo de confirmación y no conservamos tu dirección después de enviarlo. Las copias de seguridad del servidor se depuran según su ciclo de retención.
 
 ## 6. Tus derechos
 
-Puedes acceder a tus datos, corregirlos, exportarlos, retirar consentimientos y eliminar tu cuenta. Algunas de estas acciones estarán disponibles dentro de la app; mientras tanto, puedes pedirlas por correo.
+Puedes acceder a tus datos, corregirlos, exportarlos (JSON, CSV o GPX), retirar consentimientos y eliminar tu cuenta desde Perfil, Ajustes. También puedes pedirlo por correo a soporte.
 
 ## 7. Seguridad
 

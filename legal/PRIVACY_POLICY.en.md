@@ -40,11 +40,11 @@ There is no advertising, no third-party analytics and no sale of data.
 
 ## 5. Where and for how long
 
-Your data is stored on your phone and in the service database while you have an account. Verification codes expire after 10 minutes and technical security records are deleted periodically. If you delete your account, your data is deleted from the server. Backups are purged according to their retention cycle.
+Your data is stored on your phone and in the service database while you have an account. Verification codes expire after 10 minutes and technical security records are deleted periodically. What you delete in the app goes to a trash for 30 days and is then removed. If you delete your account, all your data is deleted from the server at once; we send you a confirmation email and do not keep your address after sending it. Server backups are purged according to their retention cycle.
 
 ## 6. Your rights
 
-You can access, correct and export your data, withdraw consents and delete your account. Some of these actions will be available in the app; until then, you can request them by email.
+You can access, correct and export your data (JSON, CSV or GPX), withdraw consents and delete your account from Profile, Settings. You can also ask support by email.
 
 ## 7. Security
 

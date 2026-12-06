@@ -62,9 +62,7 @@ class ProfileViewModel
 @Composable
 fun ProfileScreen(
     onBack: () -> Unit,
-    onOpenPrivacy: () -> Unit,
-    onOpenTerms: () -> Unit,
-    onOpenCredits: () -> Unit,
+    onOpenAbout: () -> Unit,
     onOpenAthlete: () -> Unit,
     onOpenGlossary: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -87,13 +85,13 @@ fun ProfileScreen(
         GroupList {
             GroupRow(stringResource(R.string.settings_title), icon = AppIcons.Setup, onClick = onOpenSettings)
         }
-        SectionTitle(stringResource(R.string.profile_legal))
         GroupList {
-            GroupRow(stringResource(R.string.profile_privacy), onClick = onOpenPrivacy)
-            GroupDivider()
-            GroupRow(stringResource(R.string.profile_terms), onClick = onOpenTerms)
-            GroupDivider()
-            GroupRow(stringResource(R.string.profile_credits), onClick = onOpenCredits)
+            GroupRow(
+                stringResource(R.string.about_title),
+                supporting = stringResource(R.string.about_row),
+                icon = AppIcons.Info,
+                onClick = onOpenAbout,
+            )
         }
         SectionTitle(stringResource(R.string.profile_account))
         AppCard {

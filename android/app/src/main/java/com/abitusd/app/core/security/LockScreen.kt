@@ -24,7 +24,7 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 /** Covers the whole app until the phone confirms it is the owner; asks once on its own. */
 @Composable
 fun LockScreen(onUnlocked: () -> Unit) {
-    val activity = LocalContext.current as FragmentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as FragmentActivity
     val title = stringResource(R.string.lock_title)
     val ask = { LockPrompt.show(activity, title, onUnlocked) }
     // Without a screen lock on the phone there is nothing to check; never lock the owner out.

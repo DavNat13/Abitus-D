@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Acerca de Abitus-D</string>
+    <string name="about_row">Versión, soporte, privacidad, términos y créditos</string>
+    <string name="about_text">Abitus-D es una app para registrar, planificar y analizar tus entrenamientos de fuerza, calistenia, running, natación y más. Funciona sin conexión, guarda tus datos cifrados y es gratuita, hecha para un grupo de amigos.</string>
+    <string name="about_version">Versión</string>
+    <string name="about_support">Soporte</string>
+    <string name="about_support_email" translatable="false">app.abitus.d@gmail.com</string>
+</resources>
