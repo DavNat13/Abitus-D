@@ -11,6 +11,7 @@ const PAYLOADS: { [T in MailTemplate]: MailPayloads[T] } = {
   new_device: { deviceName: 'Pixel <b>8</b>', when: '2026-11-22 18:04' },
   password_changed: {},
   sessions_revoked: { reason: 'token_reuse' },
+  account_deleted: {},
 };
 
 const PICTOGRAPHIC = /\p{Extended_Pictographic}/u;

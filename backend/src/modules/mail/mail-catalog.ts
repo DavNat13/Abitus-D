@@ -8,6 +8,7 @@ export interface MailPayloads {
   new_device: { deviceName: string; when: string };
   password_changed: Record<string, never>;
   sessions_revoked: { reason: 'logout_all' | 'token_reuse' };
+  account_deleted: Record<string, never>;
 }
 
 export type MailTemplate = keyof MailPayloads;
@@ -19,6 +20,7 @@ export const TEMPLATE_PRIORITY: Record<MailTemplate, number> = {
   new_device: MAIL_PRIORITY.high,
   password_changed: MAIL_PRIORITY.high,
   sessions_revoked: MAIL_PRIORITY.high,
+  account_deleted: MAIL_PRIORITY.high,
   welcome: MAIL_PRIORITY.low,
 };
 
@@ -27,3 +29,6 @@ export const TEMPLATES_WITH_SECRETS: ReadonlySet<MailTemplate> = new Set([
   'verification_code',
   'reset_code',
 ]);
+
+/** Templates sent after the account is gone: the row (and its address) is removed once sent. */
+export const TEMPLATES_FORGET_AFTER_SEND: ReadonlySet<MailTemplate> = new Set(['account_deleted']);

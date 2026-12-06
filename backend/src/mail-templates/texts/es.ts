@@ -41,7 +41,7 @@ export const es: MailTexts = {
       title: 'Nuevo inicio de sesión',
       paragraphs: [
         'Se inició sesión en tu cuenta desde {deviceName} el {when} (UTC).',
-        'Puedes revisar y cerrar sesiones en Perfil, Ajustes de la cuenta, Dispositivos.',
+        'Puedes revisar y cerrar sesiones en Perfil, Ajustes, Dispositivos activos.',
       ],
       note: 'Si no fuiste tú, cambia tu contraseña de inmediato.',
     },
@@ -62,6 +62,16 @@ export const es: MailTexts = {
         'Cerramos la sesión de tu cuenta en todos los dispositivos. Tendrás que iniciar sesión otra vez.',
       ],
       note: 'Si no lo pediste tú, te recomendamos cambiar tu contraseña.',
+    },
+    account_deleted: {
+      subject: 'Tu cuenta de Abitus-D fue eliminada',
+      preheader: 'Borramos tu cuenta y todos sus datos.',
+      title: 'Cuenta eliminada',
+      paragraphs: [
+        'Eliminamos tu cuenta junto con tus entrenamientos, rutinas, medidas, actividades y dispositivos. No queda ninguna copia en nuestro servidor.',
+        'Los respaldos o exportaciones que guardaste en tu teléfono siguen siendo tuyos.',
+      ],
+      note: 'Si no fuiste tú, escríbenos a soporte cuanto antes.',
     },
   },
 };

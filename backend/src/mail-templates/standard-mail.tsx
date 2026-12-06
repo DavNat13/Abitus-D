@@ -1,5 +1,5 @@
 // Shared body for every Phase 1 template: title, paragraphs, optional code, steps and note.
-import { Heading, Text } from '@react-email/components';
+import { Column, Heading, Row, Text } from '@react-email/components';
 import { CodeBox } from './components/code-box.js';
 import { MailLayout } from './components/mail-layout.js';
 import { styles } from './components/mail-styles.js';
@@ -34,9 +34,12 @@ export function StandardMail(props: StandardMailProps) {
       ))}
       {props.code === undefined ? null : <CodeBox code={props.code} />}
       {props.steps?.map((step, index) => (
-        <Text key={step} style={styles.step}>
-          {`${String(index + 1)}. ${step}`}
-        </Text>
+        <Row key={step} style={styles.stepRow}>
+          <Column style={styles.stepBadge}>{String(index + 1)}</Column>
+          <Column>
+            <Text style={styles.stepText}>{step}</Text>
+          </Column>
+        </Row>
       ))}
       {props.note === undefined ? null : <Text style={styles.note}>{props.note}</Text>}
     </MailLayout>

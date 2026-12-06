@@ -64,6 +64,13 @@ export function registerDataRoutes(server: FastifyInstance, deps: AppDeps): void
       await trx.deleteFrom('verification_codes').where('email', '=', user.email).execute();
       await trx.deleteFrom('users').where('id', '=', userId).execute();
     });
+    // No userId: the user row is gone. The outbox forgets the address once it is sent.
+    await deps.outbox.send({
+      template: 'account_deleted',
+      to: user.email,
+      locale: user.locale,
+      payload: {},
+    });
     return reply.status(204).send();
   });
 }

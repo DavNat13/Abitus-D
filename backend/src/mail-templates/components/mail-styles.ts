@@ -3,6 +3,8 @@ import type { CSSProperties } from 'react';
 
 const INK = '#101632';
 const PRIMARY = '#0135A8';
+const NAVY = '#001667';
+const LAVENDER = '#F7F4FF';
 const TEXT_SECONDARY = '#5C6174';
 const SURFACE_SOFT = '#F7F4FF';
 const OUTLINE = '#DEDEE2';
@@ -16,9 +18,25 @@ export const styles: Record<string, CSSProperties> = {
     backgroundColor: WHITE,
     border: `1px solid ${OUTLINE}`,
     borderRadius: '16px',
-    padding: '32px 28px',
+    overflow: 'hidden',
   },
-  brand: { color: PRIMARY, fontSize: '16px', fontWeight: 700, margin: '0 0 24px' },
+  header: { backgroundColor: NAVY, padding: '20px 28px' },
+  brand: { color: LAVENDER, fontSize: '18px', fontWeight: 700, letterSpacing: '0.5px', margin: 0 },
+  content: { padding: '32px 28px 8px' },
+  footerBox: { padding: '0 28px 24px' },
+  stepRow: { margin: '0 0 10px' },
+  stepBadge: {
+    width: '28px',
+    height: '28px',
+    borderRadius: '14px',
+    backgroundColor: PRIMARY,
+    color: WHITE,
+    fontSize: '14px',
+    fontWeight: 700,
+    lineHeight: '28px',
+    textAlign: 'center',
+  },
+  stepText: { color: INK, fontSize: '16px', lineHeight: '24px', margin: 0, paddingLeft: '12px' },
   title: { color: INK, fontSize: '24px', lineHeight: '30px', fontWeight: 700, margin: '0 0 16px' },
   paragraph: { color: INK, fontSize: '16px', lineHeight: '24px', margin: '0 0 12px' },
   step: { color: INK, fontSize: '16px', lineHeight: '24px', margin: '0 0 6px' },

@@ -42,6 +42,12 @@ export function registerJobRoutes(app: FastifyInstance, deps: AppDeps): void {
       .where('template', 'in', ['verification_code', 'reset_code'])
       .where('created_at', '<', sql<Date>`now() - interval '15 minutes'`)
       .execute();
+    // The farewell mail of a deleted account never keeps its address for long, sent or not.
+    await db
+      .deleteFrom('email_outbox')
+      .where('template', '=', 'account_deleted')
+      .where('created_at', '<', sql<Date>`now() - interval '1 day'`)
+      .execute();
     return { status: 'ok' };
   });
 }

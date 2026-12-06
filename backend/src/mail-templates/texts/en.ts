@@ -44,7 +44,7 @@ export const en: MailTexts = {
       title: 'New sign-in',
       paragraphs: [
         'Your account was signed in from {deviceName} on {when} (UTC).',
-        'You can review and end sessions in Profile, Account settings, Devices.',
+        'You can review and end sessions in Profile, Settings, Active devices.',
       ],
       note: 'If this was not you, change your password right away.',
     },
@@ -65,6 +65,16 @@ export const en: MailTexts = {
         'We ended the sessions of your account on all devices. You will need to sign in again.',
       ],
       note: 'If you did not request this, we recommend changing your password.',
+    },
+    account_deleted: {
+      subject: 'Your Abitus-D account was deleted',
+      preheader: 'We deleted your account and all its data.',
+      title: 'Account deleted',
+      paragraphs: [
+        'We deleted your account together with your workouts, routines, measurements, activities and devices. No copy is left on our server.',
+        'Any backups or exports you saved on your phone are still yours.',
+      ],
+      note: 'If this was not you, write to support as soon as possible.',
     },
   },
 };

@@ -7,6 +7,7 @@ import { renderMail } from '../../mail-templates/render-mail.js';
 import {
   MAIL_PRIORITY,
   TEMPLATE_PRIORITY,
+  TEMPLATES_FORGET_AFTER_SEND,
   TEMPLATES_WITH_SECRETS,
   type MailLocale,
   type MailPayloads,
@@ -82,6 +83,10 @@ export class MailOutbox {
     try {
       const rendered = await renderMail(template, row.locale as MailLocale, row.payload as never);
       await this.sender.send({ to: row.to_email, ...rendered });
+      if (TEMPLATES_FORGET_AFTER_SEND.has(template)) {
+        await this.db.deleteFrom('email_outbox').where('id', '=', id).execute();
+        return true;
+      }
       const wipe = TEMPLATES_WITH_SECRETS.has(template);
       await this.db
         .updateTable('email_outbox')

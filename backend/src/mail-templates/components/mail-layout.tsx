@@ -1,5 +1,5 @@
-// Common structure: preheader, brand header, content and footer (15b-CORREOS-PLANTILLAS.md).
-import { Body, Container, Head, Hr, Html, Preview, Text } from '@react-email/components';
+// Common structure: preheader, brand band, content and footer (15b-CORREOS-PLANTILLAS.md).
+import { Body, Container, Head, Hr, Html, Preview, Section, Text } from '@react-email/components';
 import type { ReactNode } from 'react';
 import { styles } from './mail-styles.js';
 
@@ -20,14 +20,18 @@ export function MailLayout({ lang, preheader, appName, footerLines, children }: 
       <Preview>{preheader}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
-          <Text style={styles.brand}>{appName}</Text>
-          {children}
-          <Hr style={styles.divider} />
-          {footerLines.map((line) => (
-            <Text key={line} style={styles.footer}>
-              {line}
-            </Text>
-          ))}
+          <Section style={styles.header}>
+            <Text style={styles.brand}>{appName}</Text>
+          </Section>
+          <Section style={styles.content}>{children}</Section>
+          <Section style={styles.footerBox}>
+            <Hr style={styles.divider} />
+            {footerLines.map((line) => (
+              <Text key={line} style={styles.footer}>
+                {line}
+              </Text>
+            ))}
+          </Section>
         </Container>
       </Body>
     </Html>
