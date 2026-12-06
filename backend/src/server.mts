@@ -1,5 +1,5 @@
-// Entry point for local runs and for Vercel: zero-config Fastify needs this file to import
-// fastify itself, so the instance is created here and the modules are added by buildApp.
+// Entry point for local runs and for Vercel. It is .mts so Vercel runs it as an ES module, and it
+// imports fastify itself (needed by zero-config detection); buildApp adds the modules.
 import Fastify from 'fastify';
 import { createDeps } from './app/app-deps.js';
 import { appOptions, buildApp } from './app/build-app.js';
