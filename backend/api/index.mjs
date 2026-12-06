@@ -10,7 +10,7 @@ import { createDatabase } from '../dist/shared/database.js';
 
 const config = loadConfig();
 const app = await buildApp(
-  createDeps(config, createDatabase(config.databaseUrl), createSmtpSender(config.smtp)),
+  createDeps(config, createDatabase(config.databaseUrl, config.dbPoolMax), createSmtpSender(config.smtp)),
   Fastify(appOptions(config.logLevel)),
 );
 await app.ready();

@@ -8,7 +8,7 @@ import { createSmtpSender } from './modules/mail/mail-sender.js';
 import { createDatabase } from './shared/database.js';
 
 const config = loadConfig();
-const db = createDatabase(config.databaseUrl);
+const db = createDatabase(config.databaseUrl, config.dbPoolMax);
 const app = await buildApp(
   createDeps(config, db, createSmtpSender(config.smtp)),
   Fastify(appOptions(config.logLevel)),

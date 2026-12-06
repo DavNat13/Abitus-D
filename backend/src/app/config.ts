@@ -11,6 +11,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   DATABASE_URL: z.string().min(1),
+  // Optional: a long-running single process (local load test, container) can use a larger pool.
+  DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(3),
   JWT_ACCESS_SECRET: secret,
   REFRESH_TOKEN_PEPPER: secret,
   CODE_PEPPER: secret,
@@ -29,6 +31,7 @@ export interface AppConfig {
   readonly port: number;
   readonly logLevel: string;
   readonly databaseUrl: string;
+  readonly dbPoolMax: number;
   readonly secrets: {
     readonly jwtAccess: string;
     readonly refreshTokenPepper: string;
@@ -62,6 +65,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     port: e.PORT,
     logLevel: e.LOG_LEVEL,
     databaseUrl: e.DATABASE_URL,
+    dbPoolMax: e.DB_POOL_MAX,
     secrets: {
       jwtAccess: e.JWT_ACCESS_SECRET,
       refreshTokenPepper: e.REFRESH_TOKEN_PEPPER,
