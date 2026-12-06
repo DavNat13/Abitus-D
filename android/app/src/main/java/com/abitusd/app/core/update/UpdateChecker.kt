@@ -24,8 +24,8 @@ data class AvailableUpdate(
 
 @Serializable
 private data class ReleaseDto(
-    val tag_name: String,
-    val html_url: String,
+    @kotlinx.serialization.SerialName("tag_name") val tag: String,
+    @kotlinx.serialization.SerialName("html_url") val page: String,
 )
 
 /**
@@ -48,8 +48,8 @@ class UpdateChecker
             val release = withContext(Dispatchers.IO) { runCatching { fetch() }.getOrNull() } ?: return
             prefs.edit {
                 putLong(CHECKED_AT, System.currentTimeMillis())
-                putString(VERSION, release.tag_name.removePrefix("v"))
-                putString(URL_KEY, release.html_url)
+                putString(VERSION, release.tag.removePrefix("v"))
+                putString(URL_KEY, release.page)
             }
             mutable.value = cached()
         }
@@ -68,9 +68,13 @@ class UpdateChecker
         }
 
         private fun cached(): AvailableUpdate? {
-            val version = prefs.getString(VERSION, null) ?: return null
-            val url = prefs.getString(URL_KEY, null)?.takeIf { it.startsWith(PAGE_PREFIX) } ?: return null
-            return AvailableUpdate(version, url).takeIf { Versions.isNewer(version, BuildConfig.VERSION_NAME) }
+            val version = prefs.getString(VERSION, null)
+            val url = prefs.getString(URL_KEY, null)?.takeIf { it.startsWith(PAGE_PREFIX) }
+            return if (version != null && url != null && Versions.isNewer(version, BuildConfig.VERSION_NAME)) {
+                AvailableUpdate(version, url)
+            } else {
+                null
+            }
         }
 
         private companion object {
@@ -91,8 +95,9 @@ object Versions {
         candidate: String,
         installed: String,
     ): Boolean {
-        val a = parts(candidate) ?: return false
-        val b = parts(installed) ?: return false
+        val a = parts(candidate)
+        val b = parts(installed)
+        if (a == null || b == null) return false
         return a.zip(b).firstOrNull { (x, y) -> x != y }?.let { (x, y) -> x > y } ?: false
     }
 
