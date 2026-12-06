@@ -1,7 +1,7 @@
 // Builds the Fastify instance with all modules. No listening here, so tests can inject.
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { sql } from 'kysely';
 import { registerAccountRoutes } from '../modules/account/account.routes.js';
@@ -34,13 +34,21 @@ const REDACTED_PATHS = [
   '*.email',
 ];
 
-export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
-  const app = Fastify({
-    logger: { level: deps.config.logLevel, redact: REDACTED_PATHS },
+/** Options of every instance: logs without secrets, small bodies and one trusted proxy hop. */
+export function appOptions(logLevel: string): FastifyServerOptions {
+  return {
+    logger: { level: logLevel, redact: REDACTED_PATHS },
     bodyLimit: BODY_LIMIT_BYTES,
     // One reverse proxy in front (hosting); never trust client supplied X-Forwarded-For chains.
     trustProxy: (_address: string, hop: number) => hop < 1,
-  });
+  };
+}
+
+/** Registers every module on [app]; server.ts creates it so Vercel finds the Fastify import. */
+export async function buildApp(
+  deps: AppDeps,
+  app: FastifyInstance = Fastify(appOptions(deps.config.logLevel)),
+): Promise<FastifyInstance> {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
   registerErrorHandler(app);
