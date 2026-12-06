@@ -26,7 +26,7 @@ Este archivo es el punto de entrada. Toda la documentación de contexto está en
 
 ## Idioma
 
-- Documentación y comunicación con el usuario: español.
+- Documentación y comunicación con el usuario: español. Regla de oro 35: nunca responder en inglés, ni siquiera ante errores técnicos.
 - Código, identificadores, nombres de ramas y mensajes de commit: inglés (commits convencionales).
 - Interfaz: español por defecto, inglés incluido desde el inicio, más idiomas agregables sin tocar código.
 

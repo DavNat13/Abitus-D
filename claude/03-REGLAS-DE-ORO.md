@@ -63,3 +63,7 @@ Estas reglas no se negocian ni se relajan "por ahora". Si una tarea parece exigi
     - La división no puede degradar el rendimiento ni la legibilidad: se divide por cohesión, no por cortar líneas al azar.
 33. Excepciones acotadas: archivos generados (código generado, documento OpenAPI), archivos de bloqueo de dependencias y esquemas exportados de Room. Los datos semilla se dividen por disciplina; las migraciones SQL se dividen en varias migraciones. Cualquier otra excepción debe pedirse al usuario y registrarse en `02-MEMORIA.md`.
 34. Verificación automática: `tools/check-file-length` falla si encuentra un archivo manual con más de 150 líneas (se ejecuta junto con `tools/check-no-emoji` antes de cerrar cualquier tarea).
+
+## Comunicación con el autor
+
+35. Toda respuesta al autor va en español, sin excepción: mensajes, avisos de progreso, explicaciones de errores técnicos, resúmenes y preguntas. Nunca en inglés, aunque el error, el registro o la herramienta estén en inglés. Pedido del autor el 2026-12-06.

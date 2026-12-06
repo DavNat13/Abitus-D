@@ -20,8 +20,22 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Release key lives outside the repository. Its location and passwords come from Gradle
+    // properties (~/.gradle/gradle.properties or -P), never from files in this project.
+    val releaseStore = providers.gradleProperty("abitusd.storeFile").orNull
+    signingConfigs {
+        if (releaseStore != null) {
+            create("release") {
+                storeFile = file(releaseStore)
+                storePassword = providers.gradleProperty("abitusd.storePassword").get()
+                keyAlias = providers.gradleProperty("abitusd.keyAlias").get()
+                keyPassword = providers.gradleProperty("abitusd.keyPassword").get()
+            }
+        }
     }
 
     buildTypes {
@@ -34,6 +48,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"https://abitus-d-six.vercel.app/\"")
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
