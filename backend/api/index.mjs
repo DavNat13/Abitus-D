@@ -15,7 +15,6 @@ const app = await buildApp(
 );
 await app.ready();
 
-
 export default function handler(request, response) {
   app.server.emit('request', request, response);
 }
