@@ -86,7 +86,7 @@
     <string name="info_form_basics_d">Nombre y notas. Si ya existe uno parecido, te lo mostramos para que no lo dupliques.</string>
     <string name="info_form_type_d">Disciplina, qué registras, tipo de movimiento y dificultad, en desplegables.</string>
     <string name="info_form_muscles_d">Músculos principales (obligatorio), secundarios y equipo; puedes elegir varios.</string>
-    <string name="info_profile_prefs_d">Idioma, tema, nombres en inglés, contraseña, dispositivos activos, exportar tus datos y eliminar la cuenta.</string>
-    <string name="info_profile_legal_d">Política de privacidad, términos de uso y créditos de las fuentes.</string>
+    <string name="info_profile_prefs_d">Idioma, tema, unidades, notificaciones, seguridad, bloqueo, exportar e importar tus datos, papelera y respaldo cifrado. Cada sección explica para qué sirve.</string>
+    <string name="info_profile_legal_d">Versión de la app, contacto de soporte, política de privacidad, términos de uso y créditos.</string>
     <string name="info_profile_account_d">Cerrar sesión borra tus datos de este dispositivo; siguen en tu cuenta.</string>
 </resources>

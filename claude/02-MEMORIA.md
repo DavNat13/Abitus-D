@@ -5,7 +5,7 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 7, 7c, 7b y 8 cerradas (2026-12-01; la 8 con el 2D, sin 3D). Siguiente: Fase 9 (ajustes, cuenta y datos).
+- Fase actual: Fases 7, 7c, 7b, 8 y 9 cerradas (la 9 el 2026-12-06, detalle en 02q). Siguiente: Fase 10 (endurecimiento y distribución).
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
 - Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.

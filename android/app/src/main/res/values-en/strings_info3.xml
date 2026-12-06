@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_intro">This is what you find on this screen and what each part is for.</string>
+    <string name="info_glossary_hint">Definitions of the training terms the app uses</string>
+    <string name="info_home_search_d">The magnifier searches exercises, routines, sessions and notes at once.</string>
+</resources>

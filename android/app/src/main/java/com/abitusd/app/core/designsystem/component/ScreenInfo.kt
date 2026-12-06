@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -51,31 +51,53 @@ fun InfoButton(
     }
     if (open) {
         AppBottomSheet(stringResource(R.string.info_title, stringResource(screen)), { open = false }) {
-            entries.forEachIndexed { index, entry ->
-                if (index > 0) HorizontalDivider(color = AppTheme.colors.outline)
-                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                    IconBadge(entry.icon, size = AppSizes.headerBadge)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxxs)) {
-                        Text(
-                            stringResource(entry.title),
-                            style = AppTheme.typography.titleMedium,
-                            color = AppTheme.colors.textPrimary,
-                        )
-                        GlossaryText(
-                            stringResource(entry.text),
-                            style = AppTheme.typography.body,
-                            color = AppTheme.colors.textSecondary,
-                        )
-                    }
+            Text(
+                stringResource(R.string.info_intro),
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.textSecondary,
+            )
+            // Same card language as the rest of the app: icon badge, title and explanation per row.
+            GroupList {
+                entries.forEachIndexed { index, entry ->
+                    if (index > 0) GroupDivider()
+                    InfoRow(entry)
                 }
             }
             LocalOpenGlossary.current?.let { openGlossary ->
-                HorizontalDivider(color = AppTheme.colors.outline)
-                NavRow(stringResource(R.string.glossary_open), {
-                    open = false
-                    openGlossary()
-                })
+                GroupList {
+                    GroupRow(
+                        stringResource(R.string.glossary_open),
+                        supporting = stringResource(R.string.info_glossary_hint),
+                        icon = AppIcons.Library,
+                        onClick = {
+                            open = false
+                            openGlossary()
+                        },
+                    )
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun InfoRow(entry: InfoEntry) {
+    Row(
+        Modifier.padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+    ) {
+        IconBadge(entry.icon, size = AppSizes.headerBadge)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxxs)) {
+            Text(
+                stringResource(entry.title),
+                style = AppTheme.typography.titleMedium,
+                color = AppTheme.colors.textPrimary,
+            )
+            GlossaryText(
+                stringResource(entry.text),
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.textSecondary,
+            )
         }
     }
 }

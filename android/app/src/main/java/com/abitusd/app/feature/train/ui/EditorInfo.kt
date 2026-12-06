@@ -50,7 +50,7 @@ object EditorInfo {
             InfoEntry(AppIcons.Sync, R.string.info_sync_t, R.string.info_sync_d),
             InfoEntry(AppIcons.Library, R.string.info_learn_t, R.string.info_learn_d),
             InfoEntry(AppIcons.Setup, R.string.settings_title, R.string.info_profile_prefs_d),
-            InfoEntry(AppIcons.Info, R.string.profile_legal, R.string.info_profile_legal_d),
+            InfoEntry(AppIcons.Info, R.string.about_title, R.string.info_profile_legal_d),
             InfoEntry(AppIcons.Profile, R.string.profile_account, R.string.info_profile_account_d),
         )
 

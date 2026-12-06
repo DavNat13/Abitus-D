@@ -59,6 +59,7 @@ object WorkoutInfo {
 
     val home =
         listOf(
+            InfoEntry(AppIcons.Search, R.string.search_title, R.string.info_home_search_d),
             InfoEntry(AppIcons.Today, R.string.info_today_t, R.string.info_home_today_d),
             InfoEntry(AppIcons.Calendar, R.string.info_next_t, R.string.info_next_d),
             InfoEntry(AppIcons.Timer, R.string.info_clock_t, R.string.info_home_clock_d),

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_intro">Esto es lo que encuentras en esta pantalla y para qué sirve cada parte.</string>
+    <string name="info_glossary_hint">Definiciones de los términos de entrenamiento que usa la app</string>
+    <string name="info_home_search_d">La lupa busca a la vez en ejercicios, rutinas, sesiones y notas.</string>
+</resources>
