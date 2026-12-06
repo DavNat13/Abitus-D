@@ -3,7 +3,8 @@
 import { z } from 'zod';
 
 const MIN_SECRET_LENGTH = 32;
-const secret = z.string().min(MIN_SECRET_LENGTH);
+// Trimmed: a key pasted into a hosting panel often carries a trailing space or line break.
+const secret = z.string().trim().min(MIN_SECRET_LENGTH);
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
