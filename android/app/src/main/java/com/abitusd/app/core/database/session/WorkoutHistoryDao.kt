@@ -12,7 +12,9 @@ data class SessionSetCount(
 
 /** History reads: previous bests for records and per-session counts. */
 @Dao
-interface WorkoutHistoryDao : TrashQueries {
+interface WorkoutHistoryDao :
+    TrashQueries,
+    SearchQueries {
     /** Completed sets of these exercises in every other session (for personal records). */
     @Query(
         """

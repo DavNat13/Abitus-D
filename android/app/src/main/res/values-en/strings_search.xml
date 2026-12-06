@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_title">Search</string>
+    <string name="search_hint">Exercises, routines, sessions or notes</string>
+    <string name="search_none">Nothing matches your search.</string>
+    <string name="search_exercises">Exercises</string>
+    <string name="search_routines">Routines</string>
+    <string name="search_sessions">Sessions</string>
+</resources>

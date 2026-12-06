@@ -109,6 +109,7 @@ private fun MainEntries(
                     }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }, {
                         stack.add(CardioHubRoute)
                     }),
+                onOpenSearch = { stack.add(SearchRoute) },
             )
         }
         entry<ExerciseDetailRoute> { key ->

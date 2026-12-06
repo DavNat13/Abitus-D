@@ -41,6 +41,7 @@ fun HomeScreen(
     onOpenClock: () -> Unit,
     onGoTrain: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenSearch: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
@@ -53,6 +54,13 @@ fun HomeScreen(
     ) {
         ScreenHeader(stringResource(R.string.nav_home)) {
             InfoButton(R.string.info_screen_home, WorkoutInfo.home)
+            IconButton(onClick = onOpenSearch) {
+                Icon(
+                    painterResource(AppIcons.Search),
+                    stringResource(R.string.search_title),
+                    tint = AppTheme.colors.textPrimary,
+                )
+            }
             IconButton(onClick = onOpenProfile) {
                 Icon(
                     painterResource(AppIcons.Profile),

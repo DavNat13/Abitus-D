@@ -50,6 +50,7 @@ fun MainShell(
     onOpenRoutine: (String?) -> Unit,
     onOpenProgram: (String?) -> Unit,
     workout: WorkoutActions,
+    onOpenSearch: () -> Unit = {},
 ) {
     val colors = AppTheme.colors
     // Bar labels grow up to 1.3x so the four names always fit whole, even at 200 % text (05e).
@@ -96,7 +97,13 @@ fun MainShell(
         if (selected == MainTab.LIBRARY) {
             LibraryScreen(onOpenExercise, onCreateExercise, Modifier.padding(padding))
         } else if (selected == MainTab.HOME) {
-            HomeScreen(onOpenProfile, onOpenClock, { selected = MainTab.TRAIN }, Modifier.padding(padding))
+            HomeScreen(
+                onOpenProfile,
+                onOpenClock,
+                { selected = MainTab.TRAIN },
+                Modifier.padding(padding),
+                onOpenSearch,
+            )
         } else if (selected == MainTab.PROGRESS) {
             com.abitusd.app.feature.progress.ui
                 .ProgressScreen(workout.onOpenSession, workout.onHistory, Modifier.padding(padding))
