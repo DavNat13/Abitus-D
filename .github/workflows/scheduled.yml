@@ -1,0 +1,52 @@
+# Daily jobs of Abitus-D (Phase 10, decision in 02b: GitHub Actions is the main scheduler).
+# Each job stays off until its settings exist in the repository (Settings, Secrets and variables):
+#   variables: API_BASE_URL (https://<backend>), BACKUP_ENABLED ("true")
+#   secrets:   JOBS_SECRET, DATABASE_URL (Neon direct connection), BACKUP_PASSPHRASE
+# Backups are encrypted with gpg before upload: artifacts of a public repository are readable.
+name: scheduled
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    if: vars.API_BASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Cleanup and pending mail
+        env:
+          API: ${{ vars.API_BASE_URL }}
+          SECRET: ${{ secrets.JOBS_SECRET }}
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer $SECRET" "$API/internal/jobs/cleanup" > /dev/null
+          curl -fsS -X POST -H "Authorization: Bearer $SECRET" "$API/internal/jobs/process-mail-outbox" > /dev/null
+
+  backup:
+    if: vars.BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: PostgreSQL 17 client (PGDG)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+      - name: Encrypted dump
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: PATH="/usr/lib/postgresql/17/bin:$PATH" bash tools/export-db.sh "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: abitus-d-backup
+          path: ${{ runner.temp }}/*.dump.gpg
+          retention-days: 14
+          if-no-files-found: error

@@ -1,0 +1,29 @@
+# 02r - Memoria de la Fase 10 (endurecimiento y distribución, versión 1.0)
+
+Fase en `10d`. Empezada el 2026-12-06. Etiqueta `fase-10` y versión `v1.0.0`. Criterios: la app firmada se instala en un teléfono real y funciona contra el backend desplegado; 500 usuarios simultáneos sin errores en la prueba de carga; sin vulnerabilidades altas ni secretos en el repositorio; respaldo del servidor restaurado con éxito al menos una vez.
+
+## Plan
+
+| N | Tarea | Necesita al autor | Estado |
+|---|---|---|---|
+| 1 | Auditoría de dependencias (npm audit en backend y database, versiones de Gradle), búsqueda de secretos en todo el historial y aviso de lint PropertyEscape | No | Hecho |
+| 2 | `tools/export-db` y restauración probada en local; tarea programada de GitHub Actions (respaldo diario y limpieza) | Secretos en GitHub | Local hecho; faltan secretos en GitHub |
+| 3 | Aviso de nueva versión (última versión publicada en GitHub) e informe de errores sin datos personales | No | Hecho |
+| 4 | Prueba de carga con k6 en local (500 usuarios), ajustes de pool y límites | Instalar k6 (gratis) | Pendiente |
+| 5 | Despliegue: Neon São Paulo y Vercel Hobby, migraciones, variables de entorno, correo real | Crear cuentas y poner claves | Pendiente |
+| 6 | Medir límites reales de Vercel y Neon con el uso | Despliegue hecho | Pendiente |
+| 7 | Keystore de release, APK firmado, suma SHA-256, prueba en teléfono real | Contraseña del keystore y teléfono | Pendiente |
+| 8 | Accesibilidad, tiempo de arranque y batería medidos en el teléfono | Teléfono | Pendiente |
+| 9 | `distribution/`: README de instalación, SECURITY, CHANGELOG, política, términos y créditos | No | Hecho (falta keystore y suma al publicar) |
+| 10 | Pruebas pendientes de la Fase 9 en teléfono real (recordar correo, cambio y borrado real, compartir rutina, búsqueda, Acerca de, correos en Gmail, segundo dispositivo con datos cifrados) | Teléfono | Pendiente |
+| 11 | Llaves de acceso (passkeys): solo si son gratuitas y estables (VERIFICAR) | Decisión | Pendiente |
+| 12 | Verificación de desarrolladores (`12`): registrar `com.abitusd.app` en cuenta gratuita de distribución limitada | Decisión | Pendiente |
+
+Orden: primero lo que no necesita al autor (1, 3, 9 y la parte local de 2 y 4); después despliegue, firma y teléfono.
+
+## Registro
+
+- 2026-12-06 | plan | Plan de la Fase 10 escrito | - | Tarea 1
+- 2026-12-06 | auditoría | npm audit: 0 en producción; 2 de desarrollo (cross-spawn crítica, minimatch) corregidas. Búsqueda de secretos en todo el historial: ninguno. Lint: PropertyEscape ya no aparece; fullBackupContent=false explícito; Gradle 9.9.3, AGP 9.5.3, Compose BOM 2026.12.00 y biometric 1.4.0 verificados en Maven de Google | Compila, detekt, lint y pruebas en verde | -
+- 2026-12-06 | respaldo servidor | tools/export-db.sh (pg_dump custom + gpg AES-256, s2k SHA512) y restore-db.sh. Workflow scheduled.yml diario: limpieza y correo pendiente (si existe la variable API_BASE_URL) y respaldo como artefacto de 14 días (si BACKUP_ENABLED). Artefactos cifrados porque el repo es público | Local: restauración idéntica (5 usuarios, 2749 series, 315 sesiones); contraseña errónea no restaura | Secretos en GitHub
+- 2026-12-06 | versión y errores | UpdateChecker: última release de GitHub una vez al día, fila en Inicio y Acerca de que abre la página del APK. CrashLog: tipos y marcos de pila sin mensajes, versión y API; se comparte por correo desde Acerca de o se borra. Política es/en con GitHub. Guías INSTALACION, SEGURIDAD y CAMBIOS en distribution/ | Pruebas JVM de Versions y de que el informe no lleva mensajes | Cuentas Neon y Vercel, k6

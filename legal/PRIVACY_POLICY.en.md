@@ -35,6 +35,7 @@ No one, except the technical providers that run the service:
 - Google (Gmail): sends the account emails.
 - OpenFreeMap: serves the base map behind the route. It receives the map area you are viewing, with no account, key or cookies. Offline, the route is drawn without a map.
 - Open-Meteo: serves the weather when an activity starts. It receives your location rounded to about 1 km once; under its terms it may keep it in technical logs for up to 90 days, not linked to your identity. You can turn it off.
+- GitHub: once a day the app asks which is the latest published version. It sends no data about you; GitHub only sees the request, like any page visit. If the app crashes, it keeps on your phone a report with the version and where it failed, without your data; it is only sent if you share it from About.
 
 There is no advertising, no third-party analytics and no sale of data.
 

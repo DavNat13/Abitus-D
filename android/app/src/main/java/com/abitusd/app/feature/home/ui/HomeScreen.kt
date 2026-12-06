@@ -73,6 +73,8 @@ fun HomeScreen(
             Modifier.padding(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
+            com.abitusd.app.core.update
+                .UpdateRow()
             if (s.loading) {
                 repeat(SKELETON_ROWS) { SkeletonListItem() }
                 return@Column

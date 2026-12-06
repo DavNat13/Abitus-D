@@ -43,6 +43,10 @@ fun AboutScreen(
                 context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$support")))
             })
         }
+        com.abitusd.app.core.update
+            .UpdateRow()
+        com.abitusd.app.core.update
+            .CrashRow()
         SectionTitle(stringResource(R.string.profile_legal))
         GroupList {
             GroupRow(stringResource(R.string.profile_privacy), icon = AppIcons.Safety, onClick = onOpenPrivacy)

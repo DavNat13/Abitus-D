@@ -35,6 +35,7 @@ Con nadie, salvo los proveedores técnicos que hacen funcionar el servicio:
 - Google (Gmail): envía los correos de la cuenta.
 - OpenFreeMap: entrega el mapa de fondo de la ruta. Recibe la zona del mapa que estás mirando, sin cuenta, clave ni cookies. Sin conexión se dibuja la ruta sin mapa.
 - Open-Meteo: entrega el clima al iniciar una actividad. Recibe una sola vez tu ubicación redondeada a unos 1 km; según sus términos puede guardarla en registros técnicos hasta 90 días, sin vincularla a tu identidad. Puedes desactivarlo.
+- GitHub: una vez al día la app pregunta cuál es la última versión publicada. No envía ningún dato tuyo; GitHub solo ve la consulta, como cualquier visita a una página. Si la app falla, guarda en tu teléfono un informe con la versión y el lugar del fallo, sin tus datos; solo se envía si tú lo compartes desde Acerca de.
 
 No hay publicidad, analítica de terceros ni venta de datos.
 

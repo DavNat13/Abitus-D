@@ -22,6 +22,8 @@ class AbitusApp :
 
     override fun onCreate() {
         super.onCreate()
+        com.abitusd.app.core.update.CrashLog
+            .install(this)
         RestNotifications.createChannels(this)
         com.abitusd.app.feature.clock.data.ClockNotifications
             .createChannel(this)

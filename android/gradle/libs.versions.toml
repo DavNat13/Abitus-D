@@ -1,7 +1,7 @@
 # Single source of versions. Verified on 2026-11-22 (claude/02c-MEMORIA-VERIFICACIONES.md).
 [versions]
-# Verified 2026-12-02 on dl.google.com/android/maven2 (latest stable); Apache 2.0.
-biometric = "1.1.0"
+# Verified 2026-12-06 on dl.google.com/android/maven2 (latest stable); Apache 2.0.
+biometric = "1.4.0"
 fragment = "1.9.1"
 # Verified 2026-11-26 on Maven Central; Apache 2.0 (github.com/journeyapps/zxing-android-embedded).
 zxingEmbedded = "4.3.0"
@@ -11,10 +11,10 @@ playServicesLocation = "21.4.0"
 maplibre = "13.8.0"
 # Verified 2026-12-01 on developer.android.com (1.1.0 stable, October 2025; 1.2 is alpha).
 healthConnect = "1.1.0"
-agp = "9.5.1"
+agp = "9.5.3"
 kotlin = "2.4.21"
 ksp = "2.3.14"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 navigation3 = "1.2.2"
 room3 = "3.0.3"

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">Nueva versión %1$s disponible</string>
+    <string name="update_note">Toca para abrir la página de descarga del APK</string>
+    <string name="crash_title">Informe del último error</string>
+    <string name="crash_note">Toca para enviarlo a soporte por correo. Solo contiene la versión y dónde falló la app, sin tus datos.</string>
+    <string name="crash_subject">Informe de error de Abitus-D</string>
+    <string name="crash_delete">Borrar el informe</string>
+    <string name="crash_delete_action">Borrar</string>
+</resources>
