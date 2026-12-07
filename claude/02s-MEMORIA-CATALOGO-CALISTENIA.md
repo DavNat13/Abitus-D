@@ -13,6 +13,7 @@ Fecha: 2026-12-07. Fuente: listado generado por IA (198 entradas). Propuesta apr
 ## Pendiente
 
 - Verificar indicaciones tecnicas y progresiones frente a fuentes (el propio listado admite que no se contrastaron).
-- Textos es/en de los 138 nuevos.
+- Revision humana de los textos es/en de los 138 nuevos.
+- Metadatos a revisar: algunos patrones (p. ej. tuck hang, L-hang, manna, maltese) quedan como locomotion; algun musculo principal (p. ej. biceps en good morning) viene del mapeo automatico.
 - Pruebas de backend con base de datos: no ejecutadas (requieren DATABASE_URL; no se toco ninguna base).
 - `supine_heel_slide` y `kip`: decidir si entran.
