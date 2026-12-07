@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unsaved_title">¿Salir sin guardar?</string>
+    <string name="unsaved_text">Los cambios que hiciste en esta pantalla se perderán.</string>
+    <string name="unsaved_discard">Salir sin guardar</string>
+    <string name="unsaved_stay">Seguir editando</string>
+    <string name="exit_title">¿Salir de Abitus-D?</string>
+    <string name="exit_text">La app se cerrará. Tus datos ya guardados se conservan.</string>
+    <string name="exit_confirm">Salir</string>
+    <string name="exit_stay">Quedarme</string>
+</resources>

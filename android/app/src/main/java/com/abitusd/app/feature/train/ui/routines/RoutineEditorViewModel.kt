@@ -60,14 +60,16 @@ class RoutineEditorViewModel
 
         fun editRoutine(transform: (RoutineEntity) -> RoutineEntity) =
             mutable.update {
-                it.copy(routine = transform(it.routine), error = null)
+                it.copy(routine = transform(it.routine), error = null, changed = true)
             }
 
         fun editItem(
             id: String,
             transform: (RoutineExerciseEntity) -> RoutineExerciseEntity,
         ) {
-            mutable.update { s -> s.copy(items = s.items.map { if (it.id == id) transform(it) else it }) }
+            mutable.update { s ->
+                s.copy(items = s.items.map { if (it.id == id) transform(it) else it }, changed = true)
+            }
             viewModelScope.launch { refreshVolume() }
         }
 
@@ -75,7 +77,7 @@ class RoutineEditorViewModel
 
         fun addExercise(exerciseId: String) {
             val item = RoutineRepository.newExercise(state.value.routine.id, exerciseId, null)
-            mutable.update { it.copy(items = it.items + item, picking = false) }
+            mutable.update { it.copy(items = it.items + item, picking = false, changed = true) }
             viewModelScope.launch { refreshVolume() }
         }
 
@@ -90,12 +92,12 @@ class RoutineEditorViewModel
             ) {
                 s
             } else {
-                s.copy(items = s.items.toMutableList().apply { add(j, removeAt(i)) })
+                s.copy(items = s.items.toMutableList().apply { add(j, removeAt(i)) }, changed = true)
             }
         }
 
         fun remove(id: String) {
-            mutable.update { s -> s.copy(items = s.items.filterNot { it.id == id }) }
+            mutable.update { s -> s.copy(items = s.items.filterNot { it.id == id }, changed = true) }
             viewModelScope.launch { refreshVolume() }
         }
 

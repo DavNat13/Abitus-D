@@ -22,6 +22,8 @@ data class OwnExerciseFormState(
     val duplicates: List<NamedExercise> = emptyList(),
     @param:StringRes val error: Int? = null,
     val saving: Boolean = false,
+    /** True once the user edits the form; drives the leave confirmation. */
+    val changed: Boolean = false,
 )
 
 internal const val DEFAULT_DISCIPLINE = 3

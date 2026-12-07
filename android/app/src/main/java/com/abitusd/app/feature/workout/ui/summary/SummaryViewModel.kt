@@ -36,6 +36,8 @@ data class SummaryState(
     val notes: String = "",
     val tags: String = "",
     val templateSaved: Boolean = false,
+    /** True once the user edits the RPE, notes or tags; drives the leave confirmation. */
+    val changed: Boolean = false,
 )
 
 /** Session summary before saving, or a finished session from history (read only). */
@@ -95,11 +97,11 @@ class SummaryViewModel
             }
         }
 
-        fun setRpe(value: Int?) = mutable.update { it.copy(rpe = value) }
+        fun setRpe(value: Int?) = mutable.update { it.copy(rpe = value, changed = true) }
 
-        fun setNotes(value: String) = mutable.update { it.copy(notes = value.take(MAX_NOTES)) }
+        fun setNotes(value: String) = mutable.update { it.copy(notes = value.take(MAX_NOTES), changed = true) }
 
-        fun setTags(value: String) = mutable.update { it.copy(tags = value.take(MAX_TAGS)) }
+        fun setTags(value: String) = mutable.update { it.copy(tags = value.take(MAX_TAGS), changed = true) }
 
         fun save() =
             launch {

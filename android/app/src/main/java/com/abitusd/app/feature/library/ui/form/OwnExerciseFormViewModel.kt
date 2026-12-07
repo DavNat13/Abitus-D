@@ -67,7 +67,7 @@ class OwnExerciseFormViewModel
 
         fun update(transform: (OwnExerciseFormState) -> OwnExerciseFormState) {
             mutableState.update { current ->
-                val next = transform(current).copy(error = null)
+                val next = transform(current).copy(error = null, changed = true)
                 if (next.name ==
                     current.name
                 ) {

@@ -3,9 +3,6 @@ package com.abitusd.app.feature.train.ui.programs
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.database.planning.ProgramDayEntity
-import com.abitusd.app.core.database.planning.ProgramEntity
-import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.feature.train.data.ProgramRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
 import com.abitusd.app.feature.train.domain.copyFirstWeek
@@ -22,16 +19,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-
-data class ProgramEditorState(
-    val isNew: Boolean = true,
-    val program: ProgramEntity = ProgramRepository.newProgram("", DEFAULT_WEEKS),
-    val days: List<ProgramDayEntity> = emptyList(),
-    val routines: List<RoutineEntity> = emptyList(),
-    val error: Int? = null,
-)
-
-private const val DEFAULT_WEEKS = 4
 
 @HiltViewModel(assistedFactory = ProgramEditorViewModel.Factory::class)
 class ProgramEditorViewModel
@@ -64,12 +51,12 @@ class ProgramEditorViewModel
 
         fun setName(name: String) =
             mutable.update {
-                it.copy(program = it.program.copy(name = name.take(MAX_NAME)), error = null)
+                it.copy(program = it.program.copy(name = name.take(MAX_NAME)), error = null, changed = true)
             }
 
         fun setWeeks(weeks: Int) =
             mutable.update {
-                it.copy(program = it.program.copy(weeksCount = weeks.coerceIn(1, MAX_WEEKS)))
+                it.copy(program = it.program.copy(weeksCount = weeks.coerceIn(1, MAX_WEEKS)), changed = true)
             }
 
         fun setDay(
@@ -87,13 +74,13 @@ class ProgramEditorViewModel
                     DayChoice.ActiveRest -> base.copy(isRest = true, activeRest = true, routineId = null)
                     is DayChoice.Train -> base.copy(isRest = false, activeRest = false, routineId = choice.routineId)
                 }
-            s.copy(days = others + listOfNotNull(updated))
+            s.copy(days = others + listOfNotNull(updated), changed = true)
         }
 
         /** Repite la semana 1 en todas las semanas del programa. */
         fun repeatFirstWeek() =
             mutable.update { s ->
-                s.copy(days = copyFirstWeek(s.days, s.program.id, s.program.weeksCount))
+                s.copy(days = copyFirstWeek(s.days, s.program.id, s.program.weeksCount), changed = true)
             }
 
         /** A day the athlete names ("Upper 1") becomes a new routine in the program's folder. */

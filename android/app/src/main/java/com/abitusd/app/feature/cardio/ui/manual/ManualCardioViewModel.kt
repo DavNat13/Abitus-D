@@ -24,6 +24,8 @@ data class ManualForm(
     val notes: String = "",
     val error: Boolean = false,
     val catalogMissing: Boolean = false,
+    /** True once the user edits the form; drives the leave confirmation. */
+    val changed: Boolean = false,
 )
 
 private const val DEFAULT_EFFORT = 5
@@ -43,7 +45,7 @@ class ManualCardioViewModel
         val settings = prefs.settings
 
         fun edit(change: (ManualForm) -> ManualForm) {
-            mutable.value = change(mutable.value).copy(error = false)
+            mutable.value = change(mutable.value).copy(error = false, changed = true)
         }
 
         fun hasDistance(activity: CardioActivity) = activity in CardioExercises.SLUGS

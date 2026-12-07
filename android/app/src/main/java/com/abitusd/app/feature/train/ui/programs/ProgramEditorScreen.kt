@@ -23,6 +23,7 @@ import com.abitusd.app.core.designsystem.component.NumberField
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.train.ui.EditorInfo
 
@@ -46,7 +47,8 @@ fun ProgramEditorScreen(
         if (s.days.any { it.weekIndex > 0 }) confirmRepeat = true else viewModel.repeatFirstWeek()
     }
     val names = s.routines.associate { it.id to it.name }
-    FormScreen(title = stringResource(R.string.program_title), onBack = onBack, info = {
+    val leave = rememberLeaveGuard(s.changed, onBack)
+    FormScreen(title = stringResource(R.string.program_title), onBack = leave, info = {
         InfoButton(R.string.info_screen_program, EditorInfo.program)
     }) {
         SectionCard(stringResource(R.string.program_details), icon = AppIcons.Notes) {

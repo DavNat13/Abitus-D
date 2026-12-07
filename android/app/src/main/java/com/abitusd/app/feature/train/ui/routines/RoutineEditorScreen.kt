@@ -30,6 +30,7 @@ import com.abitusd.app.core.designsystem.component.SectionHeader
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.component.VolumeBars
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -49,6 +50,7 @@ fun RoutineEditorScreen(
     val s by viewModel.state.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(viewModel) { viewModel.done.collect { onBack() } }
+    val leave = rememberLeaveGuard(s.changed, onBack)
     if (s.picking) {
         Box(Modifier.fillMaxSize().background(AppTheme.colors.background)) {
             LibraryScreen(onOpenExercise = viewModel::addExercise, onCreateExercise = {}, showCreate = false)
@@ -56,7 +58,7 @@ fun RoutineEditorScreen(
         return
     }
     val title = if (s.isNew) R.string.routine_title_new else R.string.routine_title_edit
-    FormScreen(title = stringResource(title), onBack = onBack, info = {
+    FormScreen(title = stringResource(title), onBack = leave, info = {
         InfoButton(R.string.info_screen_routine, EditorInfo.routine)
     }) {
         SectionCard(stringResource(R.string.routine_details), icon = AppIcons.Notes) {

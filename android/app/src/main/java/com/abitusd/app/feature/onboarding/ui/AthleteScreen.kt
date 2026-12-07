@@ -17,16 +17,20 @@ import com.abitusd.app.core.designsystem.component.InfoEntry
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
 
 @Composable
 fun AthleteScreen(
     onDone: () -> Unit,
+    onBack: (() -> Unit)? = null,
     viewModel: AthleteViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.finished) { if (state.finished) onDone() }
+    // Only the profile editor guards its exit; onboarding (no onBack) has no screen to return to.
+    rememberLeaveGuard(state.changed && onBack != null, onBack ?: {})
     FormScreen(stringResource(R.string.athlete_title), info = {
         InfoButton(
             R.string.athlete_help,

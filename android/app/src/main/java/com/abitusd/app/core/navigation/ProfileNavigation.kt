@@ -22,7 +22,7 @@ fun EntryProviderScope<NavKey>.profileEntries(
             onOpenAbout = { stack.add(AboutRoute) },
         )
     }
-    entry<AthleteRoute> { AthleteScreen(onDone = back) }
+    entry<AthleteRoute> { AthleteScreen(onDone = back, onBack = back) }
     entry<AboutRoute> {
         com.abitusd.app.feature.profile.ui.AboutScreen(
             onBack = back,

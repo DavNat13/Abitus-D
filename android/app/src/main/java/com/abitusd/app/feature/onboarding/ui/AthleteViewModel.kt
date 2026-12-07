@@ -19,6 +19,8 @@ data class AthleteState(
     val busy: Boolean = false,
     val error: Int? = null,
     val finished: Boolean = false,
+    /** True while the current step has edits not yet saved with "Siguiente". */
+    val changed: Boolean = false,
 )
 
 @HiltViewModel
@@ -41,7 +43,10 @@ class AthleteViewModel
         }
 
         fun change(profile: AthleteProfileEntity) {
-            if (!state.value.busy) mutableState.value = state.value.copy(profile = profile, error = null)
+            if (!state.value.busy) {
+                mutableState.value =
+                    state.value.copy(profile = profile, error = null, changed = true)
+            }
         }
 
         fun next(

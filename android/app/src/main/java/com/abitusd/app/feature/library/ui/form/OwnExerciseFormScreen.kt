@@ -19,6 +19,7 @@ import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.library.ui.LibraryLabels
@@ -40,7 +41,8 @@ fun OwnExerciseFormScreen(
     LaunchedEffect(viewModel) { viewModel.saved.collect(onSaved) }
     val title = if (s.isEdit) R.string.form_edit_title else R.string.form_new_title
     val update = viewModel::update
-    FormScreen(title = stringResource(title), onBack = onBack, info = {
+    val leave = rememberLeaveGuard(s.changed, onBack)
+    FormScreen(title = stringResource(title), onBack = leave, info = {
         InfoButton(R.string.info_screen_own, EditorInfo.ownExercise)
     }) {
         SectionCard(stringResource(R.string.form_section_basics), icon = AppIcons.Notes) {

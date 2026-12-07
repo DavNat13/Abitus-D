@@ -14,4 +14,6 @@ data class RoutineEditorState(
     val volume: List<Pair<String, Double>> = emptyList(),
     val picking: Boolean = false,
     val error: Int? = null,
+    /** True once the user edits anything; drives the leave confirmation. */
+    val changed: Boolean = false,
 )

@@ -26,6 +26,7 @@ import com.abitusd.app.core.designsystem.component.InlineEmpty
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -51,10 +52,11 @@ fun SummaryScreen(
     LaunchedEffect(viewModel) { viewModel.done.collect { onDone() } }
     LaunchedEffect(viewModel) { viewModel.repeated.collect { onRepeated() } }
     val summary = s.summary
+    val leave = rememberLeaveGuard(s.changed, onBack)
     FormScreen(
         title = if (finished) s.title else stringResource(R.string.summary_title),
         subtitle = if (finished) null else s.title,
-        onBack = onBack,
+        onBack = leave,
         info = { InfoButton(R.string.info_screen_summary, WorkoutInfo.summary) },
     ) {
         if (summary != null) {

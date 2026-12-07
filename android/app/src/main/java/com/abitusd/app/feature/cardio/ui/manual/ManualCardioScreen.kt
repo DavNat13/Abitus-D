@@ -14,6 +14,7 @@ import com.abitusd.app.core.designsystem.component.NumberField
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.component.Stepper
+import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.ui.CardioInfo
@@ -34,10 +35,11 @@ fun ManualCardioScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val activity = CardioActivity.of(activityKey)
     val name = stringResource(CardioLabels.name(activity))
+    val leave = rememberLeaveGuard(f.changed, onBack)
     FormScreen(
         name,
         subtitle = stringResource(R.string.cardio_manual_subtitle),
-        onBack = onBack,
+        onBack = leave,
         info = {
             com.abitusd.app.core.designsystem.component.InfoButton(
                 R.string.info_screen_cardio_manual,
