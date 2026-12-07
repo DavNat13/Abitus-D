@@ -98,3 +98,6 @@ stationary_bike alternative recumbent_bike
 rowing_pick_drill progression rowing_steady_state
 rowing_steady_state progression rowing_intervals
 rowing_machine alternative rowing_steady_state
+# Restaurada: relacion de running.jsonl que faltaba en esta lista.
+outdoor_walk progression hiking
+outdoor_walk progression easy_run

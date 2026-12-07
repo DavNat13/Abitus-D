@@ -2,15 +2,16 @@
 // Line format: <slug-a> <progression|alternative> <slug-b>
 //   progression: b is harder than a (a gets "progression" to b, b gets "regression" to a)
 //   alternative: both get "alternative" to each other
-// Usage: node tools/import-exercises/apply-relations.mjs <relations.txt>
+// Usage: node tools/import-exercises/apply-relations.mjs <relations.txt> [more-lists.txt ...]
+// All lists together must cover every relation: the run rebuilds them from scratch.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'database', 'seeds', 'exercises');
-const [listPath] = process.argv.slice(2);
-if (!listPath) {
-  console.error('usage: apply-relations.mjs <relations.txt>');
+const listPaths = process.argv.slice(2);
+if (listPaths.length === 0) {
+  console.error('usage: apply-relations.mjs <relations.txt> [more-lists.txt ...]');
   process.exit(1);
 }
 
@@ -33,7 +34,10 @@ function add(from, type, to) {
   if (!row.relations.some((r) => r.type === type && r.slug === to)) row.relations.push({ type, slug: to });
 }
 
-const lines = (await readFile(listPath, 'utf8')).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const lines = [];
+for (const listPath of listPaths) {
+  lines.push(...(await readFile(listPath, 'utf8')).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')));
+}
 for (const line of lines) {
   const [a, kind, b] = line.split(/\s+/);
   if (kind === 'progression') {
