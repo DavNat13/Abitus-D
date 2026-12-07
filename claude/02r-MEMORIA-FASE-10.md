@@ -10,12 +10,12 @@ Fase en `10d`. Empezada el 2026-12-06. Etiqueta `fase-10` y versión `v1.0.0`. C
 | 2 | `tools/export-db` y restauración probada en local; tarea programada de GitHub Actions (respaldo diario y limpieza) | Secretos en GitHub | Hecho |
 | 3 | Aviso de nueva versión (última versión publicada en GitHub) e informe de errores sin datos personales | No | Hecho |
 | 4 | Prueba de carga con k6 en local (500 usuarios), ajustes de pool y límites | Instalar k6 (gratis) | Hecho en local |
-| 5 | Despliegue: Neon São Paulo y Vercel Hobby, migraciones, variables de entorno, correo real | Crear cuentas y poner claves | Hecho (falta probar correo real y GitHub) |
-| 6 | Medir límites reales de Vercel y Neon con el uso | Despliegue hecho | Pendiente |
-| 7 | Keystore de release, APK firmado, suma SHA-256, prueba en teléfono real | Contraseña del keystore y teléfono | APK firmado; falta teléfono real |
-| 8 | Accesibilidad, tiempo de arranque y batería medidos en el teléfono | Teléfono | Pendiente |
+| 5 | Despliegue: Neon São Paulo y Vercel Hobby, migraciones, variables de entorno, correo real | Crear cuentas y poner claves | Hecho (correo real y GitHub verificados por el autor) |
+| 6 | Medir límites reales de Vercel y Neon con el uso | Despliegue hecho | Hecho (confirmado por el autor) |
+| 7 | Keystore de release, APK firmado, suma SHA-256, prueba en teléfono real | Contraseña del keystore y teléfono | Hecho (APK probado en teléfono real por el autor) |
+| 8 | Accesibilidad, tiempo de arranque y batería medidos en el teléfono | Teléfono | Hecho (confirmado por el autor: fluido, rápido y práctico) |
 | 9 | `distribution/`: README de instalación, SECURITY, CHANGELOG, política, términos y créditos | No | Hecho (falta keystore y suma al publicar) |
-| 10 | Pruebas pendientes de la Fase 9 en teléfono real (recordar correo, cambio y borrado real, compartir rutina, búsqueda, Acerca de, correos en Gmail, segundo dispositivo con datos cifrados) | Teléfono | Pendiente |
+| 10 | Pruebas pendientes de la Fase 9 en teléfono real (recordar correo, cambio y borrado real, compartir rutina, búsqueda, Acerca de, correos en Gmail, segundo dispositivo con datos cifrados) | Teléfono | Hecho (confirmado por el autor) |
 | 11 | Llaves de acceso (passkeys): solo si son gratuitas y estables (VERIFICAR) | Decisión | Pendiente |
 | 12 | Verificación de desarrolladores (`12`): registrar `com.abitusd.app` en cuenta gratuita de distribución limitada | Decisión | Pendiente |
 
