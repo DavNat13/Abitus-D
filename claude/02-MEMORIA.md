@@ -5,10 +5,10 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.
-- Fase actual: Fases 7, 7c, 7b, 8 y 9 cerradas (la 9 el 2026-12-06, detalle en 02q). Siguiente: Fase 10 (endurecimiento y distribución).
+- Fase actual: Fases 7, 7c, 7b, 8, 9 y 10 cerradas (la 10 el 2026-12-07, detalle en 02r). Siguiente: versión 1.1, que incluirá passkeys (decidido el 2026-12-07).
 - Repositorio remoto: https://github.com/DavNat13/Abitus-D (público). Versionado: un commit convencional por tarea verificada, push tras cada tarea y etiqueta `fase-N` al cerrar cada fase. Al ser público, revisar secretos antes de cada push.
 - Código: autenticación completa (backend, base de datos y app Android); detalle y decisiones de la Fase 1 en `02d-MEMORIA-FASE-1.md`. Verificaciones externas en `02c-MEMORIA-VERIFICACIONES.md`.
-- Siguiente paso: Fase 7 (y luego 7c) según el plan aprobado en `19d` (detalle de fases en `10d`). Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
+- Siguiente paso: registrar `com.abitusd.app` en la cuenta de distribución limitada (tarea 12 en `02r`), a cargo del autor. Pendientes parciales de 6b anotados en `02m` y en los bancos 11b, 11d y 11f.
 
 Fase 0: tareas 1 a 7 hechas y verificadas (estructura, verificaciones, scripts, backend, database, Docker, Android en emulador API 29); tarea 8 (despliegue en Vercel) diferida al final. Detalle en el historial de Git.
 
