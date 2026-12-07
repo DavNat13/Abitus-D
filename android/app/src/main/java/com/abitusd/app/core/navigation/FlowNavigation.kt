@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.abitusd.app.core.designsystem.motion.rememberReduceMotion
 import com.abitusd.app.feature.auth.ui.WelcomeScreen
 import com.abitusd.app.feature.auth.ui.login.LoginScreen
 import com.abitusd.app.feature.auth.ui.recovery.ForgotPasswordScreen
@@ -28,12 +29,16 @@ private fun FlowDisplay(
     backStack: NavBackStack<NavKey>,
     content: androidx.navigation3.runtime.EntryProviderScope<NavKey>.() -> Unit,
 ) {
+    val reduce = rememberReduceMotion()
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryDecorators =
             listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
         entryProvider = entryProvider(builder = content),
+        transitionSpec = { flowMotion(reduce, forward = true) },
+        popTransitionSpec = { flowMotion(reduce, forward = false) },
+        predictivePopTransitionSpec = { _ -> flowMotion(reduce, forward = false) },
     )
 }
 
@@ -132,7 +137,9 @@ private fun MainEntries(
             )
         }
         entry<RoutineEditorRoute> { key -> RoutineEditorScreen(key.id, onBack = back) }
-        entry<ProgramEditorRoute> { key -> ProgramEditorScreen(key.id, onBack = back) }
+        entry<ProgramEditorRoute> { key ->
+            ProgramEditorScreen(key.id, onBack = back, onOpenRoutine = { stack.add(RoutineEditorRoute(it)) })
+        }
         workoutEntries(stack, back)
         clockEntries(back)
         profileEntries(stack, back)
