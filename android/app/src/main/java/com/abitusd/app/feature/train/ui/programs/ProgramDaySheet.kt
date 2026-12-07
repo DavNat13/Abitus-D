@@ -10,6 +10,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
+import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
@@ -26,8 +27,10 @@ internal fun ProgramDaySheet(
     week: Int,
     day: Int,
     routines: List<RoutineEntity>,
+    currentRoutineId: String?,
     onPick: (DayChoice) -> Unit,
     onCreate: (String) -> Unit,
+    onEditRoutine: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
@@ -50,6 +53,17 @@ internal fun ProgramDaySheet(
             enabled = name.isNotBlank(),
             icon = AppIcons.Add,
         )
+        if (currentRoutineId != null) {
+            AppButton(
+                stringResource(R.string.program_day_edit_exercises),
+                {
+                    onEditRoutine(currentRoutineId)
+                    onDismiss()
+                },
+                style = AppButtonStyle.Secondary,
+                icon = AppIcons.Edit,
+            )
+        }
         SectionTitle(stringResource(R.string.program_day_other))
         GroupList {
             GroupRow(stringResource(R.string.program_rest), icon = AppIcons.Rest, onClick = { close(DayChoice.Rest) })

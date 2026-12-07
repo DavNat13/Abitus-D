@@ -8,6 +8,7 @@ import com.abitusd.app.core.database.planning.ProgramEntity
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.feature.train.data.ProgramRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
+import com.abitusd.app.feature.train.domain.copyFirstWeek
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -88,6 +89,12 @@ class ProgramEditorViewModel
                 }
             s.copy(days = others + listOfNotNull(updated))
         }
+
+        /** Repite la semana 1 en todas las semanas del programa. */
+        fun repeatFirstWeek() =
+            mutable.update { s ->
+                s.copy(days = copyFirstWeek(s.days, s.program.id, s.program.weeksCount))
+            }
 
         /** A day the athlete names ("Upper 1") becomes a new routine in the program's folder. */
         fun createDay(

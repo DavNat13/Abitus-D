@@ -30,6 +30,7 @@ import com.abitusd.app.feature.train.ui.EditorInfo
 fun ProgramEditorScreen(
     programId: String?,
     onBack: () -> Unit,
+    onOpenRoutine: (String) -> Unit = {},
     viewModel: ProgramEditorViewModel =
         hiltViewModel<ProgramEditorViewModel, ProgramEditorViewModel.Factory>(
             key = programId ?: "new",
@@ -40,6 +41,10 @@ fun ProgramEditorScreen(
     LaunchedEffect(viewModel) { viewModel.done.collect { onBack() } }
     var editing by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var confirmRepeat by rememberSaveable { mutableStateOf(false) }
+    val repeatFirstWeek = {
+        if (s.days.any { it.weekIndex > 0 }) confirmRepeat = true else viewModel.repeatFirstWeek()
+    }
     val names = s.routines.associate { it.id to it.name }
     FormScreen(title = stringResource(R.string.program_title), onBack = onBack, info = {
         InfoButton(R.string.info_screen_program, EditorInfo.program)
@@ -58,6 +63,14 @@ fun ProgramEditorScreen(
             BlocksSection(s.program.id, viewModel::setWeeks)
         }
         if (s.days.any { it.activeRest }) StatusBanner(stringResource(R.string.program_active_rest), StatusKind.Success)
+        if (s.program.weeksCount > 1) {
+            AppButton(
+                stringResource(R.string.program_repeat_first_week),
+                repeatFirstWeek,
+                style = AppButtonStyle.Secondary,
+                icon = AppIcons.Sync,
+            )
+        }
         repeat(s.program.weeksCount) { week -> WeekCard(week, s.days, names) { day -> editing = week to day } }
         s.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         AppButton(stringResource(R.string.program_save), viewModel::save, icon = AppIcons.Check)
@@ -75,12 +88,28 @@ fun ProgramEditorScreen(
     }
     editing?.let { (week, day) ->
         ProgramDaySheet(
-            week,
-            day,
-            s.routines,
-            { viewModel.setDay(week, day, it) },
-            { viewModel.createDay(week, day, it) },
+            week = week,
+            day = day,
+            routines = s.routines,
+            currentRoutineId = s.days.firstOrNull { it.weekIndex == week && it.dayIndex == day }?.routineId,
+            onPick = { viewModel.setDay(week, day, it) },
+            onCreate = { viewModel.createDay(week, day, it) },
+            onEditRoutine = onOpenRoutine,
         ) { editing = null }
+    }
+    if (confirmRepeat) {
+        ConfirmDialog(
+            title = stringResource(R.string.program_repeat_title),
+            message = stringResource(R.string.program_repeat_text, s.program.weeksCount),
+            confirmLabel = stringResource(R.string.program_repeat_confirm),
+            dismissLabel = stringResource(R.string.detail_cancel),
+            onConfirm = {
+                viewModel.repeatFirstWeek()
+                confirmRepeat = false
+            },
+            onDismiss = { confirmRepeat = false },
+            destructive = false,
+        )
     }
     if (confirmDelete) {
         ConfirmDialog(

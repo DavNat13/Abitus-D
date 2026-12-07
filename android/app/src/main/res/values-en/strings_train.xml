@@ -94,5 +94,10 @@
     <string name="program_day">Day %1$d</string>
     <string name="program_unassigned">Unassigned</string>
     <string name="program_summary">%1$d weeks</string>
+    <string name="program_repeat_first_week">Repeat week 1 in every week</string>
+    <string name="program_repeat_title">Repeat week 1</string>
+    <string name="program_repeat_text">Weeks 2 to %1$d will be replaced with a copy of week 1.</string>
+    <string name="program_repeat_confirm">Repeat</string>
+    <string name="program_day_edit_exercises">Edit this day\'s exercises</string>
     <string name="calendar_share_title">Share calendar</string>
 </resources>
