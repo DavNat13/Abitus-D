@@ -21,6 +21,7 @@ import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.component.VolumeBars
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.motion.rememberAnimatedFraction
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.UnitConversion
 import com.abitusd.app.feature.cardio.domain.Period
@@ -43,8 +44,9 @@ fun WeekCard(viewModel: PeriodsViewModel = hiltViewModel()) {
             stringResource(R.string.cardio_value_unit, CardioFormat.distance(week.distanceM, unit), unitLabel),
         )
         s.settings.weeklyGoalM?.let { goal ->
+            val fraction = rememberAnimatedFraction((week.distanceM / goal).toFloat())
             LinearProgressIndicator(
-                progress = { (week.distanceM / goal).toFloat().coerceIn(0f, 1f) },
+                progress = { fraction },
                 modifier = Modifier.fillMaxWidth(),
                 color = AppTheme.colors.cardio,
                 trackColor = AppTheme.colors.cardioContainer,

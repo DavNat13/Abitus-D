@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sheet_format">Formato</string>
+    <string name="share_sheet_background">Color de fondo</string>
+    <string name="share_format_story">9:16</string>
+    <string name="share_format_portrait">4:5</string>
+    <string name="share_format_square">1:1</string>
+    <string name="share_format_landscape">4:3</string>
+    <string name="share_bg_map_dark">Mapa oscuro</string>
+    <string name="share_bg_map_light">Mapa claro</string>
+    <string name="share_bg_dark">Oscuro</string>
+    <string name="share_bg_clear">Sin fondo</string>
+    <string name="share_watermark">Abitus-D</string>
+    <string name="share_preview">Vista previa de la imagen</string>
+    <string name="share_label_duration">Duración</string>
+    <string name="share_sheet_template">Plantilla</string>
+    <string name="share_tpl_complete">Completa</string>
+    <string name="share_tpl_light">Mapa claro</string>
+    <string name="share_tpl_colour">Colorido</string>
+    <string name="share_tpl_route">Solo ruta</string>
+    <string name="share_tpl_figures">Solo cifras</string>
+    <string name="share_tpl_night">Nocturna</string>
+    <string name="share_tpl_column">Columna</string>
+    <string name="share_sheet_speed">Velocidad</string>
+    <string name="share_speed_slow">Lenta</string>
+    <string name="share_speed_normal">Normal</string>
+    <string name="share_speed_fast">Rápida</string>
+    <string name="share_video_button">Exportar video</string>
+    <string name="share_video_chooser">Compartir video</string>
+    <string name="share_video_preview">Vista previa del video</string>
+    <string name="share_sheet_video">Video</string>
+    <string name="share_pace_value">%1$s/%2$s</string>
+    <string name="share_duration_min">%1$d min %2$d s</string>
+    <string name="share_duration_hour">%1$d h %2$d min %3$d s</string>
+</resources>
