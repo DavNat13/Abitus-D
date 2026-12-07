@@ -143,3 +143,4 @@ Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la ve
 3. Al decidir algo de arquitectura, producto o infraestructura: agregarlo a "Decisiones tomadas" con fecha y motivo.
 4. Al descartar algo: moverlo a "Decisiones descartadas" con el motivo.
 5. Al verificar un dato externo: agregarlo a "Hechos verificados" con fecha y fuente.
+- 2026-12-06 (arreglos del autor, sin commit): repetir semana 1 en todas las semanas y editar ejercicios desde el dia del programa; transiciones de pantalla con tokens de AppMotion; imagen de actividad con formatos 9:16/4:5/1:1/4:3, fondos de tokens y marca Abitus-D (ShareImageSheet). Pendiente: verificar animaciones en movimiento y relieve real (no hay altitud en el trazado).
