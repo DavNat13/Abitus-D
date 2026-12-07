@@ -82,6 +82,7 @@ fun rememberShareCard(
         value = start?.let { ShareCity.nameAt(context, it.first, it.second) }
     }
     val unitLabel = stringResource(CardioLabels.unit(unit))
+    val watermark = stringResource(R.string.share_watermark)
     val figures =
         listOf(
             stringResource(R.string.cardio_distance) to
@@ -90,13 +91,13 @@ fun rememberShareCard(
                 stringResource(R.string.share_pace_value, CardioFormat.pace(t.avgPaceSPerKm, unit), unitLabel),
             stringResource(R.string.share_label_duration) to durationText(context, t.movingDurationS.toLong()),
         )
-    return remember(row.sessionId, unit, date, place, figures) {
+    return remember(row.sessionId, unit, date, place, figures, watermark) {
         ShareCard(
             title = row.title,
             date = date,
             figures = figures,
             polyline = t.polyline,
-            watermark = context.getString(R.string.share_watermark),
+            watermark = watermark,
             place = place.orEmpty(),
             profile = CardioSummaries.decodeProfile(t.profile),
             live = liveFigures(context, unit),

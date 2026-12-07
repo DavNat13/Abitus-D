@@ -105,7 +105,7 @@ fun ShareImageSheet(
                         withContext(Dispatchers.Default) {
                             ShareImage.render(card, format, colors, export, EXPORT_SCALE, template.layout)
                         }
-                    ShareImage.share(context, bitmap, chooser)
+                    withContext(Dispatchers.IO) { ShareImage.share(context, bitmap, chooser) }
                     exporting = false
                 }
             },
