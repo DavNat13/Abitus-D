@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_weather_title">Weather for training</string>
+    <string name="home_weather_temp">Temperature</string>
+    <string name="home_weather_feels">Feels like</string>
+    <string name="home_weather_rain">Chance of rain</string>
+    <string name="home_weather_wind">Wind</string>
+    <string name="home_weather_gusts">Gusts %1$s m/s</string>
+    <string name="home_weather_uv">UV index</string>
+    <string name="home_weather_air">Air quality</string>
+    <string name="home_weather_celsius">%1$s °C</string>
+    <string name="home_weather_percent">%1$d %%</string>
+    <string name="home_weather_mps">%1$s m/s</string>
+    <string name="home_weather_no_value">No data</string>
+    <string name="home_weather_need_location">To show the weather in your area we need your approximate location. It is rounded to about 1 km before the request.</string>
+    <string name="home_weather_allow">Allow location</string>
+    <string name="home_weather_unavailable">The weather is not available right now. Check the connection.</string>
+    <string name="home_weather_retry">Try again</string>
+    <string name="home_weather_credit">Data: Open-Meteo.com (CC BY 4.0). Air quality: Copernicus CAMS via Open-Meteo.</string>
+    <string name="home_weather_uv_low">Low</string>
+    <string name="home_weather_uv_moderate">Moderate</string>
+    <string name="home_weather_uv_high">High</string>
+    <string name="home_weather_uv_very_high">Very high</string>
+    <string name="home_weather_uv_extreme">Extreme</string>
+    <string name="home_weather_air_good">Good</string>
+    <string name="home_weather_air_fair">Fair</string>
+    <string name="home_weather_air_moderate">Moderate</string>
+    <string name="home_weather_air_poor">Poor</string>
+    <string name="home_weather_air_very_poor">Very poor</string>
+    <string name="home_weather_air_extremely_poor">Extremely poor</string>
+</resources>

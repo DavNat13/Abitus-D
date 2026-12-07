@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_weather_title">Clima para entrenar</string>
+    <string name="home_weather_temp">Temperatura</string>
+    <string name="home_weather_feels">Sensación térmica</string>
+    <string name="home_weather_rain">Probabilidad de lluvia</string>
+    <string name="home_weather_wind">Viento</string>
+    <string name="home_weather_gusts">Rachas %1$s m/s</string>
+    <string name="home_weather_uv">Índice UV</string>
+    <string name="home_weather_air">Calidad del aire</string>
+    <string name="home_weather_celsius">%1$s °C</string>
+    <string name="home_weather_percent">%1$d %%</string>
+    <string name="home_weather_mps">%1$s m/s</string>
+    <string name="home_weather_no_value">Sin dato</string>
+    <string name="home_weather_need_location">Para mostrar el clima de tu zona necesitamos tu ubicación aproximada. Se redondea a unos 1 km antes de consultarla.</string>
+    <string name="home_weather_allow">Permitir ubicación</string>
+    <string name="home_weather_unavailable">No se pudo obtener el clima ahora mismo. Revisa la conexión.</string>
+    <string name="home_weather_retry">Reintentar</string>
+    <string name="home_weather_credit">Datos: Open-Meteo.com (CC BY 4.0). Calidad del aire: Copernicus CAMS vía Open-Meteo.</string>
+    <string name="home_weather_uv_low">Bajo</string>
+    <string name="home_weather_uv_moderate">Moderado</string>
+    <string name="home_weather_uv_high">Alto</string>
+    <string name="home_weather_uv_very_high">Muy alto</string>
+    <string name="home_weather_uv_extreme">Extremo</string>
+    <string name="home_weather_air_good">Buena</string>
+    <string name="home_weather_air_fair">Razonable</string>
+    <string name="home_weather_air_moderate">Regular</string>
+    <string name="home_weather_air_poor">Mala</string>
+    <string name="home_weather_air_very_poor">Muy mala</string>
+    <string name="home_weather_air_extremely_poor">Extremadamente mala</string>
+</resources>

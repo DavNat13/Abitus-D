@@ -89,6 +89,7 @@ fun HomeScreen(
                     meta = stringResource(R.string.home_next, dayLabel(next.date)),
                 )
             }
+            HomeWeatherCard()
             SectionTitle(stringResource(R.string.home_week))
             HomeWeek(s)
             SectionTitle(stringResource(R.string.home_tools))
