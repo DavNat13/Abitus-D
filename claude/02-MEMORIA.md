@@ -58,6 +58,7 @@ Nota: la ronda 2 de decisiones (nombre Abitus-D, hosting sin tarjeta, correo, ed
 | 2026-11-22 | Autorización del autor: al cerrar una fase con todo en verde se pasa a la siguiente sin pedir aprobación. Claude configura el `.env` local; `SMTP_USER` y `SMTP_PASSWORD` (contraseña de aplicación de Gmail) los completa el autor a mano | Avance continuo; las credenciales de Gmail no pasan por el chat |
 | 2026-11-22 | `.env` local apunta a Gmail SMTP (smtp.gmail.com, puerto 465, SSL); Mailpit queda comentado como alternativa | Probar el envío real cuando el autor ponga la contraseña |
 | 2026-11-22 | Copia de seguridad del sistema desactivada (`allowBackup=false`, reglas de extracción excluyen todo) | Tokens y datos de salud no salen del dispositivo; el respaldo es la sincronización y la exportación |
+| 2026-12-07 | Inicio: al volver tras 60 s fuera de la app se muestra Inicio; una ausencia más corta conserva la pantalla. Al salir desde Inicio se pide confirmación (las pestañas vuelven a Inicio antes) | Pedido del autor; el umbral evita perder la pantalla al volver de la hoja de compartir o Health Connect. Ajustable en `HomeReturn.AWAY_MS`. El clima de Inicio usa el interruptor de clima de cardio |
 
 ## Decisiones descartadas y por qué
 
@@ -86,6 +87,7 @@ Estos datos cambian. Antes de depender de ellos, VERIFICAR otra vez en la fuente
 - Resend gratuito: 100 correos por día y 3.000 al mes, un dominio (resend.com/pricing).
 - Brevo gratuito: 300 correos por día, sin tarjeta, pero requiere autenticar un dominio; diferido.
 - Health Connect Jetpack: versión estable 1.1.0; hay 1.2.0 en alfa (developer.android.com/jetpack/androidx/releases/health-connect).
+- 2026-12-07: Open-Meteo (open-meteo.com/en/docs y /en/docs/air-quality-api). En `current` están apparent_temperature, precipitation, wind_gusts_10m y weather_code; precipitation_probability y uv_index van en `hourly` (la documentación no las excluye de `current`, pero la lista no las incluye). Calidad del aire: air-quality-api.open-meteo.com, variable european_aqi; la atribución exige citar CAMS y Open-Meteo.
 
 Verificaciones de la Fase 0 (Android fuera de Play, Vercel, Neon, Gmail y versiones): ver `02c-MEMORIA-VERIFICACIONES.md`; prevalecen sobre esta lista.
 
@@ -144,4 +146,5 @@ Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la ve
 4. Al descartar algo: moverlo a "Decisiones descartadas" con el motivo.
 5. Al verificar un dato externo: agregarlo a "Hechos verificados" con fecha y fuente.
 - 2026-12-06 (arreglos del autor, sin commit): repetir semana 1 en todas las semanas y editar ejercicios desde el dia del programa; transiciones de pantalla con tokens de AppMotion; imagen de actividad con formatos 9:16/4:5/1:1/4:3, fondos de tokens y marca Abitus-D (ShareImageSheet). Pendiente: verificar animaciones en movimiento y relieve real (no hay altitud en el trazado).
+- 2026-12-07 | pedido del autor (tres correcciones): confirmación al salir sin guardar en rutinas, programas, ejercicio propio, perfil de atleta, cardio manual y resumen de sesión; salida de la app con confirmación desde Inicio y regreso a Inicio tras 60 s fuera; clima en Inicio (temperatura, sensación, lluvia, viento y rachas, UV y calidad del aire) con Open-Meteo y iconos nuevos | Build, ktlint y detekt en verde; 153 pruebas unitarias en verde; emulador API 29: clima real, diálogos de salida y de cambios sin guardar, regreso a Inicio; lint con 1 error preexistente en ShareImageSheet (HEAD) | Pendiente: hojas inferiores con texto (no cubiertas por la confirmación); revisar texto de atribución CAMS
 - 2026-12-07: catalogo de calistenia del listado IA incorporado (138 ejercicios nuevos, relaciones de progresion); ver [02s](02s-MEMORIA-CATALOGO-CALISTENIA.md).
