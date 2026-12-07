@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidad de seguridad
+    url: mailto:app.abitus.d@gmail.com?subject=%5BSEGURIDAD%5D%20Abitus-D
+    about: No abras un issue público para vulnerabilidades. Usa este correo.
+  - name: Preguntas y uso de la app
+    url: https://github.com/DavNat13/Abitus-D#funciones
+    about: Revisa primero el listado de funciones del README.
