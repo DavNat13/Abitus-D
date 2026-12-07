@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.motion.rememberAnimatedFraction
 import com.abitusd.app.core.designsystem.theme.AppElevation
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -45,6 +46,7 @@ fun RestBar(
         }
     }
     val left = ((endsAt - now) / MS).coerceAtLeast(0)
+    val fraction = rememberAnimatedFraction(if (totalS > 0) left.toFloat() / totalS else 0f)
     if (left <= 0) return
     val colors = AppTheme.colors
     Column(
@@ -75,7 +77,7 @@ fun RestBar(
             TextButton(onClick = onSkip) { Text(stringResource(R.string.rest_skip), style = AppTheme.typography.label) }
         }
         LinearProgressIndicator(
-            progress = { if (totalS > 0) (left.toFloat() / totalS).coerceIn(0f, 1f) else 0f },
+            progress = { fraction },
             modifier = Modifier.fillMaxWidth(),
             color = colors.primary,
             trackColor = colors.surface,

@@ -21,6 +21,7 @@ import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.HeroCard
 import com.abitusd.app.core.designsystem.component.InlineEmpty
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.motion.rememberAnimatedFraction
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -103,6 +104,7 @@ internal fun HomeWeek(s: HomeState) {
     }
     val value = stringResource(R.string.home_week_value, s.weekDone, s.weekPlanned)
     val left = (s.weekPlanned - s.weekDone).coerceAtLeast(0)
+    val fraction = rememberAnimatedFraction(s.weekDone.toFloat() / s.weekPlanned)
     val leftText = pluralStringResource(R.plurals.home_week_left, left, left)
     val label = stringResource(R.string.home_week_label)
     AppCard(Modifier.semantics(mergeDescendants = true) { contentDescription = "$label, $value. $leftText" }) {
@@ -116,7 +118,7 @@ internal fun HomeWeek(s: HomeState) {
             )
             Text(value, style = AppTheme.typography.stat, color = colors.textPrimary)
             LinearProgressIndicator(
-                progress = { s.weekDone.toFloat() / s.weekPlanned },
+                progress = { fraction },
                 modifier = Modifier.fillMaxWidth().height(AppSizes.volumeBar).clip(AppShapes.pill),
                 color = colors.success,
                 trackColor = colors.surfaceSoft,

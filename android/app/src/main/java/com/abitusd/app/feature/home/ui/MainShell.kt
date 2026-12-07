@@ -2,6 +2,7 @@ package com.abitusd.app.feature.home.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -21,6 +22,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.motion.rememberReduceMotion
+import com.abitusd.app.core.designsystem.motion.tabMotion
 import com.abitusd.app.core.designsystem.theme.AppElevation
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -60,6 +63,7 @@ fun MainShell(
             it.copy(fontSize = it.fontSize * (minOf(fontScale, NAV_MAX_SCALE) / fontScale))
         }
     var selected by rememberSaveable { mutableStateOf(MainTab.HOME) }
+    val reduce = rememberReduceMotion()
     Scaffold(
         containerColor = colors.background,
         bottomBar = {
@@ -94,27 +98,33 @@ fun MainShell(
             }
         },
     ) { padding ->
-        if (selected == MainTab.LIBRARY) {
-            LibraryScreen(onOpenExercise, onCreateExercise, Modifier.padding(padding))
-        } else if (selected == MainTab.HOME) {
-            HomeScreen(
-                onOpenProfile,
-                onOpenClock,
-                { selected = MainTab.TRAIN },
-                Modifier.padding(padding),
-                onOpenSearch,
-            )
-        } else if (selected == MainTab.PROGRESS) {
-            com.abitusd.app.feature.progress.ui
-                .ProgressScreen(workout.onOpenSession, workout.onHistory, Modifier.padding(padding))
-        } else if (selected == MainTab.TRAIN) {
-            TrainScreen(onOpenRoutine, onOpenProgram, workout, Modifier.padding(padding))
-        } else {
-            SectionPlaceholder(
-                tab = selected,
-                onOpenProfile = null,
-                modifier = Modifier.padding(padding),
-            )
+        AnimatedContent(
+            targetState = selected,
+            transitionSpec = { tabMotion(reduce) },
+            label = "main-tab",
+        ) { current ->
+            if (current == MainTab.LIBRARY) {
+                LibraryScreen(onOpenExercise, onCreateExercise, Modifier.padding(padding))
+            } else if (current == MainTab.HOME) {
+                HomeScreen(
+                    onOpenProfile,
+                    onOpenClock,
+                    { selected = MainTab.TRAIN },
+                    Modifier.padding(padding),
+                    onOpenSearch,
+                )
+            } else if (current == MainTab.PROGRESS) {
+                com.abitusd.app.feature.progress.ui
+                    .ProgressScreen(workout.onOpenSession, workout.onHistory, Modifier.padding(padding))
+            } else if (current == MainTab.TRAIN) {
+                TrainScreen(onOpenRoutine, onOpenProgram, workout, Modifier.padding(padding))
+            } else {
+                SectionPlaceholder(
+                    tab = current,
+                    onOpenProfile = null,
+                    modifier = Modifier.padding(padding),
+                )
+            }
         }
     }
 }
