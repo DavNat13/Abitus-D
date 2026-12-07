@@ -11,10 +11,6 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
@@ -54,6 +50,8 @@ fun MainShell(
     onOpenProgram: (String?) -> Unit,
     workout: WorkoutActions,
     onOpenSearch: () -> Unit = {},
+    selected: MainTab = MainTab.HOME,
+    onSelect: (MainTab) -> Unit = {},
 ) {
     val colors = AppTheme.colors
     // Bar labels grow up to 1.3x so the four names always fit whole, even at 200 % text (05e).
@@ -62,7 +60,6 @@ fun MainShell(
         AppTheme.typography.labelSmall.let {
             it.copy(fontSize = it.fontSize * (minOf(fontScale, NAV_MAX_SCALE) / fontScale))
         }
-    var selected by rememberSaveable { mutableStateOf(MainTab.HOME) }
     val reduce = rememberReduceMotion()
     Scaffold(
         containerColor = colors.background,
@@ -75,7 +72,7 @@ fun MainShell(
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = tab == selected,
-                        onClick = { selected = tab },
+                        onClick = { onSelect(tab) },
                         icon = { Icon(painterResource(tab.icon), contentDescription = null) },
                         label = {
                             Text(
@@ -109,7 +106,7 @@ fun MainShell(
                 HomeScreen(
                     onOpenProfile,
                     onOpenClock,
-                    { selected = MainTab.TRAIN },
+                    { onSelect(MainTab.TRAIN) },
                     Modifier.padding(padding),
                     onOpenSearch,
                 )

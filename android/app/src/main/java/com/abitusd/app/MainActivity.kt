@@ -3,6 +3,7 @@ package com.abitusd.app
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,6 +17,7 @@ import com.abitusd.app.core.designsystem.theme.ThemeMode
 import com.abitusd.app.core.designsystem.theme.ThemePreference
 import com.abitusd.app.core.i18n.AppLanguage
 import com.abitusd.app.core.navigation.AppNavigation
+import com.abitusd.app.core.navigation.HomeReturn
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -30,6 +32,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
     @Inject lateinit var appLock: com.abitusd.app.core.security.AppLock
 
     @Inject lateinit var cardio: com.abitusd.app.feature.cardio.data.CardioRecorder
+
+    private var stoppedAt: Long? = null
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -85,11 +89,16 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
     override fun onStart() {
         super.onStart()
         appLock.onForeground()
+        val left = stoppedAt
+        stoppedAt = null
+        if (left != null && SystemClock.elapsedRealtime() - left >= HomeReturn.AWAY_MS) HomeReturn.signal()
     }
 
     override fun onStop() {
         super.onStop()
         appLock.onBackground()
+        // A rotation stops the activity too; only leaving the app counts as being away.
+        stoppedAt = if (isChangingConfigurations) null else SystemClock.elapsedRealtime()
     }
 
     /** Resumes a GPS activity left running when the process died; the app is visible here. */

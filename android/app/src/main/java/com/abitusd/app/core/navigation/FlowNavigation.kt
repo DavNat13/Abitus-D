@@ -15,17 +15,11 @@ import com.abitusd.app.feature.auth.ui.recovery.ForgotPasswordScreen
 import com.abitusd.app.feature.auth.ui.recovery.ResetPasswordScreen
 import com.abitusd.app.feature.auth.ui.register.RegisterScreen
 import com.abitusd.app.feature.auth.ui.verify.VerifyScreen
-import com.abitusd.app.feature.home.ui.MainShell
 import com.abitusd.app.feature.legal.LegalDocument
 import com.abitusd.app.feature.legal.LegalDocumentScreen
-import com.abitusd.app.feature.library.ui.detail.ExerciseDetailScreen
-import com.abitusd.app.feature.library.ui.form.OwnExerciseFormScreen
-import com.abitusd.app.feature.train.ui.WorkoutActions
-import com.abitusd.app.feature.train.ui.programs.ProgramEditorScreen
-import com.abitusd.app.feature.train.ui.routines.RoutineEditorScreen
 
 @Composable
-private fun FlowDisplay(
+internal fun FlowDisplay(
     backStack: NavBackStack<NavKey>,
     content: androidx.navigation3.runtime.EntryProviderScope<NavKey>.() -> Unit,
 ) {
@@ -78,71 +72,6 @@ fun AuthNavigation() {
                 stack.addAll(listOf(WelcomeRoute, LoginRoute(passwordWasReset = true)))
             })
         }
-        entry<LegalRoute> { key -> LegalDocumentScreen(document = key.document, onBack = back) }
-    }
-}
-
-/** Signed-in app: main shell with the bottom bar, profile and legal documents. */
-@Composable
-fun MainNavigation() {
-    val stack = rememberNavBackStack(MainRoute)
-    val back: () -> Unit = { stack.removeLastOrNull() }
-    androidx.compose.runtime.CompositionLocalProvider(
-        com.abitusd.app.core.designsystem.component.LocalOpenGlossary provides { stack.add(GlossaryRoute) },
-        com.abitusd.app.core.designsystem.component.LocalOpenClock provides { stack.add(ClockRoute) },
-    ) { MainEntries(stack, back) }
-    ShortcutHandler { stack.add(ClockRoute) }
-}
-
-@Composable
-private fun MainEntries(
-    stack: NavBackStack<NavKey>,
-    back: () -> Unit,
-) {
-    FlowDisplay(stack) {
-        entry<MainRoute> {
-            MainShell(
-                onOpenProfile = { stack.add(ProfileRoute) },
-                onOpenClock = { stack.add(ClockRoute) },
-                onOpenExercise = { stack.add(ExerciseDetailRoute(it)) },
-                onCreateExercise = { stack.add(OwnExerciseFormRoute()) },
-                onOpenRoutine = { stack.add(RoutineEditorRoute(it)) },
-                onOpenProgram = { stack.add(ProgramEditorRoute(it)) },
-                workout =
-                    WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
-                        stack.add(ActiveSessionRoute)
-                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }, {
-                        stack.add(CardioHubRoute)
-                    }),
-                onOpenSearch = { stack.add(SearchRoute) },
-            )
-        }
-        entry<ExerciseDetailRoute> { key ->
-            ExerciseDetailScreen(
-                id = key.id,
-                onBack = back,
-                onOpenExercise = { stack.add(ExerciseDetailRoute(it)) },
-                onEdit = { stack.add(OwnExerciseFormRoute(it)) },
-            )
-        }
-        entry<OwnExerciseFormRoute> { key ->
-            OwnExerciseFormScreen(
-                editId = key.editId,
-                onBack = back,
-                onSaved = { id ->
-                    stack.removeLastOrNull()
-                    if (key.editId == null) stack.add(ExerciseDetailRoute(id))
-                },
-                onOpenExisting = { stack.add(ExerciseDetailRoute(it)) },
-            )
-        }
-        entry<RoutineEditorRoute> { key -> RoutineEditorScreen(key.id, onBack = back) }
-        entry<ProgramEditorRoute> { key ->
-            ProgramEditorScreen(key.id, onBack = back, onOpenRoutine = { stack.add(RoutineEditorRoute(it)) })
-        }
-        workoutEntries(stack, back)
-        clockEntries(back)
-        profileEntries(stack, back)
         entry<LegalRoute> { key -> LegalDocumentScreen(document = key.document, onBack = back) }
     }
 }
