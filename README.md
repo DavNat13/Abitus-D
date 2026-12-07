@@ -1,8 +1,8 @@
 <div align="center">
 
-# Abitus-D
+<img src="docs/assets/banner.svg" alt="Abitus-D: registra, planifica y analiza tus entrenamientos" width="100%">
 
-**Registra, planifica y analiza tus entrenamientos. Sin conexión, sin anuncios y con tus datos bajo tu control.**
+**Gratis, sin conexión y con tus datos bajo tu control.**
 
 ![Plataforma](https://img.shields.io/badge/Android-API%2029%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
@@ -10,6 +10,20 @@
 ![Backend](https://img.shields.io/badge/API-Fastify%20%2B%20TypeScript-000000?logo=fastify&logoColor=white)
 ![Versión](https://img.shields.io/badge/versi%C3%B3n-1.0.0-0135A8)
 ![Licencia](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-101632)
+
+
+<p align="center">
+  <img src="docs/assets/icons/strength.svg" width="34" alt="Fuerza" title="Fuerza">&nbsp;
+  <img src="docs/assets/icons/calendar.svg" width="34" alt="Planificación" title="Planificación">&nbsp;
+  <img src="docs/assets/icons/timer.svg" width="34" alt="Reloj" title="Reloj">&nbsp;
+  <img src="docs/assets/icons/running.svg" width="34" alt="Running" title="Running">&nbsp;
+  <img src="docs/assets/icons/swimming.svg" width="34" alt="Natación" title="Natación">&nbsp;
+  <img src="docs/assets/icons/chart.svg" width="34" alt="Análisis" title="Análisis">&nbsp;
+  <img src="docs/assets/icons/heart.svg" width="34" alt="Salud" title="Salud">&nbsp;
+  <img src="docs/assets/icons/lock.svg" width="34" alt="Privacidad" title="Privacidad">&nbsp;
+  <img src="docs/assets/icons/sync.svg" width="34" alt="Sincronización" title="Sincronización">&nbsp;
+  <img src="docs/assets/icons/phone.svg" width="34" alt="Sin conexión" title="Sin conexión">
+</p>
 
 </div>
 
@@ -46,14 +60,14 @@ Abitus-D es una aplicación nativa para Android pensada para entrenar en serio: 
 
 ## Características destacadas
 
-| Área | Qué resuelve |
-|---|---|
-| Registro activo | Series con carga, repeticiones, RPE o RIR, descanso automático y resumen con récords |
-| Planificación | Rutinas, programas, calendario y previsión de carga por músculo |
-| Reloj | Cronómetro, intervalos, Tabata, EMOM, AMRAP y relojes especializados con voz y notificación viva |
-| Cardio | Running y natación con GPS, parciales, ruta, clima y video animado de la actividad |
-| Analítica | Veredicto de progreso, 1RM estimado, volumen por músculo, rachas y mapa corporal 2D |
-| Datos | Exportación a CSV, JSON y GPX, respaldo cifrado, papelera y eliminación de cuenta |
+| | Área | Qué resuelve |
+|:-:|---|---|
+| <img src="docs/assets/icons/strength.svg" width="36" alt=""> | **Registro activo** | Series con carga, repeticiones, RPE o RIR, descanso automático y resumen con récords |
+| <img src="docs/assets/icons/calendar.svg" width="36" alt=""> | **Planificación** | Rutinas, programas, calendario y previsión de carga por músculo |
+| <img src="docs/assets/icons/timer.svg" width="36" alt=""> | **Reloj** | Cronómetro, intervalos, Tabata, EMOM, AMRAP y relojes especializados con voz y notificación viva |
+| <img src="docs/assets/icons/running.svg" width="36" alt=""> | **Cardio** | Running y natación con GPS, parciales, ruta, clima y video animado de la actividad |
+| <img src="docs/assets/icons/chart.svg" width="36" alt=""> | **Analítica** | Veredicto de progreso, 1RM estimado, volumen por músculo, rachas y mapa corporal 2D |
+| <img src="docs/assets/icons/lock.svg" width="36" alt=""> | **Datos** | Exportación a CSV, JSON y GPX, respaldo cifrado, papelera y eliminación de cuenta |
 
 ## Arquitectura
 

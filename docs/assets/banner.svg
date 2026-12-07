@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Abitus-D: registra, planifica y analiza tus entrenamientos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101632"/>
+      <stop offset="0.55" stop-color="#001667"/>
+      <stop offset="1" stop-color="#0135A8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#F7F4FF" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <circle cx="1060" cy="40" r="200" fill="#547F43" fill-opacity="0.16"/>
+  <circle cx="1170" cy="300" r="130" fill="#F7F4FF" fill-opacity="0.05"/>
+  <polyline points="640,232 700,232 718,190 746,268 774,150 802,232 1010,232 1028,212 1046,232 1180,232"
+            fill="none" stroke="#F7F4FF" stroke-opacity="0.45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="72" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="700" fill="#F7F4FF">Abitus-D</text>
+  <text x="74" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#F7F4FF" fill-opacity="0.92">Registra, planifica y analiza tus entrenamientos.</text>
+  <text x="74" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#F7F4FF" fill-opacity="0.7">Sin conexión  ·  Sin anuncios  ·  Tus datos bajo tu control</text>
+  <rect x="74" y="258" width="104" height="34" rx="17" fill="#547F43"/>
+  <text x="126" y="281" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#F7F4FF">v1.0.0</text>
+</svg>
