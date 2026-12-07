@@ -17,3 +17,5 @@ Fecha: 2026-12-07. Fuente: listado generado por IA (198 entradas). Propuesta apr
 - Metadatos a revisar: algunos patrones (p. ej. tuck hang, L-hang, manna, maltese) quedan como locomotion; algun musculo principal (p. ej. biceps en good morning) viene del mapeo automatico.
 - Pruebas de backend con base de datos: no ejecutadas (requieren DATABASE_URL; no se toco ninguna base).
 - `supine_heel_slide` y `kip`: decidir si entran.
+
+- Revisión propia (2026-12-07): músculos recalculados desde el listado para los 138 nuevos (sin tocar los 25 originales); patrones corregidos en tuck_hang (pull), l_hang (core), manna, maltese y frog_stand (push); textos de maltese y manna corregidos (paralelas, sin geometría dudosa). Pendiente: revisión humana de técnica.
