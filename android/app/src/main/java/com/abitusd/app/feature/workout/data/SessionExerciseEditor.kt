@@ -92,9 +92,10 @@ class SessionExerciseEditor
                 dao.setsOfSessionOnce(row.sessionId).filter {
                     it.sessionExerciseId == sessionExerciseId && it.completedAt == null
                 }
+            val bodyweight = database.libraryDao().sessionFacts(listOf(exerciseId)).any { it.usesBodyweight }
             database.withWriteTransaction {
                 dao.upsertSessionExercises(listOf(row.copy(exerciseId = exerciseId, updatedAt = now, dirty = true)))
-                dao.upsertSets(pending.map { it.copy(exerciseId = exerciseId, updatedAt = now, dirty = true) })
+                dao.upsertSets(pending.map { SessionGuards.swapped(it, exerciseId, bodyweight, now) })
             }
             syncScheduler.requestSync()
         }

@@ -88,6 +88,12 @@ object StepsLogic {
             else -> week(counts, today).let { if (it.total == 0L) StepsState.NoData else StepsState.Data(it) }
         }
 
+    /** Whether every permission the steps need is among the [granted] ones. */
+    fun hasAccess(
+        granted: Set<String>,
+        required: Set<String>,
+    ): Boolean = required.isNotEmpty() && granted.containsAll(required)
+
     /** Short figure for a bar: 8 430 becomes "8,4k". */
     fun compact(
         steps: Long,

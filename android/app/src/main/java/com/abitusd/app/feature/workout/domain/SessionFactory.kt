@@ -46,7 +46,7 @@ class SessionFactory(
                 index,
                 p,
                 ->
-                exercise(session.id, p.exerciseId, index, now, p.groupId)
+                exercise(session.id, p.exerciseId, index, now, p.groupId, TargetMatcher.rowId(session.id, p.id))
             }
         val sets =
             exercises.zip(planned.sortedBy { it.position }).flatMap { (e, p) ->
@@ -61,8 +61,9 @@ class SessionFactory(
         position: Int,
         now: Long,
         groupId: String = "",
+        id: String = newId(),
     ) = SessionExerciseEntity(
-        id = newId(),
+        id = id,
         sessionId = sessionId,
         exerciseId = exerciseId,
         position = position,

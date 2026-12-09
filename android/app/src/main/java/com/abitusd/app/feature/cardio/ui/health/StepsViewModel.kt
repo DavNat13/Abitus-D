@@ -22,13 +22,14 @@ class StepsViewModel
     ) : ViewModel() {
         private val mutable = MutableStateFlow<StepsState>(StepsState.Loading)
         val state = mutable.asStateFlow()
-        val permissions get() = health.permissions
+        val permissions get() = health.stepsPermissions
 
         fun refresh() {
             viewModelScope.launch {
                 val today = LocalDate.now()
                 val access = HealthAccess.of(health.status())
-                val granted = access == HealthAccess.AVAILABLE && health.granted().containsAll(health.permissions)
+                val allowed = StepsLogic.hasAccess(health.granted(), health.stepsPermissions)
+                val granted = access == HealthAccess.AVAILABLE && allowed
                 val first = StepsLogic.weekStart(today)
                 val counts = if (granted) health.stepsByDay(first, first.plusDays(6)) else null
                 mutable.value = StepsLogic.state(access, granted, counts, today)

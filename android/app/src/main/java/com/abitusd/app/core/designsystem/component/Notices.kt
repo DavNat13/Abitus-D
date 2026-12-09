@@ -40,8 +40,16 @@ object Notices {
     private val flow = MutableSharedFlow<Notice>(extraBufferCapacity = 4)
     val notices: SharedFlow<Notice> = flow.asSharedFlow()
 
+    private val gone = MutableSharedFlow<Notice>(extraBufferCapacity = 4)
+    internal val dismissals: SharedFlow<Notice> = gone.asSharedFlow()
+
     fun show(notice: Notice) {
         flow.tryEmit(notice)
+    }
+
+    /** Hides [notice] if it is the one on screen, for owners that close before its action is safe. */
+    fun dismiss(notice: Notice) {
+        gone.tryEmit(notice)
     }
 }
 
@@ -53,8 +61,13 @@ object Notices {
 fun NoticeHost(modifier: Modifier = Modifier) {
     val host = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val current = remember { arrayOfNulls<Notice>(1) }
+    LaunchedEffect(host) {
+        Notices.dismissals.collect { if (current[0] === it) host.currentSnackbarData?.dismiss() }
+    }
     LaunchedEffect(host) {
         Notices.notices.collectLatest { notice ->
+            current[0] = notice
             val result =
                 host.showSnackbar(
                     message = notice.message,

@@ -44,8 +44,10 @@ fun MainNavigation() {
         LocalOpenClock provides { stack.add(ClockRoute) },
     ) { MainEntries(stack, back, tab) }
     ShortcutHandler({ stack.add(ClockRoute) }) {
-        stack.removeAll { it is CardioLiveRoute }
-        stack.add(CardioLiveRoute)
+        // A pool swim in progress keeps the place: show it instead of stacking GPS over it.
+        val target = if (ongoing.isPoolLive()) PoolSwimRoute else CardioLiveRoute
+        stack.removeAll { it is CardioLiveRoute || it is PoolSwimRoute }
+        stack.add(target)
     }
 }
 

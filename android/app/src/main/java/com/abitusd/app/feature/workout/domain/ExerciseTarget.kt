@@ -2,6 +2,7 @@ package com.abitusd.app.feature.workout.domain
 
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.database.session.SessionExerciseEntity
+import java.util.UUID
 
 /**
  * What the routine asks of one exercise today, after the block progression (19e Tarea E).
@@ -45,23 +46,26 @@ data class ExerciseTarget(
 }
 
 /**
- * Pairs each exercise of the session with its planned row: the n-th time an exercise appears in
- * the session (by position) takes its n-th appearance in the routine. Added or swapped exercises
- * that are not in the routine get nothing.
+ * Pairs each exercise of the session with the planned row it was created from. The id of a session
+ * exercise made from a routine is derived from the session and the planned row ([rowId]), so
+ * reordering, removing or adding exercises never crosses targets. A row whose exercise was swapped
+ * (or swapped differently by a travel plan) gets nothing: no target beats a wrong one.
  */
 object TargetMatcher {
+    /** Stable id of the session exercise made from [plannedId] in [sessionId] (a name-based UUID). */
+    fun rowId(
+        sessionId: String,
+        plannedId: String,
+    ): String = UUID.nameUUIDFromBytes("$sessionId:$plannedId".toByteArray()).toString()
+
     fun match(
         exercises: List<SessionExerciseEntity>,
         planned: List<RoutineExerciseEntity>,
     ): Map<String, RoutineExerciseEntity> {
-        val byExercise = planned.sortedBy { it.position }.groupBy { it.exerciseId }
-        val seen = mutableMapOf<String, Int>()
+        val sessionId = exercises.firstOrNull()?.sessionId ?: return emptyMap()
+        val byRow = planned.associateBy { rowId(sessionId, it.id) }
         return exercises
-            .sortedBy { it.position }
-            .mapNotNull { e ->
-                val n = seen.getOrDefault(e.exerciseId, 0)
-                seen[e.exerciseId] = n + 1
-                byExercise[e.exerciseId]?.getOrNull(n)?.let { e.id to it }
-            }.toMap()
+            .mapNotNull { e -> byRow[e.id]?.takeIf { it.exerciseId == e.exerciseId }?.let { e.id to it } }
+            .toMap()
     }
 }

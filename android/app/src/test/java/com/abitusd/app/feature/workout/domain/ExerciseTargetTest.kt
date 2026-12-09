@@ -51,19 +51,31 @@ class ExerciseTargetTest {
         assertEquals(10, target.repsHigh)
     }
 
+    private fun created(
+        plan: List<RoutineExerciseEntity>,
+        session: String = "s",
+    ) = plan.map { row(TargetMatcher.rowId(session, it.id), it.exerciseId, it.position) }
+
     @Test
-    fun repeatedExerciseMatchesByOccurrenceAndAddedOnesGetNothing() {
+    fun repeatedExerciseKeepsItsOwnTargetAfterReorderAndRemoval() {
         val plan = listOf(planned("bench", 0, load = 80.0), planned("row", 1), planned("bench", 2, load = 60.0))
-        val session = listOf(row("a", "bench", 0), row("b", "row", 1), row("c", "bench", 2), row("d", "curl", 3))
-        val matched = TargetMatcher.match(session, plan)
-        assertEquals(80.0, matched.getValue("a").targetLoadKg!!, 0.0)
-        assertEquals(60.0, matched.getValue("c").targetLoadKg!!, 0.0)
-        assertEquals(setOf("a", "b", "c"), matched.keys)
+        val rows = created(plan)
+        val reordered = listOf(rows[2], rows[0], rows[1]).mapIndexed { i, r -> r.copy(position = i) }
+        val matched = TargetMatcher.match(reordered, plan)
+        assertEquals(80.0, matched.getValue(rows[0].id).targetLoadKg!!, 0.0)
+        assertEquals(60.0, matched.getValue(rows[2].id).targetLoadKg!!, 0.0)
+        val removed = TargetMatcher.match(listOf(rows[2]), plan)
+        assertEquals(60.0, removed.getValue(rows[2].id).targetLoadKg!!, 0.0)
     }
 
     @Test
-    fun swappedExerciseLosesItsTarget() {
-        val matched = TargetMatcher.match(listOf(row("a", "dips", 0)), listOf(planned("bench", 0, load = 80.0)))
-        assertTrue(matched.isEmpty())
+    fun swappedAddedAndLegacyRowsGetNothing() {
+        val plan = listOf(planned("bench", 0, load = 80.0), planned("row", 1, load = 50.0))
+        val rows = created(plan)
+        val swapped = rows[0].copy(exerciseId = "row")
+        val added = row("x", "bench", 2)
+        val matched = TargetMatcher.match(listOf(swapped, rows[1], added), plan)
+        assertEquals(setOf(rows[1].id), matched.keys)
+        assertTrue(TargetMatcher.match(listOf(row("a", "bench", 0)), plan).isEmpty())
     }
 }

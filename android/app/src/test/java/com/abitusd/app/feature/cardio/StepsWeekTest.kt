@@ -44,6 +44,15 @@ class StepsWeekTest {
     }
 
     @Test
+    fun stepsNeedOnlyTheirOwnPermission() {
+        val steps = setOf("steps")
+        assertTrue(StepsLogic.hasAccess(setOf("steps", "sleep"), steps))
+        assertTrue(StepsLogic.hasAccess(steps, steps))
+        assertEquals(false, StepsLogic.hasAccess(setOf("sleep"), steps))
+        assertEquals(false, StepsLogic.hasAccess(steps, emptySet()))
+    }
+
+    @Test
     fun sdkStatusMapsToAccess() {
         assertEquals(HealthAccess.AVAILABLE, HealthAccess.of(3))
         assertEquals(HealthAccess.INSTALL, HealthAccess.of(2))

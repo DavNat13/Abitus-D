@@ -1,6 +1,8 @@
 package com.abitusd.app.feature.train.ui.routines
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.Notice
@@ -19,6 +21,9 @@ internal fun PlannedExerciseList(
 ) {
     val undo = stringResource(R.string.notice_undo)
     val removedText = stringResource(R.string.editor_exercise_removed)
+    // The undo writes into the editor's ViewModel, so the notice goes away with the editor.
+    val last = remember { arrayOfNulls<Notice>(1) }
+    DisposableEffect(Unit) { onDispose { last[0]?.let(Notices::dismiss) } }
     val move: (Int, Int) -> Unit = { from, to -> viewModel.editItems { ReorderMath.moved(it, from, to) } }
     ReorderableColumn(state.items, { it.id }, move) { item, index, handle, dragging ->
         val name = state.names[item.exerciseId].orEmpty()
@@ -29,11 +34,12 @@ internal fun PlannedExerciseList(
             onEdit = { transform -> viewModel.editItem(item.id, transform) },
             onRemove = {
                 viewModel.editItems { list -> list.filterNot { it.id == item.id } }
-                Notices.show(
+                val notice =
                     Notice(removedText.format(name), undo) {
                         viewModel.editItems { it.toMutableList().apply { add(index.coerceAtMost(size), item) } }
-                    },
-                )
+                    }
+                last[0] = notice
+                Notices.show(notice)
             },
         )
     }

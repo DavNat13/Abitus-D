@@ -64,6 +64,24 @@ object SessionGuards {
             else -> current
         }
 
+    /**
+     * A pending set after swapping its exercise: the load of the other kind (external vs added
+     * load of a bodyweight exercise) is cleared, since it would mean something else.
+     */
+    fun swapped(
+        set: SetEntity,
+        exerciseId: String,
+        bodyweight: Boolean,
+        now: Long,
+    ): SetEntity =
+        set.copy(
+            exerciseId = exerciseId,
+            loadKg = set.loadKg.takeUnless { bodyweight },
+            addedLoadKg = set.addedLoadKg.takeIf { bodyweight },
+            updatedAt = now,
+            dirty = true,
+        )
+
     /** Index on screen after removing the exercise at [removed] from a list of [size] items. */
     fun indexAfterRemoval(
         current: Int,

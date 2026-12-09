@@ -47,6 +47,9 @@ class HealthRepository
                 HealthPermission.getReadPermission(RestingHeartRateRecord::class),
             )
 
+        /** Steps alone need only this read permission, not the four of Salud. */
+        val stepsPermissions = setOf(HealthPermission.getReadPermission(StepsRecord::class))
+
         fun status(): Int = HealthConnectClient.getSdkStatus(context)
 
         private fun client(): HealthConnectClient? =

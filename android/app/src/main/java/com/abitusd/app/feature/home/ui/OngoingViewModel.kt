@@ -43,6 +43,9 @@ class OngoingViewModel
                 pool.state.value != null ||
                 state.value?.keepsPlace == true
 
+        /** A pool swim is in progress: a GPS shortcut must not stack over it. */
+        fun isPoolLive(): Boolean = pool.state.value != null
+
         private companion object {
             const val STOP_MS = 5_000L
         }

@@ -13,6 +13,19 @@ class SessionGuardsTest {
     private val done = set.copy(completedAt = 1)
 
     @Test
+    fun swapKeepsLoadOfTheSameKindAndClearsTheOther() {
+        val weighted = set.copy(loadKg = 60.0)
+        val bodyweight = set.copy(addedLoadKg = 10.0)
+        assertEquals(60.0, SessionGuards.swapped(weighted, "y", false, 1).loadKg)
+        assertEquals(null, SessionGuards.swapped(weighted, "y", true, 1).addedLoadKg)
+        assertEquals(null, SessionGuards.swapped(weighted, "y", true, 1).loadKg)
+        assertEquals(10.0, SessionGuards.swapped(bodyweight, "y", true, 1).addedLoadKg)
+        val toWeighted = SessionGuards.swapped(bodyweight, "y", false, 1)
+        assertEquals(null, toWeighted.addedLoadKg)
+        assertEquals("y", toWeighted.exerciseId)
+    }
+
+    @Test
     fun finishCountsPendingAndDoneIgnoringRemoved() {
         val check = SessionGuards.finishCheck(listOf(done, set, set, set.copy(deletedAt = 5)))
         assertEquals(FinishCheck(done = 1, pending = 2), check)

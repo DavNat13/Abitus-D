@@ -25,11 +25,15 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.zIndex
 import com.abitusd.app.core.designsystem.theme.AppSpacing
+import kotlinx.coroutines.delay
+
+private const val APPLY_WAIT_MS = 1_000L
 
 /**
  * Column whose items are reordered by dragging a handle after a long press (no extra library).
  * The order changes on screen while dragging and [onMove] is called once, when the finger lifts,
- * with the start and end positions. The new order stays on screen until [items] reflects it.
+ * with the start and end positions. The new order stays on screen until [items] reflects it,
+ * or for a second when the move is not applied.
  * [item] receives the modifier for its drag handle and whether it is being dragged.
  */
 @Composable
@@ -48,6 +52,13 @@ fun <T : Any> ReorderableColumn(
     val haptics = LocalHapticFeedback.current
     val shown = state.shown(items)
     LaunchedEffect(items) { state.settle(items) }
+    // A move that was never applied must not leave a false order on screen.
+    LaunchedEffect(state.held, state.dragKey) {
+        if (state.held != null && state.dragKey == null) {
+            delay(APPLY_WAIT_MS)
+            if (latest == state.held) state.held = null
+        }
+    }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
         shown.forEachIndexed { index, entry ->
             val k = key(entry)
