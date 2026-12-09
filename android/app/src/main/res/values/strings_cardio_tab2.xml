@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Screens opened from the cardio front page (19e, task C). -->
-    <string name="cardio_week_subtitle">Distancia, meta, tiempo y racha de esta semana</string>
+    <string name="cardio_week_subtitle">Distancia, meta, tiempo, racha y pasos de esta semana</string>
     <string name="cardio_week_days">Distancia por día</string>
     <string name="cardio_week_days_chart">Barras con la distancia de cada día de esta semana</string>
     <string name="cardio_week_empty">Aún no hay actividades esta semana</string>
@@ -11,4 +11,9 @@
     <string name="cardio_health_subtitle">Sueño y pulso en reposo desde Health Connect</string>
     <string name="cardio_history_subtitle">Todas tus actividades de cardio, de la más reciente a la más antigua</string>
     <string name="cardio_gear_subtitle">Calzado, unidades, GPS, voz y pulso</string>
+    <string name="steps_title">Pasos</string>
+    <string name="steps_today">Hoy</string>
+    <string name="steps_week_total">Total de la semana</string>
+    <string name="steps_unit">pasos</string>
+    <string name="steps_empty">Health Connect no tiene pasos esta semana</string>
 </resources>

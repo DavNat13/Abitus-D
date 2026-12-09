@@ -71,7 +71,7 @@ fun CardioSectionScreen(
             }
 
             CardioScreen.HEALTH -> {
-                HealthCard()
+                HealthCard(showSteps = false)
             }
 
             CardioScreen.HISTORY -> {

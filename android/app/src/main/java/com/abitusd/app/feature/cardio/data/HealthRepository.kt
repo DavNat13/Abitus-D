@@ -7,6 +7,7 @@ import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
 import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
@@ -15,6 +16,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.Period
 import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -103,6 +105,32 @@ class HealthRepository
                         ?.toInt()
                 }.getOrNull()
             return HealthDay(steps, sleep, resting)
+        }
+
+        /**
+         * Steps of each day from [start] to [end] (inclusive, local time), read with the Health
+         * Connect COUNT_TOTAL aggregate so data from several sources is not counted twice. Nothing
+         * is stored. Null without access or on failure.
+         */
+        suspend fun stepsByDay(
+            start: LocalDate,
+            end: LocalDate,
+        ): Map<LocalDate, Long>? {
+            val c = client() ?: return null
+            return runCatching {
+                c
+                    .aggregateGroupByPeriod(
+                        AggregateGroupByPeriodRequest(
+                            metrics = setOf(StepsRecord.COUNT_TOTAL),
+                            timeRangeFilter =
+                                TimeRangeFilter.between(
+                                    start.atStartOfDay(),
+                                    end.plusDays(1).atStartOfDay(),
+                                ),
+                            timeRangeSlicer = Period.ofDays(1),
+                        ),
+                    ).associate { it.startTime.toLocalDate() to (it.result[StepsRecord.COUNT_TOTAL] ?: 0L) }
+            }.getOrNull()
         }
 
         private companion object {

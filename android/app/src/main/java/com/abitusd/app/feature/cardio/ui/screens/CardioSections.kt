@@ -37,7 +37,7 @@ import com.abitusd.app.feature.cardio.ui.hub.TestsCard
 import com.abitusd.app.feature.cardio.ui.hub.WeekCard
 import com.abitusd.app.feature.cardio.ui.hub.WorkoutsCard
 
-/** Esta semana: the week card with its goal and the distance of each day (pasos llegan en la tarea D). */
+/** Esta semana: the week card with its goal and the distance of each day and the steps of the week. */
 @Composable
 internal fun WeekSection(
     actions: CardioActions,
@@ -56,6 +56,7 @@ internal fun WeekSection(
         }
         DayBars(s.weekDays, { CardioFormat.distance(it, unit) }, stringResource(CardioLabels.unit(unit)))
     }
+    StepsCard()
 }
 
 /** Entrenamientos y pruebas: intervals, plans and field tests, each starting a guided GPS run. */

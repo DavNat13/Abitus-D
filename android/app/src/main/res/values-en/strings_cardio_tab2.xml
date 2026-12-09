@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Screens opened from the cardio front page (19e, task C). -->
-    <string name="cardio_week_subtitle">Distance, goal, time and streak of this week</string>
+    <string name="cardio_week_subtitle">Distance, goal, time, streak and steps of this week</string>
     <string name="cardio_week_days">Distance by day</string>
     <string name="cardio_week_days_chart">Bars with the distance of each day of this week</string>
     <string name="cardio_week_empty">No activities this week yet</string>
@@ -11,4 +11,9 @@
     <string name="cardio_health_subtitle">Sleep and resting heart rate from Health Connect</string>
     <string name="cardio_history_subtitle">All your cardio activities, newest first</string>
     <string name="cardio_gear_subtitle">Shoes, units, GPS, voice and heart rate</string>
+    <string name="steps_title">Steps</string>
+    <string name="steps_today">Today</string>
+    <string name="steps_week_total">Week total</string>
+    <string name="steps_unit">steps</string>
+    <string name="steps_empty">Health Connect has no steps this week</string>
 </resources>

@@ -8,6 +8,7 @@ import com.abitusd.app.core.sync.SyncScheduler
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.HealthDay
 import com.abitusd.app.feature.cardio.data.HealthRepository
+import com.abitusd.app.feature.cardio.domain.HealthAccess
 import com.abitusd.app.feature.cardio.domain.HeartZones
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +21,7 @@ import javax.inject.Inject
 /** Health Connect state: availability, permission and today's summary. */
 data class HealthUi(
     val status: Int = HealthConnectClient.SDK_UNAVAILABLE,
+    val access: HealthAccess = HealthAccess.UNAVAILABLE,
     val connected: Boolean = false,
     val day: HealthDay? = null,
 )
@@ -46,7 +48,8 @@ class HealthViewModel
                 val status = health.status()
                 val connected =
                     status == HealthConnectClient.SDK_AVAILABLE && health.granted().containsAll(health.permissions)
-                mutable.value = HealthUi(status, connected, if (connected) health.today() else null)
+                val day = if (connected) health.today() else null
+                mutable.value = HealthUi(status, HealthAccess.of(status), connected, day)
             }
         }
 
