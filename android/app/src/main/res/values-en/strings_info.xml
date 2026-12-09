@@ -43,10 +43,10 @@
     <string name="info_screen_own">Own exercise</string>
     <string name="info_screen_profile">Profile</string>
     <string name="info_routine_data_d">Name, folder to group it in the list, and notes.</string>
-    <string name="info_routine_ex_d">Each card is an exercise with its sets, reps, load, RPE or RIR, rest and superset letter.</string>
-    <string name="info_routine_menu_d">The three dots of each exercise move it up, down or remove it.</string>
+    <string name="info_routine_ex_d">Each card is an exercise with its number or superset letter and, when folded, a summary of its targets.</string>
+    <string name="info_routine_menu_d">The three dots on each exercise offer Remove; a notice with Undo appears.</string>
     <string name="info_volume_d">Sets per muscle: the main muscle counts in full and the secondary one half. The bar compares with the most worked muscle.</string>
-    <string name="info_routine_actions_d">Save changes, schedule it for today, duplicate, archive or delete it.</string>
+    <string name="info_routine_actions_d">Save routine saves the changes. On an already saved routine you can also Schedule in the calendar (adds it for today), Duplicate, Archive (notice with Undo; it moves to Archived) or Delete (asks for confirmation).</string>
     <string name="info_program_data_d">Program name and how many weeks it lasts.</string>
     <string name="info_program_week_t">Weeks and days</string>
     <string name="info_program_week_d">Tap a day to choose a routine, rest, active rest or leave it unassigned.</string>
@@ -63,5 +63,5 @@
     <string name="info_form_muscles_d">Main muscles (required), secondary ones and equipment; you can pick several.</string>
     <string name="info_profile_prefs_d">Language, theme, units, notifications, security, lock, exporting and importing your data, trash and encrypted backup. Each section explains what it is for.</string>
     <string name="info_profile_legal_d">App version, support contact, privacy policy, terms of use and credits.</string>
-    <string name="info_profile_account_d">Signing out deletes your data from this device; it stays in your account.</string>
+    <string name="info_profile_account_d">Signing out asks for confirmation and deletes your data from this device; it stays in your account.</string>
 </resources>

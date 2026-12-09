@@ -74,6 +74,6 @@
     <string name="progression_percent">Load percentage</string>
     <string name="progression_rpe">Rising RPE</string>
     <string name="info_blocks_d">Each block groups weeks under one phase. The line shows one cell per week in its phase colour.</string>
-    <string name="info_phase_d">Accumulation adds volume, intensification raises load, deload cuts sets to 60 %% and load to 85 %%, and test measures your max to recalculate loads.</string>
+    <string name="info_phase_d" formatted="false">Accumulation adds volume, intensification raises load, deload cuts sets to 60 % and load to 85 %, and test measures your max to recalculate loads.</string>
     <string name="info_progression_d">Double progression raises load once every set reaches the top of the range. Percentage and RPE rise each week of the block.</string>
 </resources>

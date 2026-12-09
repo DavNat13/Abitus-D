@@ -74,6 +74,6 @@
     <string name="progression_percent">Porcentaje de carga</string>
     <string name="progression_rpe">RPE creciente</string>
     <string name="info_blocks_d">Cada bloque agrupa semanas con una fase. La línea muestra una celda por semana con el color de su fase.</string>
-    <string name="info_phase_d">Acumulación suma volumen, intensificación sube la carga, descarga reduce series al 60 %% y carga al 85 %%, y prueba mide tu máximo para recalcular cargas.</string>
+    <string name="info_phase_d" formatted="false">Acumulación suma volumen, intensificación sube la carga, descarga reduce series al 60 % y carga al 85 %, y prueba mide tu máximo para recalcular cargas.</string>
     <string name="info_progression_d">Doble progresión sube la carga cuando completas el rango alto en todas las series. Porcentaje y RPE suben cada semana del bloque.</string>
 </resources>

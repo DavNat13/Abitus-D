@@ -18,6 +18,7 @@ object InfoCatalog {
     val all: Map<String, ScreenInfo> =
         mapOf(
             "home" to BrowseInfo.home,
+            "weather detail" to BrowseInfo.weather,
             "library" to BrowseInfo.library,
             "exercise detail" to EditorInfo.detail,
             "own exercise" to EditorInfo.ownExercise,

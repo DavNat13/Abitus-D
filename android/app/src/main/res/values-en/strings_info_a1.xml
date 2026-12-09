@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_po_1_t">While you swim</string>
+    <string name="ia_po_1_p1">At the top you see distance, time, lengths and pace per 100 m (per 100 yd if you chose 25 yd), the time of the last length and Resting while you pause.</string>
+    <string name="ia_po_1_p2">The big Length button counts one length with a tap; it is locked while you rest.</string>
+    <string name="ia_po_1_p3">Stroke changes the stroke of the next lengths.</string>
+    <string name="ia_po_1_p4">Rest marks a pause between lengths and Resume picks it up again.</string>
+    <string name="ia_po_1_p5">Undo length removes the last one you counted.</string>
+    <string name="ia_po_1_p6">Finish asks for confirmation and saves the lengths, the swimming time and the gear.</string>
+    <string name="ia_po_2_t">Before you start</string>
+    <string name="ia_po_2_p1">Pool length: 25 m, 50 m, 25 yd or Other (10 to 100 m).</string>
+    <string name="ia_po_2_p2">Stroke: the one for the first lengths.</string>
+    <string name="ia_po_2_p3">Swim set: Free swim or a ready-made set, such as 8 x 100 m every 2:00, 4 x 200 m every 4:00 or 10 x 50 m every 1:00.</string>
+    <string name="ia_po_2_p4">Gear: a switch for Pull buoy, Paddles, Fins and Kickboard.</string>
+    <string name="ia_po_3_t">Set card</string>
+    <string name="ia_po_3_d">If you chose a set, a card shows the current step, the meters left and the countdown to the next start; when you finish it says the set is done.</string>
+    <string name="ia_po_n1">The screen stays on while you swim.</string>
+    <string name="ia_mf_1_t">Form fields</string>
+    <string name="ia_mf_1_p1">Name: optional; if left empty the sport name is used.</string>
+    <string name="ia_mf_1_p2">Duration (min): required and greater than zero.</string>
+    <string name="ia_mf_1_p3">Distance: only shown for activities that measure it, where it is required.</string>
+    <string name="ia_mf_1_p4">Result: matches only, for example 3-1.</string>
+    <string name="ia_mf_1_p5">Notes: free text. Save records the activity.</string>
+    <string name="ia_mf_n1">If the duration or distance is missing, a Check the duration and distance notice appears and nothing is saved.</string>
+    <string name="ia_mf_n2">If the exercise catalog is not up to date, connect for a moment and try again. If you leave with changes, the app asks before discarding them.</string>
+    <string name="ia_pr_1_t">Health data encryption</string>
+    <string name="ia_pr_1_d">Your heart rate, measurements and injuries are encrypted on the phone before they are sent. Tap the row to turn it on with your account password. If you reset your password from another device without this one, data saved earlier cannot be read.</string>
+    <string name="ia_st_gen_p1">Language: Spanish or English; applied right away.</string>
+    <string name="ia_st_gen_p2">Theme: Light, Dark, System or Pure black.</string>
+    <string name="ia_st_gen_p3">Exercise names in English: choose the disciplines whose names you prefer in English.</string>
+    <string name="ia_st_uni_p1">First day of the week and Distance (kilometers or miles).</string>
+    <string name="ia_st_trn_p1">Screen on during the session: it stays on while you log sets.</string>
+    <string name="ia_st_trn_p2">Analysis: 1RM formula, verdict window and threshold, and minimum and maximum weekly sets per muscle; the same as in Progress.</string>
+    <string name="ia_st_not_p1">Workout reminders, End of rest, Activity in progress and Clock and timers: each row opens the Android settings for that notice.</string>
+    <string name="ia_st_not_p2">Quiet hours: when on, you pick From and To.</string>
+    <string name="ia_st_pri_p1">Automatic weather: queries Open-Meteo at start, every 15 minutes and at the end, with your approximate area (1 km).</string>
+    <string name="ia_st_sto_p1">Encrypted data on the phone and Cache, each with its size; Clear only deletes the cache.</string>
+    <string name="ia_st_sec_p1">Password: change it with the current one and a new one; it signs out your other devices and notifies you by email.</string>
+    <string name="ia_st_sec_p2">Devices: where your account is open; sign out one or all of them.</string>
+    <string name="ia_st_sec_p3">App lock: fingerprint or phone PIN on opening and after 30 seconds away; it needs a screen lock on the phone.</string>
+    <string name="ia_st_dat_p1">Export my data: a JSON file with everything in your account.</string>
+    <string name="ia_st_dat_p2">Export sets and activities (CSV) and routes (GPX); Import sets (CSV).</string>
+    <string name="ia_st_dat_p3">Trash: deleted sessions and routines, recoverable for 30 days.</string>
+    <string name="ia_st_dat_p4">Delete account: asks for your password and erases everything for good; export your data first if you want a copy.</string>
+    <string name="ia_st_bak_p1">Save backup and Restore backup (your own account only).</string>
+    <string name="ia_st_bak_p2">Weekly backup: once a week in the folder you choose; it replaces the previous one.</string>
+</resources>

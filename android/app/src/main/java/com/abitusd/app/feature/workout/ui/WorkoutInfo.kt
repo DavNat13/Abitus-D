@@ -71,7 +71,7 @@ object WorkoutInfo {
                         R.string.inf_se_8_t,
                         points = listOf(R.string.inf_se_8_p1, R.string.inf_se_8_p2, R.string.inf_se_8_p3),
                     ),
-                ),
+                ) + WorkoutInfoMore.session,
         )
 
     val preview =
@@ -86,7 +86,7 @@ object WorkoutInfo {
                     InfoSection(AppIcons.Alternative, R.string.plan_travel, R.string.info_travel_d),
                     InfoSection(AppIcons.Rest, R.string.info_readiness_t, R.string.info_readiness_d),
                     InfoSection(AppIcons.Start, R.string.info_start_t, R.string.info_start_d),
-                ),
+                ) + WorkoutInfoMore.preview,
             notices = listOf(InfoNotice(R.string.inf_pv_n1)),
         )
 

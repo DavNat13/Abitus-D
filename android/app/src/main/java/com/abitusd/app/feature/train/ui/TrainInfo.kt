@@ -54,7 +54,13 @@ object TrainInfo {
                     InfoSection(
                         AppIcons.Week,
                         R.string.inf_pg_1_t,
-                        points = listOf(R.string.inf_pg_1_p1, R.string.inf_pg_1_p2, R.string.inf_pg_1_p3),
+                        points =
+                            listOf(
+                                R.string.inf_pg_1_p1,
+                                R.string.inf_pg_1_p2,
+                                R.string.inf_pg_1_p3,
+                                R.string.ia_pgm_1_p4,
+                            ),
                     ),
                     InfoSection(AppIcons.Progression, R.string.inf_pg_2_t, R.string.inf_pg_2_d),
                 ),
@@ -90,6 +96,17 @@ object TrainInfo {
                         R.string.inf_cl_3_t,
                         points = listOf(R.string.inf_cl_3_p1, R.string.inf_cl_3_p2, R.string.inf_cl_3_p3),
                     ),
+                    InfoSection(
+                        AppIcons.Today,
+                        R.string.ia_cl_5_t,
+                        points =
+                            listOf(
+                                R.string.ia_cl_5_p1,
+                                R.string.ia_cl_5_p2,
+                                R.string.ia_cl_5_p3,
+                                R.string.ia_cl_5_p4,
+                            ),
+                    ),
                     InfoSection(AppIcons.Share, R.string.inf_cl_4_t, R.string.inf_cl_4_d),
                 ),
         )
@@ -106,6 +123,7 @@ object TrainInfo {
                         R.string.inf_tp_1_t,
                         steps = listOf(R.string.inf_tp_1_s1, R.string.inf_tp_1_s2, R.string.inf_tp_1_s3),
                     ),
+                    InfoSection(PlanIcons.Templates, R.string.ia_tp_2_t, R.string.ia_tp_2_d),
                 ),
             notices = listOf(InfoNotice(R.string.inf_tp_n1, warning = true)),
         )

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_po_1_t">Mientras nadas</string>
+    <string name="ia_po_1_p1">Arriba ves la distancia, el tiempo, los largos y el ritmo por 100 m (por 100 yd si elegiste 25 yd), el tiempo del último largo y Descansando cuando estás en pausa.</string>
+    <string name="ia_po_1_p2">El botón grande Largo cuenta un largo con un toque; se bloquea mientras descansas.</string>
+    <string name="ia_po_1_p3">Estilo cambia el estilo de los siguientes largos.</string>
+    <string name="ia_po_1_p4">Descanso marca una pausa entre largos y Seguir la retoma.</string>
+    <string name="ia_po_1_p5">Deshacer largo quita el último que contaste.</string>
+    <string name="ia_po_1_p6">Terminar pide confirmación y guarda los largos, el tiempo nadando y el material.</string>
+    <string name="ia_po_2_t">Antes de empezar</string>
+    <string name="ia_po_2_p1">Largo de la piscina: 25 m, 50 m, 25 yd u Otro (de 10 a 100 m).</string>
+    <string name="ia_po_2_p2">Estilo: el de los primeros largos.</string>
+    <string name="ia_po_2_p3">Serie: Nado libre o una serie lista, como 8 x 100 m cada 2:00, 4 x 200 m cada 4:00 o 10 x 50 m cada 1:00.</string>
+    <string name="ia_po_2_p4">Material: un interruptor para Pull buoy, Paletas, Aletas y Tabla.</string>
+    <string name="ia_po_3_t">Tarjeta de serie</string>
+    <string name="ia_po_3_d">Si elegiste una serie, una tarjeta muestra el paso actual, los metros que faltan y la cuenta atrás hasta la próxima salida; al terminar indica que la serie está hecha.</string>
+    <string name="ia_po_n1">La pantalla se mantiene encendida mientras nadas.</string>
+    <string name="ia_mf_1_t">Campos del formulario</string>
+    <string name="ia_mf_1_p1">Nombre: opcional; si lo dejas vacío se usa el nombre del deporte.</string>
+    <string name="ia_mf_1_p2">Duración (min): obligatoria y mayor que cero.</string>
+    <string name="ia_mf_1_p3">Distancia: solo aparece en las actividades que la miden, y ahí es obligatoria.</string>
+    <string name="ia_mf_1_p4">Resultado: solo en partidos, por ejemplo 3-1.</string>
+    <string name="ia_mf_1_p5">Notas: texto libre. Guardar registra la actividad.</string>
+    <string name="ia_mf_n1">Si falta la duración o la distancia, aparece Revisa la duración y la distancia y no se guarda.</string>
+    <string name="ia_mf_n2">Si el catálogo de ejercicios no está al día, conéctate un momento y vuelve a intentarlo. Si sales con cambios, la app pregunta antes de descartarlos.</string>
+    <string name="ia_pr_1_t">Cifrado de datos de salud</string>
+    <string name="ia_pr_1_d">Tu pulso, tus medidas y tus lesiones se cifran en el teléfono antes de enviarse. Toca la fila para activarlo con la contraseña de tu cuenta. Si restableces la contraseña desde otro dispositivo sin este, los datos guardados antes no se podrán leer.</string>
+    <string name="ia_st_gen_p1">Idioma: español o inglés; se aplica al instante.</string>
+    <string name="ia_st_gen_p2">Tema: Claro, Oscuro, Sistema o Negro puro.</string>
+    <string name="ia_st_gen_p3">Nombres de ejercicios en inglés: elige las disciplinas cuyos nombres prefieres en inglés.</string>
+    <string name="ia_st_uni_p1">Primer día de la semana y Distancia (kilómetros o millas).</string>
+    <string name="ia_st_trn_p1">Pantalla encendida en la sesión: no se apaga mientras registras series.</string>
+    <string name="ia_st_trn_p2">Análisis: fórmula de 1RM, ventana y umbral del veredicto, y series semanales mínimas y máximas por músculo; son los mismos de Progreso.</string>
+    <string name="ia_st_not_p1">Recordatorios de entrenamiento, Fin del descanso, Actividad en curso y Reloj y temporizadores: cada fila abre los ajustes de Android de ese aviso.</string>
+    <string name="ia_st_not_p2">Horario de silencio: al activarlo eliges Desde y Hasta.</string>
+    <string name="ia_st_pri_p1">Clima automático: consulta Open-Meteo al iniciar, cada 15 minutos y al terminar, con tu zona aproximada (1 km).</string>
+    <string name="ia_st_sto_p1">Datos cifrados en el teléfono y Caché, cada uno con su tamaño; Vaciar solo borra la caché.</string>
+    <string name="ia_st_sec_p1">Contraseña: se cambia con la actual y una nueva; cierra la sesión en tus otros dispositivos y te avisa por correo.</string>
+    <string name="ia_st_sec_p2">Dispositivos: dónde está abierta tu cuenta; cierra la sesión de uno o de todos.</string>
+    <string name="ia_st_sec_p3">Bloqueo de la app: huella o PIN del teléfono al abrirla y tras 30 segundos fuera; necesita un bloqueo de pantalla en el teléfono.</string>
+    <string name="ia_st_dat_p1">Exportar mis datos: un archivo JSON con todo lo de tu cuenta.</string>
+    <string name="ia_st_dat_p2">Exportar series y actividades (CSV) y rutas (GPX); Importar series (CSV).</string>
+    <string name="ia_st_dat_p3">Papelera: sesiones y rutinas borradas, recuperables durante 30 días.</string>
+    <string name="ia_st_dat_p4">Eliminar cuenta: pide tu contraseña y borra todo para siempre; exporta tus datos antes si quieres una copia.</string>
+    <string name="ia_st_bak_p1">Guardar respaldo y Restaurar respaldo (solo de tu propia cuenta).</string>
+    <string name="ia_st_bak_p2">Respaldo semanal: una vez por semana en la carpeta que elijas; reemplaza el anterior.</string>
+</resources>

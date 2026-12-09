@@ -2,6 +2,7 @@ package com.abitusd.app.feature.home.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -29,6 +31,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppCard
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.SkeletonListItem
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
@@ -36,9 +39,11 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.designsystem.theme.LightAppColors
 import com.abitusd.app.feature.auth.ui.AuthTrackBand
 import com.abitusd.app.feature.cardio.ui.hub.LocationExplainSheet
 import com.abitusd.app.feature.cardio.ui.hub.rememberLocationGate
+import com.abitusd.app.feature.workout.ui.BrowseInfo
 
 private val SheetOverlap = 24.dp
 private const val SKELETON_ROWS = 3
@@ -60,7 +65,12 @@ fun WeatherDetailScreen(
             .verticalScroll(rememberScrollState()),
     ) {
         Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars).fillMaxWidth().background(colors.background))
-        AuthTrackBand(stringResource(R.string.weather_detail_title), onBack)
+        Box(Modifier.fillMaxWidth()) {
+            AuthTrackBand(stringResource(R.string.weather_detail_title), onBack)
+            Box(Modifier.align(Alignment.TopEnd).padding(AppSpacing.xxs)) {
+                InfoButton(BrowseInfo.weather, LightAppColors.onHero)
+            }
+        }
         Column(
             Modifier
                 .offset(y = -SheetOverlap)

@@ -76,4 +76,28 @@ object BrowseInfo {
                     InfoSection(AppIcons.OwnExercise, R.string.inf_li_6_t, R.string.inf_li_6_d),
                 ),
         )
+
+    val weather =
+        ScreenInfo(
+            R.string.ia_wd_title,
+            WeatherIcons.Temperature,
+            R.string.ia_wd_s,
+            sections =
+                listOf(
+                    InfoSection(WeatherIcons.Temperature, R.string.ia_wd_1_t, R.string.ia_wd_1_d),
+                    InfoSection(AppIcons.Timer, R.string.ia_wd_2_t, R.string.ia_wd_2_d),
+                    InfoSection(AppIcons.Calendar, R.string.ia_wd_3_t, R.string.ia_wd_3_d),
+                    InfoSection(
+                        WeatherIcons.Wind,
+                        R.string.ia_wd_4_t,
+                        R.string.ia_wd_4_d,
+                        points = listOf(R.string.ia_wd_4_p1, R.string.ia_wd_4_p2, R.string.ia_wd_4_p3),
+                    ),
+                    InfoSection(
+                        WeatherIcons.Place,
+                        R.string.ia_wd_5_t,
+                        points = listOf(R.string.ia_wd_5_p1, R.string.ia_wd_5_p2),
+                    ),
+                ),
+        )
 }

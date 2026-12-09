@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_wd_title">Clima</string>
+    <string name="ia_wd_s">El clima de tu zona al detalle: ahora, las próximas horas, los próximos 7 días y cada lectura.</string>
+    <string name="ia_wd_1_t">Ahora</string>
+    <string name="ia_wd_1_d">Tu zona, la temperatura con su icono y la condición, y los valores mínimo y máximo de hoy. Debajo, la hora de la lectura (se actualiza cada 15 minutos) y el botón Actualizar el clima.</string>
+    <string name="ia_wd_2_t">Próximas horas</string>
+    <string name="ia_wd_2_d">Una franja que se desliza de lado, desde Ahora, con la temperatura de cada hora y la probabilidad de lluvia cuando es relevante.</string>
+    <string name="ia_wd_3_t">Próximos 7 días</string>
+    <string name="ia_wd_3_d">Un día por fila, empezando por Hoy, con su probabilidad de lluvia y los valores mínimo y máximo.</string>
+    <string name="ia_wd_4_t">Detalles</string>
+    <string name="ia_wd_4_d">Una fila por lectura; si falta un valor dice Sin dato.</string>
+    <string name="ia_wd_4_p1">Probabilidad de lluvia, viento con rachas, humedad, índice UV, calidad del aire, presión y nubosidad.</string>
+    <string name="ia_wd_4_p2">Precipitación en mm, dirección del viento en grados, amanecer y atardecer, cuando hay dato.</string>
+    <string name="ia_wd_4_p3">Al final, los créditos: datos de Open-Meteo.com y, para la calidad del aire, Copernicus CAMS.</string>
+    <string name="ia_wd_5_t">Sin ubicación o sin datos</string>
+    <string name="ia_wd_5_p1">Sin permiso, Permitir ubicación explica para qué se usa; se redondea a unos 1 km antes de consultar.</string>
+    <string name="ia_wd_5_p2">Si no hay datos para tu zona, un aviso con Reintentar. Mientras carga se ven marcadores grises.</string>
+    <string name="ia_ck_1_t">Elegir reloj</string>
+    <string name="ia_ck_1_p1">Modo o perfil y Desde una rutina: eligen qué cuenta el reloj.</string>
+    <string name="ia_ck_1_p2">Cuenta regresiva al empezar: sin ella o con 10 s para prepararte.</string>
+    <string name="ia_ck_1_p3">Guardar perfil le pone nombre a lo que ajustaste y Eliminar perfil lo borra (pide confirmación).</string>
+    <string name="ia_ck_1_p4">Rondas y la secuencia de fases se ajustan en la misma tarjeta; cada fase se puede quitar.</string>
+    <string name="ia_ck_2_t">Mientras corre</string>
+    <string name="ia_ck_2_p1">Pausar y Seguir, y Terminar, siempre.</string>
+    <string name="ia_ck_2_p2">Según el modo: Vuelta (cronómetro), +15 s, Saltar, Listo y Ronda hecha.</string>
+    <string name="ia_ck_2_p3">Las vueltas se listan con la Mejor y la Peor, y puedes ponerles nombre.</string>
+    <string name="ia_ck_3_t">Otras tarjetas</string>
+    <string name="ia_ck_3_p1">Compartir y Importar perfil, y Mostrar o Escanear QR.</string>
+    <string name="ia_ck_3_p2">Metrónomo: pulsos por minuto, con iniciar y detener.</string>
+    <string name="ia_ck_3_p3">Hora (con la última desviación medida), Cuenta regresiva a una fecha e Historial de vueltas con Exportar a CSV.</string>
+    <string name="ia_ck_3_p4">Multitemporizador: varios temporizadores con nombre y minutos; cada uno suena por su cuenta, aunque cierres la app.</string>
+    <string name="ia_ck_3_p5">Isométricos y habilidades: mide cuánto mantienes una posición y guarda tu mejor marca.</string>
+    <string name="ia_ck_3_p6">Test de campo: Course navette (20 m), Yo-Yo de recuperación intermitente nivel 1 o Sprint de 30 m.</string>
+    <string name="ia_ck_4_t">Ajustes al pie</string>
+    <string name="ia_ck_4_p1">Señales: Sonido, voz y vibración, o Solo vibración y pantalla.</string>
+    <string name="ia_ck_4_p2">Pantalla encendida: Normal, o Encendida mientras corre (usa más batería).</string>
+</resources>

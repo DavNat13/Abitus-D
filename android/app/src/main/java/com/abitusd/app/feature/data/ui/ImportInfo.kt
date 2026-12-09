@@ -90,7 +90,13 @@ object ImportInfo {
                     InfoSection(
                         AppIcons.Train,
                         R.string.inf_rt_1_t,
-                        points = listOf(R.string.inf_rt_1_p1, R.string.inf_rt_1_p2),
+                        points =
+                            listOf(
+                                R.string.inf_rt_1_p1,
+                                R.string.inf_rt_1_p2,
+                                R.string.ia_rt_1_p3,
+                                R.string.ia_rt_1_p4,
+                            ),
                     ),
                     InfoSection(
                         AppIcons.Add,

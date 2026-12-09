@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_wd_title">Weather</string>
+    <string name="ia_wd_s">The weather in your area in detail: now, the next hours, the next 7 days and every reading.</string>
+    <string name="ia_wd_1_t">Now</string>
+    <string name="ia_wd_1_d">Your area, the temperature with its icon and the condition, and today\'s minimum and maximum. Below, the time of the reading (it updates every 15 minutes) and the Refresh weather button.</string>
+    <string name="ia_wd_2_t">Next hours</string>
+    <string name="ia_wd_2_d">A strip you can scroll sideways, starting at Now, with the temperature of each hour and the chance of rain when it matters.</string>
+    <string name="ia_wd_3_t">Next 7 days</string>
+    <string name="ia_wd_3_d">One day per row, starting with Today, with its chance of rain and the minimum and maximum.</string>
+    <string name="ia_wd_4_t">Details</string>
+    <string name="ia_wd_4_d">One row per reading; if a value is missing it says No data.</string>
+    <string name="ia_wd_4_p1">Chance of rain, wind with gusts, humidity, UV index, air quality, pressure and cloud cover.</string>
+    <string name="ia_wd_4_p2">Precipitation in mm, wind direction in degrees, sunrise and sunset, when available.</string>
+    <string name="ia_wd_4_p3">At the end, the credits: data from Open-Meteo.com and, for air quality, Copernicus CAMS.</string>
+    <string name="ia_wd_5_t">No location or no data</string>
+    <string name="ia_wd_5_p1">Without permission, Allow location explains what it is for; it is rounded to about 1 km before asking.</string>
+    <string name="ia_wd_5_p2">If there is no data for your area, a notice with Retry appears. While loading you see gray placeholders.</string>
+    <string name="ia_ck_1_t">Choose a clock</string>
+    <string name="ia_ck_1_p1">Mode or profile and From a routine: choose what the clock counts.</string>
+    <string name="ia_ck_1_p2">Countdown at start: none, or 10 s to get ready.</string>
+    <string name="ia_ck_1_p3">Save profile names what you set up and Delete profile removes it (asks for confirmation).</string>
+    <string name="ia_ck_1_p4">Rounds and the sequence of phases are set on the same card; each phase can be removed.</string>
+    <string name="ia_ck_2_t">While it runs</string>
+    <string name="ia_ck_2_p1">Pause and Resume, and Finish, always.</string>
+    <string name="ia_ck_2_p2">Depending on the mode: Lap (stopwatch), +15 s, Skip, Done and Round done.</string>
+    <string name="ia_ck_2_p3">Laps are listed with the Best and the Slowest, and you can name them.</string>
+    <string name="ia_ck_3_t">Other cards</string>
+    <string name="ia_ck_3_p1">Share and Import profile, and Show or Scan QR.</string>
+    <string name="ia_ck_3_p2">Metronome: beats per minute, with start and stop.</string>
+    <string name="ia_ck_3_p3">Time of day (with the last measured deviation), Countdown to a date and Lap history with Export to CSV.</string>
+    <string name="ia_ck_3_p4">Multi-timer: several timers with a name and minutes; each one sounds on its own, even if you close the app.</string>
+    <string name="ia_ck_3_p5">Isometrics and skills: measures how long you hold a position and keeps your best.</string>
+    <string name="ia_ck_3_p6">Field test: 20 m shuttle run, Yo-Yo Intermittent Recovery level 1 or 30 m sprint.</string>
+    <string name="ia_ck_4_t">Settings at the bottom</string>
+    <string name="ia_ck_4_p1">Signals: Sound, voice and vibration, or Vibration and screen only.</string>
+    <string name="ia_ck_4_p2">Screen on: Normal, or On while running (uses more battery).</string>
+</resources>

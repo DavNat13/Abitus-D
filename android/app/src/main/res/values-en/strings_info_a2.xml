@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_re_1_t">Targets of each exercise</string>
+    <string name="ia_re_1_d">Tap the card to unfold them; folded, it shows a summary. A new exercise opens by itself.</string>
+    <string name="ia_re_1_p1">Sets; Min reps and Max reps (a range of repetitions).</string>
+    <string name="ia_re_1_p2">Load (kg), RPE (1 to 10) and RIR (0 to 10).</string>
+    <string name="ia_re_1_p3">Rest in seconds, up to 3600.</string>
+    <string name="ia_re_1_p4">Superset (letter): a letter marks the exercise as part of a superset and the card shows it instead of the number; empty means no superset.</string>
+    <string name="ia_re_2_t">Reorder</string>
+    <string name="ia_re_2_d">Press and hold the handle on the card and drag, or use the Move up and Move down buttons under the name.</string>
+    <string name="ia_re_n1">Nothing is saved until you tap Save routine; if you leave with changes, the app asks before discarding them.</string>
+    <string name="ia_pe_1_t">Blocks: create and order</string>
+    <string name="ia_pe_1_p1">With no blocks you can Create a 4-week mesocycle or Add block.</string>
+    <string name="ia_pe_1_p2">With blocks, a timeline with the total weeks and one card per block appear.</string>
+    <string name="ia_pe_1_p3">The three dots on each block offer Move up, Move down and Remove block (with an Undo notice).</string>
+    <string name="ia_pe_1_p4">The sum of the weeks of the blocks sets the weeks of the program.</string>
+    <string name="ia_pe_2_t">Edit block</string>
+    <string name="ia_pe_2_p1">Name (optional): if left empty the phase is used.</string>
+    <string name="ia_pe_2_p2">Phase: Accumulation, Intensification, Deload or Test.</string>
+    <string name="ia_pe_2_p3">Goal: General, Strength, Hypertrophy, Endurance or Skill.</string>
+    <string name="ia_pe_2_p4">Length in weeks and Progression: no automatic progression, double progression, load percentage or rising RPE, with its step.</string>
+    <string name="ia_pe_2_p5">Exercise swaps in this block: replace a planned exercise with another, or Keep the planned one.</string>
+    <string name="ia_pe_3_t">Choose the day</string>
+    <string name="ia_pe_3_p1">Saved routines: tap one to assign it.</string>
+    <string name="ia_pe_3_p2">New day: type what you will do, such as Upper 1, and Create and assign makes a routine with that name.</string>
+    <string name="ia_pe_3_p3">Edit this day\'s exercises opens the assigned routine.</string>
+    <string name="ia_pe_3_p4">Other options: Rest, Active rest or Unassigned.</string>
+    <string name="ia_pe_4_t">Repeat week 1</string>
+    <string name="ia_pe_4_d">With more than one week, Repeat week 1 in every week copies its days to the others; if they already had days, it asks for confirmation before replacing them.</string>
+    <string name="ia_pe_n1">Blocks need the program to be saved: in a new one, a notice asks you to save it first. Delete asks for confirmation and does not change workouts already scheduled.</string>
+    <string name="ia_cl_5_t">Day detail</string>
+    <string name="ia_cl_5_p1">Each workout shows its status (Planned, Done or Skipped), the time if you set one and the day it was moved from.</string>
+    <string name="ia_cl_5_p2">Skip and Time and reminder only appear on planned workouts; Move to tomorrow, Reschedule and Remove appear on all of them.</string>
+    <string name="ia_cl_5_p3">An active rest day shows as a row with no routine.</string>
+    <string name="ia_cl_5_p4">Day load: the planned sets of that day. With no workouts, the day says so.</string>
+    <string name="ia_pgm_1_p4">Each card shows the name and how many weeks it lasts; with no programs a message suggests creating one or using a template.</string>
+    <string name="ia_rt_1_p3">Each card shows the name and the first line of the notes; archived ones look dimmed.</string>
+    <string name="ia_rt_1_p4">Groups are named after the folder; routines with no folder go under No folder. With no routines, a message suggests creating one or using a template.</string>
+    <string name="ia_tp_2_t">What each card shows</string>
+    <string name="ia_tp_2_d">The template name and its description. Tapping it shows Template created, or a notice if the exercise library is missing.</string>
+</resources>

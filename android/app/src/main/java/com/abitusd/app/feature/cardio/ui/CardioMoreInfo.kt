@@ -1,6 +1,7 @@
 package com.abitusd.app.feature.cardio.ui
 
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.InfoNotice
 import com.abitusd.app.core.designsystem.component.InfoSection
 import com.abitusd.app.core.designsystem.component.ScreenInfo
 import com.abitusd.app.core.designsystem.icon.AppIcons
@@ -46,6 +47,19 @@ object CardioMoreInfo {
                 listOf(
                     InfoSection(AppIcons.Edit, R.string.info_cardio_manual_t, R.string.info_cardio_manual_form_d),
                     InfoSection(AppIcons.Progression, R.string.info_cardio_effort_t, R.string.info_cardio_effort_d),
+                    InfoSection(
+                        AppIcons.Notes,
+                        R.string.ia_mf_1_t,
+                        points =
+                            listOf(
+                                R.string.ia_mf_1_p1,
+                                R.string.ia_mf_1_p2,
+                                R.string.ia_mf_1_p3,
+                                R.string.ia_mf_1_p4,
+                                R.string.ia_mf_1_p5,
+                            ),
+                    ),
                 ),
+            notices = listOf(InfoNotice(R.string.ia_mf_n1, warning = true), InfoNotice(R.string.ia_mf_n2)),
         )
 }

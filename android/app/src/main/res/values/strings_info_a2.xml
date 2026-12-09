@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ia_re_1_t">Objetivos de cada ejercicio</string>
+    <string name="ia_re_1_d">Toca la tarjeta para desplegarlos; plegada muestra un resumen. Un ejercicio nuevo se abre solo.</string>
+    <string name="ia_re_1_p1">Series; Reps mín. y Reps máx. (un rango de repeticiones).</string>
+    <string name="ia_re_1_p2">Carga (kg), RPE (de 1 a 10) y RIR (de 0 a 10).</string>
+    <string name="ia_re_1_p3">Descanso en segundos, hasta 3600.</string>
+    <string name="ia_re_1_p4">Superserie (letra): una letra marca el ejercicio como parte de una superserie y la tarjeta muestra esa letra en vez del número; vacío es sin superserie.</string>
+    <string name="ia_re_2_t">Ordenar</string>
+    <string name="ia_re_2_d">Mantén pulsada el asa de la tarjeta y arrastra, o usa los botones Subir y Bajar bajo el nombre.</string>
+    <string name="ia_re_n1">Nada se guarda hasta pulsar Guardar rutina; si sales con cambios, la app pregunta antes de descartarlos.</string>
+    <string name="ia_pe_1_t">Bloques: crear y ordenar</string>
+    <string name="ia_pe_1_p1">Sin bloques puedes Crear un mesociclo de 4 semanas o Agregar bloque.</string>
+    <string name="ia_pe_1_p2">Con bloques aparece la línea de tiempo con el total de semanas y una tarjeta por bloque.</string>
+    <string name="ia_pe_1_p3">Los tres puntos de cada bloque ofrecen Subir, Bajar y Quitar bloque (con aviso Deshacer).</string>
+    <string name="ia_pe_1_p4">La suma de las semanas de los bloques fija las semanas del programa.</string>
+    <string name="ia_pe_2_t">Editar bloque</string>
+    <string name="ia_pe_2_p1">Nombre (opcional): si lo dejas vacío se usa la fase.</string>
+    <string name="ia_pe_2_p2">Fase: Acumulación, Intensificación, Descarga o Prueba.</string>
+    <string name="ia_pe_2_p3">Objetivo: General, Fuerza, Hipertrofia, Resistencia o Habilidad.</string>
+    <string name="ia_pe_2_p4">Duración en semanas y Progresión: sin progresión automática, doble progresión, porcentaje de carga o RPE creciente, con su incremento.</string>
+    <string name="ia_pe_2_p5">Cambios de ejercicio en este bloque: cambia un ejercicio planificado por otro, o Mantener el planificado.</string>
+    <string name="ia_pe_3_t">Elegir el día</string>
+    <string name="ia_pe_3_p1">Rutinas guardadas: toca una para asignarla.</string>
+    <string name="ia_pe_3_p2">Nuevo día: escribe qué harás, como Upper 1, y Crear y asignar hace una rutina con ese nombre.</string>
+    <string name="ia_pe_3_p3">Editar ejercicios de este día abre la rutina asignada.</string>
+    <string name="ia_pe_3_p4">Otras opciones: Descanso, Descanso activo o Sin asignar.</string>
+    <string name="ia_pe_4_t">Repetir la semana 1</string>
+    <string name="ia_pe_4_d">Con más de una semana, Repetir semana 1 en todas las semanas copia sus días a las demás; si ya tenían días, pide confirmación antes de reemplazarlos.</string>
+    <string name="ia_pe_n1">Los bloques necesitan el programa guardado: en uno nuevo, un aviso pide guardarlo primero. Eliminar pide confirmación y no cambia los entrenamientos ya programados.</string>
+    <string name="ia_cl_5_t">Detalle del día</string>
+    <string name="ia_cl_5_p1">Cada entrenamiento muestra su estado (Planificado, Hecho u Omitido), la hora si la fijaste y desde qué día fue movido.</string>
+    <string name="ia_cl_5_p2">Omitir y Hora y recordatorio solo aparecen en entrenamientos planificados; Mover a mañana, Reprogramar y Quitar, en todos.</string>
+    <string name="ia_cl_5_p3">Un día de descanso activo aparece como una fila sin rutina.</string>
+    <string name="ia_cl_5_p4">Carga del día: las series planificadas de ese día. Sin entrenamientos, el día lo indica.</string>
+    <string name="ia_pgm_1_p4">Cada tarjeta muestra el nombre y cuántas semanas dura; sin programas aparece un mensaje para crear uno o usar una plantilla.</string>
+    <string name="ia_rt_1_p3">Cada tarjeta muestra el nombre y la primera línea de las notas; las archivadas se ven atenuadas.</string>
+    <string name="ia_rt_1_p4">Los grupos llevan el nombre de la carpeta; sin carpeta van en Sin carpeta. Sin rutinas, un mensaje sugiere crear una o usar una plantilla.</string>
+    <string name="ia_tp_2_t">Qué muestra cada tarjeta</string>
+    <string name="ia_tp_2_d">El nombre de la plantilla y su descripción. Al tocarla aparece Plantilla creada, o un aviso si falta la biblioteca de ejercicios.</string>
+</resources>
