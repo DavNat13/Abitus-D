@@ -13,5 +13,5 @@
     <string name="inf_tz_1_p1">Deleted sessions and routines are here for 30 days.</string>
     <string name="inf_tz_1_p2">Restore puts it back where it was.</string>
     <string name="inf_tz_1_p3">Each item shows how many days are left before it is removed; after that it is deleted for good.</string>
-    <string name="inf_pg2_s">Your evolution: a summary, your exercises, your body and your measures.</string>
+    <string name="inf_pg2_s">Your evolution on a short front page: what matters most right now and one card for each data screen.</string>
 </resources>

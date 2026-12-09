@@ -13,5 +13,5 @@
     <string name="inf_tz_1_p1">Aquí están las sesiones y rutinas borradas, durante 30 días.</string>
     <string name="inf_tz_1_p2">Restaurar lo devuelve a su lugar.</string>
     <string name="inf_tz_1_p3">Cada elemento indica cuántos días faltan para eliminarse; después se borra del todo.</string>
-    <string name="inf_pg2_s">Tu evolución: un resumen, tus ejercicios, tu cuerpo y tus medidas.</string>
+    <string name="inf_pg2_s">Tu evolución en una portada corta: lo más importante del momento y una tarjeta por cada pantalla de datos.</string>
 </resources>

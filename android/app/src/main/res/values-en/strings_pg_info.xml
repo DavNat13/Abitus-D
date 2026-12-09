@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Information sheet of the Progress front page (redesign 19f). -->
+    <string name="pg_inf_hero_t">Main card</string>
+    <string name="pg_inf_hero_d">Shows the exercise that improves most, with the data behind it. If none improves, it shows your week; with no data, it takes you to Train. Tapping it opens the matching screen.</string>
+    <string name="pg_inf_quick_t">Shortcuts</string>
+    <string name="pg_inf_quick_d">Compare periods opens the Summary with the comparison ready; Log a measurement opens Measures to note your weight and circumferences.</string>
+    <string name="pg_inf_grid_t">All your progress</string>
+    <string name="pg_inf_grid_d">Each card opens a screen with a single main block and shows a live figure.</string>
+    <string name="pg_inf_grid_p1">Summary: your week or month against the previous one and the comparison of two periods.</string>
+    <string name="pg_inf_grid_p2">Exercises: the evolution chart and the verdict of each exercise.</string>
+    <string name="pg_inf_grid_p3">Improving and stalled: exercises that advance and those weeks without a record.</string>
+    <string name="pg_inf_grid_p4">Records: your marks, your curves and your 10 best sets.</string>
+    <string name="pg_inf_grid_p5">Consistency: streaks, weekly goal, pauses and what to train today.</string>
+    <string name="pg_inf_grid_p6">Load and adherence: the effort of the week and the plan completed.</string>
+    <string name="pg_inf_grid_p7">History: the calendar with your finished sessions.</string>
+    <string name="pg_inf_grid_p8">Body: the front and back map with the sets of each muscle.</string>
+    <string name="pg_inf_grid_p9">Balance and patterns: push and pull, upper and lower body and volume per pattern.</string>
+    <string name="pg_inf_grid_p10">Measures: weight, circumferences and their trend.</string>
+    <string name="pg_inf_grid_p11">Assessments: indices, relative strength and periodic tests.</string>
+</resources>

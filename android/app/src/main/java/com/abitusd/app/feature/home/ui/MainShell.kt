@@ -22,6 +22,7 @@ import com.abitusd.app.feature.cardio.ui.home.CardioActions
 import com.abitusd.app.feature.cardio.ui.home.CardioHomeScreen
 import com.abitusd.app.feature.library.ui.list.LibraryScreen
 import com.abitusd.app.feature.progress.ui.ProgressScreen
+import com.abitusd.app.feature.progress.ui.home.ProgressTarget
 import com.abitusd.app.feature.train.ui.TrainScreen
 import com.abitusd.app.feature.train.ui.WorkoutActions
 import com.abitusd.app.feature.train.ui.home.TrainSection
@@ -51,6 +52,7 @@ fun MainShell(
     onCreateExercise: () -> Unit,
     onOpenRoutine: (String?) -> Unit,
     onTrainSection: (TrainSection) -> Unit,
+    onProgress: (ProgressTarget) -> Unit,
     workout: WorkoutActions,
     cardio: CardioActions,
     onResume: (Ongoing) -> Unit,
@@ -97,7 +99,7 @@ fun MainShell(
                 }
 
                 MainTab.PROGRESS -> {
-                    ProgressScreen(workout.onOpenSession, workout.onHistory, modifier)
+                    ProgressScreen(onProgress, { onSelect(MainTab.TRAIN) }, modifier)
                 }
 
                 MainTab.LIBRARY -> {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Phase 6b: habits in Resumen. -->
-    <string name="habits_title">Hábitos</string>
+    <string name="habits_title">Rachas y objetivo</string>
     <string name="habits_goal">%1$d de %2$d días entrenados esta semana</string>
     <string name="habits_goal_hint">Tu objetivo sale de los días por semana de tu perfil de atleta.</string>
     <string name="habits_paused">Estás en pausa: la racha tolerante no se corta.</string>

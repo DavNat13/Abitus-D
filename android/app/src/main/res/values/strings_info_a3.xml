@@ -32,7 +32,7 @@
     <string name="ia_pv_2_d">Si hay otra sesión abierta, antes de empezar eliges: Continuar esa sesión, Guardarla y empezar nueva o Descartarla y empezar nueva.</string>
     <string name="ia_pg_1_t">Resumen</string>
     <string name="ia_pg_1_p1">El selector Periodo alterna entre esta semana y este mes, con sus métricas contra el periodo anterior; Comparar periodos compara dos semanas, dos meses o dos bloques.</string>
-    <string name="ia_pg_1_p2">Hábitos: días entrenados esta semana contra tu objetivo (sale de los días por semana de tu perfil de atleta), rachas, Pausar para viajes o enfermedad y Qué entrenar hoy, con los músculos por debajo de su mínimo.</string>
+    <string name="ia_pg_1_p2">Rachas y objetivo: días entrenados esta semana contra tu objetivo (sale de los días por semana de tu perfil de atleta), rachas, Pausar para viajes o enfermedad y Qué entrenar hoy, con los músculos por debajo de su mínimo.</string>
     <string name="ia_pg_1_p3">Carga interna: RPE por minutos en UA, contra la semana anterior, con monotonía y tensión; las sesiones sin RPE no suman.</string>
     <string name="ia_pg_1_p4">Cumplimiento del plan: entrenamientos hechos de los planificados, esta semana y por bloque.</string>
     <string name="ia_pg_1_p5">Progresando y Sin progreso: ejercicios con su veredicto; tócalos para abrir su evolución.</string>

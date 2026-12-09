@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
@@ -57,9 +56,3 @@ internal fun HistoryCard(
 
 private const val TOP = 8
 private const val CM = 100.0
-
-@Composable
-private fun fmt(): (Double, Int) -> String {
-    val locale = LocalConfiguration.current.locales[0]
-    return { v, d -> String.format(locale, "%.${d}f", v) }
-}

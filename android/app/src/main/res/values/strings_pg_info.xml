@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Information sheet of the Progreso front page (redesign 19f). -->
+    <string name="pg_inf_hero_t">Tarjeta principal</string>
+    <string name="pg_inf_hero_d">Muestra el ejercicio que más mejora, con el dato que lo sustenta. Si ninguno mejora, muestra tu semana; sin datos, te lleva a Entrenar. Al tocarla abre la pantalla correspondiente.</string>
+    <string name="pg_inf_quick_t">Atajos</string>
+    <string name="pg_inf_quick_d">Comparar periodos abre el Resumen con la comparación lista; Registrar medida abre Medidas para anotar tu peso y tus perímetros.</string>
+    <string name="pg_inf_grid_t">Todo el progreso</string>
+    <string name="pg_inf_grid_d">Cada tarjeta abre una pantalla con un solo bloque principal y muestra un dato vivo.</string>
+    <string name="pg_inf_grid_p1">Resumen: tu semana o tu mes contra el anterior y la comparación de dos periodos.</string>
+    <string name="pg_inf_grid_p2">Ejercicios: el gráfico de evolución y el veredicto de cada ejercicio.</string>
+    <string name="pg_inf_grid_p3">Mejoran y estancados: los ejercicios que avanzan y los que llevan semanas sin récord.</string>
+    <string name="pg_inf_grid_p4">Récords: tus marcas, tus curvas y tus 10 mejores series.</string>
+    <string name="pg_inf_grid_p5">Constancia: rachas, objetivo semanal, pausas y qué entrenar hoy.</string>
+    <string name="pg_inf_grid_p6">Carga y cumplimiento: el esfuerzo de la semana y el plan cumplido.</string>
+    <string name="pg_inf_grid_p7">Historial: el calendario con tus sesiones terminadas.</string>
+    <string name="pg_inf_grid_p8">Cuerpo: el mapa de frente y de espalda con las series de cada músculo.</string>
+    <string name="pg_inf_grid_p9">Equilibrio y patrones: empuje y tracción, tren superior e inferior y volumen por patrón.</string>
+    <string name="pg_inf_grid_p10">Medidas: peso, perímetros y su tendencia.</string>
+    <string name="pg_inf_grid_p11">Evaluaciones: índices, fuerza relativa y pruebas periódicas.</string>
+</resources>

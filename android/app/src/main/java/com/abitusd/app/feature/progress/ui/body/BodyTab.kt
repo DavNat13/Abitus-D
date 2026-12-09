@@ -23,7 +23,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppColors
 import com.abitusd.app.core.designsystem.theme.AppTheme
 
-/** Body tab (09d): front and back maps by weekly sets per muscle, with exact values and a legend. */
+/** Body screen (09d): front and back maps by weekly sets per muscle, with exact values and a legend. */
 @Composable
 fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
@@ -31,8 +31,7 @@ fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
     val colors = AppTheme.colors
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var front by rememberSaveable { mutableStateOf(true) }
-    val periods = BodyPeriod.entries.map { ChoiceOption(it, stringResource(PERIOD_LABELS.getValue(it))) }
-    AppDropdown(stringResource(R.string.body_period), periods, s.period, { it?.let(vm::setPeriod) })
+    BodyPeriodPicker(s, vm::setPeriod)
     val colorOf = { key: String ->
         s.byKey[key]?.takeIf { it.perWeek > 0.0 }?.let { statusColor(status(it.perWeek, s.minSets, s.maxSets), colors) }
     }
@@ -63,8 +62,6 @@ fun BodyTab(vm: BodyViewModel = hiltViewModel()) {
             )
         }
     }
-    BalanceCard(s)
-    PatternVolumeCard()
     BodyVolumeList(s) { selected = it }
 }
 
@@ -101,6 +98,16 @@ internal val STATUS_LABELS =
         IN_RANGE to R.string.body_in_range,
         HIGH to R.string.body_high,
     )
+
+/** Period of the body screens: last week, last four weeks or last year. */
+@Composable
+internal fun BodyPeriodPicker(
+    s: BodyState,
+    onPeriod: (BodyPeriod) -> Unit,
+) {
+    val periods = BodyPeriod.entries.map { ChoiceOption(it, stringResource(PERIOD_LABELS.getValue(it))) }
+    AppDropdown(stringResource(R.string.body_period), periods, s.period, { it?.let(onPeriod) })
+}
 
 private val PERIOD_LABELS =
     mapOf(

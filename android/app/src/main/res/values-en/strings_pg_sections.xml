@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Titles and subtitles of the Progress screens (redesign 19f). -->
+    <string name="pg_sec_summary_sub">Your week or month against the previous one</string>
+    <string name="pg_sec_exercises_sub">Evolution and verdict of each exercise</string>
+    <string name="pg_sec_trends">Improving and stalled</string>
+    <string name="pg_sec_trends_sub">Which exercises advance and which have gone weeks without a record</string>
+    <string name="pg_sec_records_sub">Your marks and best sets for each exercise</string>
+    <string name="pg_sec_habits">Consistency</string>
+    <string name="pg_sec_habits_sub">Streaks, weekly goal and what to train today</string>
+    <string name="pg_sec_load">Load and adherence</string>
+    <string name="pg_sec_load_sub">The effort of your week and how much of the plan you completed</string>
+    <string name="pg_sec_history_sub">Calendar of your finished sessions</string>
+    <string name="pg_sec_body_sub">Weekly sets of each muscle on the map</string>
+    <string name="pg_sec_balance">Balance and patterns</string>
+    <string name="pg_sec_balance_sub">Push and pull, upper and lower body and volume per pattern</string>
+    <string name="pg_sec_measures_sub">Weight, circumferences and their trend</string>
+    <string name="pg_sec_assess_sub">Indices, relative strength and periodic tests</string>
+    <string name="pg_inf_history_p1">Days with finished sessions are marked; tap one to see its sessions.</string>
+    <string name="pg_inf_history_p2">Tap a session to open its summary; See all opens the full history list.</string>
+</resources>

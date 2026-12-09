@@ -22,19 +22,26 @@ import com.abitusd.app.feature.progress.domain.Metric
 import com.abitusd.app.feature.progress.domain.VerdictKind
 import java.util.Locale
 
-/** One exercise: its evolution, the verdict with the data behind it, records and best sets. */
+/** Exercise selector shared by the exercise and the records screens. */
 @Composable
-fun ProgressExercise(
+internal fun ExercisePicker(
     s: ProgressState,
     onSelect: (String) -> Unit,
 ) {
     val a = s.selected ?: return
     val options = s.trained.map { ChoiceOption(it.exerciseId, s.names[it.exerciseId].orEmpty()) }
     AppDropdown(stringResource(R.string.progress_exercise), options, a.exerciseId, { it?.let(onSelect) })
+}
+
+/** One exercise: its evolution chart and the verdict with the data behind it. */
+@Composable
+fun ProgressExercise(
+    s: ProgressState,
+    onSelect: (String) -> Unit,
+) {
+    val a = s.selected ?: return
+    ExercisePicker(s, onSelect)
     val metric = ExerciseProgress.metricOf(a.metricType)
-    val fmt = { v: Double -> formatValue(metric, v) }
-    // Without points, one empty state replaces the chart and the verdict (redesign 19c);
-    // records and best sets still show when they exist.
     if (a.points.isEmpty()) {
         AppCard {
             InlineEmpty(
@@ -43,58 +50,17 @@ fun ProgressExercise(
                 Modifier.padding(AppSpacing.md),
             )
         }
-    } else {
-        SectionCard(stringResource(R.string.progress_evolution), icon = AppIcons.Progress) {
-            LineChart(
-                a.points.map { it.at to it.value },
-                fmt,
-                stringResource(R.string.progress_chart_desc, a.name, a.points.size),
-            )
-        }
-        SectionCard(stringResource(verdictTitle(a.verdict.kind)), icon = AppIcons.Info) {
-            Text(verdictLine(a), style = AppTheme.typography.body)
-        }
+        return
     }
-    val r = a.records
-    val hasRecords = listOfNotNull(r.bestE1rm, r.maxLoadKg, r.maxReps, r.maxDurationS).isNotEmpty()
-    if (hasRecords) {
-        SectionCard(stringResource(R.string.progress_records), icon = AppIcons.Progression) {
-            r.bestE1rm?.let {
-                Text(
-                    stringResource(R.string.progress_record_e1rm, kg(it)),
-                    style = AppTheme.typography.body,
-                )
-            }
-            r.maxLoadKg?.let {
-                Text(
-                    stringResource(R.string.progress_record_load, kg(it)),
-                    style = AppTheme.typography.body,
-                )
-            }
-            r.maxReps?.let { Text(stringResource(R.string.progress_record_reps, it), style = AppTheme.typography.body) }
-            r.maxDurationS?.let {
-                Text(
-                    stringResource(R.string.progress_record_time, ClockLabels.time(it * MS)),
-                    style = AppTheme.typography.body,
-                )
-            }
-        }
+    SectionCard(stringResource(R.string.progress_evolution), icon = AppIcons.Progress) {
+        LineChart(
+            a.points.map { it.at to it.value },
+            { formatValue(metric, it) },
+            stringResource(R.string.progress_chart_desc, a.name, a.points.size),
+        )
     }
-    ExerciseInsights(a)
-    if (a.top.isNotEmpty()) {
-        SectionCard(stringResource(R.string.progress_top), icon = AppIcons.History) {
-            a.top.forEachIndexed { i, (set, score) ->
-                val detail =
-                    listOfNotNull(
-                        set.loadKg?.let {
-                            kg(it)
-                        },
-                        set.addedKg?.let { "+" + kg(it) },
-                        set.reps?.let { "x $it" },
-                    ).joinToString(" ")
-                Text("${i + 1}. ${fmt(score)}  ($detail)", style = AppTheme.typography.body)
-            }
-        }
+    SectionCard(stringResource(verdictTitle(a.verdict.kind)), icon = AppIcons.Info) {
+        Text(verdictLine(a), style = AppTheme.typography.body)
     }
 }
 

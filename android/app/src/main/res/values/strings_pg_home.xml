@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progreso front page (redesign 19f): main card, shortcuts and the cards of "Todo el progreso". -->
+    <string name="pg_home_subtitle">Tu evolución, tus récords y tu cuerpo</string>
+    <string name="pg_quick">Atajos</string>
+    <string name="pg_explore">Todo el progreso</string>
+    <string name="pg_quick_measure">Registrar medida</string>
+    <string name="pg_go_train">Ir a Entrenar</string>
+    <string name="pg_hero_up">Mejorando</string>
+    <string name="pg_hero_up_action">Ver la evolución</string>
+    <string name="pg_hero_open">Abrir el resumen</string>
+    <string name="pg_hero_empty">Aún sin datos</string>
+    <string name="pg_hero_empty_hint">Registra tu primer entrenamiento y aquí verás tu evolución.</string>
+    <string name="pg_tile_no_data">Aún sin datos</string>
+    <string name="pg_tile_week_none">Sin sesiones esta semana</string>
+    <string name="pg_tile_trends">%1$d mejoran, %2$d estancados</string>
+    <string name="pg_tile_records">%1$s: %2$s</string>
+    <string name="pg_tile_records_none">Aún sin récords</string>
+    <string name="pg_tile_habits">%1$d de %2$d días esta semana</string>
+    <string name="pg_tile_habits_none">Rachas y qué entrenar hoy</string>
+    <string name="pg_tile_load">Plan cumplido al %1$d %%</string>
+    <string name="pg_tile_load_none">Sin plan esta semana</string>
+    <string name="pg_tile_body_none">Sin series esta semana</string>
+    <string name="pg_tile_body_ok">Ningún músculo bajo el mínimo</string>
+    <string name="pg_tile_balance_ok">Sin desbalances</string>
+    <string name="pg_tile_measures">Último peso: %1$s</string>
+    <string name="pg_tile_measures_none">Registra tu primera medida</string>
+    <string name="pg_tile_assess">IMC %1$s</string>
+    <string name="pg_tile_assess_none">Índices y fuerza relativa</string>
+    <plurals name="pg_tile_week">
+        <item quantity="one">%d sesión esta semana</item>
+        <item quantity="other">%d sesiones esta semana</item>
+    </plurals>
+    <plurals name="pg_tile_exercises">
+        <item quantity="one">%d ejercicio con datos</item>
+        <item quantity="other">%d ejercicios con datos</item>
+    </plurals>
+    <plurals name="pg_tile_history">
+        <item quantity="one">%d sesión registrada</item>
+        <item quantity="other">%d sesiones registradas</item>
+    </plurals>
+    <plurals name="pg_tile_body">
+        <item quantity="one">%d músculo bajo el mínimo</item>
+        <item quantity="other">%d músculos bajo el mínimo</item>
+    </plurals>
+    <plurals name="pg_tile_balance">
+        <item quantity="one">%d desbalance</item>
+        <item quantity="other">%d desbalances</item>
+    </plurals>
+</resources>

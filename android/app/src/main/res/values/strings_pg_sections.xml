@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Titles and subtitles of the Progreso screens (redesign 19f). -->
+    <string name="pg_sec_summary_sub">Tu semana o tu mes contra el anterior</string>
+    <string name="pg_sec_exercises_sub">Evolución y veredicto de cada ejercicio</string>
+    <string name="pg_sec_trends">Mejoran y estancados</string>
+    <string name="pg_sec_trends_sub">Qué ejercicios avanzan y cuáles llevan semanas sin récord</string>
+    <string name="pg_sec_records_sub">Tus marcas y tus mejores series por ejercicio</string>
+    <string name="pg_sec_habits">Constancia</string>
+    <string name="pg_sec_habits_sub">Rachas, objetivo semanal y qué entrenar hoy</string>
+    <string name="pg_sec_load">Carga y cumplimiento</string>
+    <string name="pg_sec_load_sub">El esfuerzo de tu semana y cuánto del plan cumpliste</string>
+    <string name="pg_sec_history_sub">Calendario de tus sesiones terminadas</string>
+    <string name="pg_sec_body_sub">Series por semana de cada músculo en el mapa</string>
+    <string name="pg_sec_balance">Equilibrio y patrones</string>
+    <string name="pg_sec_balance_sub">Empuje y tracción, tren superior e inferior y volumen por patrón</string>
+    <string name="pg_sec_measures_sub">Peso, perímetros y su tendencia</string>
+    <string name="pg_sec_assess_sub">Índices, fuerza relativa y pruebas periódicas</string>
+    <string name="pg_inf_history_p1">Los días con sesiones terminadas aparecen marcados; toca uno para ver sus sesiones.</string>
+    <string name="pg_inf_history_p2">Toca una sesión para abrir su resumen; Ver todo abre la lista completa del historial.</string>
+</resources>

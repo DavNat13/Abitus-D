@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Phase 6b: habits in Resumen. -->
-    <string name="habits_title">Habits</string>
+    <string name="habits_title">Streaks and goal</string>
     <string name="habits_goal">%1$d of %2$d training days this week</string>
     <string name="habits_goal_hint">Your goal comes from the days per week in your athlete profile.</string>
     <string name="habits_paused">You are on a pause: the tolerant streak keeps going.</string>

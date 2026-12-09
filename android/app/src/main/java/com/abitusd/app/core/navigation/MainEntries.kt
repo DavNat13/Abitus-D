@@ -34,6 +34,7 @@ internal fun MainEntries(
                 onCreateExercise = { stack.add(OwnExerciseFormRoute()) },
                 onOpenRoutine = { stack.add(RoutineEditorRoute(it)) },
                 onTrainSection = { stack.add(TrainSectionRoute(it)) },
+                onProgress = { stack.add(ProgressSectionRoute(it)) },
                 workout =
                     WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
                         stack.add(ActiveSessionRoute)
@@ -91,6 +92,10 @@ internal fun MainEntries(
             ProgramEditorScreen(key.id, onBack = back, onOpenRoutine = { stack.add(RoutineEditorRoute(it)) })
         }
         trainEntries(stack, back)
+        progressEntries(stack, back) {
+            tab.value = MainTab.TRAIN
+            while (stack.lastOrNull() !is MainRoute && stack.size > 1) stack.removeLastOrNull()
+        }
         workoutEntries(stack, back)
         clockEntries(back)
         entry<WeatherRoute> { WeatherDetailScreen(onBack = back) }

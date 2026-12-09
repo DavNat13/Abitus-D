@@ -32,7 +32,7 @@
     <string name="ia_pv_2_d">If another session is open, before starting you choose: Continue that session, Save it and start new or Discard it and start new.</string>
     <string name="ia_pg_1_t">Summary</string>
     <string name="ia_pg_1_p1">The Period selector switches between this week and this month, with its metrics against the previous period; Compare periods compares two weeks, two months or two blocks.</string>
-    <string name="ia_pg_1_p2">Habits: days trained this week against your goal (taken from the days per week in your athlete profile), streaks, Pause for trips or illness and What to train today, with the muscles below their minimum.</string>
+    <string name="ia_pg_1_p2">Streaks and goal: days trained this week against your goal (taken from the days per week in your athlete profile), streaks, Pause for trips or illness and What to train today, with the muscles below their minimum.</string>
     <string name="ia_pg_1_p3">Internal load: RPE times minutes in AU, against the previous week, with monotony and strain; sessions without RPE do not add up.</string>
     <string name="ia_pg_1_p4">Plan adherence: workouts done out of those planned, this week and by block.</string>
     <string name="ia_pg_1_p5">Improving and Not progressing: exercises with their verdict; tap them to open their evolution.</string>

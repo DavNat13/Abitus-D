@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress front page (redesign 19f): main card, shortcuts and the cards of "All your progress". -->
+    <string name="pg_home_subtitle">Your evolution, records and body</string>
+    <string name="pg_quick">Shortcuts</string>
+    <string name="pg_explore">All your progress</string>
+    <string name="pg_quick_measure">Log a measurement</string>
+    <string name="pg_go_train">Go to Train</string>
+    <string name="pg_hero_up">Improving</string>
+    <string name="pg_hero_up_action">See the evolution</string>
+    <string name="pg_hero_open">Open the summary</string>
+    <string name="pg_hero_empty">No data yet</string>
+    <string name="pg_hero_empty_hint">Log your first workout and your evolution will show up here.</string>
+    <string name="pg_tile_no_data">No data yet</string>
+    <string name="pg_tile_week_none">No sessions this week</string>
+    <string name="pg_tile_trends">%1$d improving, %2$d stalled</string>
+    <string name="pg_tile_records">%1$s: %2$s</string>
+    <string name="pg_tile_records_none">No records yet</string>
+    <string name="pg_tile_habits">%1$d of %2$d days this week</string>
+    <string name="pg_tile_habits_none">Streaks and what to train today</string>
+    <string name="pg_tile_load">Plan completed at %1$d %%</string>
+    <string name="pg_tile_load_none">No plan this week</string>
+    <string name="pg_tile_body_none">No sets this week</string>
+    <string name="pg_tile_body_ok">No muscle under its minimum</string>
+    <string name="pg_tile_balance_ok">No imbalances</string>
+    <string name="pg_tile_measures">Latest weight: %1$s</string>
+    <string name="pg_tile_measures_none">Log your first measurement</string>
+    <string name="pg_tile_assess">BMI %1$s</string>
+    <string name="pg_tile_assess_none">Indices and relative strength</string>
+    <plurals name="pg_tile_week">
+        <item quantity="one">%d session this week</item>
+        <item quantity="other">%d sessions this week</item>
+    </plurals>
+    <plurals name="pg_tile_exercises">
+        <item quantity="one">%d exercise with data</item>
+        <item quantity="other">%d exercises with data</item>
+    </plurals>
+    <plurals name="pg_tile_history">
+        <item quantity="one">%d session logged</item>
+        <item quantity="other">%d sessions logged</item>
+    </plurals>
+    <plurals name="pg_tile_body">
+        <item quantity="one">%d muscle under its minimum</item>
+        <item quantity="other">%d muscles under their minimum</item>
+    </plurals>
+    <plurals name="pg_tile_balance">
+        <item quantity="one">%d imbalance</item>
+        <item quantity="other">%d imbalances</item>
+    </plurals>
+</resources>
