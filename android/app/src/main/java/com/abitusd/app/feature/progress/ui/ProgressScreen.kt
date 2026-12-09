@@ -26,6 +26,7 @@ import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.QuickTile
 import com.abitusd.app.core.designsystem.component.ScreenHeader
+import com.abitusd.app.core.designsystem.component.SkeletonListItem
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.component.TileGrid
 import com.abitusd.app.core.designsystem.icon.AppIcons
@@ -69,7 +70,17 @@ fun ProgressScreen(
                 InfoButton(ProgressInfo.progress)
             }
         }
-        if (s.loading) return@Column
+        if (s.loading) {
+            Column(
+                Modifier.padding(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+            ) {
+                SkeletonListItem()
+                SkeletonListItem()
+                SkeletonListItem()
+            }
+            return@Column
+        }
         Column(
             Modifier.padding(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
