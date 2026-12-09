@@ -34,17 +34,4 @@ class FavoritesRepository
             )
             scheduler.requestSync()
         }
-
-        companion object {
-            /** Favorites first, keeping the original order inside each group. */
-            fun <T> arrange(
-                items: List<T>,
-                favorites: Set<String>,
-                onlyFavorites: Boolean,
-                id: (T) -> String,
-            ): List<T> {
-                val (fav, rest) = items.partition { id(it) in favorites }
-                return if (onlyFavorites) fav else fav + rest
-            }
-        }
     }

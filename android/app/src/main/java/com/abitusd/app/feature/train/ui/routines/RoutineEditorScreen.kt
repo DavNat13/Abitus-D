@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.train.ui.routines
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +43,7 @@ import com.abitusd.app.feature.train.ui.EditorInfo
 fun RoutineEditorScreen(
     routineId: String?,
     onBack: () -> Unit,
+    onCreateExercise: () -> Unit,
     viewModel: RoutineEditorViewModel =
         hiltViewModel<RoutineEditorViewModel, RoutineEditorViewModel.Factory>(
             key = routineId ?: "new",
@@ -51,9 +54,12 @@ fun RoutineEditorScreen(
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(viewModel) { viewModel.done.collect { onBack() } }
     val leave = rememberLeaveGuard(s.changed, onBack)
+    DraftKeeper(viewModel, s)
     if (s.picking) {
-        Box(Modifier.fillMaxSize().background(AppTheme.colors.background)) {
-            LibraryScreen(onOpenExercise = viewModel::addExercise, onCreateExercise = {}, showCreate = false)
+        // Back closes the picker first; the editor and its draft stay as they were.
+        BackHandler { viewModel.setPicking(false) }
+        Box(Modifier.fillMaxSize().background(AppTheme.colors.background).navigationBarsPadding()) {
+            LibraryScreen(onOpenExercise = viewModel::addExercise, onCreateExercise = onCreateExercise)
         }
         return
     }

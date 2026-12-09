@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -31,7 +30,6 @@ import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.ScreenHeader
 import com.abitusd.app.core.designsystem.component.SkeletonListItem
 import com.abitusd.app.core.designsystem.icon.AppIcons
-import com.abitusd.app.core.designsystem.motion.staggeredEnter
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.ui.WorkoutInfo
@@ -116,16 +114,7 @@ private fun LibraryContent(
         }
 
         else -> {
-            LazyColumn(contentPadding = padding, verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                itemsIndexed(state.items, key = { _, row -> row.id }) { index, row ->
-                    ExerciseItem(
-                        row,
-                        state,
-                        onClick = { onOpenExercise(row.id) },
-                        modifier = Modifier.staggeredEnter(index),
-                    )
-                }
-            }
+            ExerciseList(state, padding, onOpenExercise)
         }
     }
 }

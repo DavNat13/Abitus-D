@@ -6,9 +6,10 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.abitusd.app.feature.home.ui.MainShell
 import com.abitusd.app.feature.home.ui.MainTab
-import com.abitusd.app.feature.legal.LegalDocumentScreen
-import com.abitusd.app.feature.library.ui.detail.ExerciseDetailScreen
 import com.abitusd.app.feature.home.ui.WeatherDetailScreen
+import com.abitusd.app.feature.legal.LegalDocumentScreen
+import com.abitusd.app.feature.library.domain.CreatedExerciseInbox
+import com.abitusd.app.feature.library.ui.detail.ExerciseDetailScreen
 import com.abitusd.app.feature.library.ui.form.OwnExerciseFormScreen
 import com.abitusd.app.feature.train.ui.WorkoutActions
 import com.abitusd.app.feature.train.ui.programs.ProgramEditorScreen
@@ -55,12 +56,28 @@ internal fun MainEntries(
                 onBack = back,
                 onSaved = { id ->
                     stack.removeLastOrNull()
-                    if (key.editId == null) stack.add(ExerciseDetailRoute(id))
+                    if (key.pick) {
+                        CreatedExerciseInbox.offer(id)
+                    } else if (key.editId == null) {
+                        stack.add(ExerciseDetailRoute(id))
+                    }
                 },
-                onOpenExisting = { stack.add(ExerciseDetailRoute(it)) },
+                onOpenExisting = {
+                    if (key.pick) {
+                        stack.removeLastOrNull()
+                        CreatedExerciseInbox.offer(it)
+                    } else {
+                        stack.add(ExerciseDetailRoute(it))
+                    }
+                },
+                pickMode = key.pick,
             )
         }
-        entry<RoutineEditorRoute> { key -> RoutineEditorScreen(key.id, onBack = back) }
+        entry<RoutineEditorRoute> { key ->
+            RoutineEditorScreen(key.id, onBack = back, onCreateExercise = {
+                stack.add(OwnExerciseFormRoute(pick = true))
+            })
+        }
         entry<ProgramEditorRoute> { key ->
             ProgramEditorScreen(key.id, onBack = back, onOpenRoutine = { stack.add(RoutineEditorRoute(it)) })
         }

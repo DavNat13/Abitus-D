@@ -54,6 +54,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class OwnExerciseFormRoute(
     val editId: String? = null,
+    /** Opened from the routine exercise picker: saving hands the id back instead of opening the detail. */
+    val pick: Boolean = false,
 ) : NavKey
 
 @Serializable data class RoutineEditorRoute(

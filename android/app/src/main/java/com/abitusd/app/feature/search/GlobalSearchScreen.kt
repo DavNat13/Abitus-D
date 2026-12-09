@@ -2,6 +2,7 @@ package com.abitusd.app.feature.search
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
@@ -19,6 +20,7 @@ import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.OwnExerciseMark
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.AppLocale
@@ -118,10 +120,18 @@ private fun Hits(
             if (index > 0) GroupDivider()
             val day = hit.time.takeIf { it > 0 }?.let(::formatDay)
             val detail = listOfNotNull(day, hit.detail.take(DETAIL).ifBlank { null }).joinToString(" · ")
-            GroupRow(hit.title, supporting = detail.ifBlank { null }, icon = icon, onClick = { onOpen(hit.id) })
+            GroupRow(
+                hit.title,
+                supporting = detail.ifBlank { null },
+                icon = if (hit.isOwn) AppIcons.OwnExercise else icon,
+                onClick = { onOpen(hit.id) },
+                trailing = if (hit.isOwn) ownMark else null,
+            )
         }
     }
 }
+
+private val ownMark: @Composable RowScope.() -> Unit = { OwnExerciseMark() }
 
 private fun formatDay(ms: Long): String =
     Instant

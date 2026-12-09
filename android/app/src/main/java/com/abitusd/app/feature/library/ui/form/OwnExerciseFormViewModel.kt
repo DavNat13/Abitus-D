@@ -7,6 +7,8 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.catalog.LibraryDao
 import com.abitusd.app.core.database.catalog.NamedRef
 import com.abitusd.app.core.i18n.AppLocale
+import com.abitusd.app.core.navigation.UnsavedWork
+import com.abitusd.app.core.navigation.trackUnsaved
 import com.abitusd.app.core.sync.SyncScheduler
 import com.abitusd.app.feature.library.data.OwnExerciseInput
 import com.abitusd.app.feature.library.data.OwnExerciseRepository
@@ -22,6 +24,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -46,8 +49,10 @@ class OwnExerciseFormViewModel
         private val savedChannel = Channel<String>(Channel.BUFFERED)
         val saved = savedChannel.receiveAsFlow()
         private var candidates: List<NamedExercise> = emptyList()
+        private val workKey = "exercise-${System.identityHashCode(this)}"
 
         init {
+            viewModelScope.trackUnsaved(workKey, state.map { it.changed })
             viewModelScope.launch {
                 combine(
                     dao.disciplines(locale),
@@ -63,6 +68,10 @@ class OwnExerciseFormViewModel
                     dao.exercises(locale, "", null, null, null, null).first().map { NamedExercise(it.id, it.name) }
                 editId?.let { loadExisting(it) }
             }
+        }
+
+        override fun onCleared() {
+            UnsavedWork.set(workKey, false)
         }
 
         fun update(transform: (OwnExerciseFormState) -> OwnExerciseFormState) {
@@ -115,27 +124,7 @@ class OwnExerciseFormViewModel
 
         private suspend fun loadExisting(exerciseId: String) {
             val rows = repository.load(exerciseId) ?: return
-            mutableState.update {
-                it.copy(
-                    name = rows.text.name,
-                    notes = rows.text.summary,
-                    disciplineId = rows.exercise.disciplineId,
-                    metricType = rows.exercise.metricType,
-                    movementPattern = rows.exercise.movementPattern,
-                    difficulty = rows.exercise.difficulty,
-                    primary =
-                        rows.muscles
-                            .filter { m -> m.role == "primary" }
-                            .map { m -> m.muscleGroupId }
-                            .toSet(),
-                    secondary =
-                        rows.muscles
-                            .filter { m -> m.role == "secondary" }
-                            .map { m -> m.muscleGroupId }
-                            .toSet(),
-                    equipment = rows.equipment.map { q -> q.equipmentId }.toSet(),
-                )
-            }
+            mutableState.update { it.loaded(rows) }
         }
 
         @AssistedFactory

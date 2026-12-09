@@ -12,6 +12,7 @@ import com.abitusd.app.feature.library.data.FavoritesRepository
 import com.abitusd.app.feature.library.domain.EnglishNamesStore
 import com.abitusd.app.feature.library.domain.EquipmentProfile
 import com.abitusd.app.feature.library.domain.EquipmentProfileStore
+import com.abitusd.app.feature.library.domain.ExerciseOrdering
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,29 +23,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
-
-data class LibraryFilters(
-    val disciplineId: Int? = null,
-    val muscleId: Int? = null,
-    val equipmentId: Int? = null,
-    val difficulty: Int? = null,
-    val favoritesOnly: Boolean = false,
-) {
-    val activeCount: Int
-        get() = listOfNotNull(disciplineId, muscleId, equipmentId, difficulty).size + if (favoritesOnly) 1 else 0
-}
-
-data class LibraryState(
-    val query: String = "",
-    val filters: LibraryFilters = LibraryFilters(),
-    val items: List<ExerciseListRow> = emptyList(),
-    val disciplines: List<NamedRef> = emptyList(),
-    val muscles: List<NamedRef> = emptyList(),
-    val equipment: List<NamedRef> = emptyList(),
-    val catalogEmpty: Boolean = false,
-    val icons: Map<Int, String> = emptyMap(),
-    val loading: Boolean = true,
-)
 
 private const val STOP_TIMEOUT_MS = 5000L
 
@@ -105,7 +83,9 @@ class LibraryViewModel
                         iq.english.toList(),
                     ),
                     favorites.ids,
-                ) { list, fav -> FavoritesRepository.arrange(list, fav, f.favoritesOnly) { it.id } }
+                ) { list, fav ->
+                    ExerciseOrdering.arrange(list, fav, f.favoritesOnly, f.ownOnly, { it.id }, { it.isOwn })
+                }
             }
 
         private val references =

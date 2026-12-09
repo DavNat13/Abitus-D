@@ -6,6 +6,8 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.i18n.AppLocale
+import com.abitusd.app.core.navigation.UnsavedWork
+import com.abitusd.app.core.navigation.trackUnsaved
 import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.train.data.CalendarRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
@@ -15,14 +17,15 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 /** Edits a routine locally; saving writes Room first and requests a sync. */
 @HiltViewModel(assistedFactory = RoutineEditorViewModel.Factory::class)
@@ -40,20 +43,32 @@ class RoutineEditorViewModel
         val state: StateFlow<RoutineEditorState> = mutable.asStateFlow()
         private val doneChannel = Channel<Unit>(Channel.BUFFERED)
         val done = doneChannel.receiveAsFlow()
+        private val ready = CompletableDeferred<Unit>()
+        private val workKey = "routine-${System.identityHashCode(this)}"
 
         init {
             viewModelScope.launch {
                 val names = exerciseNames.all()
                 val routine = routineId?.let { repository.routine(it) }
                 val items = routineId?.let { repository.exercisesOnce(it) }.orEmpty()
-                mutable.update {
-                    it.copy(
-                        isNew = routine == null,
-                        routine = routine ?: it.routine,
-                        items = items,
-                        names = names,
-                    )
-                }
+                mutable.update { it.loaded(routine, items, names) }
+                refreshVolume()
+                ready.complete(Unit)
+            }
+            viewModelScope.trackUnsaved(workKey, state.map { it.changed })
+        }
+
+        override fun onCleared() {
+            UnsavedWork.set(workKey, false)
+        }
+
+        /** Re-applies a draft after the process was killed; a live editor with changes ignores it. */
+        fun restore(json: String) {
+            viewModelScope.launch {
+                ready.await()
+                val draft = RoutineDraft.decode(json) ?: return@launch
+                if (state.value.changed) return@launch
+                mutable.update { draft.applyTo(it) }
                 refreshVolume()
             }
         }
@@ -67,34 +82,27 @@ class RoutineEditorViewModel
             id: String,
             transform: (RoutineExerciseEntity) -> RoutineExerciseEntity,
         ) {
-            mutable.update { s ->
-                s.copy(items = s.items.map { if (it.id == id) transform(it) else it }, changed = true)
-            }
+            mutable.update { it.withItem(id, transform) }
             viewModelScope.launch { refreshVolume() }
         }
 
         fun setPicking(value: Boolean) = mutable.update { it.copy(picking = value) }
 
         fun addExercise(exerciseId: String) {
-            val item = RoutineRepository.newExercise(state.value.routine.id, exerciseId, null)
-            mutable.update { it.copy(items = it.items + item, picking = false, changed = true) }
-            viewModelScope.launch { refreshVolume() }
+            viewModelScope.launch {
+                ready.await()
+                // Names are reloaded because an exercise created a moment ago is not in them yet.
+                val names = exerciseNames.all()
+                val item = RoutineRepository.newExercise(state.value.routine.id, exerciseId, null)
+                mutable.update { it.copy(items = it.items + item, names = names, picking = false, changed = true) }
+                refreshVolume()
+            }
         }
 
         fun move(
             id: String,
             delta: Int,
-        ) = mutable.update { s ->
-            val i = s.items.indexOfFirst { it.id == id }
-            val j = i + delta
-            if (i < 0 ||
-                j !in s.items.indices
-            ) {
-                s
-            } else {
-                s.copy(items = s.items.toMutableList().apply { add(j, removeAt(i)) }, changed = true)
-            }
-        }
+        ) = mutable.update { s -> s.copy(items = s.items.moved(id, delta), changed = true) }
 
         fun remove(id: String) {
             mutable.update { s -> s.copy(items = s.items.filterNot { it.id == id }, changed = true) }
@@ -120,19 +128,17 @@ class RoutineEditorViewModel
         ) {
             val id = state.value.routine.id
             viewModelScope.launch {
-                when (action) {
-                    RoutineAction.DUPLICATE -> repository.duplicate(id, copySuffix)
-                    RoutineAction.ARCHIVE -> repository.setArchived(id, !state.value.routine.archived)
-                    RoutineAction.DELETE -> repository.delete(id)
-                    RoutineAction.SCHEDULE_TODAY -> calendar.schedule(id, LocalDate.now())
-                }
+                repository.perform(action, id, state.value.routine.archived, copySuffix, calendar)
                 doneChannel.send(Unit)
             }
         }
 
         private suspend fun refreshVolume() {
-            val sets = state.value.items.map { PlannedSets(it.exerciseId, it.targetSets ?: 0) }
-            val volume = volumes.perMuscle(sets, locale)
+            val volume =
+                volumes.perMuscle(
+                    state.value.items.map { PlannedSets(it.exerciseId, it.targetSets ?: 0) },
+                    locale,
+                )
             mutable.update { it.copy(volume = volume) }
         }
 

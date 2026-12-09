@@ -53,6 +53,12 @@ fun LibraryFilterBar(
                 stringResource(R.string.library_filters_count, count)
             }
         AppChip(label, selected = false, onClick = onOpenFilters, leadingIcon = AppIcons.FilterList)
+        AppChip(
+            stringResource(R.string.library_filter_own),
+            selected = f.ownOnly,
+            onClick = { onFilters { it.copy(ownOnly = !it.ownOnly) } },
+            leadingIcon = AppIcons.OwnExercise,
+        )
         if (profile != EquipmentProfile.ALL) {
             ActiveChip(stringResource(profile.label)) { onProfile(EquipmentProfile.ALL) }
         }

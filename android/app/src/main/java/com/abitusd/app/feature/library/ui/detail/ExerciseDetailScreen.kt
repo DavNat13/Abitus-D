@@ -22,6 +22,7 @@ import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.component.OwnExerciseMark
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -60,6 +61,7 @@ fun ExerciseDetailScreen(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         ) {
+            if (exercise.isOwn) OwnExerciseMark()
             InfoPill(stringResource(R.string.difficulty_value, exercise.difficulty), emphasized = true)
             InfoPill(stringResource(LibraryLabels.metric(exercise.metricType)))
             InfoPill(stringResource(LibraryLabels.pattern(exercise.movementPattern)))

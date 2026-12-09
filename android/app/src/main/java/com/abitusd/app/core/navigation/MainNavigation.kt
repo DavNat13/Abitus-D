@@ -54,7 +54,11 @@ private fun ReturnHomeEffect(
     var seen by rememberSaveable { mutableIntStateOf(epoch) }
     LaunchedEffect(epoch) {
         if (epoch != seen) {
+            // A new process restarts the counter at zero: only a higher value is a real return.
+            val returned = epoch > seen
             seen = epoch
+            // An editor with unsaved changes keeps its place: clearing the stack would drop the draft.
+            if (!returned || UnsavedWork.any) return@LaunchedEffect
             stack.clear()
             stack.add(MainRoute)
             onHome()

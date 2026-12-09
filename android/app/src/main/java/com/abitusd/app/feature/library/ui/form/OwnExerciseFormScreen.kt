@@ -31,6 +31,7 @@ fun OwnExerciseFormScreen(
     onBack: () -> Unit,
     onSaved: (String) -> Unit,
     onOpenExisting: (String) -> Unit,
+    pickMode: Boolean = false,
     viewModel: OwnExerciseFormViewModel =
         hiltViewModel<OwnExerciseFormViewModel, OwnExerciseFormViewModel.Factory>(
             key = editId ?: "new",
@@ -42,6 +43,7 @@ fun OwnExerciseFormScreen(
     val title = if (s.isEdit) R.string.form_edit_title else R.string.form_new_title
     val update = viewModel::update
     val leave = rememberLeaveGuard(s.changed, onBack)
+    val existingLabel = if (pickMode) R.string.form_use_existing else R.string.form_open_existing
     FormScreen(title = stringResource(title), onBack = leave, info = {
         InfoButton(R.string.info_screen_own, EditorInfo.ownExercise)
     }) {
@@ -50,7 +52,7 @@ fun OwnExerciseFormScreen(
             if (s.duplicates.isNotEmpty()) {
                 StatusBanner(stringResource(R.string.form_duplicate), StatusKind.Warning)
                 s.duplicates.forEach { dup ->
-                    AppButton(stringResource(R.string.form_open_existing, dup.name), {
+                    AppButton(stringResource(existingLabel, dup.name), {
                         onOpenExisting(dup.id)
                     }, style = AppButtonStyle.Text)
                 }

@@ -77,4 +77,9 @@
     <string name="pattern_mobility">Movilidad</string>
 
     <string name="profile_credits">Créditos y licencias</string>
+    <string name="own_exercise_description">Ejercicio propio</string>
+    <string name="library_my_exercises">Mis ejercicios</string>
+    <string name="library_all_exercises">Ejercicios</string>
+    <string name="library_filter_own">Propios</string>
+    <string name="form_use_existing">Usar %1$s</string>
 </resources>
