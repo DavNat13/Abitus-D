@@ -112,7 +112,7 @@ fun AppButton(
                 containerColor = l.container,
                 contentColor = l.content,
                 disabledContainerColor = disabledContainer,
-                disabledContentColor = if (loading) l.content else colors.textDisabled,
+                disabledContentColor = if (loading) l.content else colors.textSecondary,
             ),
     ) {
         if (loading) {
