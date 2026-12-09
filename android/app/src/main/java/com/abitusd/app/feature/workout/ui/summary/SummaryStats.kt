@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -19,7 +20,7 @@ import com.abitusd.app.feature.workout.ui.active.formatKg
 
 /**
  * The session in large figures (redesign 19c): minutes, sets and, when there was load, volume.
- * Tiles share one row and stack with enlarged text.
+ * Two tiles per row; one per row with enlarged text.
  */
 @Composable
 internal fun SummaryStats(
@@ -33,14 +34,16 @@ internal fun SummaryStats(
             add(Triple(R.string.progress_sets, AppIcons.Train, sets.toString()))
             if (volumeKg > 0.0) add(Triple(R.string.progress_volume, AppIcons.Weight, formatKg(volumeKg)))
         }
-    if (LocalDensity.current.fontScale > STACK_SCALE) {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            tiles.forEach { (label, icon, value) -> StatTile(stringResource(label), value, icon = icon) }
-        }
-    } else {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            tiles.forEach { (label, icon, value) ->
-                StatTile(stringResource(label), value, Modifier.weight(1f).fillMaxHeight(), icon = icon)
+    // Two tiles per row at most, so labels such as "Minutos" or "Volumen (kg)" never break inside
+    // a word (19e F); one per row with enlarged text.
+    val columns = if (LocalDensity.current.fontScale > STACK_SCALE) 1 else 2
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+        tiles.chunked(columns).forEach { row ->
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                row.forEach { (label, icon, value) ->
+                    StatTile(stringResource(label), value, Modifier.weight(1f).fillMaxHeight(), icon = icon)
+                }
+                if (row.size < columns) Spacer(Modifier.weight(1f))
             }
         }
     }

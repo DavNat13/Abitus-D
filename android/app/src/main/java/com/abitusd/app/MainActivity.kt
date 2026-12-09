@@ -8,10 +8,14 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.abitusd.app.core.designsystem.component.NoticeHost
 import com.abitusd.app.core.designsystem.theme.AbitusTheme
 import com.abitusd.app.core.designsystem.theme.ThemeMode
 import com.abitusd.app.core.designsystem.theme.ThemePreference
@@ -65,7 +69,10 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                     com.abitusd.app.core.security
                         .LockScreen(appLock::unlock)
                 } else {
-                    AppNavigation()
+                    Box {
+                        AppNavigation()
+                        NoticeHost(Modifier.align(Alignment.BottomCenter))
+                    }
                 }
             }
         }

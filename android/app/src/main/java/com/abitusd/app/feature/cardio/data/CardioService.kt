@@ -9,6 +9,7 @@ import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.abitusd.app.core.i18n.AppLanguage
 import com.abitusd.app.feature.cardio.domain.FieldTest
 import com.abitusd.app.feature.cardio.ui.live.elapsedS
 import dagger.hilt.android.AndroidEntryPoint
@@ -37,6 +38,11 @@ class CardioService : Service() {
     private var job: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    // The notification and the voice speak the app language, not the device one (19e F: "Run").
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(AppLanguage.wrap(base))
+    }
 
     override fun onDestroy() {
         scope.cancel()

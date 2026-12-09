@@ -17,6 +17,8 @@ import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.ListItemCard
 import com.abitusd.app.core.designsystem.component.MenuAction
+import com.abitusd.app.core.designsystem.component.Notice
+import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.component.OverflowMenu
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
@@ -86,6 +88,8 @@ private fun BlockCard(
     val meta =
         pluralStringResource(R.plurals.blocks_weeks, block.weeks, block.weeks) + " - " +
             stringResource(progressionLabel(block.progression))
+    val removed = stringResource(R.string.editor_block_removed, title)
+    val undo = stringResource(R.string.notice_undo)
     ListItemCard(title, onOpen, icon = phaseIcon(block.phase), meta = meta) {
         val actions =
             listOfNotNull(
@@ -95,6 +99,7 @@ private fun BlockCard(
                     .takeIf { index < last },
                 MenuAction(stringResource(R.string.blocks_remove), AppIcons.Delete, destructive = true) {
                     viewModel.remove(block.id)
+                    Notices.show(Notice(removed, undo) { viewModel.restore(block, index) })
                 },
             )
         OverflowMenu(stringResource(R.string.blocks_options, title), actions)

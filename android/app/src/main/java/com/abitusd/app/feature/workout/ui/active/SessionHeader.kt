@@ -28,8 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.InfoButton
-import com.abitusd.app.core.designsystem.component.MenuAction
-import com.abitusd.app.core.designsystem.component.OverflowMenu
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppElevation
 import com.abitusd.app.core.designsystem.theme.AppShapes
@@ -67,14 +65,14 @@ fun SessionHeader(
     }
 }
 
-/** Bottom bar of the session: elapsed time, exercise list, undo and redo in a menu, and Finish. */
+/**
+ * Bottom bar of the session: elapsed time, exercise list, undo and redo, and Finish. Undo and redo
+ * open a bottom sheet ([onHistory], null when there is nothing) so no menu covers the exercise.
+ */
 @Composable
 fun SessionBottomBar(
     startedAt: Long?,
-    canUndo: Boolean,
-    canRedo: Boolean,
-    onUndo: () -> Unit,
-    onRedo: () -> Unit,
+    onHistory: (() -> Unit)?,
     onMap: () -> Unit,
     onFinish: () -> Unit,
 ) {
@@ -100,13 +98,11 @@ fun SessionBottomBar(
         IconButton(onClick = onMap) {
             Icon(painterResource(AppIcons.Steps), stringResource(R.string.workout_map), tint = colors.primary)
         }
-        // Undo and redo live in a menu listing only what is available, away from Finish (19c).
-        val history =
-            buildList {
-                if (canUndo) add(MenuAction(stringResource(R.string.workout_undo), AppIcons.Undo, onClick = onUndo))
-                if (canRedo) add(MenuAction(stringResource(R.string.workout_redo), AppIcons.Redo, onClick = onRedo))
+        onHistory?.let {
+            IconButton(onClick = it) {
+                Icon(painterResource(AppIcons.Undo), stringResource(R.string.history_open), tint = colors.primary)
             }
-        if (history.isNotEmpty()) OverflowMenu(stringResource(R.string.common_more_actions), history)
+        }
         Spacer(Modifier.width(AppSpacing.sm))
         Button(
             onClick = onFinish,
@@ -116,7 +112,7 @@ fun SessionBottomBar(
     }
 }
 
-private fun elapsed(
+internal fun elapsed(
     startedAt: Long?,
     now: Long,
 ): String {

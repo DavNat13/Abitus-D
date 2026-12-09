@@ -109,9 +109,15 @@ fun PeriodsCard(viewModel: PeriodsViewModel = hiltViewModel()) {
             tab,
             { tab = it },
         )
+        val unitLabel = stringResource(CardioLabels.unit(unit))
+        val distances =
+            totals.map {
+                stringResource(R.string.cardio_value_unit, CardioFormat.distance(it.distanceM, unit), unitLabel)
+            }
         VolumeBars(
             totals.map { it.start.format(format) to UnitConversion.distanceFromMeters(it.distanceM, unit) },
             barColors = totals.map { AppTheme.colors.cardio },
+            labels = distances,
         )
         val total = totals.sumOf { it.distanceM }
         Line(
@@ -119,7 +125,7 @@ fun PeriodsCard(viewModel: PeriodsViewModel = hiltViewModel()) {
             stringResource(
                 R.string.cardio_value_unit,
                 CardioFormat.distance(total, unit),
-                stringResource(CardioLabels.unit(unit)),
+                unitLabel,
             ),
         )
         Line(

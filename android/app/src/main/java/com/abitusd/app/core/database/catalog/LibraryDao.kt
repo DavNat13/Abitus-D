@@ -135,7 +135,7 @@ interface LibraryDao {
 
     @Query(
         """
-        SELECT e.id, e.usesBodyweight, d.iconKey FROM exercises e
+        SELECT e.id, e.usesBodyweight, d.iconKey, e.defaultRestSeconds FROM exercises e
         LEFT JOIN disciplines d ON d.id = e.disciplineId WHERE e.id IN (:ids)
         """,
     )

@@ -19,6 +19,7 @@ data class ExerciseBlock(
     val target: ExerciseTarget? = null,
     val bodyweight: Boolean = false,
     val iconKey: String? = null,
+    val defaultRestS: Int? = null,
 ) {
     val done get() = sets.count { it.completedAt != null }
 
@@ -61,8 +62,17 @@ internal fun buildBlocks(
             target = context.targets[e.id],
             bodyweight = facts?.usesBodyweight == true,
             iconKey = facts?.iconKey,
+            defaultRestS = facts?.defaultRestSeconds,
         )
     }
 }
+
+/** The rows the screen is built from, read together. */
+internal data class SessionSnapshot(
+    val active: ActiveSessionEntity,
+    val session: WorkoutSessionEntity?,
+    val exercises: List<SessionExerciseEntity>,
+    val sets: List<SetEntity>,
+)
 
 internal fun ActiveSessionEntity?.index(size: Int) = (this?.exerciseIndex ?: 0).coerceIn(0, (size - 1).coerceAtLeast(0))

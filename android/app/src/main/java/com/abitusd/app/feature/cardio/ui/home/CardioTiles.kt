@@ -81,31 +81,32 @@ internal fun QuickTile(
     hint: String? = null,
 ) {
     val colors = AppTheme.colors
-    Row(
+    val base =
         modifier
             .clip(AppShapes.card)
             .background(colors.cardioContainer)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = AppSizes.listItemMin)
-            .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+            .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm)
+    if (hint == null) {
+        // Small tiles put the name under the icon, with the whole width, so "Senderismo" never breaks.
+        Column(base, verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+            IconBadge(icon, container = colors.surface, tint = colors.cardio)
+            Text(title, style = AppTheme.typography.titleMedium, color = colors.onCardioContainer)
+        }
+        return
+    }
+    Row(
+        base,
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconBadge(icon, container = colors.surface, tint = colors.cardio)
         Column(Modifier.weight(1f)) {
-            // The wide tile carries the title size; the four small ones a label so names never break.
-            val style = if (hint != null) AppTheme.typography.titleMedium else AppTheme.typography.label
-            Text(title, style = style, color = colors.onCardioContainer)
-            hint?.let { Text(it, style = AppTheme.typography.caption, color = colors.onCardioContainer) }
+            Text(title, style = AppTheme.typography.titleMedium, color = colors.onCardioContainer)
+            Text(hint, style = AppTheme.typography.caption, color = colors.onCardioContainer)
         }
-        if (hint != null) {
-            Icon(
-                painterResource(AppIcons.Start),
-                null,
-                tint = colors.cardio,
-                modifier = Modifier.size(AppSizes.icon),
-            )
-        }
+        Icon(painterResource(AppIcons.Start), null, tint = colors.cardio, modifier = Modifier.size(AppSizes.icon))
     }
 }
 

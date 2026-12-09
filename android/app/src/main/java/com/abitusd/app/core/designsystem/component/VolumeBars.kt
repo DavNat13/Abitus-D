@@ -27,6 +27,7 @@ import kotlin.math.roundToInt
  * Planned sets per muscle as horizontal bars (05d): name, a bar relative to the largest value
  * and the number of sets. Numbers are always written, never only colors (05: accessibility).
  * An optional weekly target per row is drawn as a soft band behind the bar and written as text.
+ * [labels] replace the written sets when the bars hold another figure, such as a distance.
  */
 @Composable
 fun VolumeBars(
@@ -34,6 +35,7 @@ fun VolumeBars(
     modifier: Modifier = Modifier,
     targets: List<IntRange?> = emptyList(),
     barColors: List<Color?> = emptyList(),
+    labels: List<String> = emptyList(),
 ) {
     val top = maxOf(rows.maxOfOrNull { it.second } ?: 0.0, targets.maxOfOrNull { it?.last ?: 0 }?.toDouble() ?: 0.0)
     val max = top.takeIf { it > 0.0 } ?: return
@@ -44,7 +46,9 @@ fun VolumeBars(
             val target = targets.getOrNull(index)
             val plain = pluralStringResource(R.plurals.volume_sets, rounded.roundToInt(), formatSets(rounded))
             val count =
-                target?.let { stringResource(R.string.volume_target, formatSets(rounded), it.first, it.last) } ?: plain
+                labels.getOrNull(index)
+                    ?: target?.let { stringResource(R.string.volume_target, formatSets(rounded), it.first, it.last) }
+                    ?: plain
             Column(
                 Modifier.semantics(mergeDescendants = true) {
                     contentDescription = "$muscle, $count"

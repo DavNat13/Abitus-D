@@ -34,11 +34,6 @@ data class RoutineEditorState(
     val changed: Boolean = false,
 )
 
-internal fun RoutineEditorState.withItem(
-    id: String,
-    transform: (RoutineExerciseEntity) -> RoutineExerciseEntity,
-) = copy(items = items.map { if (it.id == id) transform(it) else it }, changed = true)
-
 internal fun RoutineEditorState.loaded(
     saved: RoutineEntity?,
     savedItems: List<RoutineExerciseEntity>,

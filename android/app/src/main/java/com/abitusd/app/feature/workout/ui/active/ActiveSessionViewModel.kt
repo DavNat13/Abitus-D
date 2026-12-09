@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.abitusd.app.BuildConfig
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.feature.workout.data.SessionEditor
+import com.abitusd.app.feature.workout.data.SessionExerciseEditor
 import com.abitusd.app.feature.workout.data.SessionRest
 import com.abitusd.app.feature.workout.data.WorkoutRepository
+import com.abitusd.app.feature.workout.domain.SessionGuards
 import com.abitusd.app.feature.workout.domain.SetChange
 import com.abitusd.app.feature.workout.domain.UndoStack
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,6 +33,7 @@ class ActiveSessionViewModel
     constructor(
         private val workouts: WorkoutRepository,
         val editor: SessionEditor,
+        val exercises: SessionExerciseEditor,
         private val builder: SessionBlocks,
         val rest: SessionRest,
     ) : ViewModel() {
@@ -43,13 +46,8 @@ class ActiveSessionViewModel
                 .filterNotNull()
                 .flatMapLatest { active ->
                     val id = active.sessionId
-                    combine(
-                        workouts.session(id),
-                        workouts.exercises(id),
-                        workouts.sets(id),
-                        history,
-                    ) { session, exercises, sets, _ ->
-                        Snapshot(active, session, exercises, sets)
+                    combine(workouts.session(id), workouts.exercises(id), workouts.sets(id), history) { s, e, sets, _ ->
+                        SessionSnapshot(active, s, e, sets)
                     }
                 }.mapLatest { snap ->
                     val blocks = builder.build(snap.session, snap.exercises, snap.sets)
@@ -67,20 +65,15 @@ class ActiveSessionViewModel
 
         fun select(index: Int) = launch { workouts.setPosition(index) }
 
-        /** Confirms the set as it is and starts its rest. */
+        /** Confirms the set as it is and starts its rest; without its own rest, a default one (19e F). */
         fun confirm(set: SetEntity) =
             launch {
                 val now = System.currentTimeMillis()
                 val started = System.nanoTime()
                 change(set, set.copy(completedAt = now, performedAt = now))
                 if (BuildConfig.DEBUG) Log.d(PERF_TAG, "confirm_ms=" + (System.nanoTime() - started) / NANOS_PER_MS)
-                rest.start(
-                    set.restS ?: 0,
-                    state.value.blocks
-                        .firstOrNull { it.exercise.id == set.sessionExerciseId }
-                        ?.name
-                        .orEmpty(),
-                )
+                val block = state.value.blocks.firstOrNull { it.exercise.id == set.sessionExerciseId }
+                rest.start(SessionGuards.restSeconds(set.restS, block?.defaultRestS), block?.name.orEmpty())
             }
 
         /** Field edits while typing are saved but not kept in the undo history. */
@@ -96,15 +89,17 @@ class ActiveSessionViewModel
 
         fun remove(set: SetEntity) = launch { change(set, set.copy(deletedAt = System.currentTimeMillis())) }
 
+        /** Brings back a removed set from the notice's Undo; safe after the screen closed. */
+        suspend fun restore(set: SetEntity) = editor.saveSet(set.copy(deletedAt = null))
+
         fun addSet(block: ExerciseBlock) = launch { editor.addSet(block.exercise.id, block.sets.lastOrNull()) }
 
-        fun addExercise(exerciseId: String) =
-            launch { state.value.session?.let { editor.addExercise(it.id, exerciseId) } }
-
-        fun move(
-            exerciseRowId: String,
-            delta: Int,
-        ) = launch { state.value.session?.let { editor.moveExercise(it.id, exerciseRowId, delta) } }
+        /** Throws away a session left without any set done, then [onDone] leaves the screen. */
+        fun discard(onDone: () -> Unit) =
+            launch {
+                state.value.session?.let { workouts.discard(it) }
+                onDone()
+            }
 
         /** Undo or redo the last set change; both work offline (10f). */
         fun history(redo: Boolean) =
@@ -125,13 +120,6 @@ class ActiveSessionViewModel
         private fun launch(block: suspend () -> Unit) {
             viewModelScope.launch { block() }
         }
-
-        private data class Snapshot(
-            val active: com.abitusd.app.core.database.session.ActiveSessionEntity,
-            val session: com.abitusd.app.core.database.session.WorkoutSessionEntity?,
-            val exercises: List<com.abitusd.app.core.database.session.SessionExerciseEntity>,
-            val sets: List<SetEntity>,
-        )
 
         private companion object {
             const val STOP_MS = 5_000L

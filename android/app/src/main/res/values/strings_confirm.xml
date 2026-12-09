@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reorder (19e, task E2) -->
+    <string name="reorder_drag">Mantén pulsado y arrastra para mover %1$s</string>
+    <string name="reorder_up">Subir %1$s</string>
+    <string name="reorder_down">Bajar %1$s</string>
+    <!-- Leave the active session -->
+    <string name="leave_session_title">Salir de la sesión</string>
+    <string name="leave_session_text">La sesión sigue en curso y el tiempo sigue contando. Retómala desde Entrenar o desde la barra de actividad en curso.</string>
+    <string name="leave_session_empty">Aún no has hecho ninguna serie. Puedes salir y dejarla en curso para retomarla desde Entrenar o desde la barra de actividad en curso, o descartarla.</string>
+    <string name="leave_stay">Seguir aquí</string>
+    <string name="leave_exit">Salir</string>
+    <string name="leave_discard">Descartar sesión</string>
+    <!-- Finish -->
+    <string name="finish_title">Terminar entrenamiento</string>
+    <plurals name="finish_pending">
+        <item quantity="one">Queda %1$d serie sin completar. Si terminas, no se guardará.</item>
+        <item quantity="other">Quedan %1$d series sin completar. Si terminas, no se guardarán.</item>
+    </plurals>
+    <string name="finish_done">Series hechas: %1$d. Tiempo: %2$s. Después podrás añadir notas y guardar.</string>
+    <string name="finish_anyway">Terminar de todos modos</string>
+    <string name="finish_keep">Seguir entrenando</string>
+    <!-- Sets -->
+    <string name="remove_set_title">Quitar la serie %1$d</string>
+    <string name="remove_set_text">La serie ya está hecha o tiene datos anotados. Si la quitas, no contará en este entrenamiento.</string>
+    <string name="remove_set_confirm">Quitar serie</string>
+    <string name="set_removed">Serie %1$d quitada.</string>
+    <string name="notice_undo">Deshacer</string>
+    <!-- Exercises in the session -->
+    <string name="swap_title">Cambiar ejercicio</string>
+    <plurals name="swap_text">
+        <item quantity="one">La serie ya hecha se conserva y sigue contando para el ejercicio original. Las series pendientes pasan al nuevo ejercicio.</item>
+        <item quantity="other">Las %1$d series ya hechas se conservan y siguen contando para el ejercicio original. Las series pendientes pasan al nuevo ejercicio.</item>
+    </plurals>
+    <string name="swap_confirm">Elegir otro ejercicio</string>
+    <string name="exercise_remove_action">Quitar de la sesión</string>
+    <string name="exercise_remove_title">Quitar %1$s</string>
+    <string name="exercise_remove_text">Se quitará el ejercicio con sus series pendientes.</string>
+    <plurals name="exercise_remove_done">
+        <item quantity="one">También se quitará la serie ya hecha y no contará en este entrenamiento.</item>
+        <item quantity="other">También se quitarán las %1$d series ya hechas y no contarán en este entrenamiento.</item>
+    </plurals>
+    <string name="exercise_remove_last">Es el único ejercicio: la sesión quedará vacía y podrás añadir otro o descartarla.</string>
+    <string name="exercise_remove_confirm">Quitar ejercicio</string>
+    <!-- Warm-up -->
+    <plurals name="warmup_added">
+        <item quantity="one">Se añadió %1$d serie de calentamiento al principio.</item>
+        <item quantity="other">Se añadieron %1$d series de calentamiento al principio.</item>
+    </plurals>
+    <string name="warmup_needs_load">Indica primero el peso de una serie de trabajo para calcular el calentamiento.</string>
+    <string name="warmup_exists">Este ejercicio ya tiene series de calentamiento.</string>
+    <!-- Editors -->
+    <string name="editor_exercise_removed">Ejercicio quitado: %1$s.</string>
+    <string name="editor_block_removed">Bloque quitado: %1$s.</string>
+    <string name="routine_archived_notice">Rutina archivada. Está en Archivadas.</string>
+    <!-- Cardio -->
+    <string name="cardio_leave_title">Salir de la actividad</string>
+    <string name="cardio_leave_text">La actividad sigue grabándose con GPS. Retómala desde Cardio o desde la barra de actividad en curso.</string>
+    <!-- Undo and redo, plates -->
+    <string name="history_title">Deshacer y rehacer</string>
+    <string name="history_open">Deshacer o rehacer el último cambio de una serie</string>
+    <string name="plate_help">Escribe el peso total que quieres en la barra y el peso de la barra. Verás los discos que van en cada lado.</string>
+    <string name="plate_empty">El peso total no supera el de la barra: no hace falta poner discos.</string>
+</resources>

@@ -85,18 +85,7 @@ fun RoutineEditorScreen(
             }, stringResource(R.string.routine_notes))
         }
         SectionHeader(stringResource(R.string.routine_exercises))
-        s.items.forEachIndexed { index, item ->
-            PlannedExerciseCard(
-                item = item,
-                name = s.names[item.exerciseId].orEmpty(),
-                position = index + 1,
-                isFirst = index == 0,
-                isLast = index == s.items.lastIndex,
-                onEdit = { transform -> viewModel.editItem(item.id, transform) },
-                onMove = { delta -> viewModel.move(item.id, delta) },
-                onRemove = { viewModel.remove(item.id) },
-            )
-        }
+        PlannedExerciseList(s, viewModel)
         AppButton(stringResource(R.string.routine_add_exercise), {
             viewModel.setPicking(true)
         }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)

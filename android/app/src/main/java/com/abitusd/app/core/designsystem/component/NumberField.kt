@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import java.text.DecimalFormatSymbols
 
 /**
  * Small numeric field; empty means "not set". The label sits above the field and stays visible
@@ -37,7 +38,10 @@ fun NumberField(
     compact: Boolean = false,
 ) {
     val colors = AppTheme.colors
-    var text by remember(value) { mutableStateOf(value?.let { formatNumber(it) }.orEmpty()) }
+    // Shown with the decimal separator of the app language (comma in Spanish); [onValue] always
+    // receives a dot so callers parse it the same way in every language.
+    val separator = remember { DecimalFormatSymbols.getInstance().decimalSeparator }
+    var text by remember(value) { mutableStateOf(value?.let { formatNumber(it, separator) }.orEmpty()) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
         if (!compact) {
             Text(
@@ -54,7 +58,7 @@ fun NumberField(
             value = text,
             onValueChange = { input ->
                 val clean = input.replace(',', '.').filter { it.isDigit() || (decimal && it == '.') }.take(MAX_CHARS)
-                text = clean
+                text = clean.replace('.', separator)
                 onValue(clean)
             },
             placeholder = if (compact) ({ Text(label, style = AppTheme.typography.caption, maxLines = 1) }) else null,
@@ -79,5 +83,12 @@ fun NumberField(
 
 private const val MAX_CHARS = 7
 
-private fun formatNumber(value: Number): String =
-    if (value is Double && value % 1.0 != 0.0) value.toString() else value.toLong().toString()
+private fun formatNumber(
+    value: Number,
+    separator: Char,
+): String =
+    if (value is Double && value % 1.0 != 0.0) {
+        value.toString().replace('.', separator)
+    } else {
+        value.toLong().toString()
+    }

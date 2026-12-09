@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.cardio.ui.live
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,12 +46,16 @@ fun CardioLiveScreen(
     val route by viewModel.route.collectAsStateWithLifecycle()
     var confirmFinish by remember { mutableStateOf(false) }
     var confirmDiscard by remember { mutableStateOf(false) }
+    var confirmLeave by remember { mutableStateOf(false) }
     val live = ui.live
+    // Back leaves the activity recording; it asks so nobody thinks it stopped (19e, E2).
+    val leave = { if (live != null) confirmLeave = true else onBack() }
+    BackHandler(onBack = leave)
     val activity = live?.let { CardioActivity.of(it.active.activity) } ?: CardioActivity.RUN
     val unit = settings.unit
     FormScreen(
         stringResource(CardioLabels.name(activity)),
-        onBack = onBack,
+        onBack = leave,
         info = {
             com.abitusd.app.core.designsystem.component.InfoButton(
                 R.string.info_screen_cardio_live,
@@ -97,6 +102,17 @@ fun CardioLiveScreen(
             stringResource(R.string.common_cancel),
             { viewModel.finish(onFinished) },
             { confirmFinish = false },
+            destructive = false,
+        )
+    }
+    if (confirmLeave) {
+        ConfirmDialog(
+            stringResource(R.string.cardio_leave_title),
+            stringResource(R.string.cardio_leave_text),
+            stringResource(R.string.leave_exit),
+            stringResource(R.string.leave_stay),
+            onBack,
+            { confirmLeave = false },
             destructive = false,
         )
     }

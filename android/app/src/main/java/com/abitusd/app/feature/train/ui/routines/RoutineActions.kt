@@ -24,6 +24,8 @@ import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoPill
+import com.abitusd.app.core.designsystem.component.Notice
+import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.SectionHeader
 import com.abitusd.app.core.designsystem.component.StatusBanner
@@ -40,6 +42,8 @@ internal fun RoutineActions(
     onDelete: () -> Unit,
 ) {
     val copySuffix = stringResource(R.string.routine_copy_suffix)
+    val archivedText = stringResource(R.string.routine_archived_notice)
+    val undo = stringResource(R.string.notice_undo)
     AppButton(stringResource(R.string.routine_schedule), {
         viewModel.run(RoutineAction.SCHEDULE_TODAY)
     }, style = AppButtonStyle.Secondary, icon = AppIcons.Today)
@@ -53,7 +57,11 @@ internal fun RoutineActions(
         )
         AppButton(
             stringResource(if (archived) R.string.routine_unarchive else R.string.routine_archive),
-            { viewModel.run(RoutineAction.ARCHIVE) },
+            {
+                // Archiving only hides the routine, so it is undone from a notice instead of a dialog.
+                if (!archived) Notices.show(Notice(archivedText, undo, viewModel.undoArchive()))
+                viewModel.run(RoutineAction.ARCHIVE)
+            },
             Modifier.weight(1f),
             AppButtonStyle.Tonal,
             icon = if (archived) AppIcons.Unarchive else AppIcons.Archive,

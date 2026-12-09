@@ -81,8 +81,11 @@ class RoutineEditorViewModel
         fun editItem(
             id: String,
             transform: (RoutineExerciseEntity) -> RoutineExerciseEntity,
-        ) {
-            mutable.update { it.withItem(id, transform) }
+        ) = editItems { items -> items.map { if (it.id == id) transform(it) else it } }
+
+        /** Any change to the list (edit, reorder, remove, undo); positions follow the list on save. */
+        fun editItems(change: (List<RoutineExerciseEntity>) -> List<RoutineExerciseEntity>) {
+            mutable.update { s -> s.copy(items = change(s.items), changed = true) }
             viewModelScope.launch { refreshVolume() }
         }
 
@@ -99,14 +102,10 @@ class RoutineEditorViewModel
             }
         }
 
-        fun move(
-            id: String,
-            delta: Int,
-        ) = mutable.update { s -> s.copy(items = s.items.moved(id, delta), changed = true) }
-
-        fun remove(id: String) {
-            mutable.update { s -> s.copy(items = s.items.filterNot { it.id == id }, changed = true) }
-            viewModelScope.launch { refreshVolume() }
+        /** Undo of Archive, still valid after the editor closed: the repository outlives it. */
+        fun undoArchive(): suspend () -> Unit {
+            val (id, archived) = state.value.routine.let { it.id to it.archived }
+            return { repository.setArchived(id, archived) }
         }
 
         fun save() {

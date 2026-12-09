@@ -27,6 +27,8 @@ import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.IconBadge
 import com.abitusd.app.core.designsystem.component.LocalOpenClock
+import com.abitusd.app.core.designsystem.component.Notice
+import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.icon.SetIcons
 import com.abitusd.app.core.designsystem.theme.AppSizes
@@ -34,6 +36,7 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.clock.ui.ClockPending
 import com.abitusd.app.feature.workout.data.SessionEditor
+import com.abitusd.app.feature.workout.domain.SessionGuards
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -42,11 +45,14 @@ import kotlinx.coroutines.launch
 @Composable
 fun ExerciseTools(
     block: ExerciseBlock,
-    editor: SessionEditor,
+    viewModel: ActiveSessionViewModel,
     onPlates: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val editor = viewModel.editor
     var swapping by rememberSaveable { mutableStateOf(false) }
+    var askSwap by rememberSaveable { mutableStateOf(false) }
+    val warmupText = warmupMessages()
     val exercise = block.exercise
     val colors = AppTheme.colors
     HorizontalDivider(color = colors.outline)
@@ -66,9 +72,11 @@ fun ExerciseTools(
         verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
     ) {
         AppChip(stringResource(R.string.tools_warmup), false, {
-            scope.launch { editor.addWarmups(exercise.id) }
+            scope.launch { Notices.show(Notice(warmupText(editor.addWarmups(exercise.id)))) }
         }, leadingIcon = SetIcons.Warmup)
-        AppChip(stringResource(R.string.tools_swap), false, { swapping = true }, leadingIcon = AppIcons.Alternative)
+        AppChip(stringResource(R.string.tools_swap), false, {
+            if (SessionGuards.swapNeedsConfirm(block.sets)) askSwap = true else swapping = true
+        }, leadingIcon = AppIcons.Alternative)
         AppChip(stringResource(R.string.plate_calculator), false, onPlates, leadingIcon = AppIcons.Calculator)
         openClock?.let {
             AppChip(stringResource(R.string.clock_for_exercise), false, {
@@ -89,9 +97,10 @@ fun ExerciseTools(
     if (swapping) {
         AlternativesSheet(exercise.exerciseId, onPick = { id ->
             swapping = false
-            scope.launch { editor.replaceExercise(exercise.id, id) }
+            scope.launch { viewModel.exercises.replace(exercise.id, id) }
         }, onDismiss = { swapping = false })
     }
+    if (askSwap) SwapDialog(block.done, { swapping = true }) { askSwap = false }
 }
 
 /** Notes of the exercise in this session, saved a moment after typing stops. */
@@ -117,16 +126,3 @@ private fun ExerciseNotes(
 
 private const val NOTES_DEBOUNCE_MS = 600L
 private const val MAX_NOTES = 500
-
-private val ZONES =
-    listOf(
-        "neck" to R.string.zone_neck,
-        "shoulder_left" to R.string.zone_shoulder_left,
-        "shoulder_right" to R.string.zone_shoulder_right,
-        "elbow" to R.string.zone_elbow,
-        "wrist" to R.string.zone_wrist,
-        "lower_back" to R.string.zone_lower_back,
-        "hip" to R.string.zone_hip,
-        "knee" to R.string.zone_knee,
-        "ankle" to R.string.zone_ankle,
-    )

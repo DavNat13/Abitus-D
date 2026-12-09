@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reorder (19e, task E2) -->
+    <string name="reorder_drag">Press and hold, then drag to move %1$s</string>
+    <string name="reorder_up">Move %1$s up</string>
+    <string name="reorder_down">Move %1$s down</string>
+    <!-- Leave the active session -->
+    <string name="leave_session_title">Leave the session</string>
+    <string name="leave_session_text">The session stays in progress and the clock keeps running. Resume it from Train or from the activity in progress bar.</string>
+    <string name="leave_session_empty">You have not done any set yet. You can leave it in progress and resume it from Train or from the activity in progress bar, or discard it.</string>
+    <string name="leave_stay">Stay here</string>
+    <string name="leave_exit">Leave</string>
+    <string name="leave_discard">Discard session</string>
+    <!-- Finish -->
+    <string name="finish_title">Finish workout</string>
+    <plurals name="finish_pending">
+        <item quantity="one">%1$d set is not completed. If you finish, it will not be saved.</item>
+        <item quantity="other">%1$d sets are not completed. If you finish, they will not be saved.</item>
+    </plurals>
+    <string name="finish_done">Sets done: %1$d. Time: %2$s. Next you can add notes and save.</string>
+    <string name="finish_anyway">Finish anyway</string>
+    <string name="finish_keep">Keep training</string>
+    <!-- Sets -->
+    <string name="remove_set_title">Remove set %1$d</string>
+    <string name="remove_set_text">This set is done or has values entered. If you remove it, it will not count in this workout.</string>
+    <string name="remove_set_confirm">Remove set</string>
+    <string name="set_removed">Set %1$d removed.</string>
+    <string name="notice_undo">Undo</string>
+    <!-- Exercises in the session -->
+    <string name="swap_title">Change exercise</string>
+    <plurals name="swap_text">
+        <item quantity="one">The set already done is kept and still counts for the original exercise. Pending sets move to the new exercise.</item>
+        <item quantity="other">The %1$d sets already done are kept and still count for the original exercise. Pending sets move to the new exercise.</item>
+    </plurals>
+    <string name="swap_confirm">Choose another exercise</string>
+    <string name="exercise_remove_action">Remove from session</string>
+    <string name="exercise_remove_title">Remove %1$s</string>
+    <string name="exercise_remove_text">The exercise is removed with its pending sets.</string>
+    <plurals name="exercise_remove_done">
+        <item quantity="one">The set already done is removed too and will not count in this workout.</item>
+        <item quantity="other">The %1$d sets already done are removed too and will not count in this workout.</item>
+    </plurals>
+    <string name="exercise_remove_last">It is the only exercise: the session will be empty and you can add another one or discard it.</string>
+    <string name="exercise_remove_confirm">Remove exercise</string>
+    <!-- Warm-up -->
+    <plurals name="warmup_added">
+        <item quantity="one">%1$d warm-up set added at the start.</item>
+        <item quantity="other">%1$d warm-up sets added at the start.</item>
+    </plurals>
+    <string name="warmup_needs_load">Enter the weight of a work set first to work out the warm-up.</string>
+    <string name="warmup_exists">This exercise already has warm-up sets.</string>
+    <!-- Editors -->
+    <string name="editor_exercise_removed">Exercise removed: %1$s.</string>
+    <string name="editor_block_removed">Block removed: %1$s.</string>
+    <string name="routine_archived_notice">Routine archived. It is in Archived.</string>
+    <!-- Cardio -->
+    <string name="cardio_leave_title">Leave the activity</string>
+    <string name="cardio_leave_text">The activity keeps recording with GPS. Resume it from Cardio or from the activity in progress bar.</string>
+    <!-- Undo and redo, plates -->
+    <string name="history_title">Undo and redo</string>
+    <string name="history_open">Undo or redo the last change to a set</string>
+    <string name="plate_help">Enter the total weight you want on the bar and the weight of the bar. You will see the plates for each side.</string>
+    <string name="plate_empty">The total weight is not above the bar: no plates are needed.</string>
+</resources>

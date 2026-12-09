@@ -32,6 +32,15 @@ class ProgramBlocksViewModel
 
         fun remove(id: String) = write { list -> list.filterNot { it.id == id } }
 
+        /** Undo of a removal from the notice; uses the repository so it works after leaving. */
+        suspend fun restore(
+            block: ProgramBlockEntity,
+            index: Int,
+        ) {
+            val list = repository.blocksOnce(programId).filterNot { it.id == block.id }
+            repository.replace(programId, list.toMutableList().apply { add(index.coerceAtMost(size), block) })
+        }
+
         fun move(
             id: String,
             by: Int,

@@ -19,8 +19,11 @@ import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.EmptyState
+import com.abitusd.app.core.designsystem.component.Notice
+import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.feature.workout.domain.SessionGuards
 
 /**
  * One exercise of the session as a card: header with today's target, the set being worked open
@@ -63,13 +66,16 @@ fun ExercisePage(
                 AppButton(stringResource(R.string.workout_add_set), {
                     viewModel.addSet(block)
                 }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
-                ExerciseTools(block, viewModel.editor, onPlates)
+                ExerciseTools(block, viewModel, onPlates)
             }
         }
     }
+    var asking by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    val undo = stringResource(R.string.notice_undo)
     val index = block.sets.indexOfFirst { it.id == editing }
     if (index >= 0) {
         val set = block.sets[index]
+        val removed = stringResource(R.string.set_removed, index + 1)
         SetEditorSheet(
             set = set,
             number = index + 1,
@@ -79,10 +85,21 @@ fun ExercisePage(
                 SetSheetActions(
                     onChange = { transform -> viewModel.edit(set, transform) },
                     onType = { viewModel.setType(set, it) },
-                    onRemove = { viewModel.remove(set) },
+                    onRemove = {
+                        if (SessionGuards.removeSetNeedsConfirm(set)) {
+                            asking = set.id
+                        } else {
+                            viewModel.remove(set)
+                            Notices.show(Notice(removed, undo) { viewModel.restore(set) })
+                        }
+                    },
                     onDismiss = { editing = null },
                 ),
         )
+    }
+    val askIndex = block.sets.indexOfFirst { it.id == asking }
+    if (askIndex >= 0) {
+        RemoveSetDialog(askIndex + 1, { viewModel.remove(block.sets[askIndex]) }) { asking = null }
     }
 }
 
