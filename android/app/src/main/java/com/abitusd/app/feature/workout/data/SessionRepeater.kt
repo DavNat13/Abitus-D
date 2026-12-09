@@ -41,6 +41,8 @@ class SessionRepeater
                             ).copy(
                                 reps = old.reps,
                                 loadKg = old.loadKg,
+                                addedLoadKg = old.addedLoadKg,
+                                rir = old.rir,
                                 durationS = old.durationS,
                                 rpe = old.rpe,
                                 restS = old.restS,

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Session cards (19e Tarea E): set card, exercise card and today's target. -->
+    <string name="card_set_title">Serie %1$d</string>
+    <string name="card_reps">Repeticiones</string>
+    <string name="card_load">Carga</string>
+    <string name="card_added_load">Lastre</string>
+    <string name="card_time">Tiempo</string>
+    <string name="card_kg">%1$s kg</string>
+    <string name="card_added_kg">+%1$s kg</string>
+    <string name="card_no_added">Sin lastre</string>
+    <string name="card_seconds">%1$d s</string>
+    <string name="card_effort">Esfuerzo</string>
+    <string name="card_rpe">RPE</string>
+    <string name="card_rir">RIR</string>
+    <string name="card_rpe_value">RPE %1$s</string>
+    <string name="card_rir_value">RIR %1$d</string>
+    <string name="card_not_set">Sin indicar</string>
+    <string name="card_effort_empty">—</string>
+    <string name="card_effort_value">%1$s: %2$s</string>
+    <string name="card_decrease">Restar a %1$s</string>
+    <string name="card_increase">Sumar a %1$s</string>
+    <string name="card_complete">Completar serie</string>
+    <string name="card_complete_set">Completar serie %1$d</string>
+    <string name="card_done">Hecha</string>
+    <string name="card_done_set">Serie %1$d hecha: %2$s</string>
+    <string name="card_pending_set">Serie %1$d pendiente: %2$s. Toca para editar.</string>
+    <string name="card_options">Opciones de la serie %1$d</string>
+    <string name="card_set_note">Nota de la serie</string>
+    <string name="card_added_value">+%1$s kg x %2$d</string>
+    <string name="card_exercise_done">Ejercicio completado</string>
+    <string name="card_no_sets">Este ejercicio no tiene series. Agrega la primera para registrar.</string>
+    <string name="card_exercise_notes">Notas del ejercicio</string>
+    <string name="card_routine_note">Nota de la rutina: %1$s</string>
+    <string name="target_today">A levantar hoy: %1$s</string>
+    <string name="target_load">%1$s kg</string>
+    <string name="target_added_load">%1$s kg en lastre</string>
+    <string name="target_reps">%1$d reps</string>
+    <string name="target_reps_range">%1$d-%2$d reps</string>
+    <string name="target_seconds">%1$d s</string>
+    <string name="target_rpe">RPE %1$s</string>
+    <string name="target_rir">RIR %1$d</string>
+    <string name="target_times">" x "</string>
+    <string name="target_separator">", "</string>
+</resources>

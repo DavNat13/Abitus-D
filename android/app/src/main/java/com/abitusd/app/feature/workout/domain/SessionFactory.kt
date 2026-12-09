@@ -13,8 +13,12 @@ data class NewSession(
     val sets: List<SetEntity>,
 )
 
-/** Builds sessions from a routine or from nothing. Pure: ids and clock are injected for tests. */
+/**
+ * Builds sessions from a routine or from nothing. Pure: ids and clock are injected for tests.
+ * For the exercises in [bodyweight] (catalog usesBodyweight) the target load is added load (lastre).
+ */
 class SessionFactory(
+    private val bodyweight: Set<String> = emptySet(),
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) {
     fun fromRoutine(
@@ -73,22 +77,26 @@ class SessionFactory(
         index: Int,
         now: Long,
         target: RoutineExerciseEntity? = null,
-    ) = SetEntity(
-        id = newId(),
-        sessionExerciseId = exercise.id,
-        exerciseId = exercise.exerciseId,
-        performedAt = now,
-        setIndex = index,
-        reps = target?.targetRepsMax ?: target?.targetRepsMin,
-        loadKg = target?.targetLoadKg,
-        durationS = target?.targetDurationS,
-        distanceM = target?.targetDistanceM,
-        rpe = target?.targetRpe,
-        rir = target?.targetRir,
-        restS = target?.restSeconds,
-        updatedAt = now,
-        dirty = true,
-    )
+    ): SetEntity {
+        val added = exercise.exerciseId in bodyweight
+        return SetEntity(
+            id = newId(),
+            sessionExerciseId = exercise.id,
+            exerciseId = exercise.exerciseId,
+            performedAt = now,
+            setIndex = index,
+            reps = target?.targetRepsMax ?: target?.targetRepsMin,
+            loadKg = target?.targetLoadKg?.takeUnless { added },
+            addedLoadKg = target?.targetLoadKg?.takeIf { added },
+            durationS = target?.targetDurationS,
+            distanceM = target?.targetDistanceM,
+            rpe = target?.targetRpe,
+            rir = target?.targetRir,
+            restS = target?.restSeconds,
+            updatedAt = now,
+            dirty = true,
+        )
+    }
 
     private companion object {
         const val DEFAULT_SETS = 3

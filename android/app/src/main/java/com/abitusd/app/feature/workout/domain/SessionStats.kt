@@ -30,7 +30,7 @@ object SessionStats {
         previousBest: Map<String, Double>,
     ): SessionSummary {
         val work = done.filter { it.setType != SetType.WARMUP }
-        val volume = work.sumOf { (it.loadKg ?: 0.0) * (it.reps ?: 0) }
+        val volume = work.sumOf { externalLoad(it) * (it.reps ?: 0) }
         return SessionSummary(
             durationMin = (endedAt - startedAt).coerceAtLeast(0) / MS_PER_MIN,
             volumeKg = volume,
@@ -39,9 +39,15 @@ object SessionStats {
         )
     }
 
+    /**
+     * Load moved besides body weight: the load plus the added load (lastre) of bodyweight work.
+     * Volume and records use it, like the Progress queries.
+     */
+    fun externalLoad(set: SetEntity): Double = (set.loadKg ?: 0.0) + (set.addedLoadKg ?: 0.0)
+
     /** Epley estimated one-repetition maximum; null when the set has no load or reps. */
     fun estimatedMax(set: SetEntity): Double? {
-        val load = set.loadKg ?: 0.0
+        val load = externalLoad(set)
         val reps = set.reps ?: 0
         val valid = reps in 1..MAX_REPS_FOR_RECORD && load > 0.0
         return if (valid) load * (1 + reps / EPLEY_DIVISOR) else null
@@ -60,7 +66,7 @@ object SessionStats {
                 if (before != null &&
                     max > before
                 ) {
-                    PersonalRecord(exerciseId, best.loadKg ?: 0.0, best.reps ?: 0)
+                    PersonalRecord(exerciseId, externalLoad(best), best.reps ?: 0)
                 } else {
                     null
                 }

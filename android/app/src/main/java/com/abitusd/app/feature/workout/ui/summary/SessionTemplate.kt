@@ -28,7 +28,7 @@ class SessionTemplate
                         targetSets = done.size,
                         targetRepsMin = done.mapNotNull { it.reps }.minOrNull(),
                         targetRepsMax = done.mapNotNull { it.reps }.maxOrNull(),
-                        targetLoadKg = done.mapNotNull { it.loadKg }.maxOrNull(),
+                        targetLoadKg = done.mapNotNull { it.loadKg ?: it.addedLoadKg }.maxOrNull(),
                     )
                 }
             routines.save(routine, planned)

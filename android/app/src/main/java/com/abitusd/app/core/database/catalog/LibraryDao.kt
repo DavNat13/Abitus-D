@@ -132,4 +132,12 @@ interface LibraryDao {
 
     @Query("SELECT id FROM exercises WHERE id IN (:ids)")
     suspend fun existingIds(ids: List<String>): List<String>
+
+    @Query(
+        """
+        SELECT e.id, e.usesBodyweight, d.iconKey FROM exercises e
+        LEFT JOIN disciplines d ON d.id = e.disciplineId WHERE e.id IN (:ids)
+        """,
+    )
+    suspend fun sessionFacts(ids: List<String>): List<SessionExerciseFacts>
 }

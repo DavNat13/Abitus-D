@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.BuildConfig
 import com.abitusd.app.core.database.session.SetEntity
-import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.workout.data.SessionEditor
 import com.abitusd.app.feature.workout.data.SessionRest
 import com.abitusd.app.feature.workout.data.WorkoutRepository
@@ -32,13 +31,11 @@ class ActiveSessionViewModel
     constructor(
         private val workouts: WorkoutRepository,
         val editor: SessionEditor,
-        private val names: ExerciseNames,
+        private val builder: SessionBlocks,
         val rest: SessionRest,
     ) : ViewModel() {
         private val undo = UndoStack()
         private val history = MutableStateFlow(0)
-        private var nameCache: Map<String, String> = emptyMap()
-        private val lastTimes = mutableMapOf<String, List<SetEntity>>()
 
         val state: StateFlow<ActiveSessionState> =
             workouts
@@ -55,11 +52,7 @@ class ActiveSessionViewModel
                         Snapshot(active, session, exercises, sets)
                     }
                 }.mapLatest { snap ->
-                    if (nameCache.isEmpty()) nameCache = names.all()
-                    snap.exercises.filter { it.exerciseId !in lastTimes }.forEach {
-                        lastTimes[it.exerciseId] = workouts.lastTime(it.exerciseId, it.sessionId)
-                    }
-                    val blocks = buildBlocks(snap.exercises, snap.sets, nameCache, lastTimes)
+                    val blocks = builder.build(snap.session, snap.exercises, snap.sets)
                     ActiveSessionState(
                         loading = false,
                         session = snap.session,

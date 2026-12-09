@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Session cards (19e Tarea E): set card, exercise card and today's target. -->
+    <string name="card_set_title">Set %1$d</string>
+    <string name="card_reps">Reps</string>
+    <string name="card_load">Load</string>
+    <string name="card_added_load">Added load</string>
+    <string name="card_time">Time</string>
+    <string name="card_kg">%1$s kg</string>
+    <string name="card_added_kg">+%1$s kg</string>
+    <string name="card_no_added">No added load</string>
+    <string name="card_seconds">%1$d s</string>
+    <string name="card_effort">Effort</string>
+    <string name="card_rpe">RPE</string>
+    <string name="card_rir">RIR</string>
+    <string name="card_rpe_value">RPE %1$s</string>
+    <string name="card_rir_value">RIR %1$d</string>
+    <string name="card_not_set">Not set</string>
+    <string name="card_effort_empty">—</string>
+    <string name="card_effort_value">%1$s: %2$s</string>
+    <string name="card_decrease">Decrease %1$s</string>
+    <string name="card_increase">Increase %1$s</string>
+    <string name="card_complete">Complete set</string>
+    <string name="card_complete_set">Complete set %1$d</string>
+    <string name="card_done">Done</string>
+    <string name="card_done_set">Set %1$d done: %2$s</string>
+    <string name="card_pending_set">Set %1$d pending: %2$s. Tap to edit.</string>
+    <string name="card_options">Options of set %1$d</string>
+    <string name="card_set_note">Set note</string>
+    <string name="card_added_value">+%1$s kg x %2$d</string>
+    <string name="card_exercise_done">Exercise complete</string>
+    <string name="card_no_sets">This exercise has no sets. Add the first one to log it.</string>
+    <string name="card_exercise_notes">Exercise notes</string>
+    <string name="card_routine_note">Routine note: %1$s</string>
+    <string name="target_today">To lift today: %1$s</string>
+    <string name="target_load">%1$s kg</string>
+    <string name="target_added_load">%1$s kg added load</string>
+    <string name="target_reps">%1$d reps</string>
+    <string name="target_reps_range">%1$d-%2$d reps</string>
+    <string name="target_seconds">%1$d s</string>
+    <string name="target_rpe">RPE %1$s</string>
+    <string name="target_rir">RIR %1$d</string>
+    <string name="target_times">" x "</string>
+    <string name="target_separator">", "</string>
+</resources>

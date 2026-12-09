@@ -44,12 +44,13 @@ class SessionPlanner
             planned: List<RoutineExerciseEntity>,
             travel: Boolean,
             today: LocalDate = LocalDate.now(),
+            excludeSessionId: String = "",
         ): SessionPlan {
             val (week, total, afterTest) = currentWeek(today)
             val ids = planned.map { it.exerciseId }
             val substitutions = week?.let { blocks.substitutions(it.block.id) }.orEmpty()
             val (swaps, unfit) = swaps(ids, substitutions, travel)
-            val last = lastSets(ids)
+            val last = lastSets(ids, excludeSessionId)
             val exercises =
                 planned.map { e ->
                     val adjusted = adjust(e, week, last[e.exerciseId].orEmpty(), afterTest)
@@ -119,10 +120,13 @@ class SessionPlanner
             return swaps to unfit
         }
 
-        /** Reps and load of the normal sets of each exercise's most recent session. */
-        private suspend fun lastSets(ids: List<String>): Map<String, List<Pair<Int, Double>>> =
+        /** Reps and load (or added load) of the normal sets of each exercise's most recent session. */
+        private suspend fun lastSets(
+            ids: List<String>,
+            excludeSessionId: String,
+        ): Map<String, List<Pair<Int, Double>>> =
             history
-                .completedSetsOf(ids, "")
+                .completedSetsOf(ids, excludeSessionId)
                 .filter { it.setType == SetType.NORMAL }
                 .groupBy { it.exerciseId }
                 .mapValues { (_, sets) ->
@@ -130,7 +134,7 @@ class SessionPlanner
                     sets.filter { it.sessionExerciseId == latest }.mapNotNull { s ->
                         s.reps?.let {
                             it to
-                                (s.loadKg ?: 0.0)
+                                (s.loadKg ?: s.addedLoadKg ?: 0.0)
                         }
                     }
                 }

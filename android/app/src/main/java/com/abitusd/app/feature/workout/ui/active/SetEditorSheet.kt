@@ -1,7 +1,12 @@
 package com.abitusd.app.feature.workout.ui.active
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import com.abitusd.app.R
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.SetType
@@ -9,58 +14,53 @@ import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppDropdown
+import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.ChoiceOption
-import com.abitusd.app.core.designsystem.component.Stepper
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.feature.workout.domain.ExerciseTarget
 
-/** Edits one set with large steppers (05: big numbers, 48 dp or larger plus and minus). */
+/**
+ * Options of one set: the same tiles as the card (to correct a done set), plus type, note and
+ * removal. Reps, load and RPE or RIR of the set being worked never need this sheet.
+ */
 @Composable
-fun SetEditorSheet(
+internal fun SetEditorSheet(
     set: SetEntity,
     number: Int,
-    onChange: ((SetEntity) -> SetEntity) -> Unit,
-    onType: (String) -> Unit,
-    onRemove: () -> Unit,
-    onDismiss: () -> Unit,
+    bodyweight: Boolean,
+    target: ExerciseTarget?,
+    actions: SetSheetActions,
 ) {
-    val minus = stringResource(R.string.workout_decrease)
-    val plus = stringResource(R.string.workout_increase)
-    AppBottomSheet(stringResource(R.string.workout_edit_set, number), onDismiss) {
-        val load = set.loadKg ?: 0.0
-        Stepper(
-            label = stringResource(R.string.workout_load_kg),
-            value = if (load > 0.0) formatKg(load) else stringResource(R.string.workout_bodyweight),
-            minusDescription = minus,
-            plusDescription = plus,
-            onMinus = { onChange { it.copy(loadKg = (load - LOAD_STEP).takeIf { v -> v > 0.0 }) } },
-            onPlus = { onChange { it.copy(loadKg = (load + LOAD_STEP).coerceAtMost(MAX_LOAD)) } },
-        )
-        val reps = set.reps ?: 0
-        Stepper(
-            label = stringResource(R.string.workout_reps_long),
-            value = reps.toString(),
-            minusDescription = minus,
-            plusDescription = plus,
-            onMinus = { onChange { it.copy(reps = (reps - 1).coerceAtLeast(0)) } },
-            onPlus = { onChange { it.copy(reps = (reps + 1).coerceAtMost(MAX_REPS)) } },
-        )
-        val rpeOptions = RPE_VALUES.map { ChoiceOption(it, formatKg(it)) }
-        AppDropdown(stringResource(R.string.routine_rpe), rpeOptions, set.rpe, { v ->
-            onChange {
-                it.copy(rpe = v)
-            }
-        }, noneLabel = stringResource(R.string.workout_not_set))
+    var note by rememberSaveable(set.id) { mutableStateOf(set.notes) }
+    val close = {
+        if (note.trim() != set.notes) actions.onChange { it.copy(notes = note.trim().take(MAX_NOTE)) }
+        actions.onDismiss()
+    }
+    AppBottomSheet(stringResource(R.string.workout_edit_set, number), close) {
+        SetFields(set, bodyweight, actions.onChange)
+        SetEffort(set, target, actions.onChange)
         val types = SetType.ALL.map { ChoiceOption(it, stringResource(typeLabel(it))) }
-        AppDropdown(stringResource(R.string.workout_set_type), types, set.setType, { v -> v?.let(onType) })
-        AppButton(stringResource(R.string.workout_done), onDismiss, icon = AppIcons.Check)
+        AppDropdown(stringResource(R.string.workout_set_type), types, set.setType, { v -> v?.let(actions.onType) })
+        AppTextField(
+            value = note,
+            onValueChange = { note = it.take(MAX_NOTE) },
+            label = stringResource(R.string.card_set_note),
+            imeAction = ImeAction.Done,
+        )
+        AppButton(stringResource(R.string.workout_done), close, icon = AppIcons.Check)
         AppButton(stringResource(R.string.workout_remove_set), {
-            onRemove()
-            onDismiss()
+            actions.onRemove()
+            actions.onDismiss()
         }, style = AppButtonStyle.Destructive, icon = AppIcons.Delete)
     }
 }
 
-private const val LOAD_STEP = 2.5
-private const val MAX_LOAD = 2000.0
-private const val MAX_REPS = 1000
-private val RPE_VALUES = listOf(6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0)
+/** Callbacks of the options sheet. */
+internal class SetSheetActions(
+    val onChange: ((SetEntity) -> SetEntity) -> Unit,
+    val onType: (String) -> Unit,
+    val onRemove: () -> Unit,
+    val onDismiss: () -> Unit,
+)
+
+private const val MAX_NOTE = 500

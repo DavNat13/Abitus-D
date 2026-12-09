@@ -39,6 +39,7 @@ class SessionEditor
                     base.copy(
                         reps = it.reps,
                         loadKg = it.loadKg,
+                        addedLoadKg = it.addedLoadKg,
                         durationS = it.durationS,
                         rpe = it.rpe,
                         rir = it.rir,

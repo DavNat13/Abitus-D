@@ -50,7 +50,17 @@ class WorkoutRepository
         ): String {
             val planned = routineId?.let { planner.plan(routines.exercisesOnce(it), travel).exercises }.orEmpty()
             val now = System.currentTimeMillis()
-            val built = SessionFactory().fromRoutine(title, routineId, scheduledWorkoutId, planned, now, readiness)
+            val ids = planned.map { it.exerciseId }.distinct()
+            val bodyweight =
+                ids
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { database.libraryDao().sessionFacts(it) }
+                    .orEmpty()
+                    .filter { it.usesBodyweight }
+                    .map { it.id }
+                    .toSet()
+            val factory = SessionFactory(bodyweight = bodyweight)
+            val built = factory.fromRoutine(title, routineId, scheduledWorkoutId, planned, now, readiness)
             database.withWriteTransaction {
                 dao.upsertSessions(listOf(built.session))
                 dao.upsertSessionExercises(built.exercises)

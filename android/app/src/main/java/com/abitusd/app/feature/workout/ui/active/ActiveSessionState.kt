@@ -1,18 +1,28 @@
 package com.abitusd.app.feature.workout.ui.active
 
+import com.abitusd.app.core.database.catalog.SessionExerciseFacts
 import com.abitusd.app.core.database.session.ActiveSessionEntity
 import com.abitusd.app.core.database.session.SessionExerciseEntity
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.WorkoutSessionEntity
+import com.abitusd.app.feature.workout.domain.ExerciseTarget
 
-/** One exercise of the session with its sets and the sets of the previous time. */
+/**
+ * One exercise of the session with its sets, the sets of the previous time and, when it comes
+ * from the routine, today's target. [bodyweight] means the load edited is added load (lastre).
+ */
 data class ExerciseBlock(
     val exercise: SessionExerciseEntity,
     val name: String,
     val sets: List<SetEntity>,
     val lastTime: List<SetEntity>,
+    val target: ExerciseTarget? = null,
+    val bodyweight: Boolean = false,
+    val iconKey: String? = null,
 ) {
     val done get() = sets.count { it.completedAt != null }
+
+    val finished get() = sets.isNotEmpty() && done == sets.size
 }
 
 data class ActiveSessionState(
@@ -26,22 +36,31 @@ data class ActiveSessionState(
     val canRedo: Boolean = false,
 )
 
+/** Lookups that turn session rows into blocks; targets are keyed by session exercise id. */
+internal data class BlockContext(
+    val names: Map<String, String>,
+    val lastTimes: Map<String, List<SetEntity>>,
+    val facts: Map<String, SessionExerciseFacts> = emptyMap(),
+    val targets: Map<String, ExerciseTarget> = emptyMap(),
+)
+
 /** Groups the session rows into blocks in exercise order. */
 internal fun buildBlocks(
     exercises: List<SessionExerciseEntity>,
     sets: List<SetEntity>,
-    names: Map<String, String>,
-    lastTimes: Map<String, List<SetEntity>>,
+    context: BlockContext,
 ): List<ExerciseBlock> {
     val byExercise = sets.groupBy { it.sessionExerciseId }
     return exercises.map { e ->
+        val facts = context.facts[e.exerciseId]
         ExerciseBlock(
-            e,
-            names[e.exerciseId].orEmpty(),
-            byExercise[e.id].orEmpty().sortedBy {
-                it.setIndex
-            },
-            lastTimes[e.exerciseId].orEmpty(),
+            exercise = e,
+            name = context.names[e.exerciseId].orEmpty(),
+            sets = byExercise[e.id].orEmpty().sortedBy { it.setIndex },
+            lastTime = context.lastTimes[e.exerciseId].orEmpty(),
+            target = context.targets[e.id],
+            bodyweight = facts?.usesBodyweight == true,
+            iconKey = facts?.iconKey,
         )
     }
 }
