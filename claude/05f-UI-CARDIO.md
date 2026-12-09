@@ -1,17 +1,17 @@
 # 05f - UI del apartado de cardio (Fase 7, 2026-12-01)
 
-Complemento de `05b` (tokens) y `05d` (dirección visual). Rediseño pedido por el autor: más color, gráficos y detalle al nivel de las apps de running, usando la skill ui-ux-pro-max (paleta para "Running & Cycling GPS": naranja energético con verde para el ritmo), adaptada a la marca.
+Complemento de `05b` (tokens) y `05d` (dirección visual). Rediseño pedido por el autor: más color, gráficos y detalle al nivel de las apps de running, usando la skill ui-ux-pro-max (paleta para "Running & Cycling GPS": azul de la marca con verde para el ritmo (cambiado del naranja original por decisión del autor el 2026-12-09)), adaptada a la marca.
 
 ## Tokens nuevos (AppColors, contraste en `tools/check-contrast`)
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| cardio | #C2410C | #FB923C | Ruta, gráfico de ritmo, parcial más rápido |
-| cardioContainer | #FFEDD5 | #43200C | Fondos suaves de cardio |
-| onCardioContainer | #7C2D12 | #FED7AA | Texto sobre cardioContainer |
+| cardio | #0135A8 | #8FA8F5 | Ruta, gráfico de ritmo, parcial más rápido |
+| cardioContainer | #E3EAFB | #1B2A5E | Fondos suaves de cardio |
+| onCardioContainer | #001667 | #D6E0FF | Texto sobre cardioContainer |
 | heroStart, heroEnd | Navy, Primary | #14204F, #243A80 | Degradado de la tarjeta principal |
 | onHero | Blanco | Lavender | Números sobre el degradado |
-| heroAccent | #FDBA74 | #FDBA74 | Etiquetas y unidades sobre el degradado |
+| heroAccent | #B9CBFF | #B9CBFF | Etiquetas y unidades sobre el degradado |
 
 Todos los pares pasan AA (4,5:1) en ambos temas.
 

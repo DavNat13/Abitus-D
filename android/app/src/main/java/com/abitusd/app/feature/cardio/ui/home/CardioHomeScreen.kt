@@ -70,10 +70,10 @@ fun CardioHomeScreen(
                     actions.onPool,
                 )
             }
+            WeekHero({ actions.onScreen(CardioScreen.WEEK) })
             StartNotices(starter, failed, actions.onManual)
             SectionTitle(stringResource(R.string.cardio_quick_start))
             QuickStart { starter.start(it) }
-            WeekHero({ actions.onScreen(CardioScreen.WEEK) })
             SectionTitle(stringResource(R.string.cardio_explore))
             CardioAccess(s, actions)
         }

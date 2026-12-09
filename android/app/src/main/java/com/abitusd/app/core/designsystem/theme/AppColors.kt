@@ -34,7 +34,7 @@ data class AppColors(
     val dataLow: Color,
     val dataInRange: Color,
     val dataHigh: Color,
-    // Cardio accent (phase 7, ui-ux-pro-max: running and GPS apps): route, pace charts, highlights.
+    // Cardio accent (blue brand family, decided 2026-12-09; originally orange from ui-ux-pro-max): route, pace charts, highlights.
     val cardio: Color,
     val cardioContainer: Color,
     val onCardioContainer: Color,
@@ -80,13 +80,13 @@ val LightAppColors =
         dataLow = Color(0xFFA15C00),
         dataInRange = Color(0xFF00796B),
         dataHigh = Color(0xFF7B3F9E),
-        cardio = Color(0xFFC2410C),
-        cardioContainer = Color(0xFFFFEDD5),
-        onCardioContainer = Color(0xFF7C2D12),
+        cardio = Color(0xFF0135A8),
+        cardioContainer = Color(0xFFE3EAFB),
+        onCardioContainer = Color(0xFF001667),
         heroStart = Navy,
         heroEnd = Primary,
         onHero = White,
-        heroAccent = Color(0xFFFDBA74),
+        heroAccent = Color(0xFFB9CBFF),
         isDark = false,
     )
 
@@ -128,12 +128,12 @@ val DarkAppColors =
         dataLow = Color(0xFFF0B429),
         dataInRange = Color(0xFF4DB6AC),
         dataHigh = Color(0xFFC39BD3),
-        cardio = Color(0xFFFB923C),
-        cardioContainer = Color(0xFF43200C),
-        onCardioContainer = Color(0xFFFED7AA),
+        cardio = Color(0xFF8FA8F5),
+        cardioContainer = Color(0xFF1B2A5E),
+        onCardioContainer = Color(0xFFD6E0FF),
         heroStart = Color(0xFF14204F),
         heroEnd = Color(0xFF243A80),
         onHero = Lavender,
-        heroAccent = Color(0xFFFDBA74),
+        heroAccent = Color(0xFFB9CBFF),
         isDark = true,
     )
