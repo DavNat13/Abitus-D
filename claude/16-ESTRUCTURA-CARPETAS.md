@@ -46,7 +46,7 @@ C:\Abitus-D
 
 ## Reglas de organización
 
-1. Máximo 150 líneas por archivo (regla 31). Dividir por responsabilidad con nombres descriptivos.
+1. Máximo 150 líneas por archivo, salvo los `.md` (regla 31 y 33). Dividir por responsabilidad con nombres descriptivos.
 2. Una pantalla de Android: `XScreen.kt` (estructura), `XSections.kt` (componentes), `XViewModel.kt`, `XState.kt`.
 3. Un endpoint del backend: ruta delgada, esquema, servicio, repositorio; sin SQL en rutas ni lógica en repositorios.
 4. Nada de carpetas "utils" genéricas; cada utilidad vive en un archivo con nombre específico y dentro del módulo que la usa.

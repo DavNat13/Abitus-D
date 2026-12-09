@@ -1,4 +1,4 @@
-// Fails if a hand-written text file exceeds 150 lines (golden rules 31 to 34).
+// Fails if a hand-written text file exceeds 150 lines (golden rules 31 to 34); .md files are exempt.
 import path from 'node:path';
 import { listTextFiles, readText } from './lib/list-text-files.mjs';
 
@@ -12,6 +12,8 @@ const EXEMPT_NAMES = new Set([
 const EXEMPT_DIRS = ['android/app/schemas/'];
 
 function isExempt(file) {
+  // Markdown documentation is exempt by decision of the author (2026-12-09).
+  if (file.endsWith('.md')) return true;
   if (EXEMPT_NAMES.has(path.posix.basename(file))) return true;
   return EXEMPT_DIRS.some((dir) => file.startsWith(dir));
 }

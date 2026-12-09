@@ -27,7 +27,7 @@ Este archivo es para cualquier agente distinto de Claude Code. Las reglas del pr
 
 - Android: `cd android` y `JAVA_HOME="C:\Program Files\Java\jdk-22"`, luego `./gradlew ktlintFormat`, `./gradlew detekt ktlintCheck testDebugUnitTest assembleDebug`.
 - Backend: `cd backend`, `npm test` (PostgreSQL en Docker, contenedor `abitus-d-postgres-1`), `npm run dev` en el puerto 3000.
-- Scripts obligatorios antes de cada commit: `node tools/check-file-length.mjs` (150 líneas máximo), `node tools/check-no-emoji.mjs`, `node tools/check-contrast.mjs` si cambian colores.
+- Scripts obligatorios antes de cada commit: `node tools/check-file-length.mjs` (150 líneas máximo, salvo `.md`), `node tools/check-no-emoji.mjs`, `node tools/check-contrast.mjs` si cambian colores.
 - Iconos nuevos: SVG de Material Symbols Outlined convertidos con `node tools/convert-material-symbol.mjs <dir-svg> android/app/src/main/res/drawable` y expuestos en `AppIcons`.
 - Emulador: AVD `abitusd_api29`; la app llega al backend en `http://10.0.2.2:3000/`.
 

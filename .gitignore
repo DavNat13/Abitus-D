@@ -41,3 +41,6 @@ android/buildSrc/.kotlin/
 *.sql.gz
 *.backup
 backups/
+
+# Screenshots taken from the emulator for review
+capturas/

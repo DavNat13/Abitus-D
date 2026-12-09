@@ -61,7 +61,7 @@ Estas reglas no se negocian ni se relajan "por ahora". Si una tarea parece exigi
     - Importaciones explícitas y mínimas; no crear dependencias circulares al dividir.
     - Documentación dividida: un archivo principal con el resumen y enlaces a los complementarios (sufijos `b`, `c`).
     - La división no puede degradar el rendimiento ni la legibilidad: se divide por cohesión, no por cortar líneas al azar.
-33. Excepciones acotadas: archivos generados (código generado, documento OpenAPI), archivos de bloqueo de dependencias y esquemas exportados de Room. Los datos semilla se dividen por disciplina; las migraciones SQL se dividen en varias migraciones. Cualquier otra excepción debe pedirse al usuario y registrarse en `02-MEMORIA.md`.
+33. Excepciones acotadas: toda la documentación en Markdown (`.md`, incluido `README.md`; decisión del autor el 2026-12-09, sin tope de líneas, aunque conviene seguir separando por tema), archivos generados (código generado, documento OpenAPI), archivos de bloqueo de dependencias y esquemas exportados de Room. Los datos semilla se dividen por disciplina; las migraciones SQL se dividen en varias migraciones. Cualquier otra excepción debe pedirse al usuario y registrarse en `02-MEMORIA.md`.
 34. Verificación automática: `tools/check-file-length` falla si encuentra un archivo manual con más de 150 líneas (se ejecuta junto con `tools/check-no-emoji` antes de cerrar cualquier tarea).
 
 ## Comunicación con el autor

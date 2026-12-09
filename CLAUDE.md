@@ -21,7 +21,7 @@ Este archivo es el punto de entrada. Toda la documentación de contexto está en
 - Valores en unidades del sistema internacional en la base de datos (kg, m, s); la conversión ocurre solo en la interfaz.
 - Ejercicios reales y correctos: no inventes ejercicios ni indicaciones técnicas.
 - Verifica versiones de librerías y APIs en la documentación oficial al instalarlas; no las fijes de memoria.
-- Máximo 150 líneas por archivo (código, recursos, plantillas, scripts y documentación). Si se pasa, divide por responsabilidad, sin duplicar y sin perder rendimiento. Excepciones solo para archivos generados o de bloqueo. Detalle en la regla 31 en adelante de `claude/03-REGLAS-DE-ORO.md`.
+- Máximo 150 líneas por archivo (código, recursos, plantillas y scripts; los `.md`, incluido `README.md`, quedan exentos por decisión del autor). Si se pasa, divide por responsabilidad, sin duplicar y sin perder rendimiento. Excepciones solo para archivos generados o de bloqueo. Detalle en la regla 31 en adelante de `claude/03-REGLAS-DE-ORO.md`.
 - Al terminar cualquier tarea relevante, actualiza `claude/02-MEMORIA.md`.
 
 ## Idioma

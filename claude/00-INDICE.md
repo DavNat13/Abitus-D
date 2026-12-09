@@ -37,6 +37,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 02k-MEMORIA-FASE-6.md | Plan aprobado y memoria de la Fase 6 (analítica núcleo) | Al trabajar en Progreso, medidas o la Fase 6 |
 | 02l-MEMORIA-FASE-6B.md | Plan aprobado y memoria de la Fase 6b (comparar y hábitos) | Al trabajar en la Fase 6b |
 | 02m-MEMORIA-CIERRE-FASE-6.md | Cierre de la Fase 6: entregado, criterios medidos y arreglos | Al revisar la Fase 6 o empezar la 6b |
+| 02t-MEMORIA-REGISTRO-ANTIGUO.md | Entradas del registro de progreso del 2026-11-22 al 2026-11-26 | Al buscar historia de las fases 0 a 5b |
 | 02p-MEMORIA-FASE-7B.md | Plan y memoria de la Fase 7b (natación y Health Connect) | Al trabajar en natación o salud |
 | 02o-MEMORIA-FASE-7C.md | Plan y memoria de la Fase 7c (rendimiento y deportes) | Al trabajar en la 7c |
 | 02n-MEMORIA-FASE-7.md | Plan, decisiones y memoria de la Fase 7 (running y cardio) | Al trabajar en cardio o la Fase 7 |
@@ -61,8 +62,9 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 19b-PROMPT-FASE-6-Y-6B.md | Prompt para cerrar las Fases 6 y 6b con Claude Code, skills y agentes | Al retomar la Fase 6 con Claude Code |
 | 19c-PROMPT-REDISENO-GLOBAL.md | Prompt de rediseño de todas las pantallas, antes de seguir 6 y 6b | Antes de retomar 19b |
 | 19d-PROMPT-FASE-7.md | Prompt y plan aprobado de las Fases 7 y 7c | Al empezar la Fase 7 |
+| 19e-PROMPT-MEJORAS-RUTINAS-Y-CARDIO.md | Prompt orquestado: ejercicios propios, Cardio en la barra, pasos y capturas de la sesión activa | Antes de implementar esas mejoras |
 
-Regla de tamaño: ningún archivo de esta carpeta supera 150 líneas. Cuando un tema crece, se divide en un archivo principal y complementarios con sufijo `b`, `c` y se actualiza esta tabla.
+Regla de tamaño: los `.md` no tienen tope de líneas (decisión del autor, 2026-12-09); aun así conviene mantenerlos cortos. Cuando un tema crece, se divide en un archivo principal y complementarios con sufijo `b`, `c` y se actualiza esta tabla.
 
 ## Convención de marcas dentro de los documentos
 
