@@ -44,6 +44,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ClockRoute : NavKey
 
+@Serializable data object WeatherRoute : NavKey
+
 @Serializable data object GlossaryRoute : NavKey
 
 @Serializable data class ExerciseDetailRoute(

@@ -1,91 +1,105 @@
 package com.abitusd.app.feature.home.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.SectionCard
-import com.abitusd.app.core.designsystem.component.StatTile
+import com.abitusd.app.core.designsystem.component.AppCard
+import com.abitusd.app.core.designsystem.component.GroupDivider
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.icon.WeatherIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.home.data.HomePlace
 import com.abitusd.app.feature.home.data.SportWeatherNow
-import com.abitusd.app.feature.home.domain.airLevel
-import com.abitusd.app.feature.home.domain.uvLevel
 
+/** Current conditions: place and temperature first, then the training readings in a fixed order. */
 @Composable
-internal fun WeatherReadings(now: SportWeatherNow) {
-    SectionCard(stringResource(R.string.home_weather_title), icon = WeatherIcons.Temperature) {
-        TemperatureRow(now)
-        RainWindRow(now)
-        UvAirRow(now)
+internal fun WeatherReadings(
+    now: SportWeatherNow,
+    place: HomePlace?,
+) {
+    val none = stringResource(R.string.home_weather_no_value)
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+        WeatherHero(now, place, none)
+        val rows = readingRows(now, none)
+        GroupList {
+            rows.forEachIndexed { index, row ->
+                if (index > 0) GroupDivider()
+                GroupRow(
+                    title = row.title,
+                    supporting = row.supporting,
+                    icon = row.icon,
+                    trailing = { Text(row.value, style = AppTheme.typography.titleMedium, color = AppTheme.colors.textPrimary) },
+                )
+            }
+        }
         Text(
             stringResource(R.string.home_weather_credit),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.textSecondary,
+            modifier = Modifier.padding(horizontal = AppSpacing.xxs),
         )
     }
 }
 
 @Composable
-private fun TemperatureRow(now: SportWeatherNow) {
-    val none = stringResource(R.string.home_weather_no_value)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        StatTile(
-            stringResource(R.string.home_weather_temp),
-            now.tempC?.let { stringResource(R.string.home_weather_celsius, whole(it)) } ?: none,
-            Modifier.weight(1f),
-            icon = WeatherIcons.Temperature,
-        )
-        StatTile(
-            stringResource(R.string.home_weather_feels),
-            now.feelsC?.let { stringResource(R.string.home_weather_celsius, whole(it)) } ?: none,
-            Modifier.weight(1f),
-        )
+private fun WeatherHero(
+    now: SportWeatherNow,
+    place: HomePlace?,
+    none: String,
+) {
+    AppCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
+            place?.label()?.let { label ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        painterResource(WeatherIcons.Place),
+                        contentDescription = null,
+                        tint = AppTheme.colors.primary,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        label,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.textSecondary,
+                        modifier = Modifier.padding(start = AppSpacing.xxs),
+                    )
+                }
+            }
+            Text(
+                now.tempC?.let { stringResource(R.string.home_weather_celsius, whole(it)) } ?: none,
+                style = AppTheme.typography.displayNumeric,
+                color = AppTheme.colors.textPrimary,
+            )
+            now.feelsC?.let {
+                Text(
+                    stringResource(R.string.home_weather_feels_value, stringResource(R.string.home_weather_celsius, whole(it))),
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.textSecondary,
+                )
+            }
+            now.observedAt?.substringAfter('T', "")?.take(TIME_LEN)?.takeIf { it.isNotEmpty() }?.let { time ->
+                Text(
+                    stringResource(R.string.home_weather_updated, time),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.textSecondary,
+                )
+            }
+        }
     }
 }
 
-@Composable
-private fun RainWindRow(now: SportWeatherNow) {
-    val none = stringResource(R.string.home_weather_no_value)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        StatTile(
-            stringResource(R.string.home_weather_rain),
-            now.rainPct?.let { stringResource(R.string.home_weather_percent, it) } ?: none,
-            Modifier.weight(1f),
-            icon = WeatherIcons.Rain,
-        )
-        StatTile(
-            stringResource(R.string.home_weather_wind),
-            now.windMps?.let { stringResource(R.string.home_weather_mps, oneDecimal(it)) } ?: none,
-            Modifier.weight(1f),
-            change = now.gustsMps?.let { stringResource(R.string.home_weather_gusts, oneDecimal(it)) },
-            icon = WeatherIcons.Wind,
-        )
-    }
-}
-
-@Composable
-private fun UvAirRow(now: SportWeatherNow) {
-    val none = stringResource(R.string.home_weather_no_value)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        StatTile(
-            stringResource(R.string.home_weather_uv),
-            now.uv?.let { whole(it) } ?: none,
-            Modifier.weight(1f),
-            change = now.uv?.let { stringResource(uvLabel(uvLevel(it))) },
-            icon = WeatherIcons.Uv,
-        )
-        StatTile(
-            stringResource(R.string.home_weather_air),
-            now.aqi?.toString() ?: none,
-            Modifier.weight(1f),
-            change = now.aqi?.let { stringResource(airLabel(airLevel(it))) },
-            icon = WeatherIcons.AirQuality,
-        )
-    }
-}
+private const val TIME_LEN = 5

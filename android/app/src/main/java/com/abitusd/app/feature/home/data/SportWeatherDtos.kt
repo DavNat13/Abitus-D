@@ -18,6 +18,9 @@ internal data class CurrentBlock(
     @SerialName("wind_speed_10m") val wind: Double? = null,
     @SerialName("wind_gusts_10m") val gusts: Double? = null,
     @SerialName("weather_code") val code: Int? = null,
+    @SerialName("relative_humidity_2m") val humidity: Double? = null,
+    @SerialName("surface_pressure") val pressure: Double? = null,
+    @SerialName("cloud_cover") val clouds: Double? = null,
 )
 
 @Serializable

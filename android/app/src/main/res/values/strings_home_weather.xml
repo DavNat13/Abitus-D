@@ -28,4 +28,10 @@
     <string name="home_weather_air_poor">Mala</string>
     <string name="home_weather_air_very_poor">Muy mala</string>
     <string name="home_weather_air_extremely_poor">Extremadamente mala</string>
+    <string name="home_weather_humidity">Humedad</string>
+    <string name="home_weather_pressure">Presión</string>
+    <string name="home_weather_hpa">%1$s hPa</string>
+    <string name="home_weather_clouds">Nubosidad</string>
+    <string name="home_weather_feels_value">Sensación %1$s</string>
+    <string name="home_weather_updated">Actualizado a las %1$s · se actualiza cada 5 min</string>
 </resources>

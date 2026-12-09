@@ -8,6 +8,7 @@ import com.abitusd.app.feature.home.ui.MainShell
 import com.abitusd.app.feature.home.ui.MainTab
 import com.abitusd.app.feature.legal.LegalDocumentScreen
 import com.abitusd.app.feature.library.ui.detail.ExerciseDetailScreen
+import com.abitusd.app.feature.home.ui.WeatherDetailScreen
 import com.abitusd.app.feature.library.ui.form.OwnExerciseFormScreen
 import com.abitusd.app.feature.train.ui.WorkoutActions
 import com.abitusd.app.feature.train.ui.programs.ProgramEditorScreen
@@ -26,6 +27,7 @@ internal fun MainEntries(
                 onSelect = { tab.value = it },
                 onOpenProfile = { stack.add(ProfileRoute) },
                 onOpenClock = { stack.add(ClockRoute) },
+                onOpenWeather = { stack.add(WeatherRoute) },
                 onOpenExercise = { stack.add(ExerciseDetailRoute(it)) },
                 onCreateExercise = { stack.add(OwnExerciseFormRoute()) },
                 onOpenRoutine = { stack.add(RoutineEditorRoute(it)) },
@@ -64,6 +66,7 @@ internal fun MainEntries(
         }
         workoutEntries(stack, back)
         clockEntries(back)
+        entry<WeatherRoute> { WeatherDetailScreen(onBack = back) }
         profileEntries(stack, back)
         entry<LegalRoute> { key -> LegalDocumentScreen(document = key.document, onBack = back) }
     }

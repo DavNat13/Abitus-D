@@ -39,6 +39,7 @@ import com.abitusd.app.feature.workout.ui.WorkoutInfo
 fun HomeScreen(
     onOpenProfile: () -> Unit,
     onOpenClock: () -> Unit,
+    onOpenWeather: () -> Unit,
     onGoTrain: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSearch: () -> Unit = {},
@@ -89,7 +90,7 @@ fun HomeScreen(
                     meta = stringResource(R.string.home_next, dayLabel(next.date)),
                 )
             }
-            HomeWeatherCard()
+            HomeWeatherCard(onOpenWeather)
             SectionTitle(stringResource(R.string.home_week))
             HomeWeek(s)
             SectionTitle(stringResource(R.string.home_tools))

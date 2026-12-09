@@ -6,10 +6,14 @@ import androidx.lifecycle.viewModelScope
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioService
 import com.abitusd.app.feature.home.data.HomeLocation
+import com.abitusd.app.feature.home.data.HomePlace
+import com.abitusd.app.feature.home.data.HomePlaceLookup
 import com.abitusd.app.feature.home.data.SportWeather
 import com.abitusd.app.feature.home.data.SportWeatherNow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +21,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 /** What the Home weather card shows. */
@@ -25,11 +30,13 @@ enum class WeatherPanel { Off, NeedsLocation, Loading, Ready, Unavailable }
 data class HomeWeatherState(
     val panel: WeatherPanel = WeatherPanel.Loading,
     val now: SportWeatherNow? = null,
+    val place: HomePlace? = null,
 )
 
 /**
  * Feeds the Home card. It follows the weather switch of the cardio settings (off hides the card),
- * asks for location only through the card, and reads Open-Meteo once per visit to Inicio.
+ * asks for location only through the card, reads Open-Meteo on each visit to Inicio and then
+ * every [REFRESH_MS] while the card is on screen.
  */
 @HiltViewModel
 class HomeWeatherViewModel
@@ -39,19 +46,22 @@ class HomeWeatherViewModel
         private val prefs: CardioPrefs,
         private val location: HomeLocation,
         private val weather: SportWeather,
+        private val places: HomePlaceLookup,
     ) : ViewModel() {
         private val mutable = MutableStateFlow(HomeWeatherState())
         val state: StateFlow<HomeWeatherState> = mutable.asStateFlow()
+        private var ticker: Job? = null
+        private var placeKey: Pair<Double, Double>? = null
 
         init {
             viewModelScope.launch {
                 prefs.settings.map { it.weather }.distinctUntilChanged().collect { on ->
                     when {
-                        !on -> mutable.update { HomeWeatherState(WeatherPanel.Off) }
+                        !on -> stop(WeatherPanel.Off)
 
                         !CardioService.hasPermission(
                             context,
-                        ) -> mutable.update { HomeWeatherState(WeatherPanel.NeedsLocation) }
+                        ) -> stop(WeatherPanel.NeedsLocation)
 
                         else -> refresh()
                     }
@@ -64,16 +74,51 @@ class HomeWeatherViewModel
             if (granted) refresh()
         }
 
+        /** Manual or first load: shows the spinner, then the readings. */
         fun refresh() {
             viewModelScope.launch {
-                mutable.update { HomeWeatherState(WeatherPanel.Loading) }
-                val now = location.position()?.let { (lat, lon) -> weather.now(lat, lon) }
-                mutable.value =
-                    if (now == null) {
-                        HomeWeatherState(WeatherPanel.Unavailable)
-                    } else {
-                        HomeWeatherState(WeatherPanel.Ready, now)
-                    }
+                mutable.update { it.copy(panel = WeatherPanel.Loading) }
+                load()
             }
+            ticker?.cancel()
+            ticker = viewModelScope.launch {
+                while (true) {
+                    delay(REFRESH_MS)
+                    load()
+                }
+            }
+        }
+
+        private fun stop(panel: WeatherPanel) {
+            ticker?.cancel()
+            ticker = null
+            mutable.update { HomeWeatherState(panel) }
+        }
+
+        /** Reads the position and the forecast; the place name is looked up only when the point moves. */
+        private suspend fun load() {
+            val pos = withTimeoutOrNull(LOCATION_TIMEOUT_MS) { location.position() }
+            val now = pos?.let { (lat, lon) -> weather.now(lat, lon) }
+            if (pos == null || now == null) {
+                mutable.update { HomeWeatherState(WeatherPanel.Unavailable, place = it.place) }
+                return
+            }
+            val rounded = pos.first.round() to pos.second.round()
+            val place =
+                if (placeKey == rounded) {
+                    mutable.value.place
+                } else {
+                    placeKey = rounded
+                    places.at(pos.first, pos.second)
+                }
+            mutable.value = HomeWeatherState(WeatherPanel.Ready, now, place)
+        }
+
+        private fun Double.round(): Double = kotlin.math.round(this * PLACE_STEP) / PLACE_STEP
+
+        private companion object {
+            const val REFRESH_MS = 5 * 60 * 1000L
+            const val LOCATION_TIMEOUT_MS = 15_000L
+            const val PLACE_STEP = 100.0
         }
     }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weather_detail_open">Ver más datos del clima</string>
+    <string name="weather_detail_title">Clima</string>
+    <string name="weather_detail_now">Ahora</string>
+    <string name="weather_detail_today">Hoy</string>
+    <string name="weather_detail_hours">Próximas horas</string>
+    <string name="weather_detail_days">Próximos 7 días</string>
+    <string name="weather_detail_details">Detalles</string>
+    <string name="weather_detail_min_max">Mín %1$s° · Máx %2$s°</string>
+    <string name="weather_detail_sunrise">Amanecer</string>
+    <string name="weather_detail_sunset">Atardecer</string>
+    <string name="weather_detail_precip">Precipitación</string>
+    <string name="weather_detail_precip_value">%1$s mm</string>
+    <string name="weather_detail_wind_dir">Dirección del viento</string>
+    <string name="weather_detail_degrees">%1$s°</string>
+    <string name="weather_detail_unavailable">No hay datos del clima para esta ubicación ahora.</string>
+    <string name="weather_cond_clear">Despejado</string>
+    <string name="weather_cond_partly">Parcialmente nublado</string>
+    <string name="weather_cond_cloudy">Nublado</string>
+    <string name="weather_cond_fog">Niebla</string>
+    <string name="weather_cond_drizzle">Llovizna</string>
+    <string name="weather_cond_rain">Lluvia</string>
+    <string name="weather_cond_snow">Nieve</string>
+    <string name="weather_cond_showers">Chubascos</string>
+    <string name="weather_cond_storm">Tormenta</string>
+</resources>

@@ -44,6 +44,7 @@ enum class MainTab(
 fun MainShell(
     onOpenProfile: () -> Unit,
     onOpenClock: () -> Unit,
+    onOpenWeather: () -> Unit,
     onOpenExercise: (String) -> Unit,
     onCreateExercise: () -> Unit,
     onOpenRoutine: (String?) -> Unit,
@@ -106,6 +107,7 @@ fun MainShell(
                 HomeScreen(
                     onOpenProfile,
                     onOpenClock,
+                    onOpenWeather,
                     { onSelect(MainTab.TRAIN) },
                     Modifier.padding(padding),
                     onOpenSearch,

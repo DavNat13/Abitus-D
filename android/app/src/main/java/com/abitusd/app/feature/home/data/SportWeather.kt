@@ -20,6 +20,10 @@ data class SportWeatherNow(
     val gustsMps: Double?,
     val uv: Double?,
     val aqi: Int?,
+    val humidityPct: Int? = null,
+    val pressureHpa: Double? = null,
+    val cloudPct: Int? = null,
+    val observedAt: String? = null,
 )
 
 /**
@@ -53,6 +57,10 @@ class SportWeather
                     gustsMps = current.gusts?.coerceIn(0.0, MAX_WIND),
                     uv = hour?.let { hourly?.uv?.getOrNull(it) }?.coerceIn(0.0, MAX_UV),
                     aqi = aqi?.coerceIn(0, MAX_AQI),
+                    humidityPct = current.humidity?.toInt()?.coerceIn(0, MAX_PCT),
+                    pressureHpa = current.pressure?.coerceIn(MIN_HPA, MAX_HPA),
+                    cloudPct = current.clouds?.toInt()?.coerceIn(0, MAX_PCT),
+                    observedAt = current.time,
                 )
             }
 
@@ -81,7 +89,11 @@ class SportWeather
         private companion object {
             const val FORECAST = "https://api.open-meteo.com/v1/forecast"
             const val AIR = "https://air-quality-api.open-meteo.com/v1/air-quality"
-            const val CURRENT_FIELDS = "temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,weather_code"
+            const val CURRENT_FIELDS =
+                "temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,weather_code," +
+                    "relative_humidity_2m,surface_pressure,cloud_cover"
+            const val MIN_HPA = 800.0
+            const val MAX_HPA = 1100.0
             const val HOURLY_FIELDS = "precipitation_probability,uv_index"
             const val MIN_C = -50.0
             const val MAX_C = 60.0

@@ -28,4 +28,10 @@
     <string name="home_weather_air_poor">Poor</string>
     <string name="home_weather_air_very_poor">Very poor</string>
     <string name="home_weather_air_extremely_poor">Extremely poor</string>
+    <string name="home_weather_humidity">Humidity</string>
+    <string name="home_weather_pressure">Pressure</string>
+    <string name="home_weather_hpa">%1$s hPa</string>
+    <string name="home_weather_clouds">Cloud cover</string>
+    <string name="home_weather_feels_value">Feels like %1$s</string>
+    <string name="home_weather_updated">Updated at %1$s · refreshes every 5 min</string>
 </resources>
