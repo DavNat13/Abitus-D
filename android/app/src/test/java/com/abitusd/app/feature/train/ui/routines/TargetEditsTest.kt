@@ -38,14 +38,4 @@ class TargetEditsTest {
         assertEquals(12, TargetEdits.repsMax(base, "12").targetRepsMax)
         assertEquals("A", TargetEdits.group(base, "A").groupId)
     }
-
-    @Test
-    fun stepperStartsClearsAndClamps() {
-        assertEquals(3, TargetEdits.step(null, 1, 3, 1, 99))
-        assertNull(TargetEdits.step(null, -1, 3, 1, 99))
-        assertNull(TargetEdits.step(1, -1, 3, 1, 99))
-        assertEquals(10, TargetEdits.step(10, 1, 2, 0, 10))
-        assertEquals(3600, TargetEdits.step(3590, 15, 60, 0, 3600))
-        assertEquals(0, TargetEdits.step(15, -15, 60, 0, 3600))
-    }
 }

@@ -2,7 +2,7 @@ package com.abitusd.app.feature.train.ui.routines
 
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 
-/** Pure mapping from field text or stepper moves to the targets of a planned exercise. */
+/** Pure mapping from field text to the targets of a planned exercise. */
 internal object TargetEdits {
     const val MAX_LOAD = 2000.0
     const val MAX_RIR = 10
@@ -10,10 +10,6 @@ internal object TargetEdits {
     const val MAX_RPE = 10.0
     const val MAX_REST = 3600
     const val MAX_SETS = 99
-    const val REST_STEP = 15
-    const val DEFAULT_SETS = 3
-    const val DEFAULT_REST = 60
-    const val DEFAULT_RIR = 2
 
     fun sets(
         item: RoutineExerciseEntity,
@@ -54,20 +50,4 @@ internal object TargetEdits {
         item: RoutineExerciseEntity,
         text: String,
     ) = item.copy(groupId = text)
-
-    /**
-     * Next stepper value: from "not set" a plus gives [start]; a minus below [min] clears the value.
-     */
-    fun step(
-        current: Int?,
-        delta: Int,
-        start: Int,
-        min: Int,
-        max: Int,
-    ): Int? =
-        when {
-            current == null -> if (delta > 0) start else null
-            current + delta < min -> null
-            else -> (current + delta).coerceAtMost(max)
-        }
 }

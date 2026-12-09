@@ -9,12 +9,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import java.text.DecimalFormatSymbols
@@ -67,7 +69,7 @@ private fun TargetTextField(
         placeholder = { Text("–", color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier) },
         singleLine = true,
         shape = AppShapes.field,
-        textStyle = AppTheme.typography.titleLarge.copy(textAlign = TextAlign.Center),
+        textStyle = AppTheme.typography.body.copy(textAlign = TextAlign.Center),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         colors =
             OutlinedTextFieldDefaults.colors(
@@ -76,7 +78,7 @@ private fun TargetTextField(
                 focusedBorderColor = colors.primary,
                 unfocusedBorderColor = colors.inputBorder,
             ),
-        modifier = modifier.semantics { contentDescription = description },
+        modifier = modifier.height(FIELD_HEIGHT).semantics { contentDescription = description },
     )
 }
 
@@ -91,3 +93,5 @@ private fun format(
     } else {
         value.toLong().toString()
     }
+
+private val FIELD_HEIGHT = 52.dp

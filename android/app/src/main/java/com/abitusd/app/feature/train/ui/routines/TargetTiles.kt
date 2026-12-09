@@ -19,39 +19,24 @@ internal typealias Edit = ((RoutineExerciseEntity) -> RoutineExerciseEntity) -> 
 @Composable
 internal fun SetsTile(item: RoutineExerciseEntity, onEdit: Edit, modifier: Modifier) {
     val label = stringResource(R.string.routine_sets)
-    val move = { d: Int ->
-        onEdit { it.copy(targetSets = TargetEdits.step(it.targetSets, d, TargetEdits.DEFAULT_SETS, 1, TargetEdits.MAX_SETS)) }
-    }
     TargetTile(AppIcons.Steps, label, modifier) {
-        TargetStepper(label, item.targetSets, stringResource(R.string.routine_step_minus, label),
-            stringResource(R.string.routine_step_plus, label), { move(-1) }, { move(1) })
+        TargetInput(item.targetSets, label, { v -> onEdit { TargetEdits.sets(it, v) } })
     }
 }
 
 @Composable
 internal fun RestTile(item: RoutineExerciseEntity, onEdit: Edit, modifier: Modifier) {
     val label = stringResource(R.string.routine_rest)
-    val move = { d: Int ->
-        onEdit {
-            val next = TargetEdits.step(it.restSeconds, d * TargetEdits.REST_STEP, TargetEdits.DEFAULT_REST, 0, TargetEdits.MAX_REST)
-            it.copy(restSeconds = next)
-        }
-    }
     TargetTile(AppIcons.Rest, label, modifier) {
-        TargetStepper(label, item.restSeconds, stringResource(R.string.routine_step_minus, label),
-            stringResource(R.string.routine_step_plus, label), { move(-1) }, { move(1) })
+        TargetInput(item.restSeconds, label, { v -> onEdit { TargetEdits.rest(it, v) } })
     }
 }
 
 @Composable
 internal fun RirTile(item: RoutineExerciseEntity, onEdit: Edit, modifier: Modifier) {
     val label = stringResource(R.string.routine_rir)
-    val move = { d: Int ->
-        onEdit { it.copy(targetRir = TargetEdits.step(it.targetRir, d, TargetEdits.DEFAULT_RIR, 0, TargetEdits.MAX_RIR)) }
-    }
     TargetTile(SetIcons.Rir, label, modifier) {
-        TargetStepper(label, item.targetRir, stringResource(R.string.routine_step_minus, label),
-            stringResource(R.string.routine_step_plus, label), { move(-1) }, { move(1) })
+        TargetInput(item.targetRir, label, { v -> onEdit { TargetEdits.rir(it, v) } })
     }
 }
 
