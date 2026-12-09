@@ -8,8 +8,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.AccessTile
+import com.abitusd.app.core.designsystem.component.TileGrid
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.icon.CardioIcons
+import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.FieldTest
@@ -93,7 +96,10 @@ internal fun CardioAccess(
             },
             Access(CardioIcons.Settings, stringResource(R.string.cardio_tile_gear), gear) { go(CardioScreen.GEAR) },
         )
-    TileGrid(items) { a, modifier -> AccessTile(a.icon, a.title, a.meta, a.onClick, modifier) }
+    val c = AppTheme.colors
+    TileGrid(items) { a, modifier ->
+        AccessTile(a.icon, a.title, a.meta, a.onClick, modifier, container = c.cardioContainer, tint = c.cardio)
+    }
 }
 
 /** The 5 and 10 km plans of the workouts screen. */

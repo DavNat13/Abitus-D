@@ -24,6 +24,7 @@ import com.abitusd.app.feature.library.ui.list.LibraryScreen
 import com.abitusd.app.feature.progress.ui.ProgressScreen
 import com.abitusd.app.feature.train.ui.TrainScreen
 import com.abitusd.app.feature.train.ui.WorkoutActions
+import com.abitusd.app.feature.train.ui.home.TrainSection
 
 enum class MainTab(
     @param:StringRes val label: Int,
@@ -49,7 +50,7 @@ fun MainShell(
     onOpenExercise: (String) -> Unit,
     onCreateExercise: () -> Unit,
     onOpenRoutine: (String?) -> Unit,
-    onOpenProgram: (String?) -> Unit,
+    onTrainSection: (TrainSection) -> Unit,
     workout: WorkoutActions,
     cardio: CardioActions,
     onResume: (Ongoing) -> Unit,
@@ -88,7 +89,7 @@ fun MainShell(
                 }
 
                 MainTab.TRAIN -> {
-                    TrainScreen(onOpenRoutine, onOpenProgram, workout, modifier)
+                    TrainScreen(onOpenRoutine, onTrainSection, workout, modifier)
                 }
 
                 MainTab.CARDIO -> {

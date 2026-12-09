@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -18,7 +17,6 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.icon.AppIcons
-import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.data.data.RoutineImportResult
 import com.abitusd.app.feature.data.data.RoutineShare
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -59,17 +57,21 @@ fun ShareRoutineButton(
     )
 }
 
+/** Shared routines are JSON, but chat apps often change the type on the way. */
+private val IMPORT_TYPES = arrayOf("application/json", "text/plain", "application/octet-stream")
+
+/** Opens the file picker; [message] tells how the last import went and [ok] if it was added whole. */
+class RoutineImport(
+    val open: () -> Unit,
+    val message: String?,
+    val ok: Boolean,
+)
+
 /** Imports a routine file a friend sent; the same routine twice is not duplicated. */
 @Composable
-fun ImportRoutineButton(viewModel: RoutineShareViewModel = hiltViewModel()) {
+fun rememberRoutineImport(viewModel: RoutineShareViewModel = hiltViewModel()): RoutineImport {
     val result by viewModel.imported.collectAsStateWithLifecycle()
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(viewModel::import) }
-    AppButton(
-        stringResource(R.string.routine_import),
-        { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
-        style = AppButtonStyle.Secondary,
-        icon = AppIcons.Add,
-    )
     val message =
         when (val r = result) {
             is RoutineImportResult.Added -> {
@@ -92,7 +94,8 @@ fun ImportRoutineButton(viewModel: RoutineShareViewModel = hiltViewModel()) {
                 null
             }
         }
-    message?.let { Text(it, color = AppTheme.colors.textSecondary) }
+    val ok = (result as? RoutineImportResult.Added)?.skipped == 0
+    return RoutineImport({ pick.launch(IMPORT_TYPES) }, message, ok)
 }
 
 private fun send(

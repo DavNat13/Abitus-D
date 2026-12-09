@@ -34,7 +34,7 @@ data class AppColors(
     val dataLow: Color,
     val dataInRange: Color,
     val dataHigh: Color,
-    // Cardio accent (blue brand family, decided 2026-12-09; originally orange from ui-ux-pro-max): route, pace charts, highlights.
+    // Cardio accent: brand blue (author decision, 2026-12-09); route, charts.
     val cardio: Color,
     val cardioContainer: Color,
     val onCardioContainer: Color,

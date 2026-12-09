@@ -18,7 +18,7 @@ Barra inferior con 5 secciones (desde 2026-12-09, `19e` tarea C), con el icono y
 | Sección | Contenido |
 |---|---|
 | Inicio | Entrenamiento de hoy o próximo, resumen semanal, último PR, estado de progreso |
-| Entrenar | Programas, rutinas, calendario, iniciar sesión (acción principal destacada) |
+| Entrenar | Portada como Cardio: tarjeta principal (sesión en curso, sesión de hoy o "Esta semana"), aviso de sesión perdida, inicio rápido (Entrenamiento libre, Nueva rutina) y tarjetas con dato vivo que abren Rutinas, Programas, Calendario, Historial y Plantillas, más Importar rutina |
 | Cardio | Portada: actividad en curso (GPS o piscina), avisos, inicio rápido con GPS (carrera, caminata, senderismo, ciclismo, aguas abiertas), "Esta semana" como tarjeta principal y tarjetas que abren Piscina, Registro manual, Entrenamientos y pruebas, Rendimiento, Salud, Historial y Equipo y ajustes |
 | Progreso | Dashboards, evolución, historial, cuerpo 2D y 3D |
 | Biblioteca | Ejercicios por disciplina, búsqueda, filtros, ejercicios propios |

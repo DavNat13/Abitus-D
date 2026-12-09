@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="train_tab_subtitle">Routines, programs and your next session</string>
+    <string name="train_quick_start">Start now</string>
+    <string name="train_explore">All your training</string>
+    <string name="train_week_title">This week</string>
+    <string name="train_week_sessions">Sessions</string>
+    <string name="train_week_time">Time training</string>
+    <string name="train_week_next">Next session</string>
+    <string name="train_week_none">Not planned</string>
+    <string name="train_week_open">Open the calendar</string>
+    <plurals name="train_tile_routines_meta">
+        <item quantity="one">%1$d routine</item>
+        <item quantity="other">%1$d routines</item>
+    </plurals>
+    <string name="train_tile_routines_empty">Create your first routine</string>
+    <string name="train_tile_program_active">Week %2$d of %3$d: %1$s</string>
+    <plurals name="train_tile_programs_meta">
+        <item quantity="one">%1$d program, none active</item>
+        <item quantity="other">%1$d programs, none active</item>
+    </plurals>
+    <string name="train_tile_programs_empty">Plan several weeks</string>
+    <string name="train_tile_calendar_next">Next: %1$s</string>
+    <string name="train_tile_calendar_empty">Nothing planned</string>
+    <string name="train_tile_history_last">Last session: %1$s</string>
+    <string name="train_tile_history_empty">No sessions yet</string>
+    <string name="train_tile_templates">Templates</string>
+    <plurals name="train_tile_templates_meta">
+        <item quantity="one">%1$d template ready to use</item>
+        <item quantity="other">%1$d templates ready to use</item>
+    </plurals>
+    <string name="train_tile_import">Import routine</string>
+    <string name="train_tile_import_meta">From a file someone sent you</string>
+    <string name="train_routines_subtitle">Your routines by folder; tap one to edit it</string>
+    <string name="train_programs_subtitle">Plans of several weeks with their blocks</string>
+    <string name="train_calendar_subtitle">Plan, reschedule and export your sessions</string>
+    <string name="train_templates_subtitle">Create ready routines in one tap and adjust them later</string>
+</resources>

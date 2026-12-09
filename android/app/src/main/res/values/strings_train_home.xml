@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="train_tab_subtitle">Rutinas, programas y tu próxima sesión</string>
+    <string name="train_quick_start">Empieza ahora</string>
+    <string name="train_explore">Todo el entrenamiento</string>
+    <string name="train_week_title">Esta semana</string>
+    <string name="train_week_sessions">Sesiones</string>
+    <string name="train_week_time">Tiempo entrenando</string>
+    <string name="train_week_next">Próxima sesión</string>
+    <string name="train_week_none">Sin programar</string>
+    <string name="train_week_open">Abrir el calendario</string>
+    <plurals name="train_tile_routines_meta">
+        <item quantity="one">%1$d rutina</item>
+        <item quantity="other">%1$d rutinas</item>
+    </plurals>
+    <string name="train_tile_routines_empty">Crea tu primera rutina</string>
+    <string name="train_tile_program_active">Semana %2$d de %3$d: %1$s</string>
+    <plurals name="train_tile_programs_meta">
+        <item quantity="one">%1$d programa, ninguno activo</item>
+        <item quantity="other">%1$d programas, ninguno activo</item>
+    </plurals>
+    <string name="train_tile_programs_empty">Planifica varias semanas</string>
+    <string name="train_tile_calendar_next">Próxima: %1$s</string>
+    <string name="train_tile_calendar_empty">Nada programado</string>
+    <string name="train_tile_history_last">Última sesión: %1$s</string>
+    <string name="train_tile_history_empty">Aún sin sesiones</string>
+    <string name="train_tile_templates">Plantillas</string>
+    <plurals name="train_tile_templates_meta">
+        <item quantity="one">%1$d plantilla lista para usar</item>
+        <item quantity="other">%1$d plantillas listas para usar</item>
+    </plurals>
+    <string name="train_tile_import">Importar rutina</string>
+    <string name="train_tile_import_meta">Desde un archivo que te enviaron</string>
+    <string name="train_routines_subtitle">Tus rutinas por carpeta; toca una para editarla</string>
+    <string name="train_programs_subtitle">Planes de varias semanas con sus bloques</string>
+    <string name="train_calendar_subtitle">Planifica, reprograma y exporta tus sesiones</string>
+    <string name="train_templates_subtitle">Crea rutinas listas en un toque y ajústalas después</string>
+</resources>

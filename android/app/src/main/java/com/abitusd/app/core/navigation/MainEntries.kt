@@ -33,7 +33,7 @@ internal fun MainEntries(
                 onOpenExercise = { stack.add(ExerciseDetailRoute(it)) },
                 onCreateExercise = { stack.add(OwnExerciseFormRoute()) },
                 onOpenRoutine = { stack.add(RoutineEditorRoute(it)) },
-                onOpenProgram = { stack.add(ProgramEditorRoute(it)) },
+                onTrainSection = { stack.add(TrainSectionRoute(it)) },
                 workout =
                     WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
                         stack.add(ActiveSessionRoute)
@@ -90,6 +90,7 @@ internal fun MainEntries(
         entry<ProgramEditorRoute> { key ->
             ProgramEditorScreen(key.id, onBack = back, onOpenRoutine = { stack.add(RoutineEditorRoute(it)) })
         }
+        trainEntries(stack, back)
         workoutEntries(stack, back)
         clockEntries(back)
         entry<WeatherRoute> { WeatherDetailScreen(onBack = back) }

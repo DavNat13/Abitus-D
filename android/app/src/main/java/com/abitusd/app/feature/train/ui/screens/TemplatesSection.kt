@@ -1,0 +1,53 @@
+package com.abitusd.app.feature.train.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.ListItemCard
+import com.abitusd.app.core.designsystem.component.StatusBanner
+import com.abitusd.app.core.designsystem.component.StatusKind
+import com.abitusd.app.core.designsystem.icon.PlanIcons
+import com.abitusd.app.core.designsystem.motion.staggeredEnter
+import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.feature.train.domain.TemplateCatalog
+import com.abitusd.app.feature.train.ui.routines.RoutinesViewModel
+
+/** "Usar plantilla" as its own screen (was a bottom sheet of Rutinas): one tap creates the routines. */
+@Composable
+internal fun TemplatesSection(
+    header: LazyListScope.() -> Unit,
+    viewModel: RoutinesViewModel = hiltViewModel(),
+) {
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    LazyColumn(
+        contentPadding =
+            PaddingValues(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+    ) {
+        header()
+        message?.let {
+            item(key = "template-message") {
+                val ok = it == R.string.train_template_done
+                StatusBanner(stringResource(it), if (ok) StatusKind.Success else StatusKind.Warning)
+            }
+        }
+        itemsIndexed(TemplateCatalog.all, key = { _, t -> t.name }) { index, template ->
+            ListItemCard(
+                title = stringResource(template.name),
+                meta = stringResource(template.description),
+                icon = PlanIcons.Templates,
+                onClick = { viewModel.install(template) },
+                modifier = Modifier.staggeredEnter(index),
+            )
+        }
+    }
+}

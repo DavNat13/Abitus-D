@@ -68,13 +68,13 @@ fun ProgramsTab(
                 onOpenProgram(null)
             }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
         }
-        if (programs.isEmpty()) item { EmptyState(AppIcons.Calendar, stringResource(R.string.train_no_programs)) }
+        if (programs.isEmpty()) item { EmptyState(AppIcons.Week, stringResource(R.string.train_no_programs)) }
         itemsIndexed(programs, key = { _, p -> p.id }) { index, program ->
             ListItemCard(
                 title = program.name,
                 onClick = { onOpenProgram(program.id) },
                 modifier = Modifier.staggeredEnter(index),
-                icon = AppIcons.Calendar,
+                icon = AppIcons.Week,
                 meta = stringResource(R.string.program_summary, program.weeksCount),
             ) {
                 if (program.isActive) InfoPill(stringResource(R.string.program_active), emphasized = true)
