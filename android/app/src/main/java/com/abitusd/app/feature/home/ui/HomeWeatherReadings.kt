@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import java.time.LocalTime
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.GroupDivider
@@ -30,10 +31,13 @@ import com.abitusd.app.feature.home.data.SportWeatherNow
 internal fun WeatherReadings(
     now: SportWeatherNow,
     place: HomePlace?,
+    updatedAt: LocalTime?,
+    busy: Boolean,
+    onRefresh: () -> Unit,
 ) {
     val none = stringResource(R.string.home_weather_no_value)
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        WeatherHero(now, place, none)
+        WeatherHero(now, place, none, updatedAt, busy, onRefresh)
         val rows = readingRows(now, none)
         GroupList {
             rows.forEachIndexed { index, row ->
@@ -60,6 +64,9 @@ private fun WeatherHero(
     now: SportWeatherNow,
     place: HomePlace?,
     none: String,
+    updatedAt: LocalTime?,
+    busy: Boolean,
+    onRefresh: () -> Unit,
 ) {
     AppCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
@@ -91,15 +98,7 @@ private fun WeatherHero(
                     color = AppTheme.colors.textSecondary,
                 )
             }
-            now.observedAt?.substringAfter('T', "")?.take(TIME_LEN)?.takeIf { it.isNotEmpty() }?.let { time ->
-                Text(
-                    stringResource(R.string.home_weather_updated, time),
-                    style = AppTheme.typography.caption,
-                    color = AppTheme.colors.textSecondary,
-                )
-            }
+            WeatherUpdatedRow(updatedAt, busy, onRefresh)
         }
     }
 }
-
-private const val TIME_LEN = 5

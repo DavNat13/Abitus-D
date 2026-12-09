@@ -34,7 +34,8 @@ Con nadie, salvo los proveedores técnicos que hacen funcionar el servicio:
 - Neon: aloja la base de datos (región São Paulo, Brasil).
 - Google (Gmail): envía los correos de la cuenta.
 - OpenFreeMap: entrega el mapa de fondo de la ruta. Recibe la zona del mapa que estás mirando, sin cuenta, clave ni cookies. Sin conexión se dibuja la ruta sin mapa.
-- Open-Meteo: entrega el clima al iniciar una actividad. Recibe una sola vez tu ubicación redondeada a unos 1 km; según sus términos puede guardarla en registros técnicos hasta 90 días, sin vincularla a tu identidad. Puedes desactivarlo.
+- Open-Meteo: entrega el clima de la tarjeta de Inicio y de la pantalla del clima. Recibe tu ubicación redondeada a unos 1 km cada vez que se actualiza (al abrir Inicio y cada 15 minutos mientras se ve). Según sus términos, sus registros del servidor se borran a los 90 días y pueden contener coordenadas; no recibe tu nombre ni tu cuenta. Puedes desactivarlo.
+- OpenStreetMap Nominatim: solo si tu teléfono no resuelve el nombre del lugar del clima. Recibe tu ubicación redondeada a unos 1 km para obtener comuna, ciudad y región; no recibe tu identidad ni tus datos de entrenamiento. Se desactiva al apagar el clima.
 - GitHub: una vez al día la app pregunta cuál es la última versión publicada. No envía ningún dato tuyo; GitHub solo ve la consulta, como cualquier visita a una página. Si la app falla, guarda en tu teléfono un informe con la versión y el lugar del fallo, sin tus datos; solo se envía si tú lo compartes desde Acerca de.
 
 No hay publicidad, analítica de terceros ni venta de datos.

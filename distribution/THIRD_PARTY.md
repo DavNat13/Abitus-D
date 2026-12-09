@@ -39,7 +39,8 @@ Jetpack Compose, Material 3, Activity, Fragment, Biometric, Lifecycle, Navigatio
 | MapLibre Native Android 13.8.0 | Mapa de la ruta | BSD 2-Clause | github.com/maplibre/maplibre-native |
 | SQLCipher for Android 4.21.0 (edición comunitaria) | Cifrado de la base local (AES-256) | BSD 3-Clause | github.com/sqlcipher/sqlcipher-android |
 | OpenFreeMap (estilo positron) | Mapa de fondo, sin clave | MIT (proyecto); datos © OpenMapTiles y © colaboradores de OpenStreetMap, ODbL | openfreemap.org, openstreetmap.org/copyright |
-| Open-Meteo | Clima al iniciar una actividad | Datos CC BY 4.0, API gratuita no comercial | open-meteo.com |
+| Open-Meteo | Clima de Inicio y de su pantalla de detalle | Datos CC BY 4.0, API gratuita no comercial | open-meteo.com |
+| OpenStreetMap Nominatim | Nombre de comuna, ciudad y región del clima (respaldo) | ODbL, sin clave | openstreetmap.org |
 | Google Play services Location 21.4.0 | Ubicación (FusedLocationProvider) | Términos de Google Play services | developers.google.com/android/guides/overview |
 
 MapLibre muestra en el mapa el botón de atribución con OpenFreeMap y OpenStreetMap; el crédito de Open-Meteo aparece junto a los datos del clima.

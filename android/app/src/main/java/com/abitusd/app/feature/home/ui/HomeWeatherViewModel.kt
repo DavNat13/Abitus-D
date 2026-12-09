@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import java.time.LocalTime
 import javax.inject.Inject
 
 /** What the Home weather card shows. */
@@ -31,12 +32,14 @@ data class HomeWeatherState(
     val panel: WeatherPanel = WeatherPanel.Loading,
     val now: SportWeatherNow? = null,
     val place: HomePlace? = null,
+    val updatedAt: LocalTime? = null,
+    val busy: Boolean = false,
 )
 
 /**
  * Feeds the Home card. It follows the weather switch of the cardio settings (off hides the card),
- * asks for location only through the card, reads Open-Meteo on each visit to Inicio and then
- * every [REFRESH_MS] while the card is on screen.
+ * asks for location only through the card, reads Open-Meteo on each visit to Inicio, when the user
+ * taps refresh, and every [REFRESH_MS] while the card is on screen.
  */
 @HiltViewModel
 class HomeWeatherViewModel
@@ -74,19 +77,18 @@ class HomeWeatherViewModel
             if (granted) refresh()
         }
 
-        /** Manual or first load: shows the spinner, then the readings. */
+        /** First load, the refresh button, or the periodic timer; keeps the readings on screen meanwhile. */
         fun refresh() {
-            viewModelScope.launch {
-                mutable.update { it.copy(panel = WeatherPanel.Loading) }
-                load()
-            }
+            mutable.update { if (it.panel == WeatherPanel.Ready) it else it.copy(panel = WeatherPanel.Loading) }
+            viewModelScope.launch { load() }
             ticker?.cancel()
-            ticker = viewModelScope.launch {
-                while (true) {
-                    delay(REFRESH_MS)
-                    load()
+            ticker =
+                viewModelScope.launch {
+                    while (true) {
+                        delay(REFRESH_MS)
+                        load()
+                    }
                 }
-            }
         }
 
         private fun stop(panel: WeatherPanel) {
@@ -97,6 +99,7 @@ class HomeWeatherViewModel
 
         /** Reads the position and the forecast; the place name is looked up only when the point moves. */
         private suspend fun load() {
+            mutable.update { it.copy(busy = true) }
             val pos = withTimeoutOrNull(LOCATION_TIMEOUT_MS) { location.position() }
             val now = pos?.let { (lat, lon) -> weather.now(lat, lon) }
             if (pos == null || now == null) {
@@ -111,13 +114,13 @@ class HomeWeatherViewModel
                     placeKey = rounded
                     places.at(pos.first, pos.second)
                 }
-            mutable.value = HomeWeatherState(WeatherPanel.Ready, now, place)
+            mutable.value = HomeWeatherState(WeatherPanel.Ready, now, place, LocalTime.now().withNano(0))
         }
 
         private fun Double.round(): Double = kotlin.math.round(this * PLACE_STEP) / PLACE_STEP
 
         private companion object {
-            const val REFRESH_MS = 5 * 60 * 1000L
+            const val REFRESH_MS = 15 * 60 * 1000L
             const val LOCATION_TIMEOUT_MS = 15_000L
             const val PLACE_STEP = 100.0
         }

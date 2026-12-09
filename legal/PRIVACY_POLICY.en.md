@@ -34,7 +34,8 @@ No one, except the technical providers that run the service:
 - Neon: hosts the database (Sao Paulo region, Brazil).
 - Google (Gmail): sends the account emails.
 - OpenFreeMap: serves the base map behind the route. It receives the map area you are viewing, with no account, key or cookies. Offline, the route is drawn without a map.
-- Open-Meteo: serves the weather when an activity starts. It receives your location rounded to about 1 km once; under its terms it may keep it in technical logs for up to 90 days, not linked to your identity. You can turn it off.
+- Open-Meteo: serves the weather on the Home card and the weather page. It receives your location rounded to about 1 km each time the weather refreshes (when you open Home and every 15 minutes while it is on screen). Under its terms, its server logs are deleted after 90 days and may contain coordinates; it does not receive your name or account. You can turn it off.
+- OpenStreetMap Nominatim: only when your phone cannot resolve the weather place name. It receives your location rounded to about 1 km to get the commune, city and region; it does not receive your identity or training data. It stops when you turn the weather off.
 - GitHub: once a day the app asks which is the latest published version. It sends no data about you; GitHub only sees the request, like any page visit. If the app crashes, it keeps on your phone a report with the version and where it failed, without your data; it is only sent if you share it from About.
 
 There is no advertising, no third-party analytics and no sale of data.

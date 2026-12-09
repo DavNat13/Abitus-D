@@ -82,10 +82,10 @@ fun AppTextField(
             },
         colors =
             OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = colors.surfaceSoft,
-                unfocusedContainerColor = colors.surfaceSoft,
-                disabledContainerColor = colors.surfaceSoft,
-                errorContainerColor = colors.surfaceSoft,
+                focusedContainerColor = colors.background,
+                unfocusedContainerColor = colors.background,
+                disabledContainerColor = colors.background,
+                errorContainerColor = colors.background,
                 focusedBorderColor = colors.primary,
                 unfocusedBorderColor = colors.inputBorder,
                 errorBorderColor = colors.error,

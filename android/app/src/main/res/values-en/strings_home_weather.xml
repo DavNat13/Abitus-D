@@ -33,5 +33,6 @@
     <string name="home_weather_hpa">%1$s hPa</string>
     <string name="home_weather_clouds">Cloud cover</string>
     <string name="home_weather_feels_value">Feels like %1$s</string>
-    <string name="home_weather_updated">Updated at %1$s · refreshes every 5 min</string>
+    <string name="home_weather_updated">Updated at %1$s · refreshes every 15 min</string>
+    <string name="home_weather_refresh">Refresh weather</string>
 </resources>

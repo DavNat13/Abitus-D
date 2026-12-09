@@ -80,7 +80,7 @@ fun HomeWeatherCard(
         WeatherPanel.Ready -> {
             Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
                 SectionTitle(title)
-                s.now?.let { WeatherReadings(it, s.place) }
+                s.now?.let { WeatherReadings(it, s.place, s.updatedAt, s.busy, viewModel::refresh) }
                 GroupList {
                     GroupRow(
                         stringResource(R.string.weather_detail_open),

@@ -78,11 +78,13 @@ fun WeatherDetailScreen(
             when (s.panel) {
                 WeatherDetailPanel.Loading -> repeat(SKELETON_ROWS) { SkeletonListItem() }
                 WeatherDetailPanel.NeedsLocation -> NeedsLocation { explain = true }
-                WeatherDetailPanel.Unavailable -> Unavailable(viewModel::load)
+                WeatherDetailPanel.Unavailable -> Unavailable(viewModel::refresh)
                 WeatherDetailPanel.Ready -> {
                     val now = s.now
                     val detail = s.detail
-                    if (now != null && detail != null) WeatherDetailContent(now, detail, s.place)
+                    if (now != null && detail != null) {
+                        WeatherDetailContent(now, detail, s.place, s.updatedAt, s.busy, viewModel::refresh)
+                    }
                 }
             }
         }

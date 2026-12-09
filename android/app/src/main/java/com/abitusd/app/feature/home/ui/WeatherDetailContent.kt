@@ -26,6 +26,7 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.home.data.HomePlace
 import com.abitusd.app.feature.home.data.SportWeatherNow
 import com.abitusd.app.feature.home.data.WeatherDetail
+import java.time.LocalTime
 
 /** Everything on the weather page once the data has loaded, in reading order. */
 @Composable
@@ -33,9 +34,12 @@ internal fun WeatherDetailContent(
     now: SportWeatherNow,
     detail: WeatherDetail,
     place: HomePlace?,
+    updatedAt: LocalTime?,
+    busy: Boolean,
+    onRefresh: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        WeatherNowBlock(now, detail, place)
+        WeatherNowBlock(now, detail, place, updatedAt, busy, onRefresh)
         SectionTitle(stringResource(R.string.weather_detail_hours))
         WeatherHourStrip(detail.hours, detail.isDay)
         SectionTitle(stringResource(R.string.weather_detail_days))
@@ -50,6 +54,9 @@ private fun WeatherNowBlock(
     now: SportWeatherNow,
     detail: WeatherDetail,
     place: HomePlace?,
+    updatedAt: LocalTime?,
+    busy: Boolean,
+    onRefresh: () -> Unit,
 ) {
     val colors = AppTheme.colors
     val none = stringResource(R.string.home_weather_no_value)
@@ -80,6 +87,7 @@ private fun WeatherNowBlock(
                     color = colors.textSecondary,
                 )
             }
+            WeatherUpdatedRow(updatedAt, busy, onRefresh, Modifier.padding(top = AppSpacing.xs))
         }
     }
 }

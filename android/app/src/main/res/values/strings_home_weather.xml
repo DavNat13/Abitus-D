@@ -33,5 +33,6 @@
     <string name="home_weather_hpa">%1$s hPa</string>
     <string name="home_weather_clouds">Nubosidad</string>
     <string name="home_weather_feels_value">Sensación %1$s</string>
-    <string name="home_weather_updated">Actualizado a las %1$s · se actualiza cada 5 min</string>
+    <string name="home_weather_updated">Actualizado a las %1$s · se actualiza cada 15 min</string>
+    <string name="home_weather_refresh">Actualizar el clima</string>
 </resources>
