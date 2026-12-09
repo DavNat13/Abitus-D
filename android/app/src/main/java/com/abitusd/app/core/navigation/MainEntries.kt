@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.abitusd.app.feature.cardio.domain.Ongoing
 import com.abitusd.app.feature.home.ui.MainShell
 import com.abitusd.app.feature.home.ui.MainTab
 import com.abitusd.app.feature.home.ui.WeatherDetailScreen
@@ -36,9 +37,17 @@ internal fun MainEntries(
                 workout =
                     WorkoutActions({ r, sch -> stack.add(PreSessionRoute(r, sch)) }, {
                         stack.add(ActiveSessionRoute)
-                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }, {
-                        stack.add(CardioHubRoute)
-                    }),
+                    }, { stack.add(HistoryRoute) }, { stack.add(SessionSummaryRoute(it, finished = true)) }),
+                cardio = cardioActions(stack),
+                onResume = { ongoing ->
+                    stack.add(
+                        when (ongoing) {
+                            is Ongoing.Gps -> CardioLiveRoute
+                            is Ongoing.Pool -> PoolSwimRoute
+                            is Ongoing.Gym -> ActiveSessionRoute
+                        },
+                    )
+                },
                 onOpenSearch = { stack.add(SearchRoute) },
             )
         }

@@ -9,6 +9,8 @@ import com.abitusd.app.feature.cardio.data.CardioExercises
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioSettings
+import com.abitusd.app.feature.cardio.data.PoolSession
+import com.abitusd.app.feature.cardio.data.PoolState
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.PastRoute
 import com.abitusd.app.feature.cardio.domain.RouteHistory
@@ -33,6 +35,8 @@ data class CardioHubState(
     val records: List<RunRecord> = emptyList(),
     /** Predicted 5 km time after each run that improved the records (11g B6). */
     val fiveK: List<Pair<Long, Double>> = emptyList(),
+    /** Pool swim in progress, shown on the front page (19e). */
+    val pool: PoolState? = null,
 )
 
 @HiltViewModel
@@ -42,6 +46,7 @@ class CardioHubViewModel
         private val database: AbitusDatabase,
         private val prefs: CardioPrefs,
         private val recorder: CardioRecorder,
+        pool: PoolSession,
     ) : ViewModel() {
         private val dao = database.cardioDao()
 
@@ -71,7 +76,8 @@ class CardioHubViewModel
                 prefs.settings,
                 dao.history(),
                 records,
-            ) { a, s, h, r -> CardioHubState(a, s, h, r.first, r.second) }
+                pool.state,
+            ) { a, s, h, r, p -> CardioHubState(a, s, h, r.first, r.second, p) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), CardioHubState())
 
         private val failed = MutableStateFlow(false)

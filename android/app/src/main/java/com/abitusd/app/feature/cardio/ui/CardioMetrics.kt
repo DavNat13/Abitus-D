@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -35,9 +36,12 @@ fun CardioHero(
     main: Metric,
     secondary: List<Metric>,
     modifier: Modifier = Modifier,
+    stackOnLargeText: Boolean = false,
     top: @Composable () -> Unit = {},
 ) {
     val c = AppTheme.colors
+    // With large text the secondary figures go one per line so their labels are never cut.
+    val stacked = stackOnLargeText && LocalDensity.current.fontScale > STACK_SCALE
     Column(
         modifier
             .fillMaxWidth()
@@ -58,11 +62,17 @@ fun CardioHero(
                 )
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            secondary.forEach { SmallMetric(it, Modifier.weight(1f)) }
+        if (stacked) {
+            secondary.forEach { SmallMetric(it, Modifier.fillMaxWidth()) }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                secondary.forEach { SmallMetric(it, Modifier.weight(1f)) }
+            }
         }
     }
 }
+
+private const val STACK_SCALE = 1.3f
 
 @Composable
 private fun SmallMetric(

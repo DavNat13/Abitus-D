@@ -53,4 +53,7 @@ object AppSizes {
     val bodyMapHeight = 440.dp
     val statTileMin = 112.dp
     val iconTiny = 16.dp
+
+    /** Height of the day bars of the cardio week (19e). */
+    val dayBarsHeight = 120.dp
 }

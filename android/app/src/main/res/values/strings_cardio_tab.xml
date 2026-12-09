@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cardio as the fifth tab (19e, task C): front page, access cards and their screens. -->
+    <string name="nav_cardio">Cardio</string>
+    <string name="cardio_tab_subtitle">Sal a correr, registra y revisa tu progreso</string>
+    <string name="cardio_quick_start">Empezar con GPS</string>
+    <string name="cardio_quick_start_hint">Un toque y empieza a medir</string>
+    <string name="cardio_explore">Todo el cardio</string>
+    <string name="cardio_week_open">Ver la semana</string>
+    <string name="cardio_week_goal_progress">Meta semanal: %1$s de %2$s %3$s</string>
+    <string name="ongoing_gps">%1$s en curso</string>
+    <string name="ongoing_pool">Piscina en curso, largos: %1$d</string>
+    <string name="ongoing_gym">Sesión en curso: %1$s</string>
+    <string name="ongoing_gym_untitled">Sesión de entrenamiento en curso</string>
+    <string name="ongoing_return">Volver</string>
+    <string name="ongoing_return_hint">Volver a la actividad en curso</string>
+    <string name="cardio_pool_in_progress">Natación en piscina en curso</string>
+    <string name="cardio_pool_lengths">Largos: %1$d</string>
+    <string name="cardio_tile_pool">Piscina</string>
+    <string name="cardio_tile_training">Entrenamientos y pruebas</string>
+    <string name="cardio_tile_performance">Rendimiento</string>
+    <string name="cardio_tile_health">Salud</string>
+    <string name="cardio_tile_history">Historial</string>
+    <string name="cardio_tile_gear">Equipo y ajustes</string>
+    <string name="cardio_tile_manual_meta">%1$d actividades, con o sin GPS</string>
+    <string name="cardio_tile_training_meta">%1$d entrenamientos, %2$d planes y %3$d pruebas</string>
+    <string name="cardio_tile_prediction">5 km previsto: %1$s</string>
+    <string name="cardio_tile_records">Récords de running: %1$d</string>
+    <string name="cardio_tile_no_data">Sin datos todavía</string>
+    <string name="cardio_tile_history_meta">Actividades: %1$d, última: %2$s</string>
+    <string name="cardio_tile_gear_meta">Unidad: %1$s, pausa automática: %2$s</string>
+    <string name="cardio_on">activada</string>
+    <string name="cardio_off">desactivada</string>
+    <string name="health_state_connected">Conectado: sueño y pulso en reposo</string>
+    <string name="health_state_disconnected">Sin conectar</string>
+    <string name="health_state_install">Instala Health Connect para conectar</string>
+    <string name="health_state_unavailable">No disponible en este teléfono</string>
+</resources>

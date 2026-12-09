@@ -20,7 +20,6 @@
     <string name="cardio_finish_message">Se guarda el resumen y la ruta simplificada.</string>
     <string name="cardio_finish_title">¿Terminar la actividad?</string>
     <string name="cardio_gain">Desnivel positivo</string>
-    <string name="cardio_history">Historial de cardio</string>
     <string name="cardio_history_empty">Aún no hay actividades de cardio</string>
     <string name="cardio_history_meta">%1$s · %2$s %3$s · %4$s</string>
     <string name="cardio_humidity">Humedad (%)</string>
@@ -42,7 +41,6 @@
     <string name="cardio_meters">%1$d m</string>
     <string name="cardio_moving_time">Tiempo en movimiento</string>
     <string name="cardio_none_active">No hay una actividad en curso.</string>
-    <string name="cardio_open">Cardio y GPS</string>
     <string name="cardio_pace_avg">Ritmo medio</string>
     <string name="cardio_pace_now">Ritmo actual</string>
     <string name="cardio_permission_continue">Continuar</string>
@@ -59,7 +57,6 @@
     <string name="cardio_saver_hint">Un punto cada 5 segundos en lugar de cada segundo</string>
     <string name="cardio_settings">Ajustes de cardio</string>
     <string name="cardio_splits">Parciales</string>
-    <string name="cardio_subtitle">Running, caminata, ciclismo, remo y más</string>
     <string name="cardio_temperature">Temperatura (°C)</string>
     <string name="cardio_time">Tiempo</string>
     <string name="cardio_title">Cardio</string>
@@ -68,5 +65,4 @@
     <string name="cardio_unit_mi_long">Millas</string>
     <string name="cardio_voice">Avisos por voz</string>
     <string name="cardio_voice_hint">Ritmo y tiempo en cada kilómetro o milla</string>
-    <string name="cardio_with_gps">Con GPS</string>
 </resources>

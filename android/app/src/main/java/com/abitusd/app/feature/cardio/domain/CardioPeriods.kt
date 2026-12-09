@@ -76,4 +76,16 @@ object CardioPeriods {
         }
         return streak
     }
+
+    /** Distance of each of the seven days of the week of [today], first day first (the week of the card). */
+    fun weekDays(
+        days: List<CardioDay>,
+        today: LocalDate,
+    ): List<Pair<LocalDate, Double>> {
+        val start = startOf(today, Period.WEEK)
+        val byDay = days.groupBy({ it.date }, { it.distanceM })
+        return (0L until DAYS_PER_WEEK).map { start.plusDays(it) }.map { it to byDay[it].orEmpty().sum() }
+    }
+
+    private const val DAYS_PER_WEEK = 7L
 }

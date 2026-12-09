@@ -13,16 +13,19 @@ Diseño profesional, minimalista y consistente. Los valores del sistema de dise�
 
 ## Navegación
 
-Barra inferior con 4 secciones, con el icono y la etiqueta:
+Barra inferior con 5 secciones (desde 2026-12-09, `19e` tarea C), con el icono y la etiqueta en una sola línea (crece hasta 1,15x con el texto del sistema y luego se reduce para caber; al 200 % no se corta):
 
 | Sección | Contenido |
 |---|---|
 | Inicio | Entrenamiento de hoy o próximo, resumen semanal, último PR, estado de progreso |
 | Entrenar | Programas, rutinas, calendario, iniciar sesión (acción principal destacada) |
+| Cardio | Portada: actividad en curso (GPS o piscina), avisos, inicio rápido con GPS (carrera, caminata, senderismo, ciclismo, aguas abiertas), "Esta semana" como tarjeta principal y tarjetas que abren Piscina, Registro manual, Entrenamientos y pruebas, Rendimiento, Salud, Historial y Equipo y ajustes |
 | Progreso | Dashboards, evolución, historial, cuerpo 2D y 3D |
 | Biblioteca | Ejercicios por disciplina, búsqueda, filtros, ejercicios propios |
 
-Acceso al Perfil desde el icono superior derecho de Inicio. Perfil contiene Ajustes de la app y Ajustes de la cuenta. Durante un entrenamiento activo, una barra persistente permite volver a la sesión desde cualquier sección.
+Acceso al Perfil desde el icono superior derecho de Inicio. Perfil contiene Ajustes de la app y Ajustes de la cuenta.
+
+Barra persistente de actividad en curso: encima de la barra inferior, en cualquier sección, muestra la actividad que sigue en marcha (cardio con GPS, natación en piscina o sesión de gimnasio) con "Volver". Se oculta en la sección cuya tarjeta principal ya la muestra (Cardio para GPS y piscina, Entrenar para la sesión). La notificación del GPS abre directamente la actividad en vivo. El regreso a Inicio tras 60 s fuera no se aplica mientras haya una actividad de cardio o de piscina en vivo.
 
 ## Flujos principales
 

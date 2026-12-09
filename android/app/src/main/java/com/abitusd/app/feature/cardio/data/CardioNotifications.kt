@@ -76,7 +76,10 @@ object CardioNotifications {
         PendingIntent.getActivity(
             context,
             ID,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            // The action opens the live screen directly (AppShortcuts), from any tab or screen.
+            Intent(context, MainActivity::class.java)
+                .setAction(com.abitusd.app.core.navigation.AppShortcuts.ACTION_CARDIO_LIVE)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 }

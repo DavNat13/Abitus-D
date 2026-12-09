@@ -73,7 +73,6 @@ fun TodayWorkoutCard(
     onStart: (routineId: String?, scheduledId: String?) -> Unit,
     onContinue: () -> Unit,
     onHistory: () -> Unit,
-    onCardio: () -> Unit = {},
     viewModel: TrainHubViewModel = hiltViewModel(),
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
@@ -112,12 +111,6 @@ fun TodayWorkoutCard(
                     icon = AppIcons.History,
                 )
             },
-        )
-        AppButton(
-            stringResource(R.string.cardio_open),
-            onCardio,
-            style = AppButtonStyle.Tonal,
-            icon = com.abitusd.app.core.designsystem.icon.CardioIcons.Route,
         )
     }
 }

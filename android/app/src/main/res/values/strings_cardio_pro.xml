@@ -32,9 +32,6 @@
     <string name="cardio_period_month">Meses</string>
     <string name="cardio_period_year">Años</string>
     <string name="cardio_total">Total</string>
-    <string name="cardio_gear_settings">Calzado y ajustes</string>
-    <string name="cardio_show_more">Ver más</string>
-    <string name="cardio_show_less">Ver menos</string>
     <string name="cardio_effort_400">400 m</string>
     <string name="cardio_effort_mile">1 milla</string>
     <string name="cardio_effort_2mile">2 millas</string>

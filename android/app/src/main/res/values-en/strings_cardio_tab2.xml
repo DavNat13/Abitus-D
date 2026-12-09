@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screens opened from the cardio front page (19e, task C). -->
+    <string name="cardio_week_subtitle">Distance, goal, time and streak of this week</string>
+    <string name="cardio_week_days">Distance by day</string>
+    <string name="cardio_week_days_chart">Bars with the distance of each day of this week</string>
+    <string name="cardio_week_empty">No activities this week yet</string>
+    <string name="cardio_training_subtitle">Intervals, plans and field tests that guide your GPS run</string>
+    <string name="cardio_performance_subtitle">Form and fatigue, progress, records and time predictions</string>
+    <string name="cardio_performance_empty">No performance data yet. Log an activity to see your form and your records.</string>
+    <string name="cardio_health_subtitle">Sleep and resting heart rate from Health Connect</string>
+    <string name="cardio_history_subtitle">All your cardio activities, newest first</string>
+    <string name="cardio_gear_subtitle">Shoes, units, GPS, voice and heart rate</string>
+</resources>

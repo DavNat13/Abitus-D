@@ -24,6 +24,8 @@ data class PeriodsState(
     val week: PeriodTotal = PeriodTotal(LocalDate.now(), 0.0, 0, 0.0, 0),
     val streak: Int = 0,
     val totals: Map<Period, List<PeriodTotal>> = Period.entries.associateWith { emptyList() },
+    /** Distance of each day of this week, first day first (19e). */
+    val weekDays: List<Pair<LocalDate, Double>> = emptyList(),
 )
 
 @HiltViewModel
@@ -53,6 +55,7 @@ class PeriodsViewModel
                     totals.getValue(Period.WEEK).last(),
                     CardioPeriods.weekStreak(days, today),
                     totals,
+                    CardioPeriods.weekDays(days, today),
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), PeriodsState())
 

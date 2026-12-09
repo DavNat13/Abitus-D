@@ -3,13 +3,18 @@ package com.abitusd.app.core.navigation
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import com.abitusd.app.feature.cardio.ui.hub.CardioHubScreen
+import com.abitusd.app.feature.cardio.ui.home.CardioActions
+import com.abitusd.app.feature.cardio.ui.home.CardioScreen
 import com.abitusd.app.feature.cardio.ui.live.CardioLiveScreen
 import com.abitusd.app.feature.cardio.ui.manual.ManualCardioScreen
+import com.abitusd.app.feature.cardio.ui.screens.CardioSectionScreen
 import com.abitusd.app.feature.cardio.ui.summary.CardioSummaryScreen
 import kotlinx.serialization.Serializable
 
-@Serializable data object CardioHubRoute : NavKey
+/** A screen opened from the cardio tab (19e): week, manual, workouts, performance, health, history, gear. */
+@Serializable data class CardioScreenRoute(
+    val screen: CardioScreen,
+) : NavKey
 
 @Serializable data object CardioLiveRoute : NavKey
 
@@ -23,20 +28,22 @@ import kotlinx.serialization.Serializable
     val activity: String,
 ) : NavKey
 
-/** Cardio flow (phase 7): hub from Train, live GPS screen, summary and manual entry. */
+/** Callbacks of the cardio tab and its screens over the main back stack. */
+fun cardioActions(stack: NavBackStack<NavKey>) =
+    CardioActions(
+        onLive = { stack.add(CardioLiveRoute) },
+        onPool = { stack.add(PoolSwimRoute) },
+        onManual = { stack.add(ManualCardioRoute(it)) },
+        onOpen = { stack.add(CardioSummaryRoute(it)) },
+        onScreen = { stack.add(CardioScreenRoute(it)) },
+    )
+
+/** Cardio flow (phase 7, tab since 19e): its screens, live GPS, summary, pool and manual entry. */
 fun EntryProviderScope<NavKey>.cardioEntries(
     stack: NavBackStack<NavKey>,
     back: () -> Unit,
 ) {
-    entry<CardioHubRoute> {
-        CardioHubScreen(
-            onBack = back,
-            onLive = { stack.add(CardioLiveRoute) },
-            onManual = { stack.add(ManualCardioRoute(it)) },
-            onPool = { stack.add(PoolSwimRoute) },
-            onOpen = { stack.add(CardioSummaryRoute(it)) },
-        )
-    }
+    entry<CardioScreenRoute> { key -> CardioSectionScreen(key.screen, cardioActions(stack), onBack = back) }
     entry<CardioLiveRoute> {
         CardioLiveScreen(onBack = back, onFinished = { id ->
             stack.removeAll { it is CardioLiveRoute }

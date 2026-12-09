@@ -19,4 +19,14 @@ object HomeReturn {
     fun signal() {
         mutable.update { it + 1 }
     }
+
+    /**
+     * Only a real return clears the stack, and never over an editor with unsaved changes or a live
+     * GPS activity or pool swim: the user goes back to what is still running.
+     */
+    fun shouldReset(
+        returned: Boolean,
+        unsaved: Boolean,
+        live: Boolean,
+    ): Boolean = returned && !unsaved && !live
 }

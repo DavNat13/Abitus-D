@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screens opened from the cardio front page (19e, task C). -->
+    <string name="cardio_week_subtitle">Distancia, meta, tiempo y racha de esta semana</string>
+    <string name="cardio_week_days">Distancia por día</string>
+    <string name="cardio_week_days_chart">Barras con la distancia de cada día de esta semana</string>
+    <string name="cardio_week_empty">Aún no hay actividades esta semana</string>
+    <string name="cardio_training_subtitle">Intervalos, planes y pruebas de campo que siguen tu carrera con GPS</string>
+    <string name="cardio_performance_subtitle">Forma y fatiga, progreso, récords y predicción de tiempos</string>
+    <string name="cardio_performance_empty">Aún no hay datos de rendimiento. Registra una actividad para ver tu forma y tus récords.</string>
+    <string name="cardio_health_subtitle">Sueño y pulso en reposo desde Health Connect</string>
+    <string name="cardio_history_subtitle">Todas tus actividades de cardio, de la más reciente a la más antigua</string>
+    <string name="cardio_gear_subtitle">Calzado, unidades, GPS, voz y pulso</string>
+</resources>

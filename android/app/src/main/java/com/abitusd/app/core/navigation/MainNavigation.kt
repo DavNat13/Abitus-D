@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -30,7 +31,8 @@ fun MainNavigation() {
     val back: () -> Unit = { stack.removeLastOrNull() }
     val tab = rememberSaveable { mutableStateOf(MainTab.HOME) }
     var askExit by rememberSaveable { mutableStateOf(false) }
-    ReturnHomeEffect(stack) { tab.value = MainTab.HOME }
+    val ongoing: com.abitusd.app.feature.home.ui.OngoingViewModel = hiltViewModel()
+    ReturnHomeEffect(stack, ongoing::isLive) { tab.value = MainTab.HOME }
     // Back on the root screen goes to Inicio first, then asks before closing the app.
     BackHandler(enabled = stack.size == 1) {
         if (tab.value == MainTab.HOME) askExit = true else tab.value = MainTab.HOME
@@ -41,13 +43,17 @@ fun MainNavigation() {
         LocalOpenGlossary provides { stack.add(GlossaryRoute) },
         LocalOpenClock provides { stack.add(ClockRoute) },
     ) { MainEntries(stack, back, tab) }
-    ShortcutHandler { stack.add(ClockRoute) }
+    ShortcutHandler({ stack.add(ClockRoute) }) {
+        stack.removeAll { it is CardioLiveRoute }
+        stack.add(CardioLiveRoute)
+    }
 }
 
 /** Returning from the background after [HomeReturn.AWAY_MS] shows Inicio again, as on a fresh start. */
 @Composable
 private fun ReturnHomeEffect(
     stack: NavBackStack<NavKey>,
+    live: () -> Boolean,
     onHome: () -> Unit,
 ) {
     val epoch by HomeReturn.epoch.collectAsStateWithLifecycle()
@@ -57,8 +63,8 @@ private fun ReturnHomeEffect(
             // A new process restarts the counter at zero: only a higher value is a real return.
             val returned = epoch > seen
             seen = epoch
-            // An editor with unsaved changes keeps its place: clearing the stack would drop the draft.
-            if (!returned || UnsavedWork.any) return@LaunchedEffect
+            // An editor with unsaved changes or a live activity keeps its place.
+            if (!HomeReturn.shouldReset(returned, UnsavedWork.any, live())) return@LaunchedEffect
             stack.clear()
             stack.add(MainRoute)
             onHome()
