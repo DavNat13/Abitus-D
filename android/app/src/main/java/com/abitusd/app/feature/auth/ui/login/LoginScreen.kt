@@ -1,13 +1,17 @@
 package com.abitusd.app.feature.auth.ui.login
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -17,11 +21,11 @@ import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.CompactTextButton
-import com.abitusd.app.core.designsystem.component.FormScreen
-import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.feature.auth.ui.AuthOptionRow
+import com.abitusd.app.feature.auth.ui.AuthScreen
 
 @Composable
 fun LoginScreen(
@@ -34,7 +38,11 @@ fun LoginScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.openVerification.collect(onNeedsVerification) }
-    FormScreen(title = stringResource(R.string.login_title), onBack = onBack) {
+    AuthScreen(
+        title = stringResource(R.string.login_title),
+        subtitle = stringResource(R.string.login_subtitle),
+        onBack = onBack,
+    ) {
         if (passwordWasReset) StatusBanner(stringResource(R.string.login_password_reset_done), StatusKind.Success)
         AppTextField(
             value = state.email,
@@ -52,18 +60,17 @@ fun LoginScreen(
             imeAction = ImeAction.Done,
             onImeAction = viewModel::submit,
         )
-        // Forms without wrapper cards; the recovery link sits under the password (redesign 19c).
+        // Options sit together under the password: remember on the left, recovery on the right.
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            com.abitusd.app.feature.auth.ui.LabeledCheckbox(
-                stringResource(R.string.login_remember),
-                state.remember,
-                viewModel::onRemember,
-            )
-            CompactTextButton(stringResource(R.string.login_forgot), onForgotPassword)
+            AuthOptionRow(stringResource(R.string.login_remember), state.remember, viewModel::onRemember)
+            // The text button carries 12 dp inner padding; pull it back so its label meets the field edge.
+            Box(Modifier.offset(x = 12.dp)) {
+                CompactTextButton(stringResource(R.string.login_forgot), onForgotPassword)
+            }
         }
         state.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         AppButton(

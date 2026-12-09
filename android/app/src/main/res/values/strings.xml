@@ -7,7 +7,7 @@
     <string name="common_hide_password">Ocultar contraseña</string>
 
     <string name="welcome_title">Entrena, registra y entiende tu progreso</string>
-    <string name="welcome_subtitle">Fuerza, calistenia, running, natación y más. Funciona sin conexión.</string>
+    <string name="welcome_subtitle">Fuerza, calistenia, running, natación y más.</string>
     <string name="welcome_create_account">Crear cuenta</string>
     <string name="welcome_sign_in">Iniciar sesión</string>
 
@@ -86,4 +86,6 @@
     <string name="auth_verification">Código de verificación</string>
     <string name="auth_account_email">Correo de la cuenta</string>
     <string name="auth_password_reset">Código y nueva contraseña</string>
+    <string name="login_subtitle">Hoy toca entrenar. Entra a tu cuenta.</string>
+    <string name="auth_secure_strip">Tu sesión está cifrada y tus datos son solo tuyos.</string>
 </resources>
