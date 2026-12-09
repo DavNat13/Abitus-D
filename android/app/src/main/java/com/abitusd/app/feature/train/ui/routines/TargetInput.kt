@@ -1,5 +1,7 @@
 package com.abitusd.app.feature.train.ui.routines
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -9,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -66,17 +67,19 @@ private fun TargetTextField(
     OutlinedTextField(
         value = text,
         onValueChange = onChange,
-        placeholder = { Text("–", color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier) },
+        placeholder = {
+            Text("–", color = colors.textSecondary, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+        },
         singleLine = true,
         shape = AppShapes.field,
-        textStyle = AppTheme.typography.body.copy(textAlign = TextAlign.Center),
+        textStyle = AppTheme.typography.body.copy(textAlign = TextAlign.End),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         colors =
             OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
+                focusedContainerColor = colors.surfaceSoft,
+                unfocusedContainerColor = colors.surfaceSoft,
                 focusedBorderColor = colors.primary,
-                unfocusedBorderColor = colors.inputBorder,
+                unfocusedBorderColor = Color.Transparent,
             ),
         modifier = modifier.height(FIELD_HEIGHT).semantics { contentDescription = description },
     )
@@ -94,4 +97,4 @@ private fun format(
         value.toLong().toString()
     }
 
-private val FIELD_HEIGHT = 52.dp
+private val FIELD_HEIGHT = 48.dp

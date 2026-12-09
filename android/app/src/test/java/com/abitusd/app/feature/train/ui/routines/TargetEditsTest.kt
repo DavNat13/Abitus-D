@@ -8,8 +8,16 @@ import org.junit.Test
 class TargetEditsTest {
     private val base =
         RoutineExerciseEntity(
-            id = "a", routineId = "r", exerciseId = "e", position = 0, targetSets = 3, targetRir = 2,
-            targetRpe = 8.0, targetLoadKg = 20.0, restSeconds = 90, updatedAt = 0,
+            id = "a",
+            routineId = "r",
+            exerciseId = "e",
+            position = 0,
+            targetSets = 3,
+            targetRir = 2,
+            targetRpe = 8.0,
+            targetLoadKg = 20.0,
+            restSeconds = 90,
+            updatedAt = 0,
         )
 
     @Test
