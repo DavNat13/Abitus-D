@@ -13,7 +13,6 @@ import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
-import com.abitusd.app.core.designsystem.component.InfoEntry
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
@@ -32,11 +31,7 @@ fun AthleteScreen(
     // Only the profile editor guards its exit; onboarding (no onBack) has no screen to return to.
     rememberLeaveGuard(state.changed && onBack != null, onBack ?: {})
     FormScreen(stringResource(R.string.athlete_title), info = {
-        InfoButton(
-            R.string.athlete_help,
-            listOf(InfoEntry(AppIcons.Profile, R.string.athlete_title, R.string.athlete_help_body)) +
-                com.abitusd.app.feature.train.ui.EditorInfo.athlete,
-        )
+        InfoButton(com.abitusd.app.feature.profile.ui.AccountInfo.athlete)
     }) {
         // Explicit token colors: without them the text fell back to black on the dark theme (05e).
         Text(

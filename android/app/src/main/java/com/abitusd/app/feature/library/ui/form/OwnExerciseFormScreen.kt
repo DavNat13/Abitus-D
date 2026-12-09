@@ -45,7 +45,7 @@ fun OwnExerciseFormScreen(
     val leave = rememberLeaveGuard(s.changed, onBack)
     val existingLabel = if (pickMode) R.string.form_use_existing else R.string.form_open_existing
     FormScreen(title = stringResource(title), onBack = leave, info = {
-        InfoButton(R.string.info_screen_own, EditorInfo.ownExercise)
+        InfoButton(EditorInfo.ownExercise)
     }) {
         SectionCard(stringResource(R.string.form_section_basics), icon = AppIcons.Notes) {
             AppTextField(s.name, { v -> update { it.copy(name = v) } }, stringResource(R.string.form_name))

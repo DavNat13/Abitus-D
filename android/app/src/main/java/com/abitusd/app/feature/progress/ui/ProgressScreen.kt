@@ -26,7 +26,6 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.InfoButton
-import com.abitusd.app.core.designsystem.component.InfoEntry
 import com.abitusd.app.core.designsystem.component.ScreenHeader
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.icon.AppIcons
@@ -64,7 +63,7 @@ fun ProgressScreen(
                 IconButton(onClick = { settingsOpen = true }) {
                     Icon(painterResource(AppIcons.Filter), stringResource(R.string.progress_settings_title))
                 }
-                InfoButton(R.string.nav_progress, INFO)
+                InfoButton(ProgressInfo.progress)
             }
         }
         Column(
@@ -113,15 +112,6 @@ fun ProgressScreen(
         }
     }
 }
-
-private val INFO =
-    listOf(
-        InfoEntry(AppIcons.Today, R.string.progress_tab_summary, R.string.progress_info_summary),
-        InfoEntry(AppIcons.Progress, R.string.progress_tab_exercises, R.string.progress_info_exercises),
-        InfoEntry(AppIcons.Muscles, R.string.progress_tab_body, R.string.progress_info_body),
-        InfoEntry(AppIcons.Weight, R.string.progress_tab_measures, R.string.progress_info_measures),
-        InfoEntry(AppIcons.Filter, R.string.progress_tab_settings, R.string.progress_info_settings),
-    )
 
 private const val TAB_BODY = 2
 private const val TAB_MEASURES = 3

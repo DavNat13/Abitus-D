@@ -65,7 +65,7 @@ fun RoutineEditorScreen(
     }
     val title = if (s.isNew) R.string.routine_title_new else R.string.routine_title_edit
     FormScreen(title = stringResource(title), onBack = leave, info = {
-        InfoButton(R.string.info_screen_routine, EditorInfo.routine)
+        InfoButton(EditorInfo.routine)
     }) {
         SectionCard(stringResource(R.string.routine_details), icon = AppIcons.Notes) {
             AppTextField(s.routine.name, { v ->

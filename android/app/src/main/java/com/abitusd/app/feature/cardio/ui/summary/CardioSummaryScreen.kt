@@ -11,6 +11,7 @@ import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.DistanceUnit
@@ -20,8 +21,8 @@ import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.RunningRecords
 import com.abitusd.app.feature.cardio.ui.CardioFormat
 import com.abitusd.app.feature.cardio.ui.CardioHero
-import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.CardioMoreInfo
 import com.abitusd.app.feature.cardio.ui.Metric
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
 import com.abitusd.app.feature.cardio.ui.pool.PoolSummary
@@ -53,10 +54,7 @@ fun CardioSummaryScreen(
             },
         onBack = onBack,
         info = {
-            com.abitusd.app.core.designsystem.component.InfoButton(
-                R.string.info_screen_cardio_summary,
-                CardioInfo.summary,
-            )
+            InfoButton(CardioMoreInfo.summary)
         },
     ) {
         if (row == null) return@FormScreen

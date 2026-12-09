@@ -35,6 +35,7 @@ data class AppTypography(
     val caption: TextStyle,
     val stat: TextStyle,
     val labelSmall: TextStyle,
+    val code: TextStyle,
 )
 
 private fun style(
@@ -54,4 +55,5 @@ val DefaultAppTypography =
         caption = style(12, 16, FontWeight.Normal),
         stat = style(32, 36, FontWeight.Bold).copy(fontFeatureSettings = "tnum"),
         labelSmall = style(12, 16, FontWeight.Medium),
+        code = style(13, 20, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
     )

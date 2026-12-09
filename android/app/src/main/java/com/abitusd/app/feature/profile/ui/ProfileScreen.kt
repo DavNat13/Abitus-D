@@ -71,7 +71,7 @@ fun ProfileScreen(
     val signingOut by viewModel.signingOut.collectAsStateWithLifecycle()
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     FormScreen(title = stringResource(R.string.profile_title), onBack = onBack, info = {
-        InfoButton(R.string.info_screen_profile, EditorInfo.profile)
+        InfoButton(AccountInfo.profile)
     }) {
         GroupList {
             GroupRow(stringResource(R.string.athlete_title), icon = AppIcons.Profile, onClick = onOpenAthlete)

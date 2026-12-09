@@ -16,6 +16,7 @@ import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.data.data.TrashRepository
@@ -56,7 +57,11 @@ fun TrashScreen(
 ) {
     val sessions by viewModel.sessions.collectAsStateWithLifecycle()
     val routines by viewModel.routines.collectAsStateWithLifecycle()
-    FormScreen(title = stringResource(R.string.trash_title), onBack = onBack) {
+    FormScreen(
+        title = stringResource(R.string.trash_title),
+        onBack = onBack,
+        info = { InfoButton(DataInfo.trash) },
+    ) {
         if (sessions.isNullOrEmpty() && routines.isNullOrEmpty()) {
             if (sessions != null && routines != null) EmptyState(AppIcons.Delete, stringResource(R.string.trash_empty))
             return@FormScreen

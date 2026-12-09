@@ -49,7 +49,7 @@ fun ProgramEditorScreen(
     val names = s.routines.associate { it.id to it.name }
     val leave = rememberLeaveGuard(s.changed, onBack)
     FormScreen(title = stringResource(R.string.program_title), onBack = leave, info = {
-        InfoButton(R.string.info_screen_program, EditorInfo.program)
+        InfoButton(EditorInfo.program)
     }) {
         SectionCard(stringResource(R.string.program_details), icon = AppIcons.Notes) {
             AppTextField(s.program.name, viewModel::setName, stringResource(R.string.program_name))

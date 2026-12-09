@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ct_s">Entrenamientos guiados y pruebas que siguen tu carrera con GPS.</string>
+    <string name="inf_ct_1_t">Entrenamientos</string>
+    <string name="inf_ct_1_p1">Series de 6 x 400 m, 5 x 1 km y 8 x 1 min, y fartlek por sensación.</string>
+    <string name="inf_ct_1_p2">Planes de varias semanas de correr y caminar, con 3 salidas por semana.</string>
+    <string name="inf_ct_1_p3">Al tocar uno empieza una carrera con GPS que te guía paso a paso.</string>
+    <string name="inf_ct_2_t">Pruebas</string>
+    <string name="inf_ct_2_p1">Test de Cooper: corre lo más que puedas en 12 minutos; termina sola.</string>
+    <string name="inf_ct_2_p2">Prueba de 5 km: corre 5 km lo más rápido posible; termina sola.</string>
+    <string name="inf_ct_n1">Usan GPS: la primera vez se pide el permiso de ubicación.</string>
+    <string name="inf_cf_s">Cómo evoluciona tu carrera: forma, progreso, récords y predicción.</string>
+    <string name="inf_cf_1_t">Forma y fatiga</string>
+    <string name="inf_cf_1_p1">Condición: tu carga de 42 días. Fatiga: la de 7 días. Forma es la diferencia entre ambas.</string>
+    <string name="inf_cf_1_p2">La carga sale de tu esfuerzo percibido por la duración (modelo de Banister, 1975).</string>
+    <string name="inf_cf_2_t">Progreso</string>
+    <string name="inf_cf_2_d">Totales por semanas, meses o años.</string>
+    <string name="inf_cf_3_t">Récords</string>
+    <string name="inf_cf_3_d">Tus mejores tiempos de running por distancia; toca uno para abrir la actividad.</string>
+    <string name="inf_cf_4_t">Predicción de tiempos</string>
+    <string name="inf_cf_4_d">Estima 1 km, 5 km, 10 km, media maratón y maratón con la fórmula de Riegel (1981), a partir de tu mejor récord de al menos 1,5 km.</string>
+    <string name="inf_ch_s">Conecta Health Connect para traer sueño, pulso en reposo, pasos y el pulso de tus actividades.</string>
+    <string name="inf_ch_1_t">Qué verás</string>
+    <string name="inf_ch_1_p1">Sueño de anoche y pulso en reposo.</string>
+    <string name="inf_ch_1_p2">El pulso de cada actividad se importa desde su resumen, con sus zonas.</string>
+    <string name="inf_ch_2_t">Tu privacidad</string>
+    <string name="inf_ch_2_p1">Solo lee pulso, pasos, sueño y pulso en reposo; no escribe nada en Health Connect.</string>
+    <string name="inf_ch_2_p2">Solo se guardan resúmenes en tu cuenta: media, máxima y minutos por zona.</string>
+    <string name="inf_ch_2_p3">Puedes quitar el permiso cuando quieras desde Health Connect; el resto de la app funciona igual.</string>
+    <string name="inf_chi_s">Todas tus actividades de cardio, de la más reciente a la más antigua.</string>
+    <string name="inf_chi_1_t">Totales y lista</string>
+    <string name="inf_chi_1_p1">Arriba: número de actividades, distancia y tiempo total.</string>
+    <string name="inf_chi_1_p2">Toca una actividad para ver su resumen: gráficos, parciales, mejores esfuerzos y clima.</string>
+    <string name="inf_cg_s">Tu calzado y los ajustes de tus actividades.</string>
+    <string name="inf_cg_1_t">Calzado</string>
+    <string name="inf_cg_1_p1">Agrega tus zapatillas con la distancia que ya llevan.</string>
+    <string name="inf_cg_1_p2">Marca una por defecto: se usa en carrera, caminata y senderismo.</string>
+    <string name="inf_cg_1_p3">Muchas zapatillas de running se cambian entre 500 y 800 km; revisa el desgaste de la suela.</string>
+    <string name="inf_cg_3_t">Frecuencia cardíaca</string>
+    <string name="inf_cg_3_d">Anota tu pulso máximo y en reposo medidos. Si no, la app estima el máximo (Tanaka, 2001) con tu año de nacimiento del perfil.</string>
+    <string name="inf_cv_s">Lo que ves mientras te mueves, con GPS y la pantalla encendida o apagada.</string>
+    <string name="inf_cr_s">El resultado de una actividad: gráficos, parciales, mejores esfuerzos y clima.</string>
+    <string name="inf_cr_5_t">Pulso</string>
+    <string name="inf_cr_5_d">Con Health Connect conectado, el resumen ofrece importar el pulso de la actividad, con su media, máxima y zonas.</string>
+    <string name="inf_cf2_s">Completa los datos de la actividad: la duración es obligatoria, y también la distancia en las actividades que la miden.</string>
+</resources>

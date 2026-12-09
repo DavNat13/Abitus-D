@@ -3,7 +3,10 @@ package com.abitusd.app.feature.train.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -11,15 +14,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.InfoButton
+import com.abitusd.app.core.designsystem.component.ScreenInfo
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.data.ui.ImportInfo
+import com.abitusd.app.feature.train.ui.TrainInfo
 import com.abitusd.app.feature.train.ui.calendar.CalendarTab
 import com.abitusd.app.feature.train.ui.home.TrainSection
 import com.abitusd.app.feature.train.ui.programs.ProgramsTab
@@ -42,8 +50,15 @@ fun TrainSectionScreen(
     val title: @Composable () -> Unit = { SectionTitleBlock(section) }
     val header: LazyListScope.() -> Unit = { item(key = "section-title") { title() } }
     Column(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding()) {
-        IconButton(onClick = onBack, modifier = Modifier.padding(start = AppSpacing.xs, top = AppSpacing.xs)) {
-            Icon(painterResource(AppIcons.Back), stringResource(R.string.common_back), tint = colors.textPrimary)
+        Row(
+            Modifier.fillMaxWidth().padding(start = AppSpacing.xs, end = AppSpacing.xs, top = AppSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(painterResource(AppIcons.Back), stringResource(R.string.common_back), tint = colors.textPrimary)
+            }
+            Spacer(Modifier.weight(1f))
+            InfoButton(section.info())
         }
         when (section) {
             TrainSection.ROUTINES -> {
@@ -67,6 +82,14 @@ fun TrainSectionScreen(
         }
     }
 }
+
+private fun TrainSection.info(): ScreenInfo =
+    when (this) {
+        TrainSection.ROUTINES -> ImportInfo.routines
+        TrainSection.PROGRAMS -> TrainInfo.programs
+        TrainSection.CALENDAR -> TrainInfo.calendar
+        TrainSection.TEMPLATES -> TrainInfo.templates
+    }
 
 /** Title and subtitle of the screen, as in FormScreen. */
 @Composable

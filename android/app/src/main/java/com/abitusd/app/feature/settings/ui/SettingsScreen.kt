@@ -10,11 +10,13 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.data.ui.BackupCard
+import com.abitusd.app.feature.data.ui.DataInfo
 import com.abitusd.app.feature.data.ui.LocalDataCard
 import com.abitusd.app.feature.profile.ui.AccountDataCard
 
@@ -24,7 +26,11 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenTrash: () -> Unit,
 ) {
-    FormScreen(title = stringResource(R.string.settings_title), onBack = onBack) {
+    FormScreen(
+        title = stringResource(R.string.settings_title),
+        onBack = onBack,
+        info = { InfoButton(DataInfo.settings) },
+    ) {
         Section(R.string.settings_general, R.string.settings_general_about) { GeneralSettings() }
         Section(R.string.settings_units, R.string.settings_units_about) { UnitsCard() }
         Section(R.string.settings_training, R.string.settings_training_about) { TrainingSettings() }

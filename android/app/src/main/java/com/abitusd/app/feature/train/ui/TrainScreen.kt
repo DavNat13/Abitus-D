@@ -28,7 +28,6 @@ import com.abitusd.app.feature.train.ui.home.TrainHero
 import com.abitusd.app.feature.train.ui.home.TrainHeroCard
 import com.abitusd.app.feature.train.ui.home.TrainHomeViewModel
 import com.abitusd.app.feature.train.ui.home.TrainSection
-import com.abitusd.app.feature.workout.ui.WorkoutInfo
 import com.abitusd.app.feature.workout.ui.hub.MissedSessionCard
 
 /**
@@ -53,7 +52,7 @@ fun TrainScreen(
             .verticalScroll(rememberScrollState()),
     ) {
         ScreenHeader(stringResource(R.string.nav_train), subtitle = stringResource(R.string.train_tab_subtitle)) {
-            InfoButton(R.string.info_screen_train, WorkoutInfo.train)
+            InfoButton(TrainInfo.home)
         }
         Column(
             Modifier.padding(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),

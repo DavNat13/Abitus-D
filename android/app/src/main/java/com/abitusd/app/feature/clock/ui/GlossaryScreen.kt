@@ -14,8 +14,7 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 fun GlossaryScreen(onBack: () -> Unit) {
     FormScreen(title = stringResource(R.string.glossary_title), onBack = onBack, info = {
         com.abitusd.app.core.designsystem.component.InfoButton(
-            R.string.glossary_title,
-            com.abitusd.app.feature.train.ui.EditorInfo.glossary,
+            com.abitusd.app.feature.profile.ui.AccountInfo.glossary,
         )
     }) {
         TERMS.forEach { (term, text) ->

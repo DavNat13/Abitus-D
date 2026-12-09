@@ -52,6 +52,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 12-DECISIONES-PENDIENTES.md | Decisiones abiertas que no se deben asumir | Antes de tocar algo que dependa de ellas |
 | 13-SEGURIDAD-Y-LEGAL.md | Amenazas, lista de control, datos tratados, política de privacidad, marco legal | Al trabajar en seguridad o legal |
 | 13b-DISTRIBUCION-APK.md | Paquete de distribución, README de instalación, firma y versiones | Al preparar el APK |
+| docs/importacion/README.md | Formatos de importación (rutina JSON, series CSV) con ejemplos válidos | Al tocar importar o exportar archivos |
 | 14-INFRAESTRUCTURA.md | Hosting, base de datos en la nube, despliegue, costos, respaldos | Al desplegar o configurar entornos |
 | 15-CORREOS.md | Catálogo de correos, SMTP, cola, cuotas y antiabuso | Al trabajar en correos |
 | 15b-CORREOS-PLANTILLAS.md | Diseño y contenido de cada plantilla | Al diseñar o implementar plantillas |

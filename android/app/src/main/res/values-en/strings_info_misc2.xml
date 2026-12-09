@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_pr_s">Your account, your athlete data and the app settings.</string>
+    <string name="inf_at_s">Tell the app your starting point so it can suggest a program.</string>
+    <string name="inf_ck_s">Stopwatch, timers and sequences for training, also with the app closed.</string>
+    <string name="inf_gl_s">The training terms the app uses, in plain language.</string>
+    <string name="inf_sr_s">Search exercises, routines, sessions and notes at once.</string>
+    <string name="inf_sr_1_t">How to search</string>
+    <string name="inf_sr_1_p1">Type and results are grouped into Exercises, Routines and Sessions.</string>
+    <string name="inf_sr_1_p2">Tap a result to open it.</string>
+    <string name="inf_tz_s">What you delete from the app is kept here before it is removed for good.</string>
+    <string name="inf_tz_1_t">How it works</string>
+    <string name="inf_tz_1_p1">Deleted sessions and routines are here for 30 days.</string>
+    <string name="inf_tz_1_p2">Restore puts it back where it was.</string>
+    <string name="inf_tz_1_p3">Each item shows how many days are left before it is removed; after that it is deleted for good.</string>
+    <string name="inf_pg2_s">Your evolution: a summary, your exercises, your body and your measures.</string>
+</resources>

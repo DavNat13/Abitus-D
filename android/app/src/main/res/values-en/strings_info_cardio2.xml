@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ct_s">Guided workouts and tests that follow your run with GPS.</string>
+    <string name="inf_ct_1_t">Workouts</string>
+    <string name="inf_ct_1_p1">Intervals of 6 x 400 m, 5 x 1 km and 8 x 1 min, and fartlek by feel.</string>
+    <string name="inf_ct_1_p2">Multi-week run and walk plans, with 3 outings per week.</string>
+    <string name="inf_ct_1_p3">Tapping one starts a GPS run that guides you step by step.</string>
+    <string name="inf_ct_2_t">Tests</string>
+    <string name="inf_ct_2_p1">Cooper test: run as far as you can in 12 minutes; it ends on its own.</string>
+    <string name="inf_ct_2_p2">5 km test: run 5 km as fast as you can; it ends on its own.</string>
+    <string name="inf_ct_n1">They use GPS: the first time, location permission is requested.</string>
+    <string name="inf_cf_s">How your running evolves: form, progress, records and prediction.</string>
+    <string name="inf_cf_1_t">Form and fatigue</string>
+    <string name="inf_cf_1_p1">Fitness: your 42-day load. Fatigue: the 7-day one. Form is the difference between them.</string>
+    <string name="inf_cf_1_p2">Load comes from your perceived effort times duration (Banister model, 1975).</string>
+    <string name="inf_cf_2_t">Progress</string>
+    <string name="inf_cf_2_d">Totals by weeks, months or years.</string>
+    <string name="inf_cf_3_t">Records</string>
+    <string name="inf_cf_3_d">Your best running times by distance; tap one to open the activity.</string>
+    <string name="inf_cf_4_t">Time prediction</string>
+    <string name="inf_cf_4_d">Estimates 1 km, 5 km, 10 km, half marathon and marathon with the Riegel formula (1981), from your best record of at least 1.5 km.</string>
+    <string name="inf_ch_s">Connect Health Connect to bring in sleep, resting heart rate, steps and the heart rate of your activities.</string>
+    <string name="inf_ch_1_t">What you will see</string>
+    <string name="inf_ch_1_p1">Last night\'s sleep and resting heart rate.</string>
+    <string name="inf_ch_1_p2">The heart rate of each activity is imported from its summary, with its zones.</string>
+    <string name="inf_ch_2_t">Your privacy</string>
+    <string name="inf_ch_2_p1">It only reads heart rate, steps, sleep and resting heart rate; it writes nothing to Health Connect.</string>
+    <string name="inf_ch_2_p2">Only summaries are saved in your account: average, maximum and minutes per zone.</string>
+    <string name="inf_ch_2_p3">You can remove the permission anytime from Health Connect; the rest of the app works the same.</string>
+    <string name="inf_chi_s">All your cardio activities, from newest to oldest.</string>
+    <string name="inf_chi_1_t">Totals and list</string>
+    <string name="inf_chi_1_p1">On top: number of activities, distance and total time.</string>
+    <string name="inf_chi_1_p2">Tap an activity to see its summary: charts, splits, best efforts and weather.</string>
+    <string name="inf_cg_s">Your shoes and the settings of your activities.</string>
+    <string name="inf_cg_1_t">Shoes</string>
+    <string name="inf_cg_1_p1">Add your shoes with the distance they already have.</string>
+    <string name="inf_cg_1_p2">Mark one as default: it is used for running, walking and hiking.</string>
+    <string name="inf_cg_1_p3">Many running shoes are replaced between 500 and 800 km; check the sole wear.</string>
+    <string name="inf_cg_3_t">Heart rate</string>
+    <string name="inf_cg_3_d">Enter your measured maximum and resting heart rate. Otherwise the app estimates the maximum (Tanaka, 2001) from your birth year in the profile.</string>
+    <string name="inf_cv_s">What you see while you move, with GPS and the screen on or off.</string>
+    <string name="inf_cr_s">The result of an activity: charts, splits, best efforts and weather.</string>
+    <string name="inf_cr_5_t">Heart rate</string>
+    <string name="inf_cr_5_d">With Health Connect connected, the summary offers to import the activity heart rate, with its average, maximum and zones.</string>
+    <string name="inf_cf2_s">Fill in the activity data: duration is required, and so is distance for activities that measure it.</string>
+</resources>

@@ -19,6 +19,7 @@ import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.component.StatTile
 import com.abitusd.app.core.designsystem.component.StatusBanner
@@ -29,8 +30,8 @@ import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.TrackMetrics
 import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.CardioFormat
-import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.CardioMoreInfo
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
 import com.abitusd.app.feature.cardio.ui.map.RouteMap
 
@@ -57,10 +58,7 @@ fun CardioLiveScreen(
         stringResource(CardioLabels.name(activity)),
         onBack = leave,
         info = {
-            com.abitusd.app.core.designsystem.component.InfoButton(
-                R.string.info_screen_cardio_live,
-                CardioInfo.live,
-            )
+            InfoButton(CardioMoreInfo.live)
         },
     ) {
         if (live == null) {

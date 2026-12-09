@@ -33,6 +33,7 @@ C:\Abitus-D
     gradle/libs.versions.toml
 
   legal/                         PRIVACY_POLICY (es, en), TERMS (es, en)
+  docs/importacion/              formatos de importación: guía y ejemplos válidos (rutina JSON, series CSV)
   distribution/                  README-INSTALACION, SECURITY, CHECKSUMS, CHANGELOG, THIRD_PARTY
   tools/                         check-no-emoji, check-file-length, carga (k6)
 ```

@@ -1,68 +1,129 @@
 package com.abitusd.app.feature.workout.ui
 
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.InfoEntry
+import com.abitusd.app.core.designsystem.component.InfoNotice
+import com.abitusd.app.core.designsystem.component.InfoSection
+import com.abitusd.app.core.designsystem.component.ScreenInfo
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.icon.SetIcons
 
-/** Contents of the header info sheets of the workout screens (strings_info.xml). */
+/** Information sheets of the workout screens. */
 object WorkoutInfo {
     val session =
-        listOf(
-            InfoEntry(AppIcons.Steps, R.string.info_sets_t, R.string.info_sets_d),
-            InfoEntry(AppIcons.Check, R.string.info_confirm_t, R.string.info_confirm_d),
-            InfoEntry(AppIcons.Timer, R.string.info_rest_t, R.string.info_rest_d),
-            InfoEntry(AppIcons.History, R.string.info_last_t, R.string.info_last_d),
-            InfoEntry(AppIcons.ChevronRight, R.string.info_swipe_t, R.string.info_swipe_d),
-            InfoEntry(AppIcons.Undo, R.string.info_undo_t, R.string.info_undo_d),
-            InfoEntry(AppIcons.Steps, R.string.info_map_t, R.string.info_map_d),
-            InfoEntry(AppIcons.Timer, R.string.info_time_t, R.string.info_time_d),
-            InfoEntry(AppIcons.Timer, R.string.info_clock_t, R.string.info_session_clock_d),
-            InfoEntry(AppIcons.Finish, R.string.info_finish_t, R.string.info_finish_d),
-            InfoEntry(AppIcons.Calculator, R.string.info_plates_t, R.string.info_plates_d),
+        ScreenInfo(
+            R.string.info_screen_session,
+            AppIcons.Start,
+            R.string.inf_se_s,
+            sections =
+                listOf(
+                    InfoSection(
+                        AppIcons.Train,
+                        R.string.inf_se_1_t,
+                        points =
+                            listOf(
+                                R.string.inf_se_1_p1,
+                                R.string.inf_se_1_p2,
+                                R.string.inf_se_1_p3,
+                                R.string.inf_se_1_p4,
+                            ),
+                    ),
+                    InfoSection(
+                        SetIcons.Reps,
+                        R.string.inf_se_2_t,
+                        points =
+                            listOf(
+                                R.string.inf_se_2_p1,
+                                R.string.inf_se_2_p2,
+                                R.string.inf_se_2_p3,
+                                R.string.inf_se_2_p4,
+                            ),
+                    ),
+                    InfoSection(
+                        AppIcons.Check,
+                        R.string.inf_se_3_t,
+                        points = listOf(R.string.inf_se_3_p1, R.string.inf_se_3_p2),
+                    ),
+                    InfoSection(
+                        AppIcons.Steps,
+                        R.string.inf_se_4_t,
+                        R.string.inf_se_4_d,
+                        points = listOf(R.string.inf_se_4_p1, R.string.inf_se_4_p2, R.string.inf_se_4_p3),
+                    ),
+                    InfoSection(
+                        AppIcons.Tip,
+                        R.string.inf_se_5_t,
+                        points =
+                            listOf(
+                                R.string.inf_se_5_p1,
+                                R.string.inf_se_5_p2,
+                                R.string.inf_se_5_p3,
+                                R.string.inf_se_5_p4,
+                            ),
+                    ),
+                    InfoSection(AppIcons.Undo, R.string.inf_se_6_t, R.string.inf_se_6_d),
+                    InfoSection(
+                        AppIcons.Timer,
+                        R.string.inf_se_7_t,
+                        points = listOf(R.string.info_time_d, R.string.info_session_clock_d),
+                    ),
+                    InfoSection(
+                        AppIcons.Finish,
+                        R.string.inf_se_8_t,
+                        points = listOf(R.string.inf_se_8_p1, R.string.inf_se_8_p2, R.string.inf_se_8_p3),
+                    ),
+                ),
         )
 
     val preview =
-        listOf(
-            InfoEntry(AppIcons.Steps, R.string.routine_exercises, R.string.info_preview_list_d),
-            InfoEntry(AppIcons.Progression, R.string.plan_title, R.string.plan_progression_applied),
-            InfoEntry(AppIcons.Alternative, R.string.plan_travel, R.string.info_travel_d),
-            InfoEntry(AppIcons.Rest, R.string.info_readiness_t, R.string.info_readiness_d),
-            InfoEntry(AppIcons.Start, R.string.info_start_t, R.string.info_start_d),
+        ScreenInfo(
+            R.string.info_screen_preview,
+            AppIcons.Steps,
+            R.string.inf_pv_s,
+            sections =
+                listOf(
+                    InfoSection(AppIcons.Steps, R.string.routine_exercises, R.string.info_preview_list_d),
+                    InfoSection(AppIcons.Progression, R.string.plan_title, R.string.plan_progression_applied),
+                    InfoSection(AppIcons.Alternative, R.string.plan_travel, R.string.info_travel_d),
+                    InfoSection(AppIcons.Rest, R.string.info_readiness_t, R.string.info_readiness_d),
+                    InfoSection(AppIcons.Start, R.string.info_start_t, R.string.info_start_d),
+                ),
+            notices = listOf(InfoNotice(R.string.inf_pv_n1)),
         )
 
     val summary =
-        listOf(
-            InfoEntry(AppIcons.Timer, R.string.info_metrics_t, R.string.info_metrics_d),
-            InfoEntry(AppIcons.Progression, R.string.info_records_t, R.string.info_records_d),
-            InfoEntry(AppIcons.Check, R.string.info_save_t, R.string.info_save_d),
+        ScreenInfo(
+            R.string.info_screen_summary,
+            AppIcons.Check,
+            R.string.inf_sm_s,
+            sections =
+                listOf(
+                    InfoSection(AppIcons.Timer, R.string.info_metrics_t, R.string.info_metrics_d),
+                    InfoSection(AppIcons.Progression, R.string.info_records_t, R.string.info_records_d),
+                    InfoSection(AppIcons.Train, R.string.inf_sm_3_t, R.string.inf_sm_3_d),
+                    InfoSection(
+                        AppIcons.Notes,
+                        R.string.inf_sm_4_t,
+                        points = listOf(R.string.inf_sm_4_p1, R.string.inf_sm_4_p2),
+                    ),
+                    InfoSection(AppIcons.Check, R.string.info_save_t, R.string.info_save_d),
+                    InfoSection(AppIcons.Start, R.string.inf_sm_6_t, R.string.inf_sm_6_d),
+                ),
         )
 
-    val history = listOf(InfoEntry(AppIcons.History, R.string.info_screen_history, R.string.info_history_d))
-
-    val train =
-        listOf(
-            InfoEntry(AppIcons.Start, R.string.info_today_t, R.string.info_today_d),
-            InfoEntry(AppIcons.Train, R.string.info_free_t, R.string.info_free_d),
-            InfoEntry(AppIcons.Reschedule, R.string.info_missed_t, R.string.info_missed_d),
-            InfoEntry(AppIcons.History, R.string.info_screen_history, R.string.info_history_d),
-            InfoEntry(AppIcons.Calendar, R.string.info_tabs_t, R.string.info_tabs_d),
-        )
-
-    val library =
-        listOf(
-            InfoEntry(AppIcons.Search, R.string.info_search_t, R.string.info_search_d),
-            InfoEntry(AppIcons.FilterList, R.string.info_filters_t, R.string.info_filters_d),
-            InfoEntry(AppIcons.Train, R.string.info_card_t, R.string.info_card_d),
-            InfoEntry(AppIcons.Add, R.string.info_create_t, R.string.info_create_d),
-            InfoEntry(AppIcons.Favorite, R.string.info_favorites_t, R.string.info_favorites_d),
-        )
-
-    val home =
-        listOf(
-            InfoEntry(AppIcons.Search, R.string.search_title, R.string.info_home_search_d),
-            InfoEntry(AppIcons.Today, R.string.info_today_t, R.string.info_home_today_d),
-            InfoEntry(AppIcons.Calendar, R.string.info_next_t, R.string.info_next_d),
-            InfoEntry(AppIcons.Timer, R.string.info_clock_t, R.string.info_home_clock_d),
-            InfoEntry(AppIcons.Profile, R.string.info_profile_t, R.string.info_profile_d),
+    val history =
+        ScreenInfo(
+            R.string.info_screen_history,
+            AppIcons.History,
+            R.string.inf_hi_s,
+            sections =
+                listOf(
+                    InfoSection(AppIcons.History, R.string.info_screen_history, R.string.info_history_d),
+                    InfoSection(
+                        AppIcons.Search,
+                        R.string.inf_hi_2_t,
+                        points = listOf(R.string.inf_hi_2_p1, R.string.inf_hi_2_p2),
+                    ),
+                    InfoSection(AppIcons.Calendar, R.string.inf_hi_3_t, R.string.inf_hi_3_d),
+                ),
         )
 }

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_intro">This is what you find on this screen and what each part is for.</string>
     <string name="info_glossary_hint">Definitions of the training terms the app uses</string>
     <string name="info_home_search_d">The magnifier searches exercises, routines, sessions and notes at once.</string>
+    <string name="info_close">Close</string>
+    <string name="info_example">See example</string>
+    <string name="info_example_open">Example open</string>
+    <string name="info_example_closed">Example closed</string>
+    <string name="info_copy">Copy example</string>
+    <string name="info_copied">Copied</string>
+    <string name="train_import_format">Routine file format</string>
+    <string name="train_import_format_hint">What the file must look like to be imported</string>
 </resources>

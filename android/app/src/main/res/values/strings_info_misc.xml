@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ho_s">Tu día de un vistazo: lo que toca hoy, el clima para entrenar, tu semana y las herramientas.</string>
+    <string name="inf_ho_1_t">Barra superior</string>
+    <string name="inf_ho_1_p1">Información: esta hoja.</string>
+    <string name="inf_ho_1_p2">La lupa busca a la vez en ejercicios, rutinas, sesiones y notas.</string>
+    <string name="inf_ho_1_p3">El icono de persona abre tu perfil: idioma, tema, nombres en inglés y cuenta.</string>
+    <string name="inf_ho_2_t">Aviso de nueva versión</string>
+    <string name="inf_ho_2_d">Cuando hay una versión nueva aparece arriba; tócalo para abrir la página de descarga del APK.</string>
+    <string name="inf_ho_3_t">Actividad en curso</string>
+    <string name="inf_ho_3_d">Si dejaste una sesión, una actividad con GPS o una natación abiertas, una barra sobre el menú inferior te devuelve a ellas con Volver.</string>
+    <string name="inf_ho_4_d">La tarjeta principal cambia según el día:</string>
+    <string name="inf_ho_4_p1">Con entrenamiento pendiente: su nombre y el botón Ir a Entrenar; si hay más, dice cuántos más hoy.</string>
+    <string name="inf_ho_4_p2">Si ya lo hiciste: Ya completaste esa rutina hoy.</string>
+    <string name="inf_ho_4_p3">Día de descanso o de descanso activo (movilidad suave o caminata): un aviso en lugar de la tarjeta.</string>
+    <string name="inf_ho_4_p4">Sin nada programado: Planificar te lleva a organizar la semana; si hay uno próximo, Ver plan lo abre.</string>
+    <string name="inf_ho_6_t">Clima para entrenar</string>
+    <string name="inf_ho_6_d">Una tarjeta con el clima de tu zona para decidir cómo y cuándo salir.</string>
+    <string name="inf_ho_6_p1">Temperatura y sensación térmica, probabilidad de lluvia, y viento con rachas en m/s.</string>
+    <string name="inf_ho_6_p2">Humedad, presión, nubosidad, índice UV (de Bajo a Extremo) y calidad del aire (de Buena a Extremadamente mala).</string>
+    <string name="inf_ho_6_p3">Debajo: la hora de la última lectura. Se actualiza cada 15 minutos y el botón Actualizar el clima lo hace al instante.</string>
+    <string name="inf_ho_6_p4">Ver más datos del clima abre una pantalla con las próximas horas, los próximos 7 días y detalles como precipitación, dirección del viento, amanecer y atardecer.</string>
+    <string name="inf_ho_6_p5">Pide tu ubicación aproximada con Permitir ubicación; se redondea a unos 1 km antes de consultar el clima.</string>
+    <string name="inf_ho_6_p6">Sin conexión muestra un aviso con Reintentar.</string>
+    <string name="inf_ho_6_p7">Datos de Open-Meteo.com y, para la calidad del aire, Copernicus CAMS.</string>
+    <string name="inf_ho_7_t">Esta semana</string>
+    <string name="inf_ho_7_p1">Entrenamientos hechos frente a los planificados, y cuántos te quedan.</string>
+    <string name="inf_ho_7_p2">Sin nada planificado esta semana lo indica.</string>
+    <string name="inf_ho_n1">El clima se puede apagar con Clima automático, en Cardio, Equipo y ajustes: con el ajuste apagado la tarjeta desaparece de Inicio.</string>
+    <string name="inf_li_s">Todos los ejercicios de la app, con sus indicaciones. También puedes crear los tuyos.</string>
+    <string name="inf_li_5_d">Agrega un ejercicio propio que no esté en la biblioteca. También aparece como Crear ejercicio al elegir ejercicios para una rutina; al guardarlo se agrega a ella.</string>
+    <string name="inf_li_6_t">Ejercicios propios</string>
+    <string name="inf_li_6_d">Llevan el icono de persona y la etiqueta Propio en la lista, el buscador y los desplegables. El filtro Propios muestra solo los tuyos.</string>
+    <string name="inf_re_s">Arma una rutina: sus ejercicios con series, repeticiones, carga y descanso.</string>
+    <string name="inf_re_3_t">Agregar ejercicio</string>
+    <string name="inf_re_3_d">Abre la biblioteca. Si el ejercicio no existe, Crear ejercicio abre el formulario de ejercicio propio y, al guardarlo, se agrega a la rutina.</string>
+    <string name="inf_re_7_t">Compartir</string>
+    <string name="inf_re_7_d">Compartir rutina envía un archivo .abitus-rutina.json que otra persona puede importar desde Entrenar, Importar rutina. Su formato se explica allí.</string>
+    <string name="inf_pe_s">Define las semanas del programa, qué rutina toca cada día y cómo progresa.</string>
+    <string name="inf_de_s">Cómo se hace el ejercicio, qué músculos trabaja y qué variantes tiene.</string>
+    <string name="inf_ow_s">Crea un ejercicio que no está en la biblioteca. Se guarda en tu cuenta y se marca como propio.</string>
+    <string name="inf_ow_4_t">Dónde aparece</string>
+    <string name="inf_ow_4_d">Con el icono de persona y la etiqueta Propio en la biblioteca, el buscador y los desplegables. Sirve en rutinas y sesiones como cualquier otro.</string>
+    <string name="inf_ow_n1">Un ejercicio propio no existe en el teléfono de otra persona: si compartes una rutina con él, se omite al importarla.</string>
+</resources>

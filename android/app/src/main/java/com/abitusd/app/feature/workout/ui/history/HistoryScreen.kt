@@ -74,7 +74,7 @@ fun HistoryScreen(
     var text by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.activity_title)) {
-            InfoButton(R.string.info_screen_history, WorkoutInfo.history)
+            InfoButton(WorkoutInfo.history)
             IconButton(onClick = onBack) {
                 Icon(
                     painterResource(AppIcons.Close),

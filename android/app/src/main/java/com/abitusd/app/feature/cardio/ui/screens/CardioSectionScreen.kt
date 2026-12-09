@@ -8,7 +8,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.InfoButton
+import com.abitusd.app.core.designsystem.component.ScreenInfo
 import com.abitusd.app.feature.cardio.domain.CardioActivity
+import com.abitusd.app.feature.cardio.ui.CardioInfo
+import com.abitusd.app.feature.cardio.ui.CardioScreensInfo
 import com.abitusd.app.feature.cardio.ui.health.HealthCard
 import com.abitusd.app.feature.cardio.ui.health.HeartSettings
 import com.abitusd.app.feature.cardio.ui.home.CardioActions
@@ -43,6 +47,18 @@ internal fun CardioScreen.subtitle(): Int =
         CardioScreen.GEAR -> R.string.cardio_gear_subtitle
     }
 
+/** Information sheet of each screen opened from the cardio front page. */
+internal fun CardioScreen.info(): ScreenInfo =
+    when (this) {
+        CardioScreen.WEEK -> CardioInfo.week
+        CardioScreen.MANUAL -> CardioInfo.manualList
+        CardioScreen.TRAINING -> CardioScreensInfo.training
+        CardioScreen.PERFORMANCE -> CardioScreensInfo.performance
+        CardioScreen.HEALTH -> CardioScreensInfo.health
+        CardioScreen.HISTORY -> CardioScreensInfo.history
+        CardioScreen.GEAR -> CardioScreensInfo.gear
+    }
+
 /** One screen of the cardio tab (19e, task C), with its header and back arrow. */
 @Composable
 fun CardioSectionScreen(
@@ -52,7 +68,12 @@ fun CardioSectionScreen(
     viewModel: CardioHubViewModel = hiltViewModel(),
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
-    FormScreen(stringResource(screen.title()), subtitle = stringResource(screen.subtitle()), onBack = onBack) {
+    FormScreen(
+        stringResource(screen.title()),
+        subtitle = stringResource(screen.subtitle()),
+        onBack = onBack,
+        info = { InfoButton(screen.info()) },
+    ) {
         when (screen) {
             CardioScreen.WEEK -> {
                 WeekSection(actions)

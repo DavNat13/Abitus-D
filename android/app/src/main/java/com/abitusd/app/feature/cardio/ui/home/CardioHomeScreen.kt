@@ -48,7 +48,7 @@ fun CardioHomeScreen(
             .verticalScroll(rememberScrollState()),
     ) {
         ScreenHeader(stringResource(R.string.nav_cardio), subtitle = stringResource(R.string.cardio_tab_subtitle)) {
-            InfoButton(R.string.info_screen_cardio, CardioInfo.hub)
+            InfoButton(CardioInfo.hub)
         }
         Column(
             Modifier.padding(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),

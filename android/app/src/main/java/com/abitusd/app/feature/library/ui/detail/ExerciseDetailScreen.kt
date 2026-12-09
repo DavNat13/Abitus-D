@@ -54,7 +54,7 @@ fun ExerciseDetailScreen(
     FormScreen(title = texts.name, subtitle = state.discipline, onBack = onBack, info = {
         Row {
             FavoriteButton(id)
-            InfoButton(R.string.info_screen_detail, EditorInfo.detail)
+            InfoButton(EditorInfo.detail)
         }
     }) {
         FlowRow(

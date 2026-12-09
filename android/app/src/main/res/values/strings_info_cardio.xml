@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ca_s">Registra carreras, caminatas, ciclismo y natación, y revisa tu progreso.</string>
+    <string name="inf_ca_1_t">Actividad en curso</string>
+    <string name="inf_ca_1_d">Si tienes una actividad con GPS o una natación en piscina abierta, una tarjeta arriba te devuelve a ella.</string>
+    <string name="inf_ca_2_t">Esta semana</string>
+    <string name="inf_ca_2_d">La tarjeta principal resume tu semana; tócala para ver la distancia, la meta y los pasos.</string>
+    <string name="inf_ca_3_t">Empezar con GPS</string>
+    <string name="inf_ca_3_p1">Correr es la tarjeta grande; debajo van caminar, senderismo, ciclismo y aguas abiertas.</string>
+    <string name="inf_ca_3_p2">Mide distancia, ritmo, ruta y desnivel. La primera vez se pide el permiso de ubicación con una explicación.</string>
+    <string name="inf_ca_4_t">Todo el cardio</string>
+    <string name="inf_ca_4_p1">Piscina: cuenta largos con un toque, sin GPS.</string>
+    <string name="inf_ca_4_p2">Registro manual: anota una actividad sin GPS.</string>
+    <string name="inf_ca_4_p3">Entrenamientos y pruebas: series, planes y pruebas guiadas.</string>
+    <string name="inf_ca_4_p4">Rendimiento, Salud e Historial: tu forma, tu sueño y pulso, y todas tus actividades.</string>
+    <string name="inf_ca_4_p5">Equipo y ajustes: calzado, unidades, pausa automática, voz y pulso.</string>
+    <string name="inf_ca_n1">Sin GPS o sin permiso de ubicación puedes anotar la actividad en Registro manual.</string>
+    <string name="inf_cw_s">Tu semana de cardio: lo que llevas, tu meta y cuánto caminaste.</string>
+    <string name="inf_cw_1_t">Resumen de la semana</string>
+    <string name="inf_cw_1_p1">Distancia, tiempo, actividades y racha de semanas seguidas.</string>
+    <string name="inf_cw_1_p2">Meta semanal: cámbiala con Cambiar meta; déjala vacía para quitarla.</string>
+    <string name="inf_cw_2_t">Distancia por día</string>
+    <string name="inf_cw_2_d">Una barra por día, en la unidad que elegiste (km o mi). Sin actividades, Registrar a mano abre el registro manual.</string>
+    <string name="inf_cw_3_t">Pasos</string>
+    <string name="inf_cw_3_d">Vienen de Health Connect: los de hoy y el total de la semana. Si Health Connect no está instalado o conectado, la tarjeta ofrece instalarlo o conectarlo.</string>
+    <string name="inf_cp_s">Cuenta largos con un toque, sin GPS.</string>
+    <string name="inf_cp_1_t">Cómo se usa</string>
+    <string name="inf_cp_1_s1">Elige el largo de la piscina: 25 m, 50 m, 25 yd u otro de 10 a 100 m.</string>
+    <string name="inf_cp_1_s2">Elige el estilo: crol, espalda, pecho, mariposa o combinado.</string>
+    <string name="inf_cp_1_s3">Toca Empezar a nadar y cuenta cada largo con un toque.</string>
+    <string name="inf_cp_n1">Si sales de la pantalla, la natación sigue en curso: vuelve desde la tarjeta de Cardio.</string>
+    <string name="inf_cm_s">Anota una actividad sin GPS o sin permiso de ubicación.</string>
+    <string name="inf_cm_1_t">Cómo se usa</string>
+    <string name="inf_cm_1_s1">Elige el tipo: carrera, caminata, senderismo, ciclismo, natación, remo en ergómetro, actividad libre o partido.</string>
+    <string name="inf_cm_1_s2">Completa duración, distancia y esfuerzo; el formulario explica cada campo.</string>
+</resources>

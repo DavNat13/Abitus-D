@@ -20,11 +20,13 @@ import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.OwnExerciseMark
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.AppLocale
 import com.abitusd.app.core.i18n.SearchText
+import com.abitusd.app.feature.profile.ui.AccountInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,7 +90,11 @@ fun GlobalSearchScreen(
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
-    FormScreen(title = stringResource(R.string.search_title), onBack = onBack) {
+    FormScreen(
+        title = stringResource(R.string.search_title),
+        onBack = onBack,
+        info = { InfoButton(AccountInfo.search) },
+    ) {
         AppTextField(
             query,
             { viewModel.query.value = it },

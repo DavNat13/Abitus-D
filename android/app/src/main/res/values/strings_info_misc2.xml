@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_pr_s">Tu cuenta, tus datos de atleta y los ajustes de la app.</string>
+    <string name="inf_at_s">Cuéntale a la app tu punto de partida para sugerirte un programa.</string>
+    <string name="inf_ck_s">Cronómetro, temporizadores y secuencias para entrenar, también con la app cerrada.</string>
+    <string name="inf_gl_s">Los términos de entrenamiento que usa la app, en lenguaje sencillo.</string>
+    <string name="inf_sr_s">Busca a la vez en ejercicios, rutinas, sesiones y notas.</string>
+    <string name="inf_sr_1_t">Cómo buscar</string>
+    <string name="inf_sr_1_p1">Escribe y los resultados se agrupan en Ejercicios, Rutinas y Sesiones.</string>
+    <string name="inf_sr_1_p2">Toca un resultado para abrirlo.</string>
+    <string name="inf_tz_s">Lo que borras de la app se guarda aquí antes de eliminarse del todo.</string>
+    <string name="inf_tz_1_t">Cómo funciona</string>
+    <string name="inf_tz_1_p1">Aquí están las sesiones y rutinas borradas, durante 30 días.</string>
+    <string name="inf_tz_1_p2">Restaurar lo devuelve a su lugar.</string>
+    <string name="inf_tz_1_p3">Cada elemento indica cuántos días faltan para eliminarse; después se borra del todo.</string>
+    <string name="inf_pg2_s">Tu evolución: un resumen, tus ejercicios, tu cuerpo y tus medidas.</string>
+</resources>

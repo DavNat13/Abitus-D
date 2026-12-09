@@ -61,7 +61,7 @@ fun SessionHeader(
                 Icon(painterResource(AppIcons.Timer), stringResource(R.string.clock_title), tint = colors.textPrimary)
             }
         }
-        InfoButton(R.string.info_screen_session, WorkoutInfo.session)
+        InfoButton(WorkoutInfo.session)
     }
 }
 

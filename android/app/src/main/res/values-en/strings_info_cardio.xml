@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ca_s">Record runs, walks, rides and swims, and review your progress.</string>
+    <string name="inf_ca_1_t">Activity in progress</string>
+    <string name="inf_ca_1_d">If you have a GPS activity or a pool swim open, a card at the top takes you back to it.</string>
+    <string name="inf_ca_2_t">This week</string>
+    <string name="inf_ca_2_d">The main card sums up your week; tap it to see distance, goal and steps.</string>
+    <string name="inf_ca_3_t">Start with GPS</string>
+    <string name="inf_ca_3_p1">Running is the big card; below are walking, hiking, cycling and open water.</string>
+    <string name="inf_ca_3_p2">It measures distance, pace, route and elevation. The first time, location permission is requested with an explanation.</string>
+    <string name="inf_ca_4_t">All cardio</string>
+    <string name="inf_ca_4_p1">Pool: count lengths with one tap, no GPS.</string>
+    <string name="inf_ca_4_p2">Manual entry: log an activity without GPS.</string>
+    <string name="inf_ca_4_p3">Workouts and tests: intervals, plans and guided tests.</string>
+    <string name="inf_ca_4_p4">Performance, Health and History: your form, your sleep and pulse, and all your activities.</string>
+    <string name="inf_ca_4_p5">Gear and settings: shoes, units, auto-pause, voice and heart rate.</string>
+    <string name="inf_ca_n1">Without GPS or location permission you can log the activity in Manual entry.</string>
+    <string name="inf_cw_s">Your cardio week: what you have done, your goal and how much you walked.</string>
+    <string name="inf_cw_1_t">Week summary</string>
+    <string name="inf_cw_1_p1">Distance, time, activities and streak of consecutive weeks.</string>
+    <string name="inf_cw_1_p2">Weekly goal: change it with Change goal; leave it empty to remove it.</string>
+    <string name="inf_cw_2_t">Distance per day</string>
+    <string name="inf_cw_2_d">One bar per day, in the unit you chose (km or mi). With no activities, Log manually opens manual entry.</string>
+    <string name="inf_cw_3_t">Steps</string>
+    <string name="inf_cw_3_d">They come from Health Connect: today\'s and the week total. If Health Connect is not installed or connected, the card offers to install or connect it.</string>
+    <string name="inf_cp_s">Count lengths with one tap, no GPS.</string>
+    <string name="inf_cp_1_t">How to use it</string>
+    <string name="inf_cp_1_s1">Pick the pool length: 25 m, 50 m, 25 yd or another from 10 to 100 m.</string>
+    <string name="inf_cp_1_s2">Pick the stroke: freestyle, backstroke, breaststroke, butterfly or medley.</string>
+    <string name="inf_cp_1_s3">Tap Start swimming and count each length with one tap.</string>
+    <string name="inf_cp_n1">If you leave the screen, the swim stays in progress: come back from the Cardio card.</string>
+    <string name="inf_cm_s">Log an activity without GPS or location permission.</string>
+    <string name="inf_cm_1_t">How to use it</string>
+    <string name="inf_cm_1_s1">Pick the type: run, walk, hike, ride, swim, rowing machine, free activity or match.</string>
+    <string name="inf_cm_1_s2">Fill in duration, distance and effort; the form explains each field.</string>
+</resources>

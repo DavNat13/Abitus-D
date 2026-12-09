@@ -13,8 +13,8 @@ import com.abitusd.app.core.designsystem.component.AppDropdown
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.FormScreen
 import com.abitusd.app.core.designsystem.component.InfoButton
-import com.abitusd.app.core.designsystem.component.InfoEntry
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.feature.profile.ui.AccountInfo
 
 /** Clock (11e): one engine for every mode; the screen stays on while it runs. */
 @Composable
@@ -37,7 +37,7 @@ fun ClockScreen(
     DisposableEffect(Unit) { onDispose { ClockPending.label = null } }
     NotificationRequest()
     FormScreen(title = stringResource(R.string.clock_title), onBack = onBack, info = {
-        InfoButton(R.string.clock_title, com.abitusd.app.feature.train.ui.EditorInfo.clock)
+        InfoButton(AccountInfo.clock)
     }) {
         if (run != null && status != null) {
             ClockDisplay(run, status, viewModel, theme)

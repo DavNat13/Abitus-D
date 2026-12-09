@@ -4,10 +4,7 @@
     <string name="info_screen_cardio_live">Activity in progress</string>
     <string name="info_screen_cardio_summary">Cardio summary</string>
     <string name="info_screen_cardio_manual">Manual log</string>
-    <string name="info_cardio_gps_t">With GPS</string>
-    <string name="info_cardio_gps_d">Measures distance, pace, route and elevation for running, walking, hiking and cycling. Location permission is asked the first time, with an explanation.</string>
     <string name="info_cardio_manual_t">Manual log</string>
-    <string name="info_cardio_manual_d">Without GPS or location permission: log duration, distance and effort. Also for free activities and matches.</string>
     <string name="info_cardio_settings_t">Cardio settings</string>
     <string name="info_cardio_settings_d">Kilometers or miles (only changes what you see, not the data), auto pause, GPS battery saver, voice prompts and automatic weather.</string>
     <string name="info_cardio_privacy_t">Your route is private</string>

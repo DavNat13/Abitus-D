@@ -29,6 +29,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.dayLabel
+import com.abitusd.app.feature.workout.ui.BrowseInfo
 import com.abitusd.app.feature.workout.ui.WorkoutInfo
 
 /**
@@ -54,7 +55,7 @@ fun HomeScreen(
             .verticalScroll(rememberScrollState()),
     ) {
         ScreenHeader(stringResource(R.string.nav_home)) {
-            InfoButton(R.string.info_screen_home, WorkoutInfo.home)
+            InfoButton(BrowseInfo.home)
             IconButton(onClick = onOpenSearch) {
                 Icon(
                     painterResource(AppIcons.Search),

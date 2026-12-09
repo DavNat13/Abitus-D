@@ -25,10 +25,12 @@ import com.abitusd.app.core.designsystem.component.ButtonRow
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.ConfirmDialog
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.cardio.domain.PoolSwim
+import com.abitusd.app.feature.cardio.ui.CardioInfo
 
 private const val LAP_BUTTON_DP = 180
 
@@ -50,7 +52,11 @@ fun PoolSwimScreen(
         view.keepScreenOn = ui.state != null
         onDispose { view.keepScreenOn = false }
     }
-    FormScreen(stringResource(R.string.swim_pool), onBack = onBack) {
+    FormScreen(
+        stringResource(R.string.swim_pool),
+        onBack = onBack,
+        info = { InfoButton(CardioInfo.pool) },
+    ) {
         val s = ui.state
         if (s == null) {
             PoolSetup(viewModel::start)

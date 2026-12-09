@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_st_s">Everything that configures the app and your data, by section.</string>
+    <string name="inf_cs1_t">Import sets (CSV): steps</string>
+    <string name="inf_cs1_s1">In Settings, Your data section, tap Import sets (CSV).</string>
+    <string name="inf_cs1_s2">Pick a CSV exported from Abitus-D.</string>
+    <string name="inf_cs1_s3">Read the summary under the card: sessions added, new sets and skipped ones.</string>
+    <string name="inf_cs2_t">The CSV file</string>
+    <string name="inf_cs2_p1">Comma-separated text, in UTF-8, one line per set and the header on the first one.</string>
+    <string name="inf_cs2_p2">The easiest way: export your sets with Export sets (CSV) and edit that file.</string>
+    <string name="inf_cs2_p3">A field with commas goes in double quotes; a quote inside is written twice.</string>
+    <string name="inf_cs2_p4">Maximum size: about 20 million characters.</string>
+    <string name="inf_cs3_t">Header columns</string>
+    <string name="inf_cs3_d">All 23 must be there, with these exact names; order does not matter and extra columns are ignored.</string>
+    <string name="inf_cs3_p1">Required: session_id, session_exercise_id, exercise_id and set_id (36-character UUIDs) and started_at (UTC date and time, like 2026-01-15T10:00:00Z).</string>
+    <string name="inf_cs3_p2">Session: session_title (up to 500 characters) and ended_at (UTC).</string>
+    <string name="inf_cs3_p3">Exercise: position (whole number, the order) and exercise_name (informational only).</string>
+    <string name="inf_cs3_p4">Set: set_index, set_type, side, reps, load_kg, added_load_kg, duration_s, distance_m, rpe, rir, rest_s, performed_at, completed_at and notes. They can be empty.</string>
+    <string name="inf_cs4_t">Values and units</string>
+    <string name="inf_cs4_d">SI units: kg, meters and seconds. Anything out of range is left empty.</string>
+    <string name="inf_cs4_p1">set_type: normal, warmup, drop, amrap, failure or rest_pause; any other value counts as normal.</string>
+    <string name="inf_cs4_p2">side: both if you leave it empty (up to 10 characters).</string>
+    <string name="inf_cs4_p3">reps and rir: whole numbers from 0 to 1000. rpe: from 0 to 10. load_kg: from 0 to 1000. added_load_kg: from -1000 to 1000.</string>
+    <string name="inf_cs4_p4">duration_s and rest_s: seconds, from 0. distance_m: meters, from 0.</string>
+    <string name="inf_cs4_p5">Dates: ISO 8601 in UTC, with the Z at the end.</string>
+    <string name="inf_cs5_t">What happens on import</string>
+    <string name="inf_cs5_p1">Only sets of exercises your library knows by their exercise_id are added.</string>
+    <string name="inf_cs5_p2">What you already have (same identifiers) is not duplicated: importing twice is safe.</string>
+    <string name="inf_cs5_p3">Lines with a badly written identifier or without started_at are skipped and counted.</string>
+    <string name="inf_cs5_p4">Changes sync with your account when there is a connection.</string>
+    <string name="inf_cs6_t">Typical errors and how to fix them</string>
+    <string name="inf_cs6_p1">It says it is not an Abitus-D sets CSV: one of the 23 header columns is missing or the file is too large.</string>
+    <string name="inf_cs6_p2">Many skipped sets: check that identifiers are UUIDs and that started_at has the format 2026-01-15T10:00:00Z.</string>
+    <string name="inf_cs6_p3">No new sets: they were already on your phone, or their exercise_id is not in your library.</string>
+    <string name="inf_csx_x">"session_id,session_title,started_at,ended_at,session_exercise_id,exercise_id,position,exercise_name,set_id,set_index,set_type,side,reps,load_kg,added_load_kg,duration_s,distance_m,rpe,rir,rest_s,performed_at,completed_at,notes\n11111111-1111-4111-8111-111111111111,Upper body,2026-01-15T10:00:00Z,2026-01-15T11:00:00Z,22222222-2222-4222-8222-222222222222,b1d8fb33-2d8e-59f6-9109-6665a040fc44,0,Push-Up,33333333-3333-4333-8333-333333333333,0,normal,both,10,,,,,8,,90,2026-01-15T10:05:00Z,2026-01-15T10:05:40Z,\n11111111-1111-4111-8111-111111111111,Upper body,2026-01-15T10:00:00Z,2026-01-15T11:00:00Z,22222222-2222-4222-8222-222222222222,b1d8fb33-2d8e-59f6-9109-6665a040fc44,0,Push-Up,44444444-4444-4444-8444-444444444444,1,normal,both,9,,,,,9,,90,2026-01-15T10:08:00Z,2026-01-15T10:08:40Z,Last one close to failure"</string>
+    <string name="inf_csx_xc">Two sets of a catalog exercise. Save the text as sets.csv and adjust the values.</string>
+</resources>

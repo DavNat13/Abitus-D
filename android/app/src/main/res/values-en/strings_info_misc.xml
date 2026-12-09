@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_ho_s">Your day at a glance: what is due today, the training weather, your week and the tools.</string>
+    <string name="inf_ho_1_t">Top bar</string>
+    <string name="inf_ho_1_p1">Information: this sheet.</string>
+    <string name="inf_ho_1_p2">The magnifier searches exercises, routines, sessions and notes at once.</string>
+    <string name="inf_ho_1_p3">The person icon opens your profile: language, theme, English names and account.</string>
+    <string name="inf_ho_2_t">New version notice</string>
+    <string name="inf_ho_2_d">When a new version exists it appears on top; tap it to open the APK download page.</string>
+    <string name="inf_ho_3_t">Activity in progress</string>
+    <string name="inf_ho_3_d">If you left a session, a GPS activity or a swim open, a bar above the bottom menu takes you back with Return.</string>
+    <string name="inf_ho_4_d">The main card changes with the day:</string>
+    <string name="inf_ho_4_p1">With a pending workout: its name and the Go to Train button; if there are more, it says how many more today.</string>
+    <string name="inf_ho_4_p2">If you already did it: You already completed that routine today.</string>
+    <string name="inf_ho_4_p3">Rest day or active rest day (gentle mobility or a walk): a notice instead of the card.</string>
+    <string name="inf_ho_4_p4">With nothing scheduled: Plan takes you to organize the week; if there is a next one, View plan opens it.</string>
+    <string name="inf_ho_6_t">Weather for training</string>
+    <string name="inf_ho_6_d">A card with the weather in your area to decide how and when to go out.</string>
+    <string name="inf_ho_6_p1">Temperature and feels-like, chance of rain, and wind with gusts in m/s.</string>
+    <string name="inf_ho_6_p2">Humidity, pressure, cloud cover, UV index (from Low to Extreme) and air quality (from Good to Extremely poor).</string>
+    <string name="inf_ho_6_p3">Below: the time of the last reading. It updates every 15 minutes and the Refresh weather button does it right away.</string>
+    <string name="inf_ho_6_p4">See more weather data opens a screen with the next hours, the next 7 days and details like precipitation, wind direction, sunrise and sunset.</string>
+    <string name="inf_ho_6_p5">It asks for your approximate location with Allow location; it is rounded to about 1 km before the weather is requested.</string>
+    <string name="inf_ho_6_p6">Offline it shows a notice with Retry.</string>
+    <string name="inf_ho_6_p7">Data from Open-Meteo.com and, for air quality, Copernicus CAMS.</string>
+    <string name="inf_ho_7_t">This week</string>
+    <string name="inf_ho_7_p1">Workouts done against the planned ones, and how many you have left.</string>
+    <string name="inf_ho_7_p2">With nothing planned this week it says so.</string>
+    <string name="inf_ho_n1">The weather can be turned off with Automatic weather, in Cardio, Gear and settings: with the setting off the card disappears from Home.</string>
+    <string name="inf_li_s">Every exercise in the app, with its instructions. You can also create your own.</string>
+    <string name="inf_li_5_d">Adds your own exercise that is not in the library. It also appears as Create exercise when choosing exercises for a routine; once saved it is added to it.</string>
+    <string name="inf_li_6_t">Your own exercises</string>
+    <string name="inf_li_6_d">They carry the person icon and the Own label in the list, the search and the dropdowns. The Own filter shows only yours.</string>
+    <string name="inf_re_s">Build a routine: its exercises with sets, reps, load and rest.</string>
+    <string name="inf_re_3_t">Add exercise</string>
+    <string name="inf_re_3_d">Opens the library. If the exercise does not exist, Create exercise opens the own exercise form and, once saved, it is added to the routine.</string>
+    <string name="inf_re_7_t">Share</string>
+    <string name="inf_re_7_d">Share routine sends a .abitus-rutina.json file that someone else can import from Train, Import routine. Its format is explained there.</string>
+    <string name="inf_pe_s">Define the weeks of the program, which routine is due each day and how it progresses.</string>
+    <string name="inf_de_s">How the exercise is done, which muscles it works and which variants it has.</string>
+    <string name="inf_ow_s">Create an exercise that is not in the library. It is saved in your account and marked as your own.</string>
+    <string name="inf_ow_4_t">Where it appears</string>
+    <string name="inf_ow_4_d">With the person icon and the Own label in the library, the search and the dropdowns. It works in routines and sessions like any other.</string>
+    <string name="inf_ow_n1">An own exercise does not exist on someone else\'s phone: if you share a routine with it, it is skipped on import.</string>
+</resources>

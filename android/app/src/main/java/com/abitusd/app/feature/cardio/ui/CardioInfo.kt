@@ -1,39 +1,90 @@
 package com.abitusd.app.feature.cardio.ui
 
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.InfoEntry
+import com.abitusd.app.core.designsystem.component.InfoNotice
+import com.abitusd.app.core.designsystem.component.InfoSection
+import com.abitusd.app.core.designsystem.component.ScreenInfo
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.icon.CardioIcons
 
-/** Contents of the information sheet of each cardio screen (same pattern as WorkoutInfo). */
+/** Information sheets of the Cardio tab and its screens. */
 object CardioInfo {
     val hub =
-        listOf(
-            InfoEntry(CardioIcons.Route, R.string.info_cardio_gps_t, R.string.info_cardio_gps_d),
-            InfoEntry(AppIcons.Edit, R.string.info_cardio_manual_t, R.string.info_cardio_manual_d),
-            InfoEntry(CardioIcons.Settings, R.string.info_cardio_settings_t, R.string.info_cardio_settings_d),
-            InfoEntry(AppIcons.Safety, R.string.info_cardio_privacy_t, R.string.info_cardio_privacy_d),
+        ScreenInfo(
+            R.string.info_screen_cardio,
+            CardioIcons.Route,
+            R.string.inf_ca_s,
+            sections =
+                listOf(
+                    InfoSection(AppIcons.Timer, R.string.inf_ca_1_t, R.string.inf_ca_1_d),
+                    InfoSection(AppIcons.Week, R.string.inf_ca_2_t, R.string.inf_ca_2_d),
+                    InfoSection(
+                        CardioIcons.Route,
+                        R.string.inf_ca_3_t,
+                        points = listOf(R.string.inf_ca_3_p1, R.string.inf_ca_3_p2),
+                    ),
+                    InfoSection(
+                        AppIcons.Steps,
+                        R.string.inf_ca_4_t,
+                        points =
+                            listOf(
+                                R.string.inf_ca_4_p1,
+                                R.string.inf_ca_4_p2,
+                                R.string.inf_ca_4_p3,
+                                R.string.inf_ca_4_p4,
+                                R.string.inf_ca_4_p5,
+                            ),
+                    ),
+                    InfoSection(AppIcons.Safety, R.string.info_cardio_privacy_t, R.string.info_cardio_privacy_d),
+                ),
+            notices = listOf(InfoNotice(R.string.inf_ca_n1)),
         )
 
-    val live =
-        listOf(
-            InfoEntry(AppIcons.Timer, R.string.info_cardio_live_t, R.string.info_cardio_live_d),
-            InfoEntry(AppIcons.Pause, R.string.info_cardio_pause_t, R.string.info_cardio_pause_d),
-            InfoEntry(CardioIcons.Route, R.string.info_cardio_map_t, R.string.info_cardio_map_d),
-            InfoEntry(AppIcons.Info, R.string.info_cardio_screen_off_t, R.string.info_cardio_screen_off_d),
+    val week =
+        ScreenInfo(
+            R.string.cardio_this_week,
+            AppIcons.Week,
+            R.string.inf_cw_s,
+            sections =
+                listOf(
+                    InfoSection(
+                        AppIcons.Calendar,
+                        R.string.inf_cw_1_t,
+                        points = listOf(R.string.inf_cw_1_p1, R.string.inf_cw_1_p2),
+                    ),
+                    InfoSection(AppIcons.Week, R.string.inf_cw_2_t, R.string.inf_cw_2_d),
+                    InfoSection(CardioIcons.of("walk"), R.string.inf_cw_3_t, R.string.inf_cw_3_d),
+                ),
         )
 
-    val summary =
-        listOf(
-            InfoEntry(AppIcons.Progression, R.string.info_cardio_charts_t, R.string.info_cardio_charts_d),
-            InfoEntry(AppIcons.Lap, R.string.info_cardio_splits_t, R.string.info_cardio_splits_d),
-            InfoEntry(AppIcons.Favorite, R.string.info_cardio_efforts_t, R.string.info_cardio_efforts_d),
-            InfoEntry(AppIcons.Info, R.string.info_cardio_weather_t, R.string.info_cardio_weather_d),
+    val pool =
+        ScreenInfo(
+            R.string.swim_pool,
+            CardioIcons.of("pool"),
+            R.string.inf_cp_s,
+            sections =
+                listOf(
+                    InfoSection(
+                        AppIcons.Steps,
+                        R.string.inf_cp_1_t,
+                        steps = listOf(R.string.inf_cp_1_s1, R.string.inf_cp_1_s2, R.string.inf_cp_1_s3),
+                    ),
+                ),
+            notices = listOf(InfoNotice(R.string.inf_cp_n1)),
         )
 
-    val manual =
-        listOf(
-            InfoEntry(AppIcons.Edit, R.string.info_cardio_manual_t, R.string.info_cardio_manual_form_d),
-            InfoEntry(AppIcons.Progression, R.string.info_cardio_effort_t, R.string.info_cardio_effort_d),
+    val manualList =
+        ScreenInfo(
+            R.string.cardio_manual,
+            AppIcons.Edit,
+            R.string.inf_cm_s,
+            sections =
+                listOf(
+                    InfoSection(
+                        AppIcons.Steps,
+                        R.string.inf_cm_1_t,
+                        steps = listOf(R.string.inf_cm_1_s1, R.string.inf_cm_1_s2),
+                    ),
+                ),
         )
 }

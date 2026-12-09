@@ -53,7 +53,7 @@ fun PreSessionScreen(
     FormScreen(
         title = s.title ?: freeTitle,
         onBack = onBack,
-        info = { InfoButton(R.string.info_screen_preview, WorkoutInfo.preview) },
+        info = { InfoButton(WorkoutInfo.preview) },
     ) {
         SectionCard(stringResource(R.string.routine_exercises), icon = AppIcons.Steps) {
             if (s.exercises.isEmpty()) InlineEmpty(AppIcons.Add, stringResource(R.string.workout_no_exercises))

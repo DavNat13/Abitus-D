@@ -1,0 +1,24 @@
+{
+  "format": "abitus-d-routine",
+  "version": 1,
+  "name": "Empuje y tracción",
+  "notes": "Ejemplo mínimo",
+  "exercises": [
+    {
+      "exerciseId": "b1d8fb33-2d8e-59f6-9109-6665a040fc44",
+      "exerciseName": "Flexión de brazos",
+      "targetSets": 3,
+      "targetRepsMin": 8,
+      "targetRepsMax": 12,
+      "restSeconds": 90
+    },
+    {
+      "exerciseId": "e61ef84f-3ffd-5cbe-852d-d0c2859baa47",
+      "exerciseName": "Dominada",
+      "targetSets": 3,
+      "targetRepsMin": 5,
+      "targetRir": 2,
+      "restSeconds": 120
+    }
+  ]
+}

@@ -57,7 +57,7 @@ fun SummaryScreen(
         title = if (finished) s.title else stringResource(R.string.summary_title),
         subtitle = if (finished) null else s.title,
         onBack = leave,
-        info = { InfoButton(R.string.info_screen_summary, WorkoutInfo.summary) },
+        info = { InfoButton(WorkoutInfo.summary) },
     ) {
         if (summary != null) {
             SummaryStats(summary.durationMin.toInt(), summary.volumeKg, summary.sets)

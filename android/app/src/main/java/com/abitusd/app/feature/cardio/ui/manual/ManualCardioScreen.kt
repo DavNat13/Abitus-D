@@ -10,6 +10,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.FormScreen
+import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.NumberField
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
@@ -17,8 +18,8 @@ import com.abitusd.app.core.designsystem.component.Stepper
 import com.abitusd.app.core.designsystem.component.rememberLeaveGuard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.cardio.domain.CardioActivity
-import com.abitusd.app.feature.cardio.ui.CardioInfo
 import com.abitusd.app.feature.cardio.ui.CardioLabels
+import com.abitusd.app.feature.cardio.ui.CardioMoreInfo
 
 private const val MIN_EFFORT = 1
 private const val MAX_EFFORT = 10
@@ -41,10 +42,7 @@ fun ManualCardioScreen(
         subtitle = stringResource(R.string.cardio_manual_subtitle),
         onBack = leave,
         info = {
-            com.abitusd.app.core.designsystem.component.InfoButton(
-                R.string.info_screen_cardio_manual,
-                CardioInfo.manual,
-            )
+            InfoButton(CardioMoreInfo.manual)
         },
     ) {
         if (f.error) StatusBanner(stringResource(R.string.cardio_manual_error), StatusKind.Error)

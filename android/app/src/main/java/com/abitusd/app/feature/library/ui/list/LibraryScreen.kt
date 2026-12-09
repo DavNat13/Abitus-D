@@ -32,6 +32,7 @@ import com.abitusd.app.core.designsystem.component.SkeletonListItem
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.workout.ui.BrowseInfo
 import com.abitusd.app.feature.workout.ui.WorkoutInfo
 
 private const val SKELETON_ROWS = 6
@@ -52,7 +53,7 @@ fun LibraryScreen(
         Column(Modifier.fillMaxSize().statusBarsPadding(), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             ScreenHeader(
                 stringResource(R.string.nav_library),
-            ) { InfoButton(R.string.info_screen_library, WorkoutInfo.library) }
+            ) { InfoButton(BrowseInfo.library) }
             LibrarySearchField(state.query, viewModel::onQuery)
             LibraryFilterBar(state, profile, { showFilters = true }, viewModel::onFilters, viewModel::onProfile)
             LibraryContent(state, onOpenExercise, viewModel::retryDownload, showCreate)

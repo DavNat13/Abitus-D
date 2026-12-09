@@ -4,10 +4,17 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AccessTile
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupRow
+import com.abitusd.app.core.designsystem.component.InfoSheet
 import com.abitusd.app.core.designsystem.component.StatusBanner
 import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.component.TileGrid
@@ -16,6 +23,7 @@ import com.abitusd.app.core.designsystem.icon.PlanIcons
 import com.abitusd.app.core.designsystem.motion.staggeredEnter
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.i18n.dayLabel
+import com.abitusd.app.feature.data.ui.ImportInfo
 import com.abitusd.app.feature.data.ui.rememberRoutineImport
 import com.abitusd.app.feature.train.domain.TemplateCatalog
 
@@ -37,6 +45,7 @@ internal fun TrainAccess(
     onHistory: () -> Unit,
 ) {
     val importer = rememberRoutineImport()
+    var format by rememberSaveable { mutableStateOf(false) }
     val routines =
         if (s.routines == 0) {
             stringResource(R.string.train_tile_routines_empty)
@@ -94,5 +103,14 @@ internal fun TrainAccess(
             AccessTile(a.icon, a.title, a.meta, a.onClick, modifier.staggeredEnter(items.indexOf(a)))
         }
         importer.message?.let { StatusBanner(it, if (importer.ok) StatusKind.Success else StatusKind.Warning) }
+        GroupList {
+            GroupRow(
+                stringResource(R.string.train_import_format),
+                supporting = stringResource(R.string.train_import_format_hint),
+                icon = AppIcons.Info,
+                onClick = { format = true },
+            )
+        }
     }
+    if (format) InfoSheet(ImportInfo.importRoutine) { format = false }
 }

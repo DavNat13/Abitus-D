@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inf_st_s">Todo lo que configura la app y tus datos, por secciones.</string>
+    <string name="inf_cs1_t">Importar series (CSV): pasos</string>
+    <string name="inf_cs1_s1">En Ajustes, sección Tus datos, toca Importar series (CSV).</string>
+    <string name="inf_cs1_s2">Elige un CSV exportado desde Abitus-D.</string>
+    <string name="inf_cs1_s3">Lee el resumen bajo la tarjeta: sesiones agregadas, series nuevas y omitidas.</string>
+    <string name="inf_cs2_t">El archivo CSV</string>
+    <string name="inf_cs2_p1">Texto separado por comas, en UTF-8, con una línea por serie y el encabezado en la primera.</string>
+    <string name="inf_cs2_p2">Lo más fácil: exporta tus series con Exportar series (CSV) y edita ese archivo.</string>
+    <string name="inf_cs2_p3">Un campo con comas va entre comillas dobles; una comilla dentro se escribe doble.</string>
+    <string name="inf_cs2_p4">Tamaño máximo: unos 20 millones de caracteres.</string>
+    <string name="inf_cs3_t">Columnas del encabezado</string>
+    <string name="inf_cs3_d">Deben estar las 23, con estos nombres exactos; el orden da igual y las columnas de más se ignoran.</string>
+    <string name="inf_cs3_p1">Obligatorios: session_id, session_exercise_id, exercise_id y set_id (UUID de 36 caracteres) y started_at (fecha y hora UTC, como 2026-01-15T10:00:00Z).</string>
+    <string name="inf_cs3_p2">Sesión: session_title (hasta 500 caracteres) y ended_at (UTC).</string>
+    <string name="inf_cs3_p3">Ejercicio: position (entero, el orden) y exercise_name (solo informativo).</string>
+    <string name="inf_cs3_p4">Serie: set_index, set_type, side, reps, load_kg, added_load_kg, duration_s, distance_m, rpe, rir, rest_s, performed_at, completed_at y notes. Pueden ir vacías.</string>
+    <string name="inf_cs4_t">Valores y unidades</string>
+    <string name="inf_cs4_d">Sistema internacional: kg, metros y segundos. Lo que cae fuera de rango queda vacío.</string>
+    <string name="inf_cs4_p1">set_type: normal, warmup, drop, amrap, failure o rest_pause; cualquier otro valor cuenta como normal.</string>
+    <string name="inf_cs4_p2">side: both si lo dejas vacío (hasta 10 caracteres).</string>
+    <string name="inf_cs4_p3">reps y rir: enteros de 0 a 1000. rpe: de 0 a 10. load_kg: de 0 a 1000. added_load_kg: de -1000 a 1000.</string>
+    <string name="inf_cs4_p4">duration_s y rest_s: segundos, desde 0. distance_m: metros, desde 0.</string>
+    <string name="inf_cs4_p5">Fechas: ISO 8601 en UTC, con la Z al final.</string>
+    <string name="inf_cs5_t">Qué pasa al importar</string>
+    <string name="inf_cs5_p1">Solo se agregan series de ejercicios que tu biblioteca conoce por su exercise_id.</string>
+    <string name="inf_cs5_p2">Lo que ya tienes (mismos identificadores) no se duplica: importar dos veces es seguro.</string>
+    <string name="inf_cs5_p3">Las líneas con un identificador mal escrito o sin started_at se omiten y se cuentan.</string>
+    <string name="inf_cs5_p4">Los cambios se sincronizan con tu cuenta cuando hay conexión.</string>
+    <string name="inf_cs6_t">Errores típicos y cómo corregirlos</string>
+    <string name="inf_cs6_p1">Dice que no es un CSV de series de Abitus-D: falta alguna de las 23 columnas del encabezado o el archivo es demasiado grande.</string>
+    <string name="inf_cs6_p2">Muchas series omitidas: revisa que los identificadores sean UUID y que started_at tenga el formato 2026-01-15T10:00:00Z.</string>
+    <string name="inf_cs6_p3">Ninguna serie nueva: ya estaban en tu teléfono, o su exercise_id no está en tu biblioteca.</string>
+    <string name="inf_csx_x">"session_id,session_title,started_at,ended_at,session_exercise_id,exercise_id,position,exercise_name,set_id,set_index,set_type,side,reps,load_kg,added_load_kg,duration_s,distance_m,rpe,rir,rest_s,performed_at,completed_at,notes\n11111111-1111-4111-8111-111111111111,Torso,2026-01-15T10:00:00Z,2026-01-15T11:00:00Z,22222222-2222-4222-8222-222222222222,b1d8fb33-2d8e-59f6-9109-6665a040fc44,0,Flexión de brazos,33333333-3333-4333-8333-333333333333,0,normal,both,10,,,,,8,,90,2026-01-15T10:05:00Z,2026-01-15T10:05:40Z,\n11111111-1111-4111-8111-111111111111,Torso,2026-01-15T10:00:00Z,2026-01-15T11:00:00Z,22222222-2222-4222-8222-222222222222,b1d8fb33-2d8e-59f6-9109-6665a040fc44,0,Flexión de brazos,44444444-4444-4444-8444-444444444444,1,normal,both,9,,,,,9,,90,2026-01-15T10:08:00Z,2026-01-15T10:08:40Z,Última al límite"</string>
+    <string name="inf_csx_xc">Dos series de un ejercicio del catálogo. Guarda el texto como series.csv y ajusta los valores.</string>
+</resources>

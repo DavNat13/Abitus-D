@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_intro">Esto es lo que encuentras en esta pantalla y para qué sirve cada parte.</string>
     <string name="info_glossary_hint">Definiciones de los términos de entrenamiento que usa la app</string>
     <string name="info_home_search_d">La lupa busca a la vez en ejercicios, rutinas, sesiones y notas.</string>
+    <string name="info_close">Cerrar</string>
+    <string name="info_example">Ver ejemplo</string>
+    <string name="info_example_open">Ejemplo abierto</string>
+    <string name="info_example_closed">Ejemplo cerrado</string>
+    <string name="info_copy">Copiar ejemplo</string>
+    <string name="info_copied">Copiado</string>
+    <string name="train_import_format">Formato del archivo de rutina</string>
+    <string name="train_import_format_hint">Cómo debe ser el archivo para poder importarlo</string>
 </resources>

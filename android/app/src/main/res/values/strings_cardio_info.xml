@@ -4,10 +4,7 @@
     <string name="info_screen_cardio_live">Actividad en curso</string>
     <string name="info_screen_cardio_summary">Resumen de cardio</string>
     <string name="info_screen_cardio_manual">Registro manual</string>
-    <string name="info_cardio_gps_t">Con GPS</string>
-    <string name="info_cardio_gps_d">Mide distancia, ritmo, ruta y desnivel en carrera, caminata, senderismo y ciclismo. La primera vez se pide el permiso de ubicación con una explicación.</string>
     <string name="info_cardio_manual_t">Registro manual</string>
-    <string name="info_cardio_manual_d">Sin GPS o sin permiso de ubicación: anota duración, distancia y esfuerzo. También sirve para actividad libre y partidos.</string>
     <string name="info_cardio_settings_t">Ajustes de cardio</string>
     <string name="info_cardio_settings_d">Kilómetros o millas (solo cambia lo que ves, no los datos), pausa automática, modo ahorro de GPS, avisos por voz y clima automático.</string>
     <string name="info_cardio_privacy_t">Tu ruta es privada</string>
