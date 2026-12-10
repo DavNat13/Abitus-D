@@ -51,8 +51,9 @@ fun ShareImageSheet(
     var exporting by remember { mutableStateOf(false) }
     val background = template.background
     val colors = background.colors(palette)
-    val basemap by produceState<ShareBasemap?>(null, card, format, background) {
-        value = background.map?.let { captureBasemap(context, card.route, format, it.url, PREVIEW_SCALE) }
+    val basemap by produceState<ShareBasemap?>(null, card, format, template) {
+        val zone = ShareLayoutPlan.mapZone(template.layout, format, card.place.isNotBlank())
+        value = background.map?.let { captureBasemap(context, card.route, format, it.url, PREVIEW_SCALE, zone) }
     }
     // The video always uses the light map, whatever template is picked above.
     val videoBackground = ShareBackground.MapLight

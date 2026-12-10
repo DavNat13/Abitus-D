@@ -22,14 +22,16 @@ class ShareBasemap(
 
 /**
  * Draws the map of the route with MapLibre's snapshotter (OpenFreeMap tiles, fetched once per
- * export). Returns null when the map cannot be drawn, so the card keeps a plain background.
+ * export). [zone] (base px of [format]) is the box the route must fill, the RouteZone of the layout;
+ * without it the map keeps the default margins. Returns null when the map cannot be drawn.
  */
-suspend fun captureBasemap(
+internal suspend fun captureBasemap(
     context: Context,
     route: List<Pair<Double, Double>>,
     format: ShareFormat,
     style: String,
     scale: Float,
+    zone: ShareRect? = null,
 ): ShareBasemap? {
     if (route.size < 2) return null
     MapLibre.getInstance(context)
@@ -38,17 +40,14 @@ suspend fun captureBasemap(
             .Builder()
             .includes(route.map { LatLng(it.first, it.second) })
             .build()
+    val pad = padding(format, scale, zone)
     val options =
         MapSnapshotter
             .Options((format.width * scale).toInt(), (format.height * scale).toInt())
             .withStyle(style)
             .withRegion(bounds)
-            .withPadding(
-                (PAD_SIDE * scale).toInt(),
-                ((PAD_TOP + format.safeTop) * scale).toInt(),
-                (PAD_SIDE * scale).toInt(),
-                ((PAD_BOTTOM + format.safeBottom) * scale).toInt(),
-            ).withLogo(false)
+            .withPadding(pad[0], pad[1], pad[2], pad[3])
+            .withLogo(false)
             .withAttribution(false)
     return suspendCancellableCoroutine { cont ->
         val snapshotter = MapSnapshotter(context, options)
@@ -66,3 +65,25 @@ suspend fun captureBasemap(
 private const val PAD_SIDE = 120f
 private const val PAD_TOP = 250f
 private const val PAD_BOTTOM = 470f
+
+/** Margins of the snapshot in device pixels: left, top, right, bottom (from [zone] when the layout has one). */
+private fun padding(
+    format: ShareFormat,
+    scale: Float,
+    zone: ShareRect?,
+): IntArray =
+    if (zone == null) {
+        intArrayOf(
+            (PAD_SIDE * scale).toInt(),
+            ((PAD_TOP + format.safeTop) * scale).toInt(),
+            (PAD_SIDE * scale).toInt(),
+            ((PAD_BOTTOM + format.safeBottom) * scale).toInt(),
+        )
+    } else {
+        intArrayOf(
+            (zone.left * scale).toInt(),
+            (zone.top * scale).toInt(),
+            ((format.width - zone.right) * scale).toInt(),
+            ((format.height - zone.bottom) * scale).toInt(),
+        )
+    }

@@ -24,4 +24,5 @@
     <string name="share_label_date">Date</string>
     <string name="share_title_splits">Split times per km</string>
     <string name="share_title_splits_mi">Split times per mile</string>
+    <string name="share_splits_scale">Bars on a relative scale: the longest is the fastest split</string>
 </resources>

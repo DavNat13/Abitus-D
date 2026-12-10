@@ -3,8 +3,6 @@ package com.abitusd.app.feature.cardio.ui.summary
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PointF
-import android.graphics.RectF
-import kotlin.math.ceil
 import kotlin.math.min
 
 /** Paints the card on [c]; sizes scale from the shorter side (1080 px base), text is centred except the credit. */
@@ -41,36 +39,12 @@ internal object ShareCanvas {
             layout == ShareLayout.Banner -> c.drawColor(colors.start)
             !clear -> ShareScrim.drawColour(c, w, h, colors)
         }
-        if (!clear && layout != ShareLayout.Banner) ShareScrim.drawScrims(c, w, h, colors, bottom - ShareLayouts.FOOTER * u * FOOTER_FADE)
-        if (layout.drawsRoute) {
-            val box = ShareLayouts.routeBox(layout, w, top, bottom, u)
-            val route = routePoints(card, basemap, w, box)
-            ShareRoute.draw(c, route.take(ceil(route.size * progress).toInt()), colors, u)
-        }
-        if (layout == ShareLayout.Column && basemap != null) {
-            val (y0, y1) = ShareFigures.stackBand(card.figures.size, top, bottom, u)
-            ShareScrim.drawBand(c, w, y0, y1, colors)
-        }
-        if (!layout.custom) ShareHeader.draw(c, card, w, colors, u, top, bottom, layout, clear)
-        when (layout) {
-            ShareLayout.Full -> {
-                ShareFigures.draw(c, card.figures, w, bottom, colors, u)
-                if (!clear) ShareFigures.place(c, card.place, w, bottom, colors, u)
-            }
-
-            ShareLayout.Column, ShareLayout.FiguresOnly -> {
-                ShareFigures.stack(c, card.figures, w, bottom, colors, u, top = top)
-            }
-
-            ShareLayout.RouteOnly -> {
-                Unit
-            }
-
-            ShareLayout.Grid3, ShareLayout.Grid6, ShareLayout.Ticket -> {
-                ShareLayouts.draw(c, card, w, top, bottom, colors, u, layout)
-            }
-
-            else -> ShareLayoutExtra.draw(c, card, w, top, bottom, colors, u, layout)
+        if (layout.planned) {
+            val frame = ShareFrame.of(w, h, top, bottom, basemap != null)
+            val items = ShareLayoutPlan.plan(layout, card, frame, AndroidTextMeasurer)
+            ScenePainter(c, card, colors, basemap, w, frame.u, progress).paint(items)
+        } else {
+            ShareLegacy.draw(c, card, w, h, top, bottom, colors, basemap, layout, progress, clear)
         }
         if (basemap != null) credit(c, w, h, colors, u, bottom)
     }
@@ -80,7 +54,7 @@ internal object ShareCanvas {
         card: ShareCard,
         basemap: ShareBasemap?,
         w: Float,
-        box: RectF,
+        box: ShareRect,
     ): List<PointF> =
         if (basemap != null) {
             val k = w / basemap.bitmap.width

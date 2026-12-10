@@ -2,7 +2,6 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.RectF
 import kotlin.math.ceil
 import kotlin.math.min
 
@@ -47,7 +46,7 @@ internal object ShareVideoCanvas {
             !clear -> ShareScrim.drawColour(c, w, h, colors)
         }
         if (!clear) ShareScrim.drawScrims(c, w, h, colors, h - BOTTOM * u)
-        val box = RectF(PAD * u, TOP * u, w - PAD * u, h - BOTTOM * u)
+        val box = ShareRect(PAD * u, TOP * u, w - PAD * u, h - BOTTOM * u)
         val points = ShareCanvas.routePoints(card, basemap, w, box)
         val count = ceil(card.route.size * progress).toInt()
         ShareRoute.draw(c, points.take(count), colors, u)

@@ -1,108 +1,76 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RectF
+import kotlin.math.ceil
 
 /**
- * Rounded capsules grouped in the centre, one per figure: the lockup, the date, then every figure.
- * Each capsule has a small label above a bold value.
+ * Pills (section 12): the first figure as a full-width pill, the rest in equal pills on a two-column grid. Text is
+ * left aligned inside each pill, with no shadow because the pill carries its own fill.
  */
 internal object ShareLayoutPills {
-    private const val PAD = 72f
-    private const val PILL_H = 150f
-    private const val PILL_GAP = 28f
-    private const val PILL_X = 44f
-    private const val LOGO_H = 56f
-    private const val VALUE = 56f
-    private const val LABEL = 24f
+    private const val HERO_H = 200f
+    private const val HERO_VALUE = 96f
+    private const val HERO_BASE = 117f
+    private const val HERO_LABEL = 153f
+    private const val ROW_H = 136f
+    private const val HALF_W = 456f
+    private const val COLUMN = 480f
+    private const val GAP = 24f
+    private const val INSET = 40f
+    private const val VALUE = 64f
+    private const val VALUE_BASE = 73f
+    private const val LABEL_BASE_Y = 109f
+    private const val OPTICAL_UP = 24f
     private const val TRACK = 0.18f
-    private const val FILL_ALPHA = 0x2E
-    private const val ALPHA_SHIFT = 24
 
-    private class Item(val label: String, val value: String?, val logo: Boolean = false)
-
-    fun draw(
-        c: Canvas,
+    fun plan(
+        b: SceneBuilder,
         card: ShareCard,
-        w: Float,
+    ) {
+        val f = b.frame
+        val bodyTop = ShareHeader.plan(b, card)
+        val figures = card.all
+        if (figures.isEmpty()) return
+        val rest = figures.drop(1)
+        val rows = ceil(rest.size / 2.0).toInt()
+        val gap = f.dy(GAP)
+        val total = f.dy(HERO_H) + if (rest.isEmpty()) 0f else gap + rows * f.dy(ROW_H) + (rows - 1) * gap
+        val top = (bodyTop + f.z1) / 2 - f.dy(OPTICAL_UP) - total / 2
+        hero(b, figures.first(), top)
+        val size = b.fitLevel(rest, VALUE, f.dx(HALF_W) - 2 * f.dx(INSET))
+        rest.chunked(2).forEachIndexed { r, pair ->
+            val rowTop = top + f.dy(HERO_H) + gap + r * (f.dy(ROW_H) + gap)
+            pair.forEachIndexed { c, figure ->
+                val single = pair.size == 1
+                val x = if (single) f.left else f.left + c * f.dx(COLUMN)
+                val w = if (single) f.cw else f.dx(HALF_W)
+                pill(b, figure, size, ShareRect(x, rowTop, x + w, rowTop + f.dy(ROW_H)))
+            }
+        }
+    }
+
+    private fun hero(
+        b: SceneBuilder,
+        figure: ShareFigure,
         top: Float,
-        bottom: Float,
-        colors: ShareColors,
-        u: Float,
     ) {
-        val items = buildList {
-            add(Item("", null, logo = true))
-            add(Item(card.dateLabel, card.date))
-            (card.figures + card.extra).forEach { add(Item(it.first, it.second)) }
-        }
-        val maxW = w - 2 * PAD * u
-        val rows = pack(items, maxW, colors, u)
-        val rowH = PILL_H * u + PILL_GAP * u
-        var y = (top + bottom) / 2 - (rows.size * rowH - PILL_GAP * u) / 2
-        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = (colors.text and 0x00FFFFFF) or (FILL_ALPHA shl ALPHA_SHIFT)
-        }
-        for (row in rows) {
-            var x = w / 2 - (row.sumOf { it.second.toDouble() }.toFloat() + (row.size - 1) * PILL_GAP * u) / 2
-            for ((item, width) in row) {
-                val box = RectF(x, y, x + width, y + PILL_H * u)
-                c.drawRoundRect(box, PILL_H * u / 2, PILL_H * u / 2, fill)
-                draw(c, item, box, colors, u, card)
-                x += width + PILL_GAP * u
-            }
-            y += rowH
-        }
+        val f = b.frame
+        val box = ShareRect(f.left, top, f.right, top + f.dy(HERO_H))
+        b.fill(box)
+        val inner = f.cw - 2 * f.dx(INSET)
+        val size = b.fitLevel(listOf(figure), HERO_VALUE, inner)
+        b.valueGroup(figure, size, box.left + f.dx(INSET), top + f.dy(HERO_BASE), Anchor.LEFT, plain = true)
+        b.text(figure.label.uppercase(), box.left + f.dx(INSET), top + f.dy(HERO_LABEL), f.size(LABEL_BASE), Anchor.LEFT, Tone.MUTED, tracking = TRACK, plain = true)
     }
 
-    private fun draw(
-        c: Canvas,
-        item: Item,
-        box: RectF,
-        colors: ShareColors,
-        u: Float,
-        card: ShareCard,
+    private fun pill(
+        b: SceneBuilder,
+        figure: ShareFigure,
+        size: Float,
+        box: ShareRect,
     ) {
-        val cy = box.centerY()
-        if (item.logo) {
-            val logos = card.logos ?: return
-            ShareLogo.draw(c, logos, colors, box.left + PILL_X * u, cy - LOGO_H * u / 2, LOGO_H * u)
-            return
-        }
-        val size = VALUE * u
-        c.drawText(item.label.uppercase(), box.centerX(), cy - size * 0.1f, ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true))
-        c.drawText(item.value.orEmpty(), box.centerX(), cy + size * 0.8f, ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true))
-    }
-
-    /** Splits the items into rows that fit [maxW]; each entry keeps its width. */
-    private fun pack(
-        items: List<Item>,
-        maxW: Float,
-        colors: ShareColors,
-        u: Float,
-    ): List<List<Pair<Item, Float>>> {
-        val rows = mutableListOf<MutableList<Pair<Item, Float>>>()
-        var used = 0f
-        for (item in items) {
-            val width = width(item, colors, u)
-            val needed = if (rows.isEmpty() || rows.last().isEmpty()) width else used + PILL_GAP * u + width
-            if (rows.isEmpty() || needed > maxW) {
-                rows += mutableListOf(item to width)
-                used = width
-            } else {
-                rows.last() += item to width
-                used = needed
-            }
-        }
-        return rows
-    }
-
-    private fun width(item: Item, colors: ShareColors, u: Float): Float {
-        if (item.logo) return ShareLogo.width(LOGO_H * u) + 2 * PILL_X * u
-        val textW = maxOf(
-            ShareText.paint(colors.text, VALUE * u, colors, bold = true).measureText(item.value.orEmpty()),
-            ShareText.paint(colors.text, LABEL * u, colors, tracking = TRACK).measureText(item.label.uppercase()),
-        )
-        return textW + 2 * PILL_X * u
+        val f = b.frame
+        b.fill(box)
+        b.valueGroup(figure, size, box.left + f.dx(INSET), box.top + f.dy(VALUE_BASE), Anchor.LEFT, plain = true)
+        b.text(figure.label.uppercase(), box.left + f.dx(INSET), box.top + f.dy(LABEL_BASE_Y), f.size(LABEL_BASE), Anchor.LEFT, Tone.MUTED, tracking = TRACK, plain = true)
     }
 }

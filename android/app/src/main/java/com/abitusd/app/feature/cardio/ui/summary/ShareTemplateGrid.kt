@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.theme.AppColors
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -47,7 +48,7 @@ fun ShareTemplateGrid(
     onSelect: (ShareTemplate) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
-        ShareTemplate.entries.chunked(2).forEach { pair ->
+        ShareTemplate.entries.filter { it.available(card) }.chunked(2).forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
                 pair.forEach { template ->
                     ShareTemplateCell(
@@ -79,9 +80,10 @@ private fun ShareTemplateCell(
     val context = LocalContext.current
     val thumb by produceState<ImageBitmap?>(null, card, format, template, palette) {
         val colors = template.background.colors(palette)
+        val zone = ShareLayoutPlan.mapZone(template.layout, format, card.place.isNotBlank())
         val basemap =
             template.background.map?.let {
-                captureBasemap(context, card.route, format, it.url, THUMB_SCALE)
+                captureBasemap(context, card.route, format, it.url, THUMB_SCALE, zone)
             }
         value =
             withContext(Dispatchers.Default) {
@@ -89,6 +91,8 @@ private fun ShareTemplateCell(
             }
     }
     val label = stringResource(template.label)
+    val description =
+        if (template.layout == ShareLayout.Splits) "$label. ${stringResource(R.string.share_splits_scale)}" else label
     val shape = RoundedCornerShape(THUMB_RADIUS)
     val ring = if (selected) palette.primary else palette.outline
     Column(
@@ -107,7 +111,7 @@ private fun ShareTemplateCell(
             thumb?.let {
                 Image(
                     bitmap = it,
-                    contentDescription = label,
+                    contentDescription = description,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )

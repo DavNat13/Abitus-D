@@ -24,4 +24,5 @@
     <string name="share_label_date">Fecha</string>
     <string name="share_title_splits">Tiempos parciales por km</string>
     <string name="share_title_splits_mi">Tiempos parciales por milla</string>
+    <string name="share_splits_scale">Barras con escala relativa: la más larga es el parcial más rápido</string>
 </resources>

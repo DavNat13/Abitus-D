@@ -13,7 +13,7 @@ fun interface LiveFigures {
         meters: Double,
         movingS: Double,
         paceSPerKm: Double?,
-    ): List<Pair<String, String>>
+    ): List<ShareFigure>
 }
 
 /** One moment on the route: metres covered, moving seconds and the pace over the last ~200 m. */

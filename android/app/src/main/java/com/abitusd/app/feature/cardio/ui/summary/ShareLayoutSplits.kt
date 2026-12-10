@@ -1,68 +1,114 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RectF
+import com.abitusd.app.core.i18n.DistanceUnit
+import com.abitusd.app.feature.cardio.ui.CardioFormat
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 
-/** One km split of the share card: its number, the pace text and the speed that sets the bar length. */
+/** One km split of the share card: its label, its seconds per km and the unit its pace is written in. */
 data class ShareSplit(
     val label: String,
-    val pace: String,
-    val speed: Double,
-)
+    val secondsPerKm: Double,
+    val unit: DistanceUnit,
+) {
+    val pace: String get() = CardioFormat.pace(secondsPerKm, unit)
+
+    val speed: Double get() = if (secondsPerKm > 0) 1 / secondsPerKm else 0.0
+}
 
 /**
- * Horizontal bars, one per split: the bar grows with the speed of the split and the pace sits on the right.
- * Title and logo at the top; route, date and city are left out.
+ * Splits (section 17): one bar per split on a faint track, the bar length relative to the fastest and the slowest
+ * split (a relative scale, not from zero). Long rides are grouped so that at most [MAX_ROWS] rows are drawn.
  */
 internal object ShareLayoutSplits {
-    private const val PAD = 72f
-    private const val LOGO_TOP = 56f
-    private const val LOGO_HEIGHT = 34f
-    private const val TITLE_Y = 150f
-    private const val TITLE = 72f
-    private const val AREA_TOP = 240f
-    private const val AREA_BOTTOM = 60f
-    private const val ROW_MAX = 120f
-    private const val INDEX_W = 90f
-    private const val PACE_W = 260f
-    private const val INDEX = 40f
-    private const val PACE = 48f
-    private const val BAR_SHARE = 0.55f
-    private const val MIN_BAR = 0.12f
-    private const val TEXT_SHARE = 0.6f
+    private const val LOGO = 44f
+    private const val TITLE = 56f
+    private const val TITLE_BASE = 108f
+    private const val DATE_BASE = 152f
+    private const val ZONE_TOP = 220f
+    private const val TRACK_LEFT = 72f
+    private const val TRACK_W = 664f
+    private const val INDEX = 32f
+    private const val PACE = 44f
+    private const val BAR_MAX = 44f
+    private const val BAR_SHARE = 0.56f
+    private const val BAR_RADIUS = 6f
+    private const val PITCH_MIN = 52f
+    private const val PITCH_MAX = 88f
+    private const val OPTICAL_UP = 24f
+    private const val TEXT_LEAD = 0.36f
+    private const val MIN_SHARE = 0.25f
 
-    fun draw(
-        c: Canvas,
+    /** Rows drawn on a Story-height card; shorter formats draw fewer, in proportion to their height. */
+    const val MAX_ROWS = 12
+    private const val MIN_ROWS = 4
+
+    fun plan(
+        b: SceneBuilder,
         card: ShareCard,
-        w: Float,
-        top: Float,
-        bottom: Float,
-        colors: ShareColors,
-        u: Float,
     ) {
-        val pad = PAD * u
-        card.logos?.let { ShareLogo.draw(c, it, colors, (w - ShareLogo.width(LOGO_HEIGHT * u)) / 2, top + LOGO_TOP * u, LOGO_HEIGHT * u) }
-        val titleSize = ShareText.fitSize(listOf(card.splitsTitle), TITLE * u, w - 2 * pad, bold = true)
-        c.drawText(card.splitsTitle, w / 2, top + TITLE_Y * u, ShareText.paint(colors.text, titleSize, colors, bold = true, align = Paint.Align.CENTER))
-        val splits = card.splits
-        if (splits.isEmpty()) return
-        val areaTop = top + AREA_TOP * u
-        val areaBottom = bottom - AREA_BOTTOM * u
-        val rowH = minOf(ROW_MAX * u, (areaBottom - areaTop) / splits.size)
-        val barX = pad + INDEX_W * u
-        val barMax = w - pad - PACE_W * u - barX
-        val fastest = splits.maxOf { it.speed }.takeIf { it > 0 } ?: 1.0
-        splits.forEachIndexed { i, s ->
-            val cy = areaTop + rowH * (i + 0.5f)
-            val small = minOf(INDEX * u, rowH * TEXT_SHARE)
-            c.drawText(s.label, pad, cy + small * 0.35f, ShareText.paint(colors.accent, small, colors, muted = true, numeric = true))
-            val len = barMax * maxOf(MIN_BAR.toDouble(), s.speed / fastest).toFloat()
-            val bar = RectF(barX, cy - rowH * BAR_SHARE / 2, barX + len, cy + rowH * BAR_SHARE / 2)
-            val radius = bar.height() / 2
-            c.drawRoundRect(bar, radius, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.route })
-            val big = minOf(PACE * u, rowH * TEXT_SHARE)
-            c.drawText(s.pace, w - pad, cy + big * 0.35f, ShareText.paint(colors.text, big, colors, bold = true, align = Paint.Align.RIGHT, numeric = true))
+        val f = b.frame
+        val logoHeight = f.dy(LOGO)
+        ShareHeader.lockup(b, card, f.cx - f.lockupWidth(logoHeight) / 2, f.z0, logoHeight)
+        val titleSize = b.fitText(listOf(card.splitsTitle), TITLE, f.cw, bold = true)
+        b.text(card.splitsTitle, f.cx, f.y(TITLE_BASE), titleSize, Anchor.CENTER, Tone.INK, bold = true)
+        ShareHeader.meta(b, card.date, f.cx, f.y(DATE_BASE), f.cw)
+        if (card.splits.isNotEmpty()) bars(b, blocks(card.splits, rowsFor(b.frame)))
+    }
+
+    /** Rows of the card for its height: [MAX_ROWS] on a Story, fewer on shorter formats. */
+    private fun rowsFor(f: ShareFrame): Int = (MAX_ROWS * f.v).roundToInt().coerceIn(MIN_ROWS, MAX_ROWS)
+
+    /**
+     * The rows drawn: every split while there are at most [cap]; above it, [cap] blocks of consecutive splits of
+     * equal size (within one split), each at the average pace of its splits and labelled with its last km.
+     */
+    fun blocks(
+        splits: List<ShareSplit>,
+        cap: Int,
+    ): List<ShareSplit> {
+        if (splits.size <= cap) return splits
+        return List(cap) { i ->
+            val part = splits.subList(i * splits.size / cap, (i + 1) * splits.size / cap)
+            ShareSplit(part.last().label, part.sumOf { it.secondsPerKm } / part.size, part.first().unit)
         }
+    }
+
+    private fun bars(
+        b: SceneBuilder,
+        rows: List<ShareSplit>,
+    ) {
+        val f = b.frame
+        val zoneTop = f.y(ZONE_TOP)
+        val zoneH = f.z1 - zoneTop
+        val pitch = (zoneH / rows.size).coerceIn(f.dy(PITCH_MIN), f.dy(PITCH_MAX))
+        val block = rows.size * pitch
+        val start = zoneTop + max(0f, (zoneH - block) / 2 - f.dy(OPTICAL_UP))
+        val barH = min(f.dy(BAR_MAX), BAR_SHARE * pitch)
+        val radius = min(barH / 2, f.dy(BAR_RADIUS))
+        val indexSize = f.size(INDEX)
+        val paceSize = f.size(PACE)
+        val barX = f.left + f.dx(TRACK_LEFT)
+        val trackW = f.dx(TRACK_W)
+        rows.forEachIndexed { i, split ->
+            val cy = start + pitch * (i + 0.5f)
+            val box = ShareRect(barX, cy - barH / 2, barX + trackW, cy + barH / 2)
+            b.text(split.label, f.left, cy + TEXT_LEAD * indexSize, indexSize, Anchor.LEFT, Tone.MUTED, numeric = true)
+            b.bar(box, radius, Tone.FAINT)
+            b.bar(ShareRect(barX, box.top, barX + trackW * share(rows, i), box.bottom), radius, Tone.ROUTE)
+            b.text(split.pace, f.right, cy + TEXT_LEAD * paceSize, paceSize, Anchor.RIGHT, Tone.INK, bold = true, numeric = true)
+        }
+    }
+
+    /** Bar length as a share of the track: 25 percent for the slowest split, 100 for the fastest; the track when all equal. */
+    fun share(
+        splits: List<ShareSplit>,
+        i: Int,
+    ): Float {
+        val lo = splits.minOf { it.speed }
+        val hi = splits.maxOf { it.speed }
+        if (hi <= lo) return 1f
+        return (MIN_SHARE + (1 - MIN_SHARE) * ((splits[i].speed - lo) / (hi - lo))).toFloat()
     }
 }

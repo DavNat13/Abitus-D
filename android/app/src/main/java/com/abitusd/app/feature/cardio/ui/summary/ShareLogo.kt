@@ -66,12 +66,30 @@ internal object ShareLogo {
         height: Float,
         maxWidth: Float = Float.MAX_VALUE,
     ) {
-        val aspect = if (d.intrinsicWidth > 0 && d.intrinsicHeight > 0) d.intrinsicWidth.toFloat() / d.intrinsicHeight else ShareLogos.ASPECT
+        val aspect = aspectOf(d)
         val h = minOf(height, maxWidth / aspect)
         val w = h * aspect
-        d.setBounds(left.toInt(), top.toInt(), (left + w).toInt(), (top + h).toInt())
-        d.draw(c)
+        // The drawables are shared by every card render: bounds and draw must not interleave across threads.
+        synchronized(d) {
+            d.setBounds(left.toInt(), top.toInt(), (left + w).toInt(), (top + h).toInt())
+            d.draw(c)
+        }
     }
+
+    /** Draws [d] inside [box], keeping its aspect ratio and centring it on both axes. */
+    fun drawInside(
+        c: Canvas,
+        d: Drawable,
+        box: ShareRect,
+    ) {
+        val aspect = aspectOf(d)
+        val h = minOf(box.height, box.width / aspect)
+        val w = h * aspect
+        drawWith(c, d, box.centerX - w / 2, box.centerY - h / 2, h)
+    }
+
+    private fun aspectOf(d: Drawable): Float =
+        if (d.intrinsicWidth > 0 && d.intrinsicHeight > 0) d.intrinsicWidth.toFloat() / d.intrinsicHeight else ShareLogos.ASPECT
 
     /** Width in pixels of the lockup at [height]; used to centre it or align it to a margin. */
     fun width(height: Float): Float = height * ShareLogos.ASPECT

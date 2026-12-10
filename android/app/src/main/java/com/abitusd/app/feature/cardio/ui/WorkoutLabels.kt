@@ -3,6 +3,7 @@ package com.abitusd.app.feature.cardio.ui
 import android.content.Context
 import com.abitusd.app.R
 import com.abitusd.app.feature.cardio.domain.WorkoutStep
+import com.abitusd.app.feature.cardio.domain.WorkoutTemplates
 import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 
 /** Names and step texts of running workouts. Distances in m, times in s. */
@@ -39,6 +40,13 @@ object WorkoutLabels {
             }
         }
     }
+
+    /** Keys of the workouts the app names itself: the presets and the plan sessions of every target and week. */
+    fun automaticKeys(): List<String> =
+        PRESETS.keys.toList() +
+            listOf(WorkoutTemplates.FIVE_K, WorkoutTemplates.TEN_K).flatMap { target ->
+                (1..WorkoutTemplates.PLAN_WEEKS).map { "plan$target-w$it" }
+            }
 
     /** Session title for a workout JSON, or null when there is none. */
     fun title(

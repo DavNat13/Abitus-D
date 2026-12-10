@@ -12,33 +12,36 @@ import java.io.File
 
 /**
  * Figures, splits and texts of the share card; the route is decoded from [polyline].
- * [id] is the activity id (for the link); [extra] holds the figures of the six-figure grid.
+ * [figures] are distance, pace and moving time; [extra] are the figures that follow them (gain, maximum altitude,
+ * total time). [id] is the activity id (for the link). Figures without data are not in the lists.
  */
 data class ShareCard(
     val title: String,
     val date: String,
-    val figures: List<Pair<String, String>>,
+    val figures: List<ShareFigure>,
     val polyline: String,
     val watermark: String,
     val place: String = "",
     val profile: List<ProfilePoint> = emptyList(),
     val live: LiveFigures? = null,
     val id: String = "",
-    val extra: List<Pair<String, String>> = emptyList(),
+    val extra: List<ShareFigure> = emptyList(),
     val logos: ShareLogos? = null,
     val startTime: String = "",
     val weekday: String = "",
     val dayNumber: String = "",
     val startLabel: String = "",
-    val dateLabel: String = "",
     val splitsTitle: String = "",
     val splits: List<ShareSplit> = emptyList(),
 ) {
     val route: List<Pair<Double, Double>> by lazy { PolylineCodec.decode(polyline) }
     val track: LiveTrack by lazy { LiveTrack(route, profile) }
 
+    /** Every figure in the order of the card: distance, pace, duration, then the extras as they came. */
+    val all: List<ShareFigure> get() = figures + extra
+
     /** Figures for the first [count] route points: live values when the card has them, else the fixed figures. */
-    fun figuresAt(count: Int): List<Pair<String, String>> {
+    fun figuresAt(count: Int): List<ShareFigure> {
         val l = live ?: return figures
         val s = track.at(count)
         return l.at(s.meters, s.movingS, s.paceSPerKm)

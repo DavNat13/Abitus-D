@@ -1,6 +1,7 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,15 +20,19 @@ class ShareLayoutsTest {
     }
 
     @Test
-    fun fullLayoutRouteFitsBetweenStoryBands() {
-        val top = 260f
-        val bottom = 1580f
-        val t = ShareLayouts.routeTop(ShareLayout.Full, top, 1f)
-        val b = ShareLayouts.routeBottom(ShareLayout.Full, bottom, 1f)
-        assertTrue(t >= top)
-        assertTrue(b <= bottom)
-        assertEquals(top + 290f, t, delta)
-        assertEquals(bottom - 520f, b, delta)
+    fun storyContentZoneIsTheSpecBand() {
+        val f = frameOf(ShareFormat.Story)
+        assertEquals(260f, f.z0, delta)
+        assertEquals(1580f, f.z1, delta)
+        assertEquals(1f, f.v, delta)
+    }
+
+    @Test
+    fun shorterFormatsShrinkVerticalSizesOnly() {
+        val square = frameOf(ShareFormat.Square)
+        assertEquals(0.71f, square.v, 0.01f)
+        assertEquals(936f, square.cw, delta)
+        assertEquals(22f, square.size(10f), delta)
     }
 
     @Test
@@ -39,9 +44,22 @@ class ShareLayoutsTest {
     }
 
     @Test
-    fun ticketLayoutLeavesRoomForTheList() {
-        val bottom = 1580f
-        assertTrue(ShareLayouts.routeBottom(ShareLayout.Ticket, bottom, 1f) <= bottom - (ShareLayoutTicket.BLOCK + 40f))
+    fun routeZoneNeverTakesMoreThanSixtyTwoPercentOfTheCard() {
+        val f = frameOf(ShareFormat.Story)
+        val box = f.routeBox(f.left, f.right, f.y(192f), f.z1)
+        assertEquals(0.62f * f.height, box.height, delta)
+        assertEquals((f.y(192f) + f.z1) / 2, box.centerY, delta)
+    }
+
+    @Test
+    fun mapFramingUsesTheRouteZoneOnlyForFull() {
+        assertNull(ShareLayoutPlan.mapZone(ShareLayout.Column, ShareFormat.Story, place = true))
+        val zone = ShareLayoutPlan.mapZone(ShareLayout.Full, ShareFormat.Story, place = true)
+        assertNotNull(zone)
+        assertEquals(72f, zone!!.left, delta)
+        assertEquals(1008f, zone.right, delta)
+        assertTrue(zone.top >= 260f + 192f - delta)
+        assertTrue(zone.bottom <= 1532f + delta)
     }
 
     @Test
@@ -50,6 +68,8 @@ class ShareLayoutsTest {
         assertTrue(ShareLayout.RouteOnly.drawsRoute)
         assertTrue(ShareLayout.Column.drawsRoute)
         assertTrue(ShareLayout.Ticket.drawsRoute)
+        assertTrue(ShareLayout.StackRoute.drawsRoute)
+        assertTrue(ShareLayout.RotatedRoute.drawsRoute)
         assertTrue(!ShareLayout.FiguresOnly.drawsRoute)
         assertTrue(!ShareLayout.Grid3.drawsRoute)
         assertTrue(!ShareLayout.Grid6.drawsRoute)

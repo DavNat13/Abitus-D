@@ -1,58 +1,66 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import android.graphics.Canvas
-import android.graphics.Paint
-import kotlin.math.ceil
-
-/** Figures in a grid of three columns, centred in the space below the header, with no background behind them. */
+/**
+ * Figure bands (sections 7 and 8): rows of figures in framed cells, with filete rules above and below each row
+ * and dividers between the cells. Grid3 has one row; Grid6 has two, the second one may be short and centred.
+ */
 internal object ShareLayoutGrid {
-    private const val COLUMNS = 3
-    private const val GAP = 24f
-    private const val TILE_H = 300f
-    private const val VALUE = 84f
-    private const val LABEL = 28f
-    private const val LABEL_DOWN = 80f
-    private const val BOTTOM_MARGIN = 72f
-    private const val FILL = 0.86f
-    private const val TRACK = 0.18f
+    private const val CELL = 312f
+    private const val FILL = 0.9f
+    private const val PAD = 48f
+    private const val SINGLE = 128f
+    private const val ROW_VALUE = 96f
+    private const val ROW1_VALUE = 88f
+    private const val ROW2_VALUE = 72f
+    private const val OPTICAL_UP = 24f
 
-    fun draw(
-        c: Canvas,
-        figures: List<Pair<String, String>>,
-        w: Float,
-        top: Float,
-        bottom: Float,
-        colors: ShareColors,
-        u: Float,
+    fun grid3(
+        b: SceneBuilder,
+        card: ShareCard,
     ) {
+        val f = b.frame
+        val bodyTop = ShareHeader.plan(b, card)
+        val figures = card.all.take(3)
         if (figures.isEmpty()) return
-        val pad = ShareLayouts.PAD * u
-        val gap = GAP * u
-        val tileW = (w - 2 * pad - (COLUMNS - 1) * gap) / COLUMNS
-        val tileH = TILE_H * u
-        val rows = ceil(figures.size / COLUMNS.toDouble()).toInt()
-        val total = rows * tileH + (rows - 1) * gap
-        val space = top + ShareLayouts.HEADER * u
-        val start = (space + bottom - BOTTOM_MARGIN * u) / 2 - total / 2
-        val valueSize = ShareText.fitSize(figures.map { it.second }, VALUE * u, tileW * FILL, bold = true)
-        val labelSize = ShareText.fitSize(figures.map { it.first.uppercase() }, LABEL * u, tileW * FILL, bold = false)
-        figures.forEachIndexed { i, (label, value) ->
-            val x = pad + (i % COLUMNS) * (tileW + gap)
-            val y = start + (i / COLUMNS) * (tileH + gap)
-            val cx = x + tileW / 2
-            val valueY = y + tileH / 2
-            c.drawText(
-                value,
-                cx,
-                valueY,
-                ShareText.paint(colors.text, valueSize, colors, bold = true, align = Paint.Align.CENTER, numeric = true),
-            )
-            c.drawText(
-                label.uppercase(),
-                cx,
-                valueY + LABEL_DOWN * u,
-                ShareText.paint(colors.accent, labelSize, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
-            )
+        val cellW = f.dx(CELL)
+        val size = b.fitLevel(figures, if (figures.size == 1) SINGLE else ROW_VALUE, cellW * FILL)
+        val height = f.rowHeight(size, PAD)
+        val top = (bodyTop + f.z1) / 2 - f.dy(OPTICAL_UP) - height / 2
+        rule(b, f, top)
+        b.figureRow(figures, size, PAD, cellW, top)
+        rule(b, f, top + height)
+    }
+
+    fun grid6(
+        b: SceneBuilder,
+        card: ShareCard,
+    ) {
+        val f = b.frame
+        val bodyTop = ShareHeader.plan(b, card)
+        val figures = card.all.take(6)
+        val first = figures.take(3)
+        val second = figures.drop(3)
+        val cellW = f.dx(CELL)
+        val size1 = b.fitLevel(first, ROW1_VALUE, cellW * FILL)
+        val size2 = if (second.isEmpty()) ROW2_VALUE else b.fitLevel(second, ROW2_VALUE, cellW * FILL)
+        val h1 = f.rowHeight(size1, PAD)
+        val h2 = if (second.isEmpty()) 0f else f.rowHeight(size2, PAD)
+        val top = (bodyTop + f.z1) / 2 - (h1 + h2) / 2
+        rule(b, f, top)
+        b.figureRow(first, size1, PAD, cellW, top)
+        if (second.isNotEmpty()) {
+            rule(b, f, top + h1)
+            b.figureRow(second, size2, PAD, cellW, top + h1)
         }
+        rule(b, f, top + h1 + h2)
+    }
+
+    /** Filete across the content width, 2 px at 45 percent. */
+    private fun rule(
+        b: SceneBuilder,
+        f: ShareFrame,
+        y: Float,
+    ) {
+        b.hRule(f.left, f.right, y, f.dx(RULE_PX), Tone.RULE)
     }
 }

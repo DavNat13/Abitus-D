@@ -23,7 +23,10 @@ import kotlin.math.roundToInt
 
 private val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-/** The share card of this activity: figures, place, route, the live figures of the video and the grid extras. */
+/**
+ * The share card of this activity: figures (distance, pace, duration, then the extras), place, route, the live
+ * figures of the video. Figures without data are left out; the title is only the person's own name.
+ */
 @Composable
 fun rememberShareCard(
     row: CardioHistoryRow,
@@ -37,40 +40,41 @@ fun rememberShareCard(
         value = start?.let { ShareCity.nameAt(context, it.first, it.second) }
     }
     val unitLabel = stringResource(CardioLabels.unit(unit))
+    val paceUnit = stringResource(CardioLabels.paceUnit(unit))
     val watermark = stringResource(R.string.share_watermark)
-    val none = stringResource(R.string.share_value_none)
+    val pace = t.avgPaceSPerKm
     val figures =
-        listOf(
-            stringResource(R.string.cardio_distance) to
-                "${CardioFormat.distance(t.distanceM, unit)} $unitLabel",
-            stringResource(R.string.cardio_pace_label) to
-                stringResource(R.string.share_pace_value, CardioFormat.pace(t.avgPaceSPerKm, unit), unitLabel),
-            stringResource(R.string.share_label_duration) to durationText(context, t.movingDurationS.toLong()),
-        )
+        buildList {
+            add(ShareFigure(stringResource(R.string.cardio_distance), CardioFormat.distance(t.distanceM, unit), unitLabel))
+            if (pace != null) {
+                add(ShareFigure(stringResource(R.string.cardio_pace_label), CardioFormat.pace(pace, unit), paceUnit))
+            }
+            add(ShareFigure(stringResource(R.string.share_label_duration), CardioFormat.duration(t.movingDurationS.toLong())))
+        }
     val profile = CardioSummaries.decodeProfile(t.profile)
     val maxAltitude = profile.mapNotNull { it.a }.maxOrNull()
     val extra =
-        listOf(
-            stringResource(R.string.share_label_gain) to
-                (t.elevationGainM?.let { stringResource(R.string.share_value_meters, it.roundToInt()) } ?: none),
-            stringResource(R.string.share_label_max_altitude) to
-                (maxAltitude?.let { stringResource(R.string.share_value_meters, it.roundToInt()) } ?: none),
-            stringResource(R.string.share_label_total_duration) to durationText(context, t.durationS.toLong()),
-        )
+        buildList {
+            t.elevationGainM?.let {
+                add(ShareFigure(stringResource(R.string.share_label_gain), stringResource(R.string.share_value_meters, it.roundToInt())))
+            }
+            maxAltitude?.let {
+                add(ShareFigure(stringResource(R.string.share_label_max_altitude), stringResource(R.string.share_value_meters, it.roundToInt())))
+            }
+            add(ShareFigure(stringResource(R.string.share_label_total_duration), CardioFormat.duration(t.durationS.toLong())))
+        }
     val unitM = if (unit == DistanceUnit.KM) CardioSummaries.KM else UnitConversion.METERS_PER_MILE
     val splits =
         CardioSummaries.splitsIn(CardioSummaries.decode(t.splits), unitM).filter { it.distanceM > 0 && it.seconds > 0 }.map { s ->
-            val perKm = s.seconds * CardioSummaries.KM / s.distanceM
-            ShareSplit(s.index.toString(), CardioFormat.pace(perKm, unit), if (perKm > 0) 1 / perKm else 0.0)
+            ShareSplit(s.index.toString(), s.seconds * CardioSummaries.KM / s.distanceM, unit)
         }
     val startAt = Instant.ofEpochMilli(row.startedAt).atZone(ZoneId.systemDefault()).toLocalDateTime()
     val startLabel = stringResource(R.string.share_label_start_time)
-    val dateLabel = stringResource(R.string.share_label_date)
     val splitsTitle = stringResource(if (unit == DistanceUnit.KM) R.string.share_title_splits else R.string.share_title_splits_mi)
-    return remember(row.sessionId, unit, date, place, figures, extra, watermark) {
+    val automatic = automaticTitles(context)
+    return remember(row.sessionId, row.title, unit, date, place, figures, extra, watermark, splits, startLabel) {
         ShareCard(
-            // The activity type (for example "Carrera") is not shown on the card: no title.
-            title = "",
+            title = customTitle(row.title, automatic),
             date = date,
             figures = figures,
             polyline = t.polyline,
@@ -85,7 +89,6 @@ fun rememberShareCard(
             weekday = startAt.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()).uppercase(Locale.getDefault()),
             dayNumber = startAt.dayOfMonth.toString(),
             startLabel = startLabel,
-            dateLabel = dateLabel,
             splitsTitle = splitsTitle,
             splits = splits,
         )

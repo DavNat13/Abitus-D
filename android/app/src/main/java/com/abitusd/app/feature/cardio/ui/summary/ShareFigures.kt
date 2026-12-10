@@ -3,7 +3,10 @@ package com.abitusd.app.feature.cardio.ui.summary
 import android.graphics.Canvas
 import android.graphics.Paint
 
-/** The three main figures: a centred row, or a vertical stack with the city under it. */
+/**
+ * Figures painted directly on the canvas: the bottom row of the route video, and the stacks of the legacy Column
+ * and RouteStack layouts.
+ */
 internal object ShareFigures {
     private const val PAD = 72f
     private const val VALUE = 100f
@@ -13,15 +16,14 @@ internal object ShareFigures {
     private const val LABEL_GAP = 96f
     private const val ROW = 170f
     private const val STACK_SHIFT = 52f
-    private const val PLACE_UP = 248f
     private const val STACK_BELOW = 40f
-    private const val PLACE = 30f
     private const val TRACK = 0.18f
     private const val FILL = 0.9f
 
+    /** Values of a row of figures, centred in equal columns, with their labels under them. */
     fun draw(
         c: Canvas,
-        figures: List<Pair<String, String>>,
+        figures: List<ShareFigure>,
         w: Float,
         h: Float,
         colors: ShareColors,
@@ -31,41 +33,17 @@ internal object ShareFigures {
         val colW = (w - 2 * pad) / figures.size.coerceAtLeast(1)
         val labelY = h - LABEL_UP * u
         val valueY = labelY - VALUE_UP * u
-        val size = ShareText.fitSize(figures.map { it.second }, VALUE * u, colW * FILL, bold = true)
-        figures.forEachIndexed { i, (label, value) ->
+        val size = ShareText.fitSize(figures.map { it.text }, VALUE * u, colW * FILL, bold = true)
+        figures.forEachIndexed { i, figure ->
             val cx = pad + (i + 0.5f) * colW
+            c.drawText(figure.text, cx, valueY, ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true))
             c.drawText(
-                value,
-                cx,
-                valueY,
-                ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true),
-            )
-            c.drawText(
-                label.uppercase(),
+                figure.label.uppercase(),
                 cx,
                 labelY,
-                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
+                ShareText.paint(colors.text, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
             )
         }
-    }
-
-    /** City where the activity started, centred under the figures; nothing when unknown. */
-    fun place(
-        c: Canvas,
-        place: String,
-        w: Float,
-        h: Float,
-        colors: ShareColors,
-        u: Float,
-    ) {
-        if (place.isBlank()) return
-        val size = ShareText.fitSize(listOf(place), PLACE * u, w - 2 * PAD * u, bold = false)
-        c.drawText(
-            place,
-            w / 2,
-            h - PLACE_UP * u,
-            ShareText.paint(colors.text, size, colors, align = Paint.Align.CENTER),
-        )
     }
 
     /** Baseline of the first figure in a stack; shared with [stackBand] so the scrim lines up with the text. */
@@ -91,26 +69,24 @@ internal object ShareFigures {
     /** Figures one above another, each label over its value, centred on the card's middle line. */
     fun stack(
         c: Canvas,
-        figures: List<Pair<String, String>>,
+        figures: List<ShareFigure>,
         w: Float,
         h: Float,
         colors: ShareColors,
         u: Float,
         top: Float = 0f,
     ) {
-        val pad = PAD * u
-        val row = ROW * u
-        val width = (w - 2 * pad) * FILL
-        val size = ShareText.fitSize(figures.map { it.second }, VALUE * u, width, bold = true)
+        val width = (w - 2 * PAD * u) * FILL
+        val size = ShareText.fitSize(figures.map { it.text }, VALUE * u, width, bold = true)
         val first = stackFirst(figures.size, top, h, u)
-        figures.forEachIndexed { i, (label, value) ->
-            val y = first + i * row
-            c.drawText(value, w / 2, y, ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true))
+        figures.forEachIndexed { i, figure ->
+            val y = first + i * ROW * u
+            c.drawText(figure.text, w / 2, y, ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true))
             c.drawText(
-                label.uppercase(),
+                figure.label.uppercase(),
                 w / 2,
                 y - LABEL_GAP * u,
-                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
+                ShareText.paint(colors.text, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
             )
         }
     }

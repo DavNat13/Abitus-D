@@ -51,7 +51,8 @@ internal object ShareActions {
         colors: ShareColors,
         chooser: String,
     ): Int? {
-        val export = background.map?.let { captureBasemap(context, card.route, format, it.url, EXPORT_SCALE) }
+        val zone = ShareLayoutPlan.mapZone(layout, format, card.place.isNotBlank())
+        val export = background.map?.let { captureBasemap(context, card.route, format, it.url, EXPORT_SCALE, zone) }
         val bitmap =
             withContext(Dispatchers.Default) {
                 ShareImage.render(card, format, colors, export, EXPORT_SCALE, layout)

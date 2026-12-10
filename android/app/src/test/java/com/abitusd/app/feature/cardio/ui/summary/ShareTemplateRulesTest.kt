@@ -5,32 +5,43 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Rules of the Fase 2 templates: transparent except the banner, and no route drawn by the shared painter. */
+/** Rules of the templates: solid grounds only where the design asks for them, and which layouts draw a route. */
 class ShareTemplateRulesTest {
-    private val fase2 = ShareTemplate.entries.filter { it.layout.custom }
+    private val planned = ShareTemplate.entries.filter { it.layout.planned }
 
     @Test
-    fun everyFase2TemplateIsTransparentExceptTheBanner() {
-        val solid = fase2.filter { it.background != ShareBackground.Clear }
-        assertEquals(listOf(ShareTemplate.Banner), solid)
+    fun onlyBannerAndGridSixHaveASolidGroundAmongThePlannedCards() {
+        val solid = planned.filter { it.layout != ShareLayout.Full && it.background != ShareBackground.Clear }
+        assertEquals(setOf(ShareLayout.Banner, ShareLayout.Grid6), solid.map { it.layout }.toSet())
     }
 
     @Test
-    fun customLayoutsDoNotUseTheSharedRoutePainter() {
-        assertTrue(fase2.none { it.layout.drawsRoute })
-    }
-
-    @Test
-    fun builtInLayoutsKeepTheirRouteRules() {
+    fun routedLayoutsHaveARouteZone() {
         assertTrue(ShareLayout.Full.drawsRoute)
         assertTrue(ShareLayout.Ticket.drawsRoute)
+        assertTrue(ShareLayout.StackRoute.drawsRoute)
+        assertTrue(ShareLayout.RotatedRoute.drawsRoute)
+        assertFalse(ShareLayout.FiguresOnly.drawsRoute)
+        assertFalse(ShareLayout.Grid3.drawsRoute)
         assertFalse(ShareLayout.Grid6.drawsRoute)
-        assertFalse(ShareLayout.Grid6.custom)
+        assertFalse(ShareLayout.Banner.drawsRoute)
     }
 
     @Test
-    fun everyFase2LayoutHasATemplate() {
+    fun gridSixIsAPlannedLayoutOnADarkGround() {
+        assertTrue(ShareLayout.Grid6.planned)
+        assertEquals(ShareBackground.Dark, ShareTemplate.Grid6.background)
+    }
+
+    @Test
+    fun everyPlannedLayoutHasATemplate() {
         val used = ShareTemplate.entries.map { it.layout }.toSet()
-        assertTrue(ShareLayout.entries.filter { it.custom }.all { it in used })
+        assertTrue(ShareLayout.entries.filter { it.planned }.all { it in used })
+    }
+
+    @Test
+    fun onlyTheLegacyLayoutsKeepTheirOwnPainter() {
+        val legacy = ShareLayout.entries.filterNot { it.planned }.toSet()
+        assertEquals(setOf(ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.RouteStack), legacy)
     }
 }

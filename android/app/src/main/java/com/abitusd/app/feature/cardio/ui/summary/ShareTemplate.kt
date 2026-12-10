@@ -25,15 +25,16 @@ enum class ShareLayout {
     DateTicket,
     ;
 
-    /** Whether the shared route drawing runs; the grids are figures only and the custom layouts draw their own. */
-    val drawsRoute: Boolean get() = this == Full || this == RouteOnly || this == Column || this == Ticket
+    /** Whether the layout draws a route: the route zone of each layout is in its plan (see [ShareLayoutPlan]). */
+    val drawsRoute: Boolean get() = this in ROUTED
 
-    /** Layouts of Fase 2: they paint their own logo, header and route (see [ShareLayoutExtra]). */
-    val custom: Boolean get() = this !in BUILT_IN
-
+    /** Whether the layout is placed by [ShareLayoutPlan]; the others keep their own painter in [ShareLegacy]. */
+    val planned: Boolean get() = this !in LEGACY
 }
 
-private val BUILT_IN = setOf(ShareLayout.Full, ShareLayout.RouteOnly, ShareLayout.FiguresOnly, ShareLayout.Column, ShareLayout.Grid3, ShareLayout.Grid6, ShareLayout.Ticket)
+private val ROUTED = setOf(ShareLayout.Full, ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.Ticket, ShareLayout.StackRoute, ShareLayout.RouteStack, ShareLayout.RotatedRoute)
+
+private val LEGACY = setOf(ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.RouteStack)
 
 /** A ready-made card in the picker: a background and a layout, shown as a thumbnail. */
 enum class ShareTemplate(
@@ -63,4 +64,8 @@ enum class ShareTemplate(
     StartTime(R.string.share_tpl_start_time, ShareBackground.Clear, ShareLayout.StartTime),
     Location(R.string.share_tpl_location, ShareBackground.Clear, ShareLayout.Location),
     DateTicket(R.string.share_tpl_date_ticket, ShareBackground.Clear, ShareLayout.DateTicket),
+    ;
+
+    /** Whether the template is offered for this card: the split bars need at least two splits. */
+    fun available(card: ShareCard): Boolean = layout != ShareLayout.Splits || card.splits.size >= 2
 }

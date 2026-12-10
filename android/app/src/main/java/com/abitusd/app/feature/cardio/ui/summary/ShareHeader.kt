@@ -1,54 +1,63 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import android.graphics.Canvas
-import android.graphics.Paint
-
 /**
- * Logo, title and date of the card. Minimal layouts keep only the logo, at the top or, for route and
- * figure stickers, at the bottom. Full cards show title and date; map columns show the title only.
+ * The shared header of the card (section 2 of the design spec): lockup, date and city, centred under the top
+ * edge. The header of the card has no title: the activity name is never printed.
  */
 internal object ShareHeader {
-    private const val LOGO_TOP = 56f
-    private const val LOGO_BOTTOM = 40f
-    private const val TITLE_Y = 150f
-    private const val DATE_Y = 218f
-    private const val TITLE = 84f
-    private const val DATE = 36f
-    private const val LOGO = 30f
-    private const val LOGO_HEIGHT = 34f
+    private const val LOCKUP = 44f
+    private const val DATE_LINE = 90f
+    private const val CITY_LINE = 134f
+    private const val META = 30f
+    private const val WITH_CITY = 144f
+    private const val WITHOUT_CITY = 100f
+    private const val BODY_GAP = 48f
     private const val TRACK = 0.18f
-    private const val PAD = 72f
 
-    fun draw(
-        c: Canvas,
+    /** Adds the header and returns the absolute y where the body of the card starts. */
+    fun plan(
+        b: SceneBuilder,
         card: ShareCard,
-        w: Float,
-        colors: ShareColors,
-        u: Float,
+    ): Float {
+        val f = b.frame
+        val city = card.place.isNotBlank()
+        val height = f.dy(LOCKUP)
+        lockup(b, card, f.cx - f.lockupWidth(height) / 2, f.z0, height)
+        meta(b, card.date, f.cx, f.y(DATE_LINE), f.cw)
+        if (city) meta(b, card.place, f.cx, f.y(CITY_LINE), f.cw)
+        return bodyTop(f, city)
+    }
+
+    /** Top of the body: the header and its gap, 44 base px shorter when the card has no city. */
+    fun bodyTop(
+        f: ShareFrame,
+        city: Boolean,
+    ): Float = f.y((if (city) WITH_CITY else WITHOUT_CITY) + BODY_GAP)
+
+    /** Lockup with its top-left corner at ([left], [top]); the watermark text stands in when there are no logos. */
+    fun lockup(
+        b: SceneBuilder,
+        card: ShareCard,
+        left: Float,
         top: Float,
-        bottom: Float,
-        layout: ShareLayout,
-        clear: Boolean,
+        height: Float,
+        dark: Boolean = false,
     ) {
-        val cx = w / 2
-        val center = Paint.Align.CENTER
-        val dated = layout == ShareLayout.Full && !clear
-        val titled = dated || layout == ShareLayout.Column
-        val bottomLogo = layout == ShareLayout.RouteOnly || layout == ShareLayout.FiguresOnly ||
-            layout == ShareLayout.Ticket || (layout == ShareLayout.Full && clear)
-        val logoH = LOGO_HEIGHT * u
-        val logoTop = if (bottomLogo) bottom - LOGO_BOTTOM * u - logoH else top + LOGO_TOP * u
-        val logos = card.logos
-        if (logos != null) {
-            ShareLogo.draw(c, logos, colors, cx - ShareLogo.width(logoH) / 2, logoTop, logoH)
-        } else {
-            c.drawText(card.watermark, cx, logoTop + logoH, ShareText.paint(colors.text, LOGO * u, colors, bold = true, tracking = TRACK, align = center))
-        }
-        if (!titled) return
-        val titleSize = ShareText.fitSize(listOf(card.title), TITLE * u, w - 2 * PAD * u, bold = true)
-        c.drawText(card.title, cx, top + TITLE_Y * u, ShareText.paint(colors.text, titleSize, colors, bold = true, align = center))
-        if (dated) {
-            c.drawText(card.date.uppercase(), cx, top + DATE_Y * u, ShareText.paint(colors.accent, DATE * u, colors, tracking = TRACK, align = center, muted = true))
-        }
+        b.logo(ShareRect(left, top, left + b.frame.lockupWidth(height), top + height), dark, card.watermark)
+    }
+
+    /** Upper-case meta line (date, city) on [baseline], fitted to [maxWidth] and never below 22 px. */
+    fun meta(
+        b: SceneBuilder,
+        value: String,
+        x: Float,
+        baseline: Float,
+        maxWidth: Float,
+        anchor: Anchor = Anchor.CENTER,
+        base: Float = META,
+    ) {
+        val text = value.uppercase()
+        val size = b.fitText(listOf(text), base, maxWidth, tracking = TRACK)
+        b.text(text, x, baseline, size, anchor, Tone.MUTED, tracking = TRACK)
     }
 }
