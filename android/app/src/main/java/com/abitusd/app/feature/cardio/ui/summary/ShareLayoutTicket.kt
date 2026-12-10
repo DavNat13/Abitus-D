@@ -7,17 +7,17 @@ import kotlin.math.floor
  * leader, value) in white regular text, and the date and city on the last line. Everything is left aligned.
  */
 internal object ShareLayoutTicket {
-    private const val ROUTE_TOP = 40f
-    private const val ROUTE_GAP = 56f
-    private const val LOCKUP = 44f
-    private const val LOCKUP_GAP = 56f
-    private const val ROW = 72f
-    private const val ROW_BASE = 44f
+    private const val ROUTE_TOP = 20f
+    private const val ROUTE_GAP = 40f
+    private const val LOCKUP = 40f
+    private const val LOCKUP_GAP = 40f
+    private const val ROW = 60f
+    private const val ROW_BASE = 36f
     private const val ROW_FIT = 0.96f
     private const val LEADER_GAP = 18f
     private const val DOT_TRACK = 0.4f
     private const val META_BASE = 30f
-    private const val META_GAP = 110f
+    private const val META_GAP = 64f
     private const val META_FIT = 0.96f
 
     fun plan(
