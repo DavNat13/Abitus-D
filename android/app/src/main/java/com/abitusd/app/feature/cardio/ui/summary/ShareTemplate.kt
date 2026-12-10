@@ -12,11 +12,28 @@ enum class ShareLayout {
     Grid3,
     Grid6,
     Ticket,
+    StackRoute,
+    StackPlain,
+    RouteStack,
+    Banner,
+    Pills,
+    Splits,
+    RotatedRoute,
+    RotatedText,
+    StartTime,
+    Location,
+    DateTicket,
     ;
 
-    /** Whether the layout draws the route; the grids are figures only. */
-    val drawsRoute: Boolean get() = this != FiguresOnly && this != Grid3 && this != Grid6
+    /** Whether the shared route drawing runs; the grids are figures only and the custom layouts draw their own. */
+    val drawsRoute: Boolean get() = this == Full || this == RouteOnly || this == Column || this == Ticket
+
+    /** Layouts of Fase 2: they paint their own logo, header and route (see [ShareLayoutExtra]). */
+    val custom: Boolean get() = this !in BUILT_IN
+
 }
+
+private val BUILT_IN = setOf(ShareLayout.Full, ShareLayout.RouteOnly, ShareLayout.FiguresOnly, ShareLayout.Column, ShareLayout.Grid3, ShareLayout.Grid6, ShareLayout.Ticket)
 
 /** A ready-made card in the picker: a background and a layout, shown as a thumbnail. */
 enum class ShareTemplate(
@@ -35,4 +52,15 @@ enum class ShareTemplate(
     Grid3(R.string.share_tpl_grid3, ShareBackground.Clear, ShareLayout.Grid3),
     Grid6(R.string.share_tpl_grid6, ShareBackground.Dark, ShareLayout.Grid6),
     Ticket(R.string.share_tpl_ticket, ShareBackground.Clear, ShareLayout.Ticket),
+    StackRoute(R.string.share_tpl_stack_route, ShareBackground.Clear, ShareLayout.StackRoute),
+    StackPlain(R.string.share_tpl_stack_plain, ShareBackground.Clear, ShareLayout.StackPlain),
+    RouteStack(R.string.share_tpl_route_stack, ShareBackground.Clear, ShareLayout.RouteStack),
+    Banner(R.string.share_tpl_banner, ShareBackground.Dark, ShareLayout.Banner),
+    Pills(R.string.share_tpl_pills, ShareBackground.Clear, ShareLayout.Pills),
+    Splits(R.string.share_tpl_splits, ShareBackground.Clear, ShareLayout.Splits),
+    RotatedRoute(R.string.share_tpl_rotated_route, ShareBackground.Clear, ShareLayout.RotatedRoute),
+    RotatedText(R.string.share_tpl_rotated_text, ShareBackground.Clear, ShareLayout.RotatedText),
+    StartTime(R.string.share_tpl_start_time, ShareBackground.Clear, ShareLayout.StartTime),
+    Location(R.string.share_tpl_location, ShareBackground.Clear, ShareLayout.Location),
+    DateTicket(R.string.share_tpl_date_ticket, ShareBackground.Clear, ShareLayout.DateTicket),
 }

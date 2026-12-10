@@ -26,6 +26,13 @@ data class ShareCard(
     val id: String = "",
     val extra: List<Pair<String, String>> = emptyList(),
     val logos: ShareLogos? = null,
+    val startTime: String = "",
+    val weekday: String = "",
+    val dayNumber: String = "",
+    val startLabel: String = "",
+    val dateLabel: String = "",
+    val splitsTitle: String = "",
+    val splits: List<ShareSplit> = emptyList(),
 ) {
     val route: List<Pair<Double, Double>> by lazy { PolylineCodec.decode(polyline) }
     val track: LiveTrack by lazy { LiveTrack(route, profile) }

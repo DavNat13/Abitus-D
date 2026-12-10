@@ -38,9 +38,10 @@ internal object ShareCanvas {
         val clear = ShareText.isClear(colors) && basemap == null
         when {
             basemap != null -> ShareScrim.drawBasemap(c, basemap, w, h)
+            layout == ShareLayout.Banner -> c.drawColor(colors.start)
             !clear -> ShareScrim.drawColour(c, w, h, colors)
         }
-        if (!clear) ShareScrim.drawScrims(c, w, h, colors, bottom - ShareLayouts.FOOTER * u * FOOTER_FADE)
+        if (!clear && layout != ShareLayout.Banner) ShareScrim.drawScrims(c, w, h, colors, bottom - ShareLayouts.FOOTER * u * FOOTER_FADE)
         if (layout.drawsRoute) {
             val box = ShareLayouts.routeBox(layout, w, top, bottom, u)
             val route = routePoints(card, basemap, w, box)
@@ -50,7 +51,7 @@ internal object ShareCanvas {
             val (y0, y1) = ShareFigures.stackBand(card.figures.size, top, bottom, u)
             ShareScrim.drawBand(c, w, y0, y1, colors)
         }
-        ShareHeader.draw(c, card, w, colors, u, top, bottom, layout, clear)
+        if (!layout.custom) ShareHeader.draw(c, card, w, colors, u, top, bottom, layout, clear)
         when (layout) {
             ShareLayout.Full -> {
                 ShareFigures.draw(c, card.figures, w, bottom, colors, u)
@@ -68,6 +69,8 @@ internal object ShareCanvas {
             ShareLayout.Grid3, ShareLayout.Grid6, ShareLayout.Ticket -> {
                 ShareLayouts.draw(c, card, w, top, bottom, colors, u, layout)
             }
+
+            else -> ShareLayoutExtra.draw(c, card, w, top, bottom, colors, u, layout)
         }
         if (basemap != null) credit(c, w, h, colors, u, bottom)
     }

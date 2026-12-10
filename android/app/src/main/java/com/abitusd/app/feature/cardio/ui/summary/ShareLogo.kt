@@ -3,17 +3,28 @@ package com.abitusd.app.feature.cardio.ui.summary
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.abitusd.app.R
 
+/** Badge drawables of the share card; the pin takes the text colour as tint, the others keep their own colours. */
+enum class ShareBadge(@DrawableRes val res: Int) {
+    PrTrophy(R.drawable.ic_share_badge_pr_trophy),
+    StartTime(R.drawable.ic_share_badge_start_time),
+    Location(R.drawable.ic_share_badge_location_pin),
+    DateTicket(R.drawable.ic_share_badge_date_ticket_frame),
+}
+
 /**
  * The official Abitus-D lockup used as watermark on every share template: [light] is the white text
  * variant for dark cards, [dark] is the brand-navy variant for light maps and white frames.
+ * [badges] holds the badge drawables of the Fase 2 templates.
  */
 data class ShareLogos(
     val light: Drawable,
     val dark: Drawable,
+    val badges: Map<ShareBadge, Drawable>,
 ) {
     /** The variant that reads on the text colour of the card: dark text means a light background. */
     fun pick(colors: ShareColors): Drawable =
@@ -26,14 +37,16 @@ data class ShareLogos(
         const val ASPECT = 1107.2f / 200f
 
         fun from(context: Context): ShareLogos? {
-            val light = ContextCompat.getDrawable(context, R.drawable.ic_share_lockup) ?: return null
-            val dark = ContextCompat.getDrawable(context, R.drawable.ic_share_lockup_dark) ?: return null
-            return ShareLogos(light, dark)
+            val light = ContextCompat.getDrawable(context, R.drawable.ic_share_lockup)?.mutate() ?: return null
+            val dark = ContextCompat.getDrawable(context, R.drawable.ic_share_lockup_dark)?.mutate() ?: return null
+            val badges =
+                ShareBadge.entries.mapNotNull { b -> ContextCompat.getDrawable(context, b.res)?.mutate()?.let { b to it } }.toMap()
+            return ShareLogos(light, dark, badges)
         }
     }
 }
 
-/** Draws the lockup with its top-left corner at ([left], [top]) and the given [height] in pixels. */
+/** Draws the lockup and the badges with their top-left corner at a point and a height in pixels. */
 internal object ShareLogo {
     fun draw(
         c: Canvas,
@@ -42,10 +55,21 @@ internal object ShareLogo {
         left: Float,
         top: Float,
         height: Float,
+    ) = drawWith(c, logos.pick(colors), left, top, height)
+
+    /** Draws any drawable that keeps its aspect ratio, filling [height] (or [maxWidth] when it is narrower). */
+    fun drawWith(
+        c: Canvas,
+        d: Drawable,
+        left: Float,
+        top: Float,
+        height: Float,
+        maxWidth: Float = Float.MAX_VALUE,
     ) {
-        val d = logos.pick(colors)
-        val width = (height * ShareLogos.ASPECT).toInt()
-        d.setBounds(left.toInt(), top.toInt(), left.toInt() + width, top.toInt() + height.toInt())
+        val aspect = if (d.intrinsicWidth > 0 && d.intrinsicHeight > 0) d.intrinsicWidth.toFloat() / d.intrinsicHeight else ShareLogos.ASPECT
+        val h = minOf(height, maxWidth / aspect)
+        val w = h * aspect
+        d.setBounds(left.toInt(), top.toInt(), (left + w).toInt(), (top + h).toInt())
         d.draw(c)
     }
 

@@ -9,4 +9,19 @@
     <string name="share_label_total_duration">Duración total</string>
     <string name="share_value_meters">%1$d m</string>
     <string name="share_value_none">—</string>
+    <string name="share_tpl_stack_route">Cifras con ruta</string>
+    <string name="share_tpl_stack_plain">Cifras centradas</string>
+    <string name="share_tpl_route_stack">Ruta y 3 cifras</string>
+    <string name="share_tpl_banner">Banner</string>
+    <string name="share_tpl_pills">Etiquetas</string>
+    <string name="share_tpl_splits">Parciales por km</string>
+    <string name="share_tpl_rotated_route">Columna con ruta</string>
+    <string name="share_tpl_rotated_text">Columna de cifras</string>
+    <string name="share_tpl_start_time">Hora de inicio</string>
+    <string name="share_tpl_location">Ubicación</string>
+    <string name="share_tpl_date_ticket">Ticket de fecha</string>
+    <string name="share_label_start_time">Hora de inicio</string>
+    <string name="share_label_date">Fecha</string>
+    <string name="share_title_splits">Tiempos parciales por km</string>
+    <string name="share_title_splits_mi">Tiempos parciales por milla</string>
 </resources>
