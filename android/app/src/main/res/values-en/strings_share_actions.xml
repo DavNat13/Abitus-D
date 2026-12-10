@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sheet_actions">Actions</string>
+    <string name="share_action_save">Save</string>
+    <string name="share_action_copy_image">Copy image</string>
+    <string name="share_action_copy_link">Copy link</string>
+    <string name="share_action_instagram">Instagram</string>
+    <string name="share_action_whatsapp">WhatsApp</string>
+    <string name="share_action_more">More</string>
+    <string name="share_saved">Image saved to the gallery</string>
+    <string name="share_save_failed">Could not save the image</string>
+    <string name="share_copied_image">Image copied</string>
+    <string name="share_copied_link">Link copied</string>
+    <string name="share_app_missing">App not found</string>
+</resources>

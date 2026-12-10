@@ -32,6 +32,9 @@
             <action android:name="android.speech.RecognitionService" />
         </intent>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Share quick actions (Instagram, WhatsApp) shown only when installed (Fase 1 of 19f). -->
+        <package android:name="com.instagram.android" />
+        <package android:name="com.whatsapp" />
     </queries>
 
     <application

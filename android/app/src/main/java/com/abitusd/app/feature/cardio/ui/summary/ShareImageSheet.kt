@@ -1,6 +1,6 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import android.graphics.Bitmap
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -26,10 +26,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
-import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
-import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
@@ -37,10 +35,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val PREVIEW_SCALE = 1f
-private const val EXPORT_SCALE = 2f
 private val PREVIEW_HEIGHT = 360.dp
 
-/** Sheet to pick the shape and template of the activity image, with a live preview and the video. */
+/** Sheet to pick the shape and template of the activity image, with a live preview, quick actions and the video. */
 @Composable
 fun ShareImageSheet(
     card: ShareCard,
@@ -92,27 +89,21 @@ fun ShareImageSheet(
         )
         SectionTitle(stringResource(R.string.share_sheet_template))
         ShareTemplateGrid(card, format, template, palette) { template = it }
-        AppButton(
-            chooser,
-            {
-                exporting = true
-                scope.launch {
-                    val export =
-                        background.map?.let {
-                            captureBasemap(context, card.route, format, it.url, EXPORT_SCALE)
-                        }
-                    val bitmap: Bitmap =
-                        withContext(Dispatchers.Default) {
-                            ShareImage.render(card, format, colors, export, EXPORT_SCALE, template.layout)
-                        }
-                    withContext(Dispatchers.IO) { ShareImage.share(context, bitmap, chooser) }
+        SectionTitle(stringResource(R.string.share_sheet_actions))
+        ShareQuickActions(enabled = !exporting) { action ->
+            exporting = true
+            scope.launch {
+                try {
+                    ShareActions
+                        .perform(context, action, card, format, background, template.layout, colors, chooser)
+                        ?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+                } catch (e: Exception) {
+                    Toast.makeText(context, R.string.share_save_failed, Toast.LENGTH_SHORT).show()
+                } finally {
                     exporting = false
                 }
-            },
-            enabled = !exporting,
-            loading = exporting,
-            icon = AppIcons.Share,
-        )
+            }
+        }
         ShareVideoSection(card, format, background, colors, basemap, backdrop)
     }
 }

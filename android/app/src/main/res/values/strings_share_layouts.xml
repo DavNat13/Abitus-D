@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_tpl_clear">Transparente</string>
+    <string name="share_tpl_grid3">Cuadrícula 3</string>
+    <string name="share_tpl_grid6">Cuadrícula 6</string>
+    <string name="share_tpl_ticket">Ticket</string>
+    <string name="share_label_gain">Desnivel</string>
+    <string name="share_label_max_altitude">Altitud máxima</string>
+    <string name="share_label_total_duration">Duración total</string>
+    <string name="share_value_meters">%1$d m</string>
+    <string name="share_value_none">—</string>
+</resources>

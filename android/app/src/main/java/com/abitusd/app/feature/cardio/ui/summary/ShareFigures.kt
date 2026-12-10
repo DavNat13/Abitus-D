@@ -83,6 +83,7 @@ internal object ShareFigures {
         colors: ShareColors,
         u: Float,
         left: Boolean,
+        top: Float = 0f,
     ) {
         val pad = PAD * u
         val row = ROW * u
@@ -91,7 +92,7 @@ internal object ShareFigures {
         val width = (if (left) w * LEFT_SHARE - pad else w - 2 * pad) * FILL
         val size = ShareText.fitSize(figures.map { it.second }, VALUE * u, width, bold = true)
         val gaps = (figures.size - 1).coerceAtLeast(0)
-        val first = h / 2 - gaps * row / 2 + STACK_SHIFT * u
+        val first = (top + h) / 2 - gaps * row / 2 + STACK_SHIFT * u
         figures.forEachIndexed { i, (label, value) ->
             val y = first + i * row
             c.drawText(value, x, y, ShareText.paint(colors.text, size, colors, bold = true, align = align))

@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -24,8 +23,6 @@ import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.GpxWriter
 import com.abitusd.app.feature.cardio.domain.PolylineCodec
-import com.abitusd.app.feature.cardio.ui.CardioFormat
-import com.abitusd.app.feature.cardio.ui.CardioLabels
 import java.io.File
 
 /** Writes the route as GPX in the cache and opens the share sheet (no intermediate platform). */
@@ -66,43 +63,6 @@ fun GpxButton(row: CardioHistoryRow) {
         style = AppButtonStyle.Tonal,
         icon = AppIcons.Share,
     )
-}
-
-/** The share card of this activity: figures, place, route and the live figures of the video. */
-@Composable
-fun rememberShareCard(
-    row: CardioHistoryRow,
-    unit: DistanceUnit,
-    date: String,
-): ShareCard {
-    val context = LocalContext.current
-    val t = row.track
-    val start = PolylineCodec.decode(t.polyline).firstOrNull()
-    val place by produceState<String?>(null, row.sessionId) {
-        value = start?.let { ShareCity.nameAt(context, it.first, it.second) }
-    }
-    val unitLabel = stringResource(CardioLabels.unit(unit))
-    val watermark = stringResource(R.string.share_watermark)
-    val figures =
-        listOf(
-            stringResource(R.string.cardio_distance) to
-                "${CardioFormat.distance(t.distanceM, unit)} $unitLabel",
-            stringResource(R.string.cardio_pace_label) to
-                stringResource(R.string.share_pace_value, CardioFormat.pace(t.avgPaceSPerKm, unit), unitLabel),
-            stringResource(R.string.share_label_duration) to durationText(context, t.movingDurationS.toLong()),
-        )
-    return remember(row.sessionId, unit, date, place, figures, watermark) {
-        ShareCard(
-            title = row.title,
-            date = date,
-            figures = figures,
-            polyline = t.polyline,
-            watermark = watermark,
-            place = place.orEmpty(),
-            profile = CardioSummaries.decodeProfile(t.profile),
-            live = liveFigures(context, unit),
-        )
-    }
 }
 
 /** Button that opens the image card sheet (shape, background, preview, video) for this activity (11g A8). */

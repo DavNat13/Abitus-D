@@ -45,9 +45,9 @@ suspend fun captureBasemap(
             .withRegion(bounds)
             .withPadding(
                 (PAD_SIDE * scale).toInt(),
-                (PAD_TOP * scale).toInt(),
+                ((PAD_TOP + format.safeTop) * scale).toInt(),
                 (PAD_SIDE * scale).toInt(),
-                (PAD_BOTTOM * scale).toInt(),
+                ((PAD_BOTTOM + format.safeBottom) * scale).toInt(),
             ).withLogo(false)
             .withAttribution(false)
     return suspendCancellableCoroutine { cont ->

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_tpl_clear">Transparent</string>
+    <string name="share_tpl_grid3">Grid 3</string>
+    <string name="share_tpl_grid6">Grid 6</string>
+    <string name="share_tpl_ticket">Ticket</string>
+    <string name="share_label_gain">Elevation gain</string>
+    <string name="share_label_max_altitude">Max altitude</string>
+    <string name="share_label_total_duration">Total time</string>
+    <string name="share_value_meters">%1$d m</string>
+    <string name="share_value_none">—</string>
+</resources>

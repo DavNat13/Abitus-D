@@ -7,13 +7,18 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.theme.AppColors
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
 
-/** Shapes of the share card, in pixels at the base size (multiplied by the export scale). */
+/**
+ * Shapes of the share card, in pixels at the base size (multiplied by the export scale).
+ * [safeTop] and [safeBottom] are the bands the Instagram story covers with its profile bar and reply box.
+ */
 enum class ShareFormat(
     @StringRes val label: Int,
     val width: Int,
     val height: Int,
+    val safeTop: Int = 0,
+    val safeBottom: Int = 0,
 ) {
-    Story(R.string.share_format_story, BASE_WIDTH, STORY_HEIGHT),
+    Story(R.string.share_format_story, BASE_WIDTH, STORY_HEIGHT, STORY_SAFE_TOP, STORY_SAFE_BOTTOM),
     Portrait(R.string.share_format_portrait, BASE_WIDTH, PORTRAIT_HEIGHT),
     Square(R.string.share_format_square, BASE_WIDTH, BASE_WIDTH),
     Landscape(R.string.share_format_landscape, LANDSCAPE_WIDTH, BASE_WIDTH),
@@ -21,6 +26,8 @@ enum class ShareFormat(
 
 private const val BASE_WIDTH = 1080
 private const val STORY_HEIGHT = 1920
+private const val STORY_SAFE_TOP = 260
+private const val STORY_SAFE_BOTTOM = 340
 private const val PORTRAIT_HEIGHT = 1350
 private const val LANDSCAPE_WIDTH = 1440
 

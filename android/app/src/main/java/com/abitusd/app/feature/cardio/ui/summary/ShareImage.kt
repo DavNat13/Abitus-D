@@ -4,12 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import androidx.core.content.FileProvider
 import com.abitusd.app.feature.cardio.domain.PolylineCodec
 import com.abitusd.app.feature.cardio.domain.ProfilePoint
 import java.io.File
 
-/** Figures, splits and texts of the share card; the route is decoded from [polyline]. */
+/**
+ * Figures, splits and texts of the share card; the route is decoded from [polyline].
+ * [id] is the activity id (for the link); [extra] holds the figures of the six-figure grid.
+ */
 data class ShareCard(
     val title: String,
     val date: String,
@@ -19,6 +23,8 @@ data class ShareCard(
     val place: String = "",
     val profile: List<ProfilePoint> = emptyList(),
     val live: LiveFigures? = null,
+    val id: String = "",
+    val extra: List<Pair<String, String>> = emptyList(),
 ) {
     val route: List<Pair<Double, Double>> by lazy { PolylineCodec.decode(polyline) }
     val track: LiveTrack by lazy { LiveTrack(route, profile) }
@@ -37,6 +43,7 @@ data class ShareCard(
  */
 object ShareImage {
     private const val QUALITY = 100
+    private const val FILE = "abitus-activity.png"
 
     /** Renders at [scale] times the base size (2 for the export, 1 for the preview). */
     fun render(
@@ -51,23 +58,39 @@ object ShareImage {
         val w = format.width * scale
         val h = format.height * scale
         val bmp = Bitmap.createBitmap(w.toInt(), h.toInt(), Bitmap.Config.ARGB_8888)
-        ShareCanvas.draw(Canvas(bmp), card, w, h, colors, basemap, layout, progress)
+        val safeTop = format.safeTop.toFloat()
+        val safeBottom = format.safeBottom.toFloat()
+        ShareCanvas.draw(Canvas(bmp), card, w, h, colors, basemap, layout, progress, safeTop, safeBottom)
         return bmp
     }
 
+    /** Writes [bitmap] as PNG into the app cache and returns a content URI other apps can read. */
+    fun cacheUri(
+        context: Context,
+        bitmap: Bitmap,
+        name: String = FILE,
+    ): Uri {
+        val file = File(File(context.cacheDir, "share").apply { mkdirs() }, name)
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, QUALITY, it) }
+        return FileProvider.getUriForFile(context, context.packageName + ".files", file)
+    }
+
+    /** Sends the PNG to the system chooser, or straight to [pkg] when given (Instagram, WhatsApp). */
     fun share(
         context: Context,
         bitmap: Bitmap,
         chooser: String,
+        pkg: String? = null,
     ) {
-        val file = File(File(context.cacheDir, "share").apply { mkdirs() }, "abitus-activity.png")
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, QUALITY, it) }
-        val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
         val send =
             Intent(Intent.ACTION_SEND)
                 .setType("image/png")
-                .putExtra(Intent.EXTRA_STREAM, uri)
+                .putExtra(Intent.EXTRA_STREAM, cacheUri(context, bitmap))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(send, chooser))
+        if (pkg != null) {
+            context.startActivity(send.setPackage(pkg))
+        } else {
+            context.startActivity(Intent.createChooser(send, chooser))
+        }
     }
 }
