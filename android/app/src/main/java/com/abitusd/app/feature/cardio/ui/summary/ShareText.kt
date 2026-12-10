@@ -6,6 +6,8 @@ import android.graphics.Typeface
 /** Text paints of the card: face, tracking, shadow on maps, tabular numbers, muted labels, and sizes that fit. */
 internal object ShareText {
     private const val SHADOW = 0.12f
+    /** Translucent black (alpha 0x80): a soft halo instead of a muddy dark-blue smudge on clear cards. */
+    private const val SHADOW_COLOR = Int.MIN_VALUE
     private const val ALPHA_SHIFT = 24
     private const val MUTED_ALPHA = 0xB3
     private const val STEP = 0.02f
@@ -36,7 +38,7 @@ internal object ShareText {
             letterSpacing = tracking
             textAlign = align
             if (numeric) fontFeatureSettings = "tnum"
-            if (isClear(colors)) setShadowLayer(size * SHADOW, 0f, size * SHADOW / 2, colors.start)
+            if (isClear(colors)) setShadowLayer(size * SHADOW, 0f, size * SHADOW / 2, SHADOW_COLOR)
         }
 
     /** Largest size up to [size] (not below half of it) at which every text in [texts] fits in [maxWidth]. */
