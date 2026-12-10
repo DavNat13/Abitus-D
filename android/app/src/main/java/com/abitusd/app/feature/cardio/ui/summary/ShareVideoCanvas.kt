@@ -2,7 +2,6 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Paint
 import android.graphics.RectF
 import kotlin.math.ceil
 import kotlin.math.min
@@ -12,8 +11,7 @@ internal object ShareVideoCanvas {
     private const val BASE = 1080f
     private const val PAD = 72f
     private const val WATERMARK_Y = 56f
-    private const val WATERMARK = 30f
-    private const val TRACK = 0.12f
+    private const val LOGO_HEIGHT = 34f
     private const val TOP = 120f
     private const val BOTTOM = 480f
 
@@ -53,19 +51,10 @@ internal object ShareVideoCanvas {
         val points = ShareCanvas.routePoints(card, basemap, w, box)
         val count = ceil(card.route.size * progress).toInt()
         ShareRoute.draw(c, points.take(count), colors, u)
-        c.drawText(
-            card.watermark,
-            w / 2,
-            WATERMARK_Y * u,
-            ShareText.paint(
-                colors.text,
-                WATERMARK * u,
-                colors,
-                bold = true,
-                tracking = TRACK,
-                align = Paint.Align.CENTER,
-            ),
-        )
+        card.logos?.let { logos ->
+            val height = LOGO_HEIGHT * u
+            ShareLogo.draw(c, logos, colors, w / 2 - ShareLogo.width(height) / 2, WATERMARK_Y * u, height)
+        }
         ShareFigures.draw(c, card.figuresAt(count), w, h, colors, u)
         if (basemap != null) ShareCanvas.credit(c, w, h, colors, u)
     }

@@ -25,6 +25,7 @@ data class ShareCard(
     val live: LiveFigures? = null,
     val id: String = "",
     val extra: List<Pair<String, String>> = emptyList(),
+    val logos: ShareLogos? = null,
 ) {
     val route: List<Pair<Double, Double>> by lazy { PolylineCodec.decode(polyline) }
     val track: LiveTrack by lazy { LiveTrack(route, profile) }

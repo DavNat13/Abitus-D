@@ -61,6 +61,7 @@ fun rememberShareCard(
             live = liveFigures(context, unit),
             id = row.sessionId,
             extra = extra,
+            logos = ShareLogos.from(context),
         )
     }
 }

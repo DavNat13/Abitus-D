@@ -15,6 +15,7 @@ internal object ShareHeader {
     private const val TITLE = 84f
     private const val DATE = 36f
     private const val LOGO = 30f
+    private const val LOGO_HEIGHT = 34f
     private const val TRACK = 0.18f
     private const val PAD = 72f
 
@@ -35,8 +36,14 @@ internal object ShareHeader {
         val titled = dated || layout == ShareLayout.Column
         val bottomLogo = layout == ShareLayout.RouteOnly || layout == ShareLayout.FiguresOnly ||
             layout == ShareLayout.Ticket || (layout == ShareLayout.Full && clear)
-        val logoY = if (bottomLogo) bottom - LOGO_BOTTOM * u else top + LOGO_TOP * u
-        c.drawText(card.watermark, cx, logoY, ShareText.paint(colors.text, LOGO * u, colors, bold = true, tracking = TRACK, align = center))
+        val logoH = LOGO_HEIGHT * u
+        val logoTop = if (bottomLogo) bottom - LOGO_BOTTOM * u - logoH else top + LOGO_TOP * u
+        val logos = card.logos
+        if (logos != null) {
+            ShareLogo.draw(c, logos, colors, cx - ShareLogo.width(logoH) / 2, logoTop, logoH)
+        } else {
+            c.drawText(card.watermark, cx, logoTop + logoH, ShareText.paint(colors.text, LOGO * u, colors, bold = true, tracking = TRACK, align = center))
+        }
         if (!titled) return
         val titleSize = ShareText.fitSize(listOf(card.title), TITLE * u, w - 2 * PAD * u, bold = true)
         c.drawText(card.title, cx, top + TITLE_Y * u, ShareText.paint(colors.text, titleSize, colors, bold = true, align = center))
