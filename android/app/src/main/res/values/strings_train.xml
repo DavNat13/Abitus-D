@@ -25,8 +25,6 @@
     <string name="routine_reps">Repeticiones</string>
     <string name="routine_step_minus">Reducir %1$s</string>
     <string name="routine_step_plus">Aumentar %1$s</string>
-    <string name="routine_reps_min">Reps mín.</string>
-    <string name="routine_reps_max">Reps máx.</string>
     <string name="routine_load">Carga (%1$s)</string>
     <string name="routine_rpe">RPE</string>
     <string name="routine_rir">RIR</string>

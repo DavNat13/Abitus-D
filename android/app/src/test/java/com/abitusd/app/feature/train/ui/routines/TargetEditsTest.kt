@@ -27,7 +27,8 @@ class TargetEditsTest {
         assertNull(TargetEdits.rpe(base, "").targetRpe)
         assertNull(TargetEdits.rir(base, "").targetRir)
         assertNull(TargetEdits.rest(base, "").restSeconds)
-        assertNull(TargetEdits.repsMin(base, "").targetRepsMin)
+        assertNull(TargetEdits.repsSingle(base, "").targetRepsMin)
+        assertNull(TargetEdits.repsSingle(base, "").targetRepsMax)
     }
 
     @Test
@@ -41,9 +42,19 @@ class TargetEditsTest {
     }
 
     @Test
-    fun repsAndGroupAreMapped() {
-        assertEquals(8, TargetEdits.repsMin(base, "8").targetRepsMin)
-        assertEquals(12, TargetEdits.repsMax(base, "12").targetRepsMax)
+    fun singleRepsSetsBothBoundsToTheSameValue() {
+        val edited = TargetEdits.repsSingle(base.copy(targetRepsMin = 6, targetRepsMax = 10), "8")
+        assertEquals(8, edited.targetRepsMin)
+        assertEquals(8, edited.targetRepsMax)
+    }
+
+    @Test
+    fun repsAreCoercedToLimit() {
+        assertEquals(TargetEdits.MAX_REPS, TargetEdits.repsSingle(base, "5000").targetRepsMin)
+    }
+
+    @Test
+    fun groupIsMapped() {
         assertEquals("A", TargetEdits.group(base, "A").groupId)
     }
 }

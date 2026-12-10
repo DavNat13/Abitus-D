@@ -10,21 +10,24 @@ internal object TargetEdits {
     const val MAX_RPE = 10.0
     const val MAX_REST = 3600
     const val MAX_SETS = 99
+    const val MAX_REPS = 999
 
     fun sets(
         item: RoutineExerciseEntity,
         text: String,
     ) = item.copy(targetSets = text.toIntOrNull()?.coerceAtMost(MAX_SETS))
 
-    fun repsMin(
+    /**
+     * The screen edits one reps value: it is written to both bounds of the stored range, so the
+     * minimum shown is the target and the range stays consistent for the session and progression.
+     */
+    fun repsSingle(
         item: RoutineExerciseEntity,
         text: String,
-    ) = item.copy(targetRepsMin = text.toIntOrNull())
-
-    fun repsMax(
-        item: RoutineExerciseEntity,
-        text: String,
-    ) = item.copy(targetRepsMax = text.toIntOrNull())
+    ): RoutineExerciseEntity {
+        val reps = text.toIntOrNull()?.coerceAtMost(MAX_REPS)
+        return item.copy(targetRepsMin = reps, targetRepsMax = reps)
+    }
 
     fun load(
         item: RoutineExerciseEntity,
