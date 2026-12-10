@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Source: design/badges/badge_date_ticket_frame.svg (white fill, brand blue outline). -->
+<!-- Source: design/badges/badge_date_ticket_frame.svg (outline only, brand blue). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="120dp"
     android:height="160dp"
     android:viewportWidth="120"
     android:viewportHeight="160">
     <path
-        android:fillColor="#FFFFFFFF"
         android:pathData="M0,12 Q0,0 12,0 H108 Q120,0 120,12 V148 L112.5,160 L105,148 L97.5,160 L90,148 L82.5,160 L75,148 L67.5,160 L60,148 L52.5,160 L45,148 L37.5,160 L30,148 L22.5,160 L15,148 L7.5,160 L0,148 Z"
         android:strokeColor="#FF0135A8"
         android:strokeWidth="3"
