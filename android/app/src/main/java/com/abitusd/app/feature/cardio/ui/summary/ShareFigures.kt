@@ -14,11 +14,10 @@ internal object ShareFigures {
     private const val ROW = 170f
     private const val STACK_SHIFT = 52f
     private const val PLACE_UP = 248f
-    private const val PLACE_GAP = 120f
+    private const val STACK_BELOW = 40f
     private const val PLACE = 30f
-    private const val TRACK = 0.12f
+    private const val TRACK = 0.18f
     private const val FILL = 0.9f
-    private const val LEFT_SHARE = 0.6f
 
     fun draw(
         c: Canvas,
@@ -39,13 +38,13 @@ internal object ShareFigures {
                 value,
                 cx,
                 valueY,
-                ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER),
+                ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true),
             )
             c.drawText(
                 label.uppercase(),
                 cx,
                 labelY,
-                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER),
+                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
             )
         }
     }
@@ -69,43 +68,50 @@ internal object ShareFigures {
         )
     }
 
-    /**
-     * Figures one above another, each label over its value, centred on the card's middle line.
-     * [left] aligns the stack to the left edge (for a route behind it); otherwise it is centred.
-     * The city sits under the last figure with the same alignment.
-     */
+    /** Baseline of the first figure in a stack; shared with [stackBand] so the scrim lines up with the text. */
+    private fun stackFirst(
+        count: Int,
+        top: Float,
+        h: Float,
+        u: Float,
+    ): Float = (top + h) / 2 - (count - 1).coerceAtLeast(0) * ROW * u / 2 + STACK_SHIFT * u
+
+    /** Vertical span (top, bottom) of a stack with its labels, for the dark band behind it. */
+    fun stackBand(
+        count: Int,
+        top: Float,
+        h: Float,
+        u: Float,
+    ): Pair<Float, Float> {
+        val first = stackFirst(count, top, h, u)
+        val last = first + (count - 1).coerceAtLeast(0) * ROW * u
+        return (first - (LABEL_GAP + LABEL * 2) * u) to (last + STACK_BELOW * u)
+    }
+
+    /** Figures one above another, each label over its value, centred on the card's middle line. */
     fun stack(
         c: Canvas,
         figures: List<Pair<String, String>>,
-        place: String,
         w: Float,
         h: Float,
         colors: ShareColors,
         u: Float,
-        left: Boolean,
         top: Float = 0f,
     ) {
         val pad = PAD * u
         val row = ROW * u
-        val x = if (left) pad else w / 2
-        val align = if (left) Paint.Align.LEFT else Paint.Align.CENTER
-        val width = (if (left) w * LEFT_SHARE - pad else w - 2 * pad) * FILL
+        val width = (w - 2 * pad) * FILL
         val size = ShareText.fitSize(figures.map { it.second }, VALUE * u, width, bold = true)
-        val gaps = (figures.size - 1).coerceAtLeast(0)
-        val first = (top + h) / 2 - gaps * row / 2 + STACK_SHIFT * u
+        val first = stackFirst(figures.size, top, h, u)
         figures.forEachIndexed { i, (label, value) ->
             val y = first + i * row
-            c.drawText(value, x, y, ShareText.paint(colors.text, size, colors, bold = true, align = align))
+            c.drawText(value, w / 2, y, ShareText.paint(colors.text, size, colors, bold = true, align = Paint.Align.CENTER, numeric = true))
             c.drawText(
                 label.uppercase(),
-                x,
+                w / 2,
                 y - LABEL_GAP * u,
-                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = align),
+                ShareText.paint(colors.accent, LABEL * u, colors, tracking = TRACK, align = Paint.Align.CENTER, muted = true),
             )
         }
-        if (place.isBlank()) return
-        val last = first + gaps * row
-        val placeSize = ShareText.fitSize(listOf(place), PLACE * u, width, bold = false)
-        c.drawText(place, x, last + PLACE_GAP * u, ShareText.paint(colors.text, placeSize, colors, align = align))
     }
 }

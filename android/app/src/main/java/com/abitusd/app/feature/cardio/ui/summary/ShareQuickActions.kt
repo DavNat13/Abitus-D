@@ -14,9 +14,9 @@ import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 
-private const val COLUMNS = 3
+private const val COLUMNS = 2
 
-/** Quick actions under the template grid, three per row; actions for apps not installed are left out. */
+/** Quick actions under the template grid, two per row so labels fit; actions for apps not installed are left out. */
 @Composable
 internal fun ShareQuickActions(
     enabled: Boolean,

@@ -2,7 +2,6 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -62,13 +61,13 @@ fun ShareImageSheet(
             }
     }
     AppBottomSheet(chooser, onDismiss) {
-        // A transparent card is shown over a dark backdrop, so its white text can be judged.
+        // A transparent card is shown over a grey checkerboard, so its transparency and white text can be judged.
         val backdrop = if (background == ShareBackground.Clear) palette.textPrimary else Color.Transparent
         Box(
             Modifier
                 .fillMaxWidth()
                 .height(PREVIEW_HEIGHT)
-                .background(backdrop)
+                .transparencyBackdrop(background == ShareBackground.Clear)
                 .padding(AppSpacing.xs),
             contentAlignment = Alignment.Center,
         ) {

@@ -10,18 +10,10 @@ import kotlin.math.min
 /** Paints the card on [c]; sizes scale from the shorter side (1080 px base), text is centred except the credit. */
 internal object ShareCanvas {
     private const val BASE = 1080f
-    private const val PAD = 72f
-    private const val WATERMARK_Y = 56f
-    private const val TITLE_Y = 150f
-    private const val DATE_Y = 218f
-    private const val FOOTER = 470f
     private const val FOOTER_FADE = 1.1f
-    private const val TITLE = 84f
-    private const val DATE = 36f
-    private const val WATERMARK = 30f
     private const val CREDIT = 20f
     private const val CREDIT_LIFT = 0.4f
-    private const val TRACK = 0.12f
+    private const val PAD = 72f
     private const val CREDIT_TEXT = "© OpenFreeMap · © OpenStreetMap"
 
     /**
@@ -48,21 +40,25 @@ internal object ShareCanvas {
             basemap != null -> ShareScrim.drawBasemap(c, basemap, w, h)
             !clear -> ShareScrim.drawColour(c, w, h, colors)
         }
-        if (!clear) ShareScrim.drawScrims(c, w, h, colors, bottom - FOOTER * u * FOOTER_FADE)
+        if (!clear) ShareScrim.drawScrims(c, w, h, colors, bottom - ShareLayouts.FOOTER * u * FOOTER_FADE)
         if (layout.drawsRoute) {
             val box = ShareLayouts.routeBox(layout, w, top, bottom, u)
             val route = routePoints(card, basemap, w, box)
             ShareRoute.draw(c, route.take(ceil(route.size * progress).toInt()), colors, u)
         }
-        drawHeader(c, card, w, colors, u, full = layout != ShareLayout.RouteOnly, top = top)
+        if (layout == ShareLayout.Column && basemap != null) {
+            val (y0, y1) = ShareFigures.stackBand(card.figures.size, top, bottom, u)
+            ShareScrim.drawBand(c, w, y0, y1, colors)
+        }
+        ShareHeader.draw(c, card, w, colors, u, top, bottom, layout, clear)
         when (layout) {
             ShareLayout.Full -> {
                 ShareFigures.draw(c, card.figures, w, bottom, colors, u)
-                ShareFigures.place(c, card.place, w, bottom, colors, u)
+                if (!clear) ShareFigures.place(c, card.place, w, bottom, colors, u)
             }
 
             ShareLayout.Column, ShareLayout.FiguresOnly -> {
-                ShareFigures.stack(c, card.figures, card.place, w, bottom, colors, u, left = false, top = top)
+                ShareFigures.stack(c, card.figures, w, bottom, colors, u, top = top)
             }
 
             ShareLayout.RouteOnly -> {
@@ -89,39 +85,6 @@ internal object ShareCanvas {
         } else {
             fitRoute(card.route, box)
         }
-
-    private fun drawHeader(
-        c: Canvas,
-        card: ShareCard,
-        w: Float,
-        colors: ShareColors,
-        u: Float,
-        full: Boolean,
-        top: Float,
-    ) {
-        val cx = w / 2
-        val center = Paint.Align.CENTER
-        c.drawText(
-            card.watermark,
-            cx,
-            top + WATERMARK_Y * u,
-            ShareText.paint(colors.text, WATERMARK * u, colors, bold = true, tracking = TRACK, align = center),
-        )
-        if (!full) return
-        val titleSize = ShareText.fitSize(listOf(card.title), TITLE * u, w - 2 * PAD * u, bold = true)
-        c.drawText(
-            card.title,
-            cx,
-            top + TITLE_Y * u,
-            ShareText.paint(colors.text, titleSize, colors, bold = true, align = center),
-        )
-        c.drawText(
-            card.date.uppercase(),
-            cx,
-            top + DATE_Y * u,
-            ShareText.paint(colors.accent, DATE * u, colors, tracking = TRACK, align = center),
-        )
-    }
 
     /** Credit line, right-aligned, [bottom] points above the card's lower edge (above the story reply box). */
     internal fun credit(

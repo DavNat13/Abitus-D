@@ -1,7 +1,6 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +20,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -92,7 +90,6 @@ private fun ShareTemplateCell(
     }
     val label = stringResource(template.label)
     val shape = RoundedCornerShape(THUMB_RADIUS)
-    val backdrop = if (template.background == ShareBackground.Clear) palette.textPrimary else Color.Transparent
     val ring = if (selected) palette.primary else palette.outline
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -103,7 +100,7 @@ private fun ShareTemplateCell(
                 .fillMaxWidth()
                 .aspectRatio(format.width.toFloat() / format.height)
                 .clip(shape)
-                .background(backdrop)
+                .transparencyBackdrop(template.background == ShareBackground.Clear)
                 .border(BORDER, ring, shape),
             contentAlignment = Alignment.Center,
         ) {

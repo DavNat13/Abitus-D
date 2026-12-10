@@ -10,6 +10,8 @@ internal object ShareScrim {
     private const val TOP_SCRIM = 0.26f
     private const val ALPHA_MASK = 0x00FFFFFF
     private const val SIDE_WIDTH = 0.62f
+    private const val BAND_IN = 0.25f
+    private const val BAND_OUT = 0.75f
 
     fun drawBasemap(
         c: Canvas,
@@ -54,6 +56,29 @@ internal object ShareScrim {
         val clearColor = solid and ALPHA_MASK
         c.drawRect(0f, 0f, w, top, gradient(0f, 0f, 0f, top, solid, clearColor))
         c.drawRect(0f, bottom, w, h, gradient(0f, bottom, 0f, h, clearColor, solid))
+    }
+
+    /** Soft dark band from [y0] to [y1] behind a block of text on a map, fading out at both ends. */
+    fun drawBand(
+        c: Canvas,
+        w: Float,
+        y0: Float,
+        y1: Float,
+        colors: ShareColors,
+    ) {
+        val solid = colors.scrim
+        val clear = solid and ALPHA_MASK
+        val shader =
+            LinearGradient(
+                0f,
+                y0,
+                0f,
+                y1,
+                intArrayOf(clear, solid, solid, clear),
+                floatArrayOf(0f, BAND_IN, BAND_OUT, 1f),
+                Shader.TileMode.CLAMP,
+            )
+        c.drawRect(0f, y0, w, y1, Paint().apply { this.shader = shader })
     }
 
     private fun gradient(

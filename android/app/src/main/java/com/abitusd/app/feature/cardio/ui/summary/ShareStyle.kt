@@ -59,48 +59,34 @@ enum class ShareBackground(
             Clear -> Color.Transparent
         }
 
-    /** Colors of the card as ARGB for the canvas, from the theme tokens. */
+    /**
+     * Colours of the card as ARGB. Two colours only: the route blue, and the text, which is white on dark
+     * cards and near black on light maps. Labels use the same text colour, at 70 percent opacity.
+     */
     fun colors(c: AppColors): ShareColors =
         when (this) {
-            MapDark -> {
-                style(c.ink, c.navy, c.onHero, c.heroAccent, c.ink, DARK_SCRIM)
-            }
-
-            MapLight, MapLiberty, MapBright, MapFiord -> {
-                style(
-                    c.background,
-                    c.surfaceSoft,
-                    c.textPrimary,
-                    c.primary,
-                    c.background,
-                    LIGHT_SCRIM,
-                )
-            }
-
-            Dark -> {
-                style(c.ink, c.navy, c.onHero, c.heroAccent, c.ink, DARK_SCRIM)
-            }
-
-            Clear -> {
-                style(c.ink, c.ink, c.onHero, c.heroAccent, c.ink, 0)
-            }
+            MapDark, Dark -> style(c.ink, c.navy, c.onHero, DARK_SCRIM, c.primary)
+            MapLight, MapLiberty, MapBright, MapFiord -> style(c.background, c.surfaceSoft, c.ink, LIGHT_SCRIM, c.primary)
+            Clear -> style(c.ink, c.ink, c.onHero, 0, c.primary)
         }
 
     private fun style(
         start: Color,
         end: Color,
         text: Color,
-        accent: Color,
-        halo: Color,
         alpha: Int,
-    ) = ShareColors(
-        start = start.toArgb(),
-        end = end.toArgb(),
-        text = text.toArgb(),
-        accent = accent.toArgb(),
-        halo = halo.toArgb(),
-        scrim = start.toArgb() and ALPHA_MASK or (alpha shl ALPHA_SHIFT),
-    )
+        route: Color,
+    ): ShareColors {
+        val textArgb = text.toArgb()
+        return ShareColors(
+            start = start.toArgb(),
+            end = end.toArgb(),
+            text = textArgb,
+            accent = textArgb,
+            route = route.toArgb(),
+            scrim = start.toArgb() and ALPHA_MASK or (alpha shl ALPHA_SHIFT),
+        )
+    }
 
     private companion object {
         const val DARK_SCRIM = 0xD9
@@ -110,12 +96,12 @@ enum class ShareBackground(
     }
 }
 
-/** Colors of the card as ARGB: gradient start and end, text, accent and the scrim behind the figures. */
+/** Colors of the card as ARGB: gradient start and end, text, label accent, route blue and the scrim behind the figures. */
 data class ShareColors(
     val start: Int,
     val end: Int,
     val text: Int,
     val accent: Int,
-    val halo: Int,
+    val route: Int,
     val scrim: Int,
 )

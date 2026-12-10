@@ -7,14 +7,14 @@ import android.graphics.Paint
 /** Ticket: a dashed stub with one row per figure, label on the left and value on the right, dashed rules between rows. */
 internal object ShareLayoutTicket {
     /** Height of the ticket list in base px, reserved under the route (three rows and the stub line). */
-    const val BLOCK = 380f
-    private const val ROW = 120f
+    const val BLOCK = 680f
+    private const val ROW = 96f
     private const val LABEL = 30f
     private const val VALUE = 56f
     private const val RULE = 3f
     private const val DASH_ON = 14f
     private const val DASH_OFF = 10f
-    private const val TRACK = 0.12f
+    private const val TRACK = 0.18f
     private const val FILL = 0.45f
     private const val TEXT_AT = 0.62f
 
@@ -41,13 +41,13 @@ internal object ShareLayoutTicket {
                 label.uppercase(),
                 pad,
                 baseline,
-                ShareText.paint(colors.accent, labelSize, colors, tracking = TRACK, align = Paint.Align.LEFT),
+                ShareText.paint(colors.accent, labelSize, colors, tracking = TRACK, align = Paint.Align.LEFT, muted = true),
             )
             c.drawText(
                 value,
                 w - pad,
                 baseline,
-                ShareText.paint(colors.text, valueSize, colors, bold = true, align = Paint.Align.RIGHT),
+                ShareText.paint(colors.text, valueSize, colors, bold = true, align = Paint.Align.RIGHT, numeric = true),
             )
             if (i < figures.lastIndex) {
                 val y = rowTop + row

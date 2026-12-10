@@ -3,10 +3,11 @@ package com.abitusd.app.feature.cardio.ui.summary
 import android.graphics.Paint
 import android.graphics.Typeface
 
-/** Text paints of the card: face, tracking, shadow on maps, and sizes that fit their space. */
+/** Text paints of the card: face, tracking, shadow on maps, tabular numbers, muted labels, and sizes that fit. */
 internal object ShareText {
     private const val SHADOW = 0.12f
     private const val ALPHA_SHIFT = 24
+    private const val MUTED_ALPHA = 0xB3
     private const val STEP = 0.02f
     private const val MIN_RATIO = 0.5f
 
@@ -15,6 +16,9 @@ internal object ShareText {
 
     fun face(bold: Boolean): Typeface = if (bold) Typeface.create(Typeface.DEFAULT, Typeface.BOLD) else Typeface.DEFAULT
 
+    /**
+     * [numeric] uses tabular figures so values line up; [muted] paints at 70 percent opacity, for labels.
+     */
     fun paint(
         color: Int,
         size: Float,
@@ -22,13 +26,16 @@ internal object ShareText {
         bold: Boolean = false,
         tracking: Float = 0f,
         align: Paint.Align = Paint.Align.LEFT,
+        numeric: Boolean = false,
+        muted: Boolean = false,
     ): Paint =
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
-            this.color = color
+            this.color = if (muted) (color and 0x00FFFFFF) or (MUTED_ALPHA shl ALPHA_SHIFT) else color
             textSize = size
             typeface = face(bold)
             letterSpacing = tracking
             textAlign = align
+            if (numeric) fontFeatureSettings = "tnum"
             if (isClear(colors)) setShadowLayer(size * SHADOW, 0f, size * SHADOW / 2, colors.start)
         }
 

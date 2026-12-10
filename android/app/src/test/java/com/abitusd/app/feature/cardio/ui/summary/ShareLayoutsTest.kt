@@ -22,12 +22,12 @@ class ShareLayoutsTest {
     fun fullLayoutRouteFitsBetweenStoryBands() {
         val top = 260f
         val bottom = 1580f
-        val t =ShareLayouts.routeTop(ShareLayout.Full, top, 1f)
+        val t = ShareLayouts.routeTop(ShareLayout.Full, top, 1f)
         val b = ShareLayouts.routeBottom(ShareLayout.Full, bottom, 1f)
         assertTrue(t >= top)
         assertTrue(b <= bottom)
-        assertEquals(top + 250f, t, delta)
-        assertEquals(bottom - 470f, b, delta)
+        assertEquals(top + 290f, t, delta)
+        assertEquals(bottom - 520f, b, delta)
     }
 
     @Test
