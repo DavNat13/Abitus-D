@@ -52,7 +52,7 @@ enum class ShareTemplate(
     ClearFull(R.string.share_tpl_clear, ShareBackground.Clear, ShareLayout.Full),
     Grid3(R.string.share_tpl_grid3, ShareBackground.Clear, ShareLayout.Grid3),
     Grid6(R.string.share_tpl_grid6, ShareBackground.Dark, ShareLayout.Grid6),
-    Ticket(R.string.share_tpl_ticket, ShareBackground.Clear, ShareLayout.Ticket),
+    Ticket(R.string.share_tpl_ticket, ShareBackground.Dark, ShareLayout.Ticket),
     StackRoute(R.string.share_tpl_stack_route, ShareBackground.Clear, ShareLayout.StackRoute),
     StackPlain(R.string.share_tpl_stack_plain, ShareBackground.Clear, ShareLayout.StackPlain),
     RouteStack(R.string.share_tpl_route_stack, ShareBackground.Clear, ShareLayout.RouteStack),

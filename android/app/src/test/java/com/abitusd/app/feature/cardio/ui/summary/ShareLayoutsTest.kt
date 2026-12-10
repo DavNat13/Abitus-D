@@ -79,7 +79,7 @@ class ShareLayoutsTest {
     fun clearAndDarkTemplatesUseTheRightBackground() {
         assertEquals(ShareBackground.Clear, ShareTemplate.ClearFull.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Grid3.background)
-        assertEquals(ShareBackground.Clear, ShareTemplate.Ticket.background)
+        assertEquals(ShareBackground.Dark, ShareTemplate.Ticket.background)
         assertEquals(ShareBackground.Dark, ShareTemplate.Grid6.background)
     }
 

@@ -35,10 +35,11 @@ class ShareSceneComposeTest {
     }
 
     @Test
-    fun ticketHasOneRowPerFigureAndAPerforation() {
-        val items = placed(ShareLayout.Ticket, testCard(n = 6))
-        assertEquals(6, items.filterIsInstance<Placed.Rule>().count { it.dashed })
-        assertEquals(6, items.texts().count { it.tone == Tone.MUTED && it.size == 26f })
+    fun ticketHasOneLeaderRowPerFigureAndTheCityOnTheLastLine() {
+        val items = placed(ShareLayout.Ticket, testCard(n = 6, place = "Madrid"))
+        assertEquals(6, items.texts().count { it.value.startsWith(".") })
+        assertTrue(items.texts().all { it.tone == Tone.INK })
+        assertTrue(items.texts().any { it.value.endsWith("· Madrid") })
     }
 
     @Test
