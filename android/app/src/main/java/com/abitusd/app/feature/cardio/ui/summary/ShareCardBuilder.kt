@@ -69,7 +69,8 @@ fun rememberShareCard(
     val splitsTitle = stringResource(if (unit == DistanceUnit.KM) R.string.share_title_splits else R.string.share_title_splits_mi)
     return remember(row.sessionId, unit, date, place, figures, extra, watermark) {
         ShareCard(
-            title = row.title,
+            // The activity type (for example "Carrera") is not shown on the card: no title.
+            title = "",
             date = date,
             figures = figures,
             polyline = t.polyline,
