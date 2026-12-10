@@ -14,6 +14,7 @@ enum class ShareBadge(@DrawableRes val res: Int) {
     StartTime(R.drawable.ic_share_badge_start_time),
     Location(R.drawable.ic_share_badge_location_pin),
     DateTicket(R.drawable.ic_share_badge_date_ticket_frame),
+    Shoe(R.drawable.ic_share_badge_shoe),
 }
 
 /**

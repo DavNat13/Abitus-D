@@ -43,6 +43,7 @@ internal sealed interface Placed {
         override val box: ShareRect,
         val badge: ShareBadge,
         val tinted: Boolean,
+        val routeTint: Boolean = false,
     ) : Placed
 
     data class Logo(

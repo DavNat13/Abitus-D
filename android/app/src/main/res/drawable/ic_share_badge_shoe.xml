@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Source: design/badges/badge_shoe.svg. White base so the tint can be set per template (the route blue here). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M2,16 V19 Q2,20 3,20 H20 Q22,20 22,18 V16.5 Q22,15 20.5,15 H16 Q14,15 12,12.5 Q10,10 8,10 H6 Q4,10 4,12 V16 Z" />
+</vector>
