@@ -16,11 +16,18 @@
   .label { font-size: 13px; padding: 8px 12px 0; font-weight: 500; }
   .sizes { display: flex; align-items: flex-end; gap: 16px; padding: 12px; flex-wrap: wrap; }
   .sizes div { font-size: 11px; text-align: center; }
+  /* Tint preview: a blue fill masked by the white SVG, so light backgrounds show brand blue. */
+  .tint { background: #0135A8; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+  .tint-start { -webkit-mask-image: url(badge_start_time.svg); mask-image: url(badge_start_time.svg); }
+  .tint-pin { -webkit-mask-image: url(badge_location_pin.svg); mask-image: url(badge_location_pin.svg); }
+  .s1 { width: 24px; height: 24px; } .s2 { width: 48px; height: 48px; } .s4 { width: 96px; height: 96px; }
 </style>
 </head>
 <body>
 <h1>Badges de la Fase 2 (fuente SVG en design/badges)</h1>
 <div class="row">
+
   <div class="card light"><div class="label">badge_pr_trophy (64 x 64)</div>
     <div class="sizes"><div><img src="badge_pr_trophy.svg" width="64" height="64" alt="Récord personal"><br>1x</div><div><img src="badge_pr_trophy.svg" width="128" height="128" alt=""><br>2x</div><div><img src="badge_pr_trophy.svg" width="256" height="256" alt=""><br>4x</div></div></div>
   <div class="card dark"><div class="label">badge_pr_trophy (fondo oscuro)</div>
@@ -28,18 +35,18 @@
   <div class="card checker"><div class="label">badge_pr_trophy (transparencia)</div>
     <div class="sizes"><div><img src="badge_pr_trophy.svg" width="64" height="64" alt=""><br>1x</div><div><img src="badge_pr_trophy.svg" width="128" height="128" alt=""><br>2x</div><div><img src="badge_pr_trophy.svg" width="256" height="256" alt=""><br>4x</div></div></div>
 
-  <div class="card light"><div class="label">badge_start_time (24 x 24)</div>
+  <div class="card light"><div class="label">badge_start_time (fondo claro, tint azul)</div>
+    <div class="sizes"><div><span class="tint tint-start s1" style="display:inline-block"></span><br>1x</div><div><span class="tint tint-start s2" style="display:inline-block"></span><br>2x</div><div><span class="tint tint-start s4" style="display:inline-block"></span><br>4x</div></div></div>
+  <div class="card dark"><div class="label">badge_start_time (fondo oscuro, blanco)</div>
     <div class="sizes"><div><img src="badge_start_time.svg" width="24" height="24" alt="Hora de inicio"><br>1x</div><div><img src="badge_start_time.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_start_time.svg" width="96" height="96" alt=""><br>4x</div></div></div>
-  <div class="card dark"><div class="label">badge_start_time (fondo oscuro)</div>
-    <div class="sizes"><div><img src="badge_start_time.svg" width="24" height="24" alt=""><br>1x</div><div><img src="badge_start_time.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_start_time.svg" width="96" height="96" alt=""><br>4x</div></div></div>
-  <div class="card checker"><div class="label">badge_start_time (transparencia)</div>
+  <div class="card checker"><div class="label">badge_start_time (transparencia, blanco)</div>
     <div class="sizes"><div><img src="badge_start_time.svg" width="24" height="24" alt=""><br>1x</div><div><img src="badge_start_time.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_start_time.svg" width="96" height="96" alt=""><br>4x</div></div></div>
 
-  <div class="card light"><div class="label">badge_location_pin (24 x 24)</div>
+  <div class="card light"><div class="label">badge_location_pin (fondo claro, tint azul)</div>
+    <div class="sizes"><div><span class="tint tint-pin s1" style="display:inline-block"></span><br>1x</div><div><span class="tint tint-pin s2" style="display:inline-block"></span><br>2x</div><div><span class="tint tint-pin s4" style="display:inline-block"></span><br>4x</div></div></div>
+  <div class="card dark"><div class="label">badge_location_pin (fondo oscuro, blanco)</div>
     <div class="sizes"><div><img src="badge_location_pin.svg" width="24" height="24" alt="Ubicación"><br>1x</div><div><img src="badge_location_pin.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_location_pin.svg" width="96" height="96" alt=""><br>4x</div></div></div>
-  <div class="card dark"><div class="label">badge_location_pin (fondo oscuro)</div>
-    <div class="sizes"><div><img src="badge_location_pin.svg" width="24" height="24" alt=""><br>1x</div><div><img src="badge_location_pin.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_location_pin.svg" width="96" height="96" alt=""><br>4x</div></div></div>
-  <div class="card checker"><div class="label">badge_location_pin (transparencia)</div>
+  <div class="card checker"><div class="label">badge_location_pin (transparencia, blanco)</div>
     <div class="sizes"><div><img src="badge_location_pin.svg" width="24" height="24" alt=""><br>1x</div><div><img src="badge_location_pin.svg" width="48" height="48" alt=""><br>2x</div><div><img src="badge_location_pin.svg" width="96" height="96" alt=""><br>4x</div></div></div>
 
   <div class="card light"><div class="label">badge_date_ticket_frame (120 x 160)</div>
