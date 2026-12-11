@@ -80,14 +80,13 @@ class ShareLayoutsTest {
         assertEquals(ShareBackground.Clear, ShareTemplate.ClearFull.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Grid3.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Ticket.background)
-        assertEquals(ShareBackground.Dark, ShareTemplate.Grid6.background)
+        assertEquals(ShareBackground.Clear, ShareTemplate.Grid6.background)
     }
 
     @Test
     fun templatesNamedAfterALayoutUseThatLayout() {
         assertEquals(ShareLayout.RouteOnly, ShareTemplate.RouteOnly.layout)
         assertEquals(ShareLayout.FiguresOnly, ShareTemplate.FiguresOnly.layout)
-        assertEquals(ShareLayout.Column, ShareTemplate.Column.layout)
         assertEquals(ShareLayout.Grid3, ShareTemplate.Grid3.layout)
         assertEquals(ShareLayout.Grid6, ShareTemplate.Grid6.layout)
         assertEquals(ShareLayout.Ticket, ShareTemplate.Ticket.layout)

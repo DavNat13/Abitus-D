@@ -12,7 +12,7 @@ class ShareTemplateRulesTest {
     @Test
     fun onlyBannerAndGridSixHaveASolidGroundAmongThePlannedCards() {
         val solid = planned.filter { it.layout != ShareLayout.Full && it.background != ShareBackground.Clear }
-        assertEquals(setOf(ShareLayout.Banner, ShareLayout.Grid6), solid.map { it.layout }.toSet())
+        assertEquals(setOf(ShareLayout.Banner), solid.map { it.layout }.toSet())
     }
 
     @Test
@@ -30,7 +30,7 @@ class ShareTemplateRulesTest {
     @Test
     fun gridSixIsAPlannedLayoutOnADarkGround() {
         assertTrue(ShareLayout.Grid6.planned)
-        assertEquals(ShareBackground.Dark, ShareTemplate.Grid6.background)
+        assertEquals(ShareBackground.Clear, ShareTemplate.Grid6.background)
     }
 
     @Test

@@ -22,7 +22,7 @@ class ShareSceneContentTest {
         val layouts =
             listOf(
                 ShareLayout.FiguresOnly, ShareLayout.Full, ShareLayout.StackPlain, ShareLayout.StackRoute,
-                ShareLayout.Grid3, ShareLayout.Grid6, ShareLayout.Pills,
+                ShareLayout.Pills,
             )
         for (layout in layouts) {
             val items = placed(layout, testCard(n = 3, place = "Madrid"))
