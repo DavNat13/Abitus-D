@@ -17,7 +17,8 @@ internal object ShareLayoutTicket {
     private const val LEADER_GAP = 18f
     private const val DOT_TRACK = 0.4f
     private const val META_BASE = 30f
-    private const val META_GAP = 64f
+    private const val META_GAP = 20f
+    private const val ROUTE_BOTTOM_GAP = 64f
     private const val META_FIT = 0.96f
 
     fun plan(
@@ -33,15 +34,38 @@ internal object ShareLayoutTicket {
         val lockupTop = listTop - f.dy(LOCKUP_GAP) - f.dy(LOCKUP)
         ShareHeader.lockup(b, card, f.left, lockupTop, f.dy(LOCKUP))
         if (card.route.size >= 2) {
-            b.route(f.routeBox(f.left, f.right, f.z0 + f.dy(ROUTE_TOP), lockupTop - f.dy(ROUTE_GAP)))
+            val routeBottom = f.z1 - f.dy(ROUTE_BOTTOM_GAP) - step * figures.size - f.dy(LOCKUP_GAP + LOCKUP + ROUTE_GAP)
+            b.route(f.routeBox(f.left, f.right, f.z0 + f.dy(ROUTE_TOP), routeBottom))
         }
-        val rows = figures.map { rowText(it) }
-        val size = b.fitText(rows, ROW_BASE, f.cw * ROW_FIT)
-        figures.forEachIndexed { i, figure ->
-            val baseline = listTop + (i + 0.5f) * step + CAP_HEIGHT * size / 2
-            row(b, figure, size, baseline)
-        }
+        rows(b, figures, listTop)
         meta(b, card)
+    }
+
+    /** Ticket 2: the lockup and the leader rows only, centred as a group in the zone. */
+    fun data(
+        b: SceneBuilder,
+        card: ShareCard,
+    ) {
+        val f = b.frame
+        val figures = card.all
+        if (figures.isEmpty()) return
+        val list = f.dy(ROW) * figures.size
+        val top = (f.z0 + f.z1) / 2 - (f.dy(LOCKUP) + f.dy(LOCKUP_GAP) + list) / 2
+        ShareHeader.lockup(b, card, f.left, top, f.dy(LOCKUP))
+        rows(b, figures, top + f.dy(LOCKUP) + f.dy(LOCKUP_GAP))
+    }
+
+    private fun rows(
+        b: SceneBuilder,
+        figures: List<ShareFigure>,
+        listTop: Float,
+    ) {
+        val f = b.frame
+        val step = f.dy(ROW)
+        val size = b.fitText(figures.map { rowText(it) }, ROW_BASE, f.cw * ROW_FIT)
+        figures.forEachIndexed { i, figure ->
+            row(b, figure, size, listTop + (i + 0.5f) * step + CAP_HEIGHT * size / 2)
+        }
     }
 
     private fun rowText(figure: ShareFigure): String = listOf(figure.label, figure.value, figure.unit).filter { it.isNotEmpty() }.joinToString(" ")

@@ -12,6 +12,7 @@ internal object ShareLayoutStack {
     private const val OPTICAL_UP = 24f
     private const val SHRINK_STEP = 8f
 
+    /** Every figure with the label above and one value size for all; the stack is centred. */
     fun plain(
         b: SceneBuilder,
         card: ShareCard,
@@ -20,30 +21,24 @@ internal object ShareLayoutStack {
         val bodyTop = ShareHeader.plan(b, card)
         val figures = card.all
         if (figures.isEmpty()) return
-        val many = figures.size >= 4
         val bodyHeight = f.z1 - bodyTop - f.dy(OPTICAL_UP)
         var gap = f.dy(GAP_PLAIN)
         var shrink = 0f
-        var items = plainItems(b, figures, many, shrink)
-        while (b.stackHeight(items, gap) > bodyHeight && shrink < MAX_SHRINK) {
+        var size = plainSize(b, figures, shrink)
+        while (ShareLabeled.columnHeight(f, figures.size, size, gap) > bodyHeight && shrink < MAX_SHRINK) {
             if (gap > f.dy(GAP_MIN)) gap = f.dy(GAP_MIN) else shrink += SHRINK_STEP
-            items = plainItems(b, figures, many, shrink)
+            size = plainSize(b, figures, shrink)
         }
         val centre = (bodyTop + f.z1) / 2 - f.dy(OPTICAL_UP)
-        b.stack(items, gap, centre - b.stackHeight(items, gap) / 2, f.cx)
+        ShareLabeled.column(b, figures, size, gap, centre - ShareLabeled.columnHeight(f, figures.size, size, gap) / 2, f.cx)
     }
 
-    /** First figure: display 128; the others: 80 with four or more figures, 96 with three or fewer. */
-    private fun plainItems(
+    /** One value size: 80 with four or more figures, 96 with fewer, shrunk until the widest fits. */
+    private fun plainSize(
         b: SceneBuilder,
         figures: List<ShareFigure>,
-        many: Boolean,
         shrink: Float,
-    ): List<Stacked> {
-        val first = b.fitLevel(figures.take(1), DISPLAY - shrink, b.frame.cw)
-        val rest = if (figures.size > 1) b.fitLevel(figures.drop(1), (if (many) MEDIUM else LARGE) - shrink, b.frame.cw) else first
-        return figures.mapIndexed { i, figure -> if (i == 0) Stacked(figure, first, LABEL_BASE) else Stacked(figure, rest, LABEL_BASE) }
-    }
+    ): Float = ShareLabeled.size(b, figures, (if (figures.size >= 4) MEDIUM else LARGE) - shrink, b.frame.cw)
 
     /** Route above the three base figures, which stack from the bottom edge; the route gets what the stack leaves. */
     fun withRoute(
@@ -63,7 +58,6 @@ internal object ShareLayoutStack {
         b.stack(items, f.dy(GAP_ROUTE), pileTop, f.cx)
     }
 
-    private const val DISPLAY = 128f
     private const val LARGE = 96f
     private const val MEDIUM = 80f
     private const val ROUTE_HERO = 112f

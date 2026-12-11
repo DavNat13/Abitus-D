@@ -37,6 +37,7 @@ internal fun SceneBuilder.valueGroup(
     baseline: Float,
     anchor: Anchor = Anchor.CENTER,
     plain: Boolean = false,
+    unitTone: Tone = Tone.MUTED,
 ) {
     val total = groupWidth(figure, size)
     val left =
@@ -47,7 +48,7 @@ internal fun SceneBuilder.valueGroup(
         }
     val value = text(figure.value, left, baseline, size, Anchor.LEFT, bold = true, numeric = true, plain = plain)
     if (figure.unit.isNotEmpty()) {
-        text(figure.unit, value.right + frame.dx(UNIT_GAP), baseline, unitSize(size), Anchor.LEFT, Tone.MUTED, plain = plain)
+        text(figure.unit, value.right + frame.dx(UNIT_GAP), baseline, unitSize(size), Anchor.LEFT, unitTone, plain = plain)
     }
 }
 

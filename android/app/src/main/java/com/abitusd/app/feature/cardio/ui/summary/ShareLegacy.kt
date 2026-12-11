@@ -5,8 +5,8 @@ import kotlin.math.ceil
 import kotlin.math.min
 
 /**
- * Painters of the layouts that keep their original arrangement: RouteOnly (route with the logo at the bottom),
- * Column (route with the figures stacked on it, logo at the top) and RouteStack (three figures over the route).
+ * Painters of the layouts that keep their original arrangement: RouteOnly (route with the logo at the bottom)
+ * and Column (route with the figures stacked on it, logo at the top).
  */
 internal object ShareLegacy {
     private const val BASE = 1080f
@@ -14,9 +14,6 @@ internal object ShareLegacy {
     private const val LOGO_HEIGHT = 34f
     private const val LOGO_EDGE = 40f
     private const val LOGO_TOP = 56f
-    private const val ROUTE_TOP = 60f
-    private const val LOGO_CLEAR = 134f
-    private const val PAD = 72f
 
     fun draw(
         c: Canvas,
@@ -49,7 +46,6 @@ internal object ShareLegacy {
                 ShareFigures.stack(c, card.figures, w, bottom, colors, u, top = top)
             }
 
-            ShareLayout.RouteStack -> drawRouteStack(c, card, w, top, bottom, colors, u)
             else -> Unit
         }
     }
@@ -66,23 +62,6 @@ internal object ShareLegacy {
     ) {
         val points = ShareCanvas.routePoints(card, basemap, w, box)
         ShareRoute.draw(c, points.take(ceil(points.size * progress).toInt()), colors, u)
-    }
-
-    /** Three figures in the upper part, the route below them and the logo at the bottom. */
-    private fun drawRouteStack(
-        c: Canvas,
-        card: ShareCard,
-        w: Float,
-        top: Float,
-        bottom: Float,
-        colors: ShareColors,
-        u: Float,
-    ) {
-        val middle = (top + bottom) / 2
-        ShareFigures.stack(c, card.figures, w, middle, colors, u, top = top)
-        val box = ShareRect(PAD * u, middle + ROUTE_TOP * u, w - PAD * u, bottom - LOGO_CLEAR * u)
-        ShareRoute.draw(c, ShareCanvas.routePoints(card, null, w, box), colors, u)
-        logo(c, card, w, colors, u, bottom - LOGO_EDGE * u - LOGO_HEIGHT * u)
     }
 
     private fun logo(

@@ -80,6 +80,7 @@ class ShareLayoutsTest {
         assertEquals(ShareBackground.Clear, ShareTemplate.ClearFull.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Grid3.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Ticket.background)
+        assertEquals(ShareBackground.Clear, ShareTemplate.TicketData.background)
         assertEquals(ShareBackground.Clear, ShareTemplate.Grid6.background)
     }
 
@@ -89,6 +90,8 @@ class ShareLayoutsTest {
         assertEquals(ShareLayout.Grid3, ShareTemplate.Grid3.layout)
         assertEquals(ShareLayout.Grid6, ShareTemplate.Grid6.layout)
         assertEquals(ShareLayout.Ticket, ShareTemplate.Ticket.layout)
+        assertEquals(ShareLayout.TicketData, ShareTemplate.TicketData.layout)
+        assertEquals(ShareTemplate.Ticket.ordinal + 1, ShareTemplate.TicketData.ordinal)
     }
 
     @Test

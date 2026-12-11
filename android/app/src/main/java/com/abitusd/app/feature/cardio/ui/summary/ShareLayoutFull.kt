@@ -21,6 +21,10 @@ internal object ShareLayoutFull {
         b: SceneBuilder,
         card: ShareCard,
     ) {
+        if (!b.frame.basemap) {
+            ShareLayoutClear.plan(b, card)
+            return
+        }
         if (card.route.size < 2) {
             ShareLayoutGrid.grid3(b, card)
             return

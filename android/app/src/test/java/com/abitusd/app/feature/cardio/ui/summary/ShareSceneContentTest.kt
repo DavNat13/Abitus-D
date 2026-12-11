@@ -21,7 +21,7 @@ class ShareSceneContentTest {
     fun headerPlacesTheLockupAboveTheDateAndTheDateAboveTheCity() {
         val layouts =
             listOf(
-                ShareLayout.FiguresOnly, ShareLayout.Full, ShareLayout.StackPlain, ShareLayout.StackRoute,
+                ShareLayout.FiguresOnly, ShareLayout.StackPlain, ShareLayout.StackRoute,
                 ShareLayout.Pills,
             )
         for (layout in layouts) {

@@ -43,6 +43,34 @@ class ShareSceneComposeTest {
     }
 
     @Test
+    fun ticketDataHasTheRowsAndTheLockupButNoRouteNorDateLine() {
+        val items = placed(ShareLayout.TicketData, testCard(n = 6, place = "Madrid"))
+        assertEquals(6, items.texts().count { it.value.startsWith(".") })
+        assertTrue(items.any { it is Placed.Logo })
+        assertFalse(items.any { it is Placed.Route })
+        assertFalse(items.texts().any { it.value.contains("Madrid") })
+    }
+
+    @Test
+    fun stackPlainAndRouteStackShareOneValueSizeWithTheLabelAbove() {
+        for (layout in listOf(ShareLayout.StackPlain, ShareLayout.RouteStack)) {
+            val texts = placed(layout, testCard(n = 3)).texts()
+            val values = texts.filter { it.numeric }
+            assertEquals("$layout", 1, values.map { it.size }.distinct().size)
+            val label = texts.first { it.value == "Distancia" }
+            assertTrue("$layout", label.y < values.first { it.value == "5.00" }.box.top)
+        }
+    }
+
+    @Test
+    fun clearFullHasNoRulesAndKeepsTheRouteBelowTheCentreOfTheHeader() {
+        val items = placed(ShareLayout.Full, testCard(n = 6))
+        assertFalse(items.any { it is Placed.Rule })
+        assertTrue(items.any { it is Placed.Route })
+        assertEquals(1, items.texts().filter { it.numeric }.map { it.size }.distinct().size)
+    }
+
+    @Test
     fun bannerWithoutTitleMakesTheDistanceTheHero() {
         val hero = placed(ShareLayout.Banner, testCard(title = "")).texts().first { it.bold && it.numeric }
         assertEquals("5.00", hero.value)
@@ -85,9 +113,9 @@ class ShareSceneComposeTest {
     }
 
     @Test
-    fun fullDrawsItsFigureBandWithAFiletAtTheBottomEdge() {
-        val f = frameOf(story)
-        val rules = placed(ShareLayout.Full, testCard()).filterIsInstance<Placed.Rule>()
+    fun fullOnAMapDrawsItsFigureBandWithAFiletAtTheBottomEdge() {
+        val f = frameOf(story, basemap = true)
+        val rules = placed(ShareLayout.Full, testCard(), basemap = true).filterIsInstance<Placed.Rule>()
         assertTrue(rules.any { Math.abs(it.box.bottom - f.z1) < 1.5f })
     }
 }

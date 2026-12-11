@@ -44,6 +44,6 @@ class ShareTemplateRulesTest {
     @Test
     fun onlyTheLegacyLayoutsKeepTheirOwnPainter() {
         val legacy = ShareLayout.entries.filterNot { it.planned }.toSet()
-        assertEquals(setOf(ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.RouteStack), legacy)
+        assertEquals(setOf(ShareLayout.RouteOnly, ShareLayout.Column), legacy)
     }
 }

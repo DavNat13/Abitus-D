@@ -2,7 +2,7 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 /**
  * Places the elements of a card for each layout. The result is the list the painter draws, and the list the
- * tests check. RouteOnly, Column and RouteStack keep their own painters (see [ShareLegacy]).
+ * tests check. RouteOnly and Column keep their own painters (see [ShareLegacy]).
  */
 internal object ShareLayoutPlan {
     /** Whether the layout is placed by this plan; the others are painted by [ShareLegacy]. */
@@ -32,7 +32,9 @@ internal object ShareLayoutPlan {
             ShareLayout.StartTime -> ShareLayoutBadges.startTime(b, card)
             ShareLayout.Location -> ShareLayoutBadges.location(b, card)
             ShareLayout.DateTicket -> ShareLayoutDateTicket.plan(b, card)
-            ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.RouteStack -> Unit
+            ShareLayout.RouteStack -> ShareLayoutRouteStack.plan(b, card)
+            ShareLayout.TicketData -> ShareLayoutTicket.data(b, card)
+            ShareLayout.RouteOnly, ShareLayout.Column -> Unit
         }
         return b.items
     }

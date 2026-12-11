@@ -12,6 +12,7 @@ enum class ShareLayout {
     Grid3,
     Grid6,
     Ticket,
+    TicketData,
     StackRoute,
     StackPlain,
     RouteStack,
@@ -34,7 +35,7 @@ enum class ShareLayout {
 
 private val ROUTED = setOf(ShareLayout.Full, ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.Ticket, ShareLayout.StackRoute, ShareLayout.RouteStack, ShareLayout.RotatedRoute)
 
-private val LEGACY = setOf(ShareLayout.RouteOnly, ShareLayout.Column, ShareLayout.RouteStack)
+private val LEGACY = setOf(ShareLayout.RouteOnly, ShareLayout.Column)
 
 /** A ready-made card in the picker: a background and a layout, shown as a thumbnail. */
 enum class ShareTemplate(
@@ -49,6 +50,7 @@ enum class ShareTemplate(
     Grid3(R.string.share_tpl_grid3, ShareBackground.Clear, ShareLayout.Grid3),
     Grid6(R.string.share_tpl_grid6, ShareBackground.Clear, ShareLayout.Grid6),
     Ticket(R.string.share_tpl_ticket, ShareBackground.Clear, ShareLayout.Ticket),
+    TicketData(R.string.share_tpl_ticket_data, ShareBackground.Clear, ShareLayout.TicketData),
     StackPlain(R.string.share_tpl_stack_plain, ShareBackground.Clear, ShareLayout.StackPlain),
     RouteStack(R.string.share_tpl_route_stack, ShareBackground.Clear, ShareLayout.RouteStack),
     Banner(R.string.share_tpl_banner, ShareBackground.Dark, ShareLayout.Banner),
