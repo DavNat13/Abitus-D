@@ -97,7 +97,7 @@ internal class ScenePainter(
     private fun badge(b: Placed.Badge) {
         val drawable = card.logos?.badges?.get(b.badge) ?: return
         synchronized(drawable) {
-            if (b.routeTint) drawable.setTint(colors.route) else if (b.tinted) drawable.setTint(colors.text)
+            if (b.tinted) drawable.setTint(colors.text)
             ShareLogo.drawInside(c, drawable, b.box)
         }
     }

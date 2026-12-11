@@ -114,9 +114,9 @@ internal class SceneBuilder(
         box: ShareRect,
         badge: ShareBadge,
         tinted: Boolean,
-        routeTint: Boolean = false,
+
     ) {
-        items += Placed.Badge(box, badge, tinted, routeTint)
+        items += Placed.Badge(box, badge, tinted)
     }
 
     fun logo(
