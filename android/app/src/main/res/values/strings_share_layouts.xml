@@ -18,7 +18,6 @@
     <string name="share_tpl_rotated_text">Columna de cifras</string>
     <string name="share_tpl_start_time">Hora de inicio</string>
     <string name="share_tpl_location">Ubicación</string>
-    <string name="share_tpl_date_ticket">Ticket de fecha</string>
     <string name="share_label_start_time">Hora de inicio</string>
     <string name="share_label_date">Fecha</string>
     <string name="share_title_splits">Tiempos parciales por km</string>

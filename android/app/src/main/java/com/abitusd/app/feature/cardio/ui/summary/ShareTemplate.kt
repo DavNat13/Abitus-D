@@ -22,7 +22,6 @@ enum class ShareLayout {
     RotatedText,
     StartTime,
     Location,
-    DateTicket,
     ;
 
     /** Whether the layout draws a route: the route zone of each layout is in its plan (see [ShareLayoutPlan]). */
@@ -58,7 +57,6 @@ enum class ShareTemplate(
     RotatedText(R.string.share_tpl_rotated_text, ShareBackground.Clear, ShareLayout.RotatedText),
     StartTime(R.string.share_tpl_start_time, ShareBackground.Clear, ShareLayout.StartTime),
     Location(R.string.share_tpl_location, ShareBackground.Clear, ShareLayout.Location),
-    DateTicket(R.string.share_tpl_date_ticket, ShareBackground.Clear, ShareLayout.DateTicket),
     ;
 
     /** Whether the template is offered for this card: the split bars need at least two splits. */

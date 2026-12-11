@@ -97,15 +97,6 @@ class ShareSceneComposeTest {
     }
 
     @Test
-    fun dateTicketIsCentredAtFortySixPercentOfTheHeightAtFullSize() {
-        val f = frameOf(story)
-        val frame = placed(ShareLayout.DateTicket, testCard()).filterIsInstance<Placed.Badge>().single()
-        assertEquals(f.z0 + 0.46f * f.height, frame.box.centerY, 0.5f)
-        assertEquals(600f, frame.box.width, 0.5f)
-        assertEquals(800f, frame.box.height, 0.5f)
-    }
-
-    @Test
     fun fullOnAMapHasNoRulesAndWhiteFiguresWithTheLabelAboveTheValue() {
         val items = placed(ShareLayout.Full, testCard(), basemap = true)
         assertFalse(items.any { it is Placed.Rule })

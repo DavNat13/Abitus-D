@@ -18,7 +18,6 @@
     <string name="share_tpl_rotated_text">Column of figures</string>
     <string name="share_tpl_start_time">Start time</string>
     <string name="share_tpl_location">Location</string>
-    <string name="share_tpl_date_ticket">Date ticket</string>
     <string name="share_label_start_time">Start time</string>
     <string name="share_label_date">Date</string>
     <string name="share_title_splits">Split times per km</string>

@@ -30,7 +30,6 @@ internal object ShareLayoutPlan {
             ShareLayout.RotatedText -> ShareLayoutRotated.plan(b, card, withRoute = false)
             ShareLayout.StartTime -> ShareLayoutBadges.startTime(b, card)
             ShareLayout.Location -> ShareLayoutBadges.location(b, card)
-            ShareLayout.DateTicket -> ShareLayoutDateTicket.plan(b, card)
             ShareLayout.RouteStack -> ShareLayoutRouteStack.plan(b, card)
             ShareLayout.TicketData -> ShareLayoutTicket.data(b, card)
             ShareLayout.RouteOnly, ShareLayout.Column -> Unit
