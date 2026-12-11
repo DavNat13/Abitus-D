@@ -1,24 +1,25 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
 /**
- * Rotated columns (sections 18 and 19): figures read bottom to top, in columns on the right margin. RotatedRoute
- * keeps three columns and the route on the left; RotatedText shows all the figures and no route. The header sits
- * top left, with the date and the city stacked under the lockup.
+ * Rotated columns, as the Strava reference: two columns on the right, each holding three figures stacked
+ * from bottom to top, every figure reading upwards as its capitalised label followed by its value, all in white
+ * and one value size. Left column: distance, pace, duration. Right column: elevation gain, maximum altitude,
+ * total duration. RotatedRoute keeps the route on the left; RotatedText has no route. The lockup stays top left.
  */
 internal object ShareLayoutRotated {
     private const val LOCKUP = 40f
     private const val META = 28f
     private const val DATE_LINE = 90f
     private const val CITY_LINE = 134f
-    private const val BODY_TOP = 192f
     private const val ROUTE_GAP = 48f
     private const val COLUMN_GAP = 40f
-    private const val LABEL_OFFSET = 36f
-    private const val LABEL_EDGE = 6f
-    private const val ROUTE_FIRST = 88f
-    private const val ROUTE_REST = 64f
-    private const val TEXT_FIRST = 104f
-    private const val TEXT_REST = 72f
+    private const val UNIT_GAP = 24f
+    private const val VALUE = 96f
+    private const val LABEL = 28f
+    private const val SLOT_FIT = 0.85f
+    private const val COLUMN_TOP = 24f
+    private const val LABEL_SHARE = 0.5f
+    private const val ROWS = 3
     private const val TRACK = 0.18f
 
     fun plan(
@@ -27,41 +28,67 @@ internal object ShareLayoutRotated {
         withRoute: Boolean,
     ) {
         val f = b.frame
-        val figures = if (withRoute) card.all.take(3) else card.all
+        val figures = card.all.take(2 * ROWS)
         if (figures.isEmpty()) return
-        val firstBase = if (withRoute) ROUTE_FIRST else TEXT_FIRST
-        val restBase = if (withRoute) ROUTE_REST else TEXT_REST
-        val first = b.fitText(listOf(figures.first().text), firstBase, f.height, bold = true)
-        val rest = if (figures.size > 1) b.fitText(figures.drop(1).map { it.text }, restBase, f.height, bold = true) else restBase
-        val sizes = figures.mapIndexed { i, _ -> if (i == 0) first else rest }
-        val widths = sizes.map { columnWidth(f, it) }
-        val bandWidth = widths.sum() + f.dy(COLUMN_GAP) * (figures.size - 1)
-        val bandX = f.right - bandWidth
+        val top = f.z0 + f.dy(COLUMN_TOP)
+        val slot = (f.z1 - top) / ROWS
+        val size = valueSize(b, figures, slot * SLOT_FIT)
+        val pitch = CAP_HEIGHT * size + f.dy(COLUMN_GAP)
+        val rightX = f.right
+        val leftX = rightX - pitch
+        val bandX = leftX - CAP_HEIGHT * size
         header(b, card, bandX)
-        if (withRoute) b.route(f.routeBox(f.left, bandX - f.dx(ROUTE_GAP), f.y(BODY_TOP), f.z1))
-        var x = bandX
-        figures.forEachIndexed { i, figure ->
-            val size = sizes[i]
-            b.text(figure.text, x + CAP_HEIGHT * size, f.z1, size, Anchor.LEFT, Tone.INK, bold = true, numeric = true, rotated = true)
-            b.text(
-                figure.label.uppercase(),
-                x + CAP_HEIGHT * size + f.dy(LABEL_OFFSET),
-                f.z1,
-                f.size(LABEL_BASE),
-                Anchor.LEFT,
-                Tone.MUTED,
-                tracking = TRACK,
-                rotated = true,
-            )
-            x += widths[i] + f.dy(COLUMN_GAP)
+        if (withRoute) b.route(f.routeBox(f.left, bandX - f.dx(ROUTE_GAP), top, f.z1))
+        val columns = listOf(figures.take(ROWS) to leftX, figures.drop(ROWS) to rightX)
+        columns.forEach { (column, x) ->
+            column.forEachIndexed { i, figure ->
+                unit(b, figure, size, x, f.z1 - (i + 0.5f) * slot)
+            }
         }
     }
 
-    /** Width of a column: the value's cap height, the label offset and a small margin. */
-    private fun columnWidth(
-        f: ShareFrame,
+    /** One rotated figure: its label first, then the value above it, centred on [centre] along the column. */
+    private fun unit(
+        b: SceneBuilder,
+        figure: ShareFigure,
         size: Float,
-    ): Float = CAP_HEIGHT * size + f.dy(LABEL_OFFSET) + f.dy(LABEL_EDGE)
+        x: Float,
+        centre: Float,
+    ) {
+        val f = b.frame
+        val label = ShareLabeled.capital(figure.label)
+        val labelSize = labelSize(f, size)
+        val value = valueText(figure)
+
+        val labelW = b.width(label, labelSize, tracking = TRACK)
+        val gap = f.dy(UNIT_GAP)
+        val start = centre + (labelW + gap + b.width(value, size, bold = true)) / 2
+        b.text(label, x, start, labelSize, Anchor.LEFT, Tone.INK, tracking = TRACK, rotated = true)
+        b.text(value, x, start - labelW - gap, size, Anchor.LEFT, Tone.INK, bold = true, numeric = true, rotated = true)
+    }
+
+    /** One value size for all the figures: the largest at which every label-and-value unit fits the slot. */
+    private fun valueSize(
+        b: SceneBuilder,
+        figures: List<ShareFigure>,
+        maxLength: Float,
+    ): Float {
+        val f = b.frame
+        val gap = f.dy(UNIT_GAP)
+        return largestFit(f.size(VALUE), f.u * MIN_TEXT) { s ->
+            figures.all { fig ->
+                b.width(ShareLabeled.capital(fig.label), labelSize(f, s), tracking = TRACK) + gap + b.width(valueText(fig), s, bold = true) <= maxLength
+            }
+        }
+    }
+
+    /** Labels are the base size, but shrink with a small value so a long label still fits its slot. */
+    private fun labelSize(
+        f: ShareFrame,
+        value: Float,
+    ): Float = maxOf(f.u * MIN_TEXT, minOf(f.size(LABEL), value * LABEL_SHARE))
+
+    private fun valueText(figure: ShareFigure): String = listOf(figure.value, figure.unit).filter { it.isNotEmpty() }.joinToString(" ")
 
     private fun header(
         b: SceneBuilder,
