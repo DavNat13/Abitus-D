@@ -11,7 +11,7 @@ internal object ShareLayoutFull {
     private const val VALUE = 80f
     private const val LOCKUP = 40f
     private const val LOCKUP_GAP = 36f
-    private const val BOTTOM_PAD = 40f
+    private const val BOTTOM_PAD = 14f
     private const val CELL = 312f
     private const val FILL = 0.9f
     private const val ROUTE_GAP = 48f

@@ -132,7 +132,7 @@ internal class ScenePainter(
     private companion object {
         const val WHITE = 0xFFFFFFFF.toInt()
         const val BRAND_INK = 0xFF101632.toInt()
-        const val FAINT_ALPHA = 0x66
+        const val FAINT_ALPHA = 0xB3
         const val ALPHA_35 = 0x59
         const val ALPHA_40 = 0x66
         const val ALPHA_45 = 0x73

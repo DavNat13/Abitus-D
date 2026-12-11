@@ -17,7 +17,7 @@ internal object ShareLayoutTicket {
     private const val LEADER_GAP = 18f
     private const val DOT_TRACK = 0.4f
     private const val META_BASE = 30f
-    private const val META_GAP = 20f
+    private const val META_GAP = 8f
     private const val ROUTE_BOTTOM_GAP = 64f
     private const val META_FIT = 0.96f
 

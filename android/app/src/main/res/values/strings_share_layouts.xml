@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_tpl_clear">Transparente</string>
+    <string name="share_tpl_clear">Columna + Ruta</string>
     <string name="share_tpl_grid3">Cuadrícula 3</string>
     <string name="share_tpl_grid6">Cuadrícula 6</string>
     <string name="share_tpl_ticket_data">Ticket 2</string>
