@@ -14,8 +14,8 @@ internal object ShareLayoutRotated {
     private const val ROUTE_GAP = 48f
     private const val COLUMN_GAP = 40f
     private const val UNIT_GAP = 24f
-    private const val VALUE = 96f
-    private const val LABEL = 28f
+    private const val VALUE = 116f
+    private const val LABEL = 34f
     private const val SLOT_FIT = 0.85f
     private const val COLUMN_TOP = 24f
     private const val LABEL_SHARE = 0.5f
