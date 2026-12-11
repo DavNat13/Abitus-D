@@ -103,8 +103,11 @@ internal class SceneBuilder(
         items += Placed.Rule(ShareRect(x - width / 2, y0, x + width / 2, y1), width, tone, dashed = false)
     }
 
-    fun route(box: ShareRect) {
-        items += Placed.Route(box)
+    fun route(
+        box: ShareRect,
+        faint: Boolean = false,
+    ) {
+        items += Placed.Route(box, faint)
     }
 
     fun badge(
@@ -120,8 +123,9 @@ internal class SceneBuilder(
         box: ShareRect,
         dark: Boolean,
         fallback: String,
+        light: Boolean = false,
     ) {
-        items += Placed.Logo(box, dark, fallback)
+        items += Placed.Logo(box, dark, fallback, light)
     }
 
     fun fill(

@@ -10,9 +10,9 @@ class ShareTemplateRulesTest {
     private val planned = ShareTemplate.entries.filter { it.layout.planned }
 
     @Test
-    fun onlyBannerAndGridSixHaveASolidGroundAmongThePlannedCards() {
+    fun noPlannedCardHasASolidGround() {
         val solid = planned.filter { it.layout != ShareLayout.Full && it.background != ShareBackground.Clear }
-        assertEquals(setOf(ShareLayout.Banner), solid.map { it.layout }.toSet())
+        assertTrue(solid.isEmpty())
     }
 
     @Test
@@ -24,7 +24,6 @@ class ShareTemplateRulesTest {
         assertFalse(ShareLayout.FiguresOnly.drawsRoute)
         assertFalse(ShareLayout.Grid3.drawsRoute)
         assertFalse(ShareLayout.Grid6.drawsRoute)
-        assertFalse(ShareLayout.Banner.drawsRoute)
     }
 
     @Test

@@ -71,13 +71,6 @@ class ShareSceneComposeTest {
     }
 
     @Test
-    fun bannerWithoutTitleMakesTheDistanceTheHero() {
-        val hero = placed(ShareLayout.Banner, testCard(title = "")).texts().first { it.bold && it.numeric }
-        assertEquals("5.00", hero.value)
-        assertEquals(224f, hero.size, 0.5f)
-    }
-
-    @Test
     fun pillsSitInEqualColumnsWithAFullWidthHero() {
         val fills = placed(ShareLayout.Pills, testCard(n = 6)).filterIsInstance<Placed.Fill>()
         assertEquals(6, fills.size)
@@ -113,9 +106,14 @@ class ShareSceneComposeTest {
     }
 
     @Test
-    fun fullOnAMapDrawsItsFigureBandWithAFiletAtTheBottomEdge() {
-        val f = frameOf(story, basemap = true)
-        val rules = placed(ShareLayout.Full, testCard(), basemap = true).filterIsInstance<Placed.Rule>()
-        assertTrue(rules.any { Math.abs(it.box.bottom - f.z1) < 1.5f })
+    fun fullOnAMapHasNoRulesAndWhiteFiguresWithTheLabelAboveTheValue() {
+        val items = placed(ShareLayout.Full, testCard(), basemap = true)
+        assertFalse(items.any { it is Placed.Rule })
+        assertEquals(1, items.filterIsInstance<Placed.Scrim>().size)
+        val label = items.texts().first { it.value == "Distancia" }
+        val value = items.texts().first { it.numeric }
+        assertTrue(label.box.bottom < value.box.top)
+        assertEquals(Tone.WHITE, label.tone)
+        assertEquals(Tone.WHITE, value.tone)
     }
 }

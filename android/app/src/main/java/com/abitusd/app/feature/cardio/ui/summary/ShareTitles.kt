@@ -11,7 +11,7 @@ import java.util.Locale
 
 /**
  * The title of the card: the name the person gave the session, or nothing when that name is the automatic
- * name of the activity (in any language). Only the Banner template prints it.
+ * name of the activity (in any language). No template prints it.
  */
 internal fun customTitle(
     title: String,

@@ -20,12 +20,12 @@ internal class ScenePainter(
             when (item) {
                 is Placed.Text -> text(item)
                 is Placed.Rule -> rule(item)
-                is Placed.Route -> route(item.box)
+                is Placed.Route -> route(item.box, item.faint)
                 is Placed.Badge -> badge(item)
                 is Placed.Logo -> logo(item)
                 is Placed.Fill -> fill(item)
                 is Placed.Bar -> bar(item)
-                is Placed.Scrim -> ShareScrim.drawBand(c, w, item.box.top, item.box.bottom, colors)
+                is Placed.Scrim -> ShareScrim.drawBottomFade(c, w, item.box.top, item.box.bottom)
             }
         }
     }
@@ -48,6 +48,7 @@ internal class ScenePainter(
         when (tone) {
             Tone.ROUTE, Tone.ROUTE_SOFT -> colors.route
             Tone.BRAND, Tone.BRAND_MUTED -> BRAND_INK
+            Tone.WHITE -> WHITE
             else -> colors.text
         }
 
@@ -82,10 +83,15 @@ internal class ScenePainter(
         }
 
     /** The route, in one solid stroke; a map draws it at the snapshot's own pixels. */
-    private fun route(box: ShareRect) {
+    private fun route(
+        box: ShareRect,
+        faint: Boolean,
+    ) {
         val area = if (basemap != null) box else box.inset(ROUTE_MARGIN * u)
         val points = ShareCanvas.routePoints(card, basemap, w, area)
+        if (faint) c.saveLayerAlpha(null, FAINT_ALPHA)
         ShareRoute.draw(c, points.take(ceil(points.size * progress).toInt()), colors, u)
+        if (faint) c.restore()
     }
 
     private fun badge(b: Placed.Badge) {
@@ -100,10 +106,10 @@ internal class ScenePainter(
         val logos = card.logos
         if (logos == null) {
             // The DateTicket frame is white: its fallback text takes the brand-navy variant, as its lockup does.
-            val paint = ShareText.paint(if (l.dark) BRAND_INK else colors.text,l.box.height * WATERMARK_SHARE, colors, bold = true, tracking = TRACK, align = Paint.Align.CENTER, u = u)
+            val paint = ShareText.paint(if (l.dark) BRAND_INK else if (l.light) WHITE else colors.text, l.box.height * WATERMARK_SHARE, colors, bold = true, tracking = TRACK, align = Paint.Align.CENTER, u = u)
             c.drawText(l.fallback, l.box.centerX, l.box.bottom, paint)
         } else {
-            ShareLogo.drawWith(c, if (l.dark) logos.dark else logos.pick(colors), l.box.left, l.box.top, l.box.height, l.box.width)
+            ShareLogo.drawWith(c, if (l.dark) logos.dark else if (l.light) logos.light else logos.pick(colors), l.box.left, l.box.top, l.box.height, l.box.width)
         }
     }
 
@@ -124,7 +130,9 @@ internal class ScenePainter(
     ): Int = (color and 0x00FFFFFF) or (alpha shl 24)
 
     private companion object {
+        const val WHITE = 0xFFFFFFFF.toInt()
         const val BRAND_INK = 0xFF101632.toInt()
+        const val FAINT_ALPHA = 0x66
         const val ALPHA_35 = 0x59
         const val ALPHA_40 = 0x66
         const val ALPHA_45 = 0x73

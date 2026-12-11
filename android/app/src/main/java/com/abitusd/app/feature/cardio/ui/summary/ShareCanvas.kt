@@ -36,7 +36,6 @@ internal object ShareCanvas {
         val clear = ShareText.isClear(colors) && basemap == null
         when {
             basemap != null -> ShareScrim.drawBasemap(c, basemap, w, h)
-            layout == ShareLayout.Banner -> c.drawColor(colors.start)
             !clear -> ShareScrim.drawColour(c, w, h, colors)
         }
         if (layout.planned) {

@@ -56,7 +56,7 @@ class ShareSceneBoundsTest {
         forEachCase { layout, format, n, card, basemap ->
             val items = placed(layout, card, format, basemap)
             val texts = items.texts()
-            val others = items.filter { it is Placed.Route || it is Placed.Bar || it is Placed.Rule }
+            val others = items.filter { (it is Placed.Route && !it.faint) || it is Placed.Bar || it is Placed.Rule }
             texts.forEachIndexed { i, t ->
                 texts.drop(i + 1).forEach { u ->
                     assertFalse("$layout n=$n text overlap: ${t.value} / ${u.value}", t.box.overlaps(u.box))
@@ -81,7 +81,7 @@ class ShareSceneBoundsTest {
     fun atMostOneRouteWhichTakesNoMoreThanSixtyTwoPercentOfTheCard() {
         forEachCase { layout, format, _, card, basemap ->
             val f = frameOf(format, basemap)
-            val routes = placed(layout, card, format, basemap).filterIsInstance<Placed.Route>()
+            val routes = placed(layout, card, format, basemap).filterIsInstance<Placed.Route>().filterNot { it.faint }
             assertTrue("$layout has ${routes.size} routes", routes.size <= 1)
             routes.forEach { assertTrue("$layout route too tall", it.box.height <= 0.62f * f.height + tolerance) }
         }
@@ -104,11 +104,11 @@ class ShareSceneBoundsTest {
     }
 
     @Test
-    fun onlyTheBannerPrintsTheSessionTitle() {
+    fun noLayoutPrintsTheSessionTitle() {
         for (layout in layouts) {
             val texts = placed(layout, testCard(title = "Sesión especial")).texts()
             val printed = texts.any { it.value.startsWith("Sesión") }
-            assertTrue("$layout title printed: $printed", printed == (layout == ShareLayout.Banner))
+            assertTrue("$layout title printed: $printed", !printed)
         }
     }
 }

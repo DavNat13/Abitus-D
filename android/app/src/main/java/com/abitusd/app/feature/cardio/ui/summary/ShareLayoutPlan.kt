@@ -24,7 +24,6 @@ internal object ShareLayoutPlan {
             ShareLayout.Grid3 -> ShareLayoutGrid.grid3(b, card)
             ShareLayout.Grid6 -> if (card.all.size <= 3) ShareLayoutGrid.grid3(b, card) else ShareLayoutGrid.grid6(b, card)
             ShareLayout.Ticket -> ShareLayoutTicket.plan(b, card)
-            ShareLayout.Banner -> ShareLayoutBanner.plan(b, card)
             ShareLayout.Pills -> ShareLayoutPills.plan(b, card)
             ShareLayout.Splits -> ShareLayoutSplits.plan(b, card)
             ShareLayout.RotatedRoute -> ShareLayoutRotated.plan(b, card, withRoute = routed)
@@ -58,7 +57,7 @@ internal object ShareLayoutPlan {
                 basemap = true,
             )
         val top = ShareHeader.bodyTop(frame, place)
-        val bottom = frame.z1 - ShareLayoutFull.bandHeight(frame) - frame.dy(MAP_BAND_GAP)
+        val bottom = frame.z1 - ShareLayoutFull.blockHeight(frame) - frame.dy(MAP_BAND_GAP)
         return frame.routeBox(frame.left, frame.right, top, bottom)
     }
 

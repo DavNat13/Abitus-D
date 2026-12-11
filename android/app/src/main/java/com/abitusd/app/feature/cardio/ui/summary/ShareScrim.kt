@@ -9,6 +9,7 @@ import android.graphics.Shader
 internal object ShareScrim {
     private const val TOP_SCRIM = 0.26f
     private const val ALPHA_MASK = 0x00FFFFFF
+    private const val BOTTOM_BLACK = 0xD9000000.toInt()
     private const val SIDE_WIDTH = 0.62f
     private const val BAND_IN = 0.25f
     private const val BAND_OUT = 0.75f
@@ -79,6 +80,16 @@ internal object ShareScrim {
                 Shader.TileMode.CLAMP,
             )
         c.drawRect(0f, y0, w, y1, Paint().apply { this.shader = shader })
+    }
+
+    /** Black gradient from transparent at [top] to dark at [bottom], over the lower part of a map. */
+    fun drawBottomFade(
+        c: Canvas,
+        w: Float,
+        top: Float,
+        bottom: Float,
+    ) {
+        c.drawRect(0f, top, w, bottom, gradient(0f, top, 0f, bottom, 0, BOTTOM_BLACK))
     }
 
     private fun gradient(

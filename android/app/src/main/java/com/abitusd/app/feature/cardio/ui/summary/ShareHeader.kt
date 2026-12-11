@@ -23,6 +23,16 @@ internal object ShareHeader {
         val city = card.place.isNotBlank()
         val height = f.dy(LOCKUP)
         lockup(b, card, f.cx - f.lockupWidth(height) / 2, f.z0, height)
+        return dateLines(b, card)
+    }
+
+    /** Date and city lines of the header, without the lockup; returns the top of the body. */
+    fun dateLines(
+        b: SceneBuilder,
+        card: ShareCard,
+    ): Float {
+        val f = b.frame
+        val city = card.place.isNotBlank()
         meta(b, card.date, f.cx, f.y(DATE_LINE), f.cw)
         if (city) meta(b, card.place, f.cx, f.y(CITY_LINE), f.cw)
         return bodyTop(f, city)
@@ -42,8 +52,9 @@ internal object ShareHeader {
         top: Float,
         height: Float,
         dark: Boolean = false,
+        light: Boolean = false,
     ) {
-        b.logo(ShareRect(left, top, left + b.frame.lockupWidth(height), top + height), dark, card.watermark)
+        b.logo(ShareRect(left, top, left + b.frame.lockupWidth(height), top + height), dark, card.watermark, light)
     }
 
     /** Upper-case meta line (date, city) on [baseline], fitted to [maxWidth] and never below 22 px. */

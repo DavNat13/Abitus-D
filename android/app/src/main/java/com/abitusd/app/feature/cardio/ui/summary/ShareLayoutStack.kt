@@ -17,10 +17,17 @@ internal object ShareLayoutStack {
         b: SceneBuilder,
         card: ShareCard,
     ) {
+        centred(b, card.all, ShareHeader.plan(b, card))
+    }
+
+    /** The centred column of [figures] between [bodyTop] and the bottom edge; returns the top of its first label. */
+    fun centred(
+        b: SceneBuilder,
+        figures: List<ShareFigure>,
+        bodyTop: Float,
+    ): Float {
         val f = b.frame
-        val bodyTop = ShareHeader.plan(b, card)
-        val figures = card.all
-        if (figures.isEmpty()) return
+        if (figures.isEmpty()) return bodyTop
         val bodyHeight = f.z1 - bodyTop - f.dy(OPTICAL_UP)
         var gap = f.dy(GAP_PLAIN)
         var shrink = 0f
@@ -30,7 +37,9 @@ internal object ShareLayoutStack {
             size = plainSize(b, figures, shrink)
         }
         val centre = (bodyTop + f.z1) / 2 - f.dy(OPTICAL_UP)
-        ShareLabeled.column(b, figures, size, gap, centre - ShareLabeled.columnHeight(f, figures.size, size, gap) / 2, f.cx)
+        val top = centre - ShareLabeled.columnHeight(f, figures.size, size, gap) / 2
+        ShareLabeled.column(b, figures, size, gap, top, f.cx)
+        return top
     }
 
     /** One value size: 80 with four or more figures, 96 with fewer, shrunk until the widest fits. */

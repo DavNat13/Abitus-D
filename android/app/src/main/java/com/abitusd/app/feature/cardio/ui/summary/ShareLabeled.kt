@@ -24,13 +24,14 @@ internal object ShareLabeled {
         size: Float,
         cx: Float,
         top: Float,
+        tone: Tone = Tone.INK,
     ): Float {
         val f = b.frame
         val labelSize = f.size(LABEL)
         val labelBaseline = top + CAP_HEIGHT * labelSize
-        b.text(capital(figure.label), cx, labelBaseline, labelSize, Anchor.CENTER, Tone.INK)
+        b.text(capital(figure.label), cx, labelBaseline, labelSize, Anchor.CENTER, tone)
         val baseline = labelBaseline + f.dy(LABEL_GAP) + CAP_HEIGHT * size
-        b.valueGroup(figure, size, cx, baseline, Anchor.CENTER, unitTone = Tone.INK)
+        b.valueGroup(figure, size, cx, baseline, Anchor.CENTER, unitTone = tone, tone = tone)
         return baseline
     }
 
@@ -49,9 +50,10 @@ internal object ShareLabeled {
         gap: Float,
         top: Float,
         cx: Float,
+        tone: Tone = Tone.INK,
     ): Float {
         var y = top
-        figures.forEach { y = block(b, it, size, cx, y) + gap }
+        figures.forEach { y = block(b, it, size, cx, y, tone) + gap }
         return y - gap
     }
 
@@ -80,13 +82,14 @@ internal object ShareLabeled {
         size: Float,
         rowGap: Float,
         top: Float,
+        tone: Tone = Tone.INK,
     ): Float {
         val f = b.frame
         val cellW = f.cw / COLUMNS
         var y = top
         figures.chunked(COLUMNS).forEach { row ->
             val left = f.cx - row.size * cellW / 2
-            row.forEachIndexed { i, figure -> block(b, figure, size, left + (i + 0.5f) * cellW, y) }
+            row.forEachIndexed { i, figure -> block(b, figure, size, left + (i + 0.5f) * cellW, y, tone) }
             y += height(f, size) + rowGap
         }
         return y - rowGap

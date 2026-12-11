@@ -3,19 +3,23 @@ package com.abitusd.app.feature.cardio.ui.summary
 import kotlin.math.min
 
 /**
- * Full (section 4): header, the route in its own zone, and one band of the three base figures at the bottom.
- * On a map the scrim only sits behind the header and the band. Without a route it becomes Grid3.
+ * Full on a map: date and city at the top, the route in its own zone, then the lockup (left) over one block of
+ * the three base figures in white, label above value. One black gradient rises from the bottom edge; no rules.
+ * Without a route it becomes Grid3; on a transparent card it is [ShareLayoutClear].
  */
 internal object ShareLayoutFull {
-    private const val BAND_VALUE = 80f
-    private const val BAND_PAD = 36f
+    private const val VALUE = 80f
+    private const val LOCKUP = 40f
+    private const val LOCKUP_GAP = 36f
+    private const val BOTTOM_PAD = 40f
     private const val CELL = 312f
     private const val FILL = 0.9f
     private const val ROUTE_GAP = 48f
-    private const val SCRIM_MARGIN = 24f
+    private const val FADE_LIFT = 120f
+    private const val COLUMNS = 3
 
-    /** Height of the band with its nominal value size; the map framing of [ShareLayoutPlan.mapZone] uses it too. */
-    fun bandHeight(f: ShareFrame): Float = f.rowHeight(f.size(BAND_VALUE), BAND_PAD)
+    /** Height of the lockup and the figure block with their nominal sizes; the map framing of [ShareLayoutPlan.mapZone] uses it. */
+    fun blockHeight(f: ShareFrame): Float = ShareLabeled.height(f, f.size(VALUE)) + f.dy(LOCKUP_GAP + LOCKUP + BOTTOM_PAD)
 
     fun plan(
         b: SceneBuilder,
@@ -30,18 +34,17 @@ internal object ShareLayoutFull {
             return
         }
         val f = b.frame
-        val bodyTop = ShareHeader.plan(b, card)
-        val figures = card.all.take(3)
-        val cellW = min(f.dx(CELL), f.cw / maxOf(1, figures.size))
-        val size = b.fitLevel(figures, BAND_VALUE, cellW * FILL)
-        val bandTop = f.z1 - f.rowHeight(size, BAND_PAD)
-        b.route(f.routeBox(f.left, f.right, bodyTop, bandTop - f.dy(ROUTE_GAP)))
-        if (f.basemap) {
-            b.scrim(ShareRect(0f, 0f, f.w, bodyTop))
-            b.scrim(ShareRect(0f, bandTop - f.dy(SCRIM_MARGIN), f.w, f.h))
-        }
-        b.hRule(f.left, f.right, bandTop, f.dx(RULE_PX), Tone.RULE)
-        b.figureRow(figures, size, BAND_PAD, cellW, bandTop)
-        b.hRule(f.left, f.right, f.z1, f.dx(RULE_PX), Tone.RULE)
+        val bodyTop = ShareHeader.dateLines(b, card)
+        val figures = card.all.take(COLUMNS)
+        val cellW = min(f.dx(CELL), f.cw / COLUMNS)
+        val size = b.fitLevel(figures, VALUE, cellW * FILL)
+        val statsTop = f.z1 - f.dy(BOTTOM_PAD) - ShareLabeled.height(f, size)
+        val lockupH = f.dy(LOCKUP)
+        val lockupTop = statsTop - f.dy(LOCKUP_GAP) - lockupH
+        b.route(f.routeBox(f.left, f.right, bodyTop, lockupTop - f.dy(ROUTE_GAP)))
+        b.scrim(ShareRect(0f, lockupTop - f.dy(FADE_LIFT), f.w, f.h))
+        val left = f.cx - figures.size * (f.cw / COLUMNS) / 2
+        ShareHeader.lockup(b, card, left, lockupTop, lockupH, light = true)
+        ShareLabeled.grid(b, figures, size, 0f, statsTop, Tone.WHITE)
     }
 }

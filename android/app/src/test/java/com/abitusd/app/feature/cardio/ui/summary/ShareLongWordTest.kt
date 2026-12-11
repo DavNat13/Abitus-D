@@ -16,10 +16,4 @@ class ShareLongWordTest {
         assertTrue("width ${text.box.width}", text.box.width <= f.cw + tolerance)
     }
 
-    @Test
-    fun aLongBannerTitleWordFitsTheWidthToo() {
-        val f = frameOf(ShareFormat.Story)
-        val text = placed(ShareLayout.Banner, testCard(title = city)).texts().first { it.value == city }
-        assertTrue("width ${text.box.width}", text.box.width <= f.cw + tolerance)
-    }
 }

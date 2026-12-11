@@ -4,7 +4,7 @@ package com.abitusd.app.feature.cardio.ui.summary
 internal enum class Anchor { LEFT, CENTER, RIGHT }
 
 /** Colour role of an element: text tones are 100 or 70 percent; rules and tracks have their own opacities. */
-internal enum class Tone { INK, MUTED, BRAND, BRAND_MUTED, ROUTE, ROUTE_SOFT, RULE, HAIRLINE, FAINT }
+internal enum class Tone { INK, MUTED, BRAND, BRAND_MUTED, ROUTE, ROUTE_SOFT, RULE, HAIRLINE, FAINT, WHITE }
 
 /**
  * One element of a card, placed before it is painted. A text box runs from its cap line to its baseline
@@ -37,6 +37,7 @@ internal sealed interface Placed {
 
     data class Route(
         override val box: ShareRect,
+        val faint: Boolean = false,
     ) : Placed
 
     data class Badge(
@@ -50,6 +51,7 @@ internal sealed interface Placed {
         override val box: ShareRect,
         val dark: Boolean,
         val fallback: String,
+        val light: Boolean = false,
     ) : Placed
 
     data class Fill(
