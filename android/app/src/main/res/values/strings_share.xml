@@ -16,11 +16,7 @@
     <string name="share_sheet_template">Plantilla</string>
     <string name="share_tpl_complete">Completa</string>
     <string name="share_tpl_light">Mapa claro</string>
-    <string name="share_tpl_colour">Colorido</string>
     <string name="share_tpl_route">Solo ruta</string>
-    <string name="share_tpl_figures">Solo cifras</string>
-    <string name="share_tpl_night">Nocturna</string>
-    <string name="share_tpl_column">Columna</string>
     <string name="share_sheet_speed">Velocidad</string>
     <string name="share_speed_slow">Lenta</string>
     <string name="share_speed_normal">Normal</string>

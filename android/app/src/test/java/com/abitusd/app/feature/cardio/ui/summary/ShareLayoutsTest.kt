@@ -86,7 +86,6 @@ class ShareLayoutsTest {
     @Test
     fun templatesNamedAfterALayoutUseThatLayout() {
         assertEquals(ShareLayout.RouteOnly, ShareTemplate.RouteOnly.layout)
-        assertEquals(ShareLayout.FiguresOnly, ShareTemplate.FiguresOnly.layout)
         assertEquals(ShareLayout.Grid3, ShareTemplate.Grid3.layout)
         assertEquals(ShareLayout.Grid6, ShareTemplate.Grid6.layout)
         assertEquals(ShareLayout.Ticket, ShareTemplate.Ticket.layout)

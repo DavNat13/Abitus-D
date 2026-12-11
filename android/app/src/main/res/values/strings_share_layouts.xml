@@ -9,7 +9,6 @@
     <string name="share_label_total_duration">Duración total</string>
     <string name="share_value_meters">%1$d m</string>
     <string name="share_value_none">—</string>
-    <string name="share_tpl_stack_route">Cifras con ruta</string>
     <string name="share_tpl_stack_plain">Cifras centradas</string>
     <string name="share_tpl_route_stack">Ruta y 3 cifras</string>
     <string name="share_tpl_banner">Banner</string>

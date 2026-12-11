@@ -36,7 +36,9 @@ class ShareTemplateRulesTest {
     @Test
     fun everyPlannedLayoutHasATemplate() {
         val used = ShareTemplate.entries.map { it.layout }.toSet()
-        assertTrue(ShareLayout.entries.filter { it.planned }.all { it in used })
+        // FiguresOnly and StackRoute have no template any more; they stay as fallbacks of other layouts.
+        val fallbacks = setOf(ShareLayout.FiguresOnly, ShareLayout.StackRoute)
+        assertTrue(ShareLayout.entries.filter { it.planned && it !in fallbacks }.all { it in used })
     }
 
     @Test

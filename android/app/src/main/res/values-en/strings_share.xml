@@ -16,11 +16,7 @@
     <string name="share_sheet_template">Template</string>
     <string name="share_tpl_complete">Complete</string>
     <string name="share_tpl_light">Light map</string>
-    <string name="share_tpl_colour">Colourful</string>
     <string name="share_tpl_route">Route only</string>
-    <string name="share_tpl_figures">Figures only</string>
-    <string name="share_tpl_night">Night</string>
-    <string name="share_tpl_column">Column</string>
     <string name="share_sheet_speed">Speed</string>
     <string name="share_speed_slow">Slow</string>
     <string name="share_speed_normal">Normal</string>
