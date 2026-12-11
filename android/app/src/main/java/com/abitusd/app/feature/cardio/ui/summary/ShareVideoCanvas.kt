@@ -2,7 +2,8 @@ package com.abitusd.app.feature.cardio.ui.summary
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import kotlin.math.ceil
+import android.graphics.PointF
+import kotlin.math.floor
 import kotlin.math.min
 
 /** Frames of the route video: map or colour, the route to the progress, live figures centred at the bottom. */
@@ -48,13 +49,27 @@ internal object ShareVideoCanvas {
         if (!clear) ShareScrim.drawScrims(c, w, h, colors, h - BOTTOM * u)
         val box = ShareRect(PAD * u, TOP * u, w - PAD * u, h - BOTTOM * u)
         val points = ShareCanvas.routePoints(card, basemap, w, box)
-        val count = ceil(card.route.size * progress).toInt()
-        ShareRoute.draw(c, points.take(count), colors, u)
+        val pos = card.route.size * progress
+        ShareRoute.draw(c, partialRoute(points, pos), colors, u)
         card.logos?.let { logos ->
             val height = LOGO_HEIGHT * u
             ShareLogo.draw(c, logos, colors, w / 2 - ShareLogo.width(height) / 2, WATERMARK_Y * u, height)
         }
-        ShareFigures.draw(c, card.figuresAt(count), w, h, colors, u)
+        ShareFigures.draw(c, card.figuresAt(pos), w, h, colors, u)
         if (basemap != null) ShareCanvas.credit(c, w, h, colors, u)
+    }
+
+    /** The route up to [pos] points: whole points, then the head interpolated on the segment being drawn, so it moves every frame. */
+    private fun partialRoute(
+        points: List<PointF>,
+        pos: Float,
+    ): List<PointF> {
+        val whole = floor(pos).toInt().coerceIn(0, points.size)
+        if (whole >= points.size) return points
+        val frac = pos - whole
+        if (whole == 0 || frac <= 0f) return points.take(whole)
+        val a = points[whole - 1]
+        val b = points[whole]
+        return points.take(whole) + PointF(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac)
     }
 }

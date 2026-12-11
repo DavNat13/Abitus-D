@@ -46,6 +46,13 @@ data class ShareCard(
         val s = track.at(count)
         return l.at(s.meters, s.movingS, s.paceSPerKm)
     }
+
+    /** Figures for a fractional number of route points, so the live values move every frame with the route. */
+    fun figuresAt(pos: Float): List<ShareFigure> {
+        val l = live ?: return figures
+        val s = track.at(pos)
+        return l.at(s.meters, s.movingS, s.paceSPerKm)
+    }
 }
 
 /**

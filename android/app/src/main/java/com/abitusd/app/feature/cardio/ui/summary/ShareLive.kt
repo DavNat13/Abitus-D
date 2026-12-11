@@ -49,6 +49,18 @@ class LiveTrack(
         return LiveSample(m, s, pace?.takeIf { it > 0 })
     }
 
+    /** The sample at a fractional number of points: interpolated between the two points around it. */
+    fun at(pos: Float): LiveSample {
+        val i = kotlin.math.floor(pos).toInt()
+        val t = (pos - i).toDouble()
+        val a = at(i)
+        val b = at(i + 1)
+        val pa = a.paceSPerKm
+        val pb = b.paceSPerKm
+        val pace = if (pa != null && pb != null) pa + (pb - pa) * t else pa ?: pb
+        return LiveSample(a.meters + (b.meters - a.meters) * t, a.movingS + (b.movingS - a.movingS) * t, pace)
+    }
+
     /** Moving seconds at [m] metres, interpolated between the profile samples. */
     private fun timeAt(m: Double): Double {
         val i = profile.indexOfLast { it.m <= m }.coerceAtLeast(0)
