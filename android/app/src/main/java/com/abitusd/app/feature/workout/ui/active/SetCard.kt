@@ -27,7 +27,6 @@ import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
-import com.abitusd.app.feature.workout.domain.ExerciseTarget
 
 /**
  * The set being worked: number badge, reps and load tiles, RPE or RIR, the previous time and a
@@ -38,8 +37,7 @@ internal fun SetCard(
     set: SetEntity,
     number: Int,
     previous: SetEntity?,
-    bodyweight: Boolean,
-    target: ExerciseTarget?,
+    block: ExerciseBlock,
     actions: SetActions,
 ) {
     val colors = AppTheme.colors
@@ -72,8 +70,7 @@ internal fun SetCard(
                 )
             }
         }
-        SetFields(set, bodyweight, actions.onChange)
-        SetEffort(set, target, actions.onChange)
+        SessionSetFields(set, block, actions.onChange)
         SetExtras(set, previous)
         AppButton(
             stringResource(R.string.card_complete),
@@ -95,6 +92,13 @@ internal class SetActions(
 /** Type of a non-normal set, with its icon. */
 @Composable
 internal fun SetTypeLine(set: SetEntity) {
+    val side =
+        when (set.side) {
+            "left" -> R.string.side_left
+            "right" -> R.string.side_right
+            else -> null
+        }
+    side?.let { IconText(SetIcons.SetType, stringResource(it)) }
     if (set.setType == SetType.NORMAL) return
     IconText(SetIcons.SetType, stringResource(typeLabel(set.setType)))
 }

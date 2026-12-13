@@ -17,7 +17,6 @@ import com.abitusd.app.core.designsystem.component.AppDropdown
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.icon.AppIcons
-import com.abitusd.app.feature.workout.domain.ExerciseTarget
 
 /**
  * Options of one set: the same tiles as the card (to correct a done set), plus type, note and
@@ -27,8 +26,7 @@ import com.abitusd.app.feature.workout.domain.ExerciseTarget
 internal fun SetEditorSheet(
     set: SetEntity,
     number: Int,
-    bodyweight: Boolean,
-    target: ExerciseTarget?,
+    block: ExerciseBlock,
     actions: SetSheetActions,
 ) {
     var note by rememberSaveable(set.id) { mutableStateOf(set.notes) }
@@ -37,8 +35,7 @@ internal fun SetEditorSheet(
         actions.onDismiss()
     }
     AppBottomSheet(stringResource(R.string.workout_edit_set, number), close) {
-        SetFields(set, bodyweight, actions.onChange)
-        SetEffort(set, target, actions.onChange)
+        SessionSetFields(set, block, actions.onChange)
         val types = SetType.ALL.map { ChoiceOption(it, stringResource(typeLabel(it))) }
         AppDropdown(stringResource(R.string.workout_set_type), types, set.setType, { v -> v?.let(actions.onType) })
         AppTextField(

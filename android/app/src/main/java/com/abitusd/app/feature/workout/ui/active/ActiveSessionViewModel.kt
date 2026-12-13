@@ -80,7 +80,7 @@ class ActiveSessionViewModel
         fun edit(
             set: SetEntity,
             transform: (SetEntity) -> SetEntity,
-        ) = launch { editor.saveSet(transform(set)) }
+        ) = launch { editor.update(set.id, transform) }
 
         fun setType(
             set: SetEntity,

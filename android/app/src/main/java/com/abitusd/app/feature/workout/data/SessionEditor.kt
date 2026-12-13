@@ -9,6 +9,8 @@ import com.abitusd.app.feature.workout.domain.WarmupOutcome
 import com.abitusd.app.feature.workout.domain.WarmupPlan
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** Edits of the sets inside an active session. Each write is one fast Room upsert. */
 @Singleton
@@ -20,6 +22,33 @@ class SessionEditor
     ) {
         private val dao get() = database.sessionDao()
         private val factory = SessionFactory()
+        private val writing = Mutex()
+
+        /** Applies a field edit to the stored set, not to the copy the screen holds. */
+        suspend fun update(
+            id: String,
+            transform: (SetEntity) -> SetEntity,
+        ) = writing.withLock { dao.set(id)?.let { saveSet(transform(it)) } ?: Unit }
+
+        /** Measures and kind of weight of one exercise in this session; the routine is not touched. */
+        suspend fun choose(
+            sessionExerciseId: String,
+            measures: String,
+            loadType: String,
+            loadCount: Int?,
+        ) {
+            val row = dao.sessionExercise(sessionExerciseId) ?: return
+            val changed =
+                row.copy(
+                    measures = measures,
+                    loadType = loadType,
+                    loadCount = loadCount,
+                    updatedAt = System.currentTimeMillis(),
+                    dirty = true,
+                )
+            dao.upsertSessionExercises(listOf(changed))
+            syncScheduler.requestSync()
+        }
 
         /** Writes one set as it is (confirm, edit, undo); the caller decides completedAt. */
         suspend fun saveSet(set: SetEntity) {

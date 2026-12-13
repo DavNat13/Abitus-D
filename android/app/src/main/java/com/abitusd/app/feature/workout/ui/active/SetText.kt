@@ -6,6 +6,9 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.SetType
 import com.abitusd.app.feature.workout.domain.ExerciseTarget
+import com.abitusd.app.feature.workout.domain.Measure
+import com.abitusd.app.feature.workout.domain.SetValues
+import com.abitusd.app.feature.workout.ui.fields.setLine
 import com.abitusd.app.feature.workout.domain.TargetStrings
 import com.abitusd.app.feature.workout.domain.TargetText
 
@@ -16,6 +19,13 @@ fun setValue(set: SetEntity): String {
     val added = set.addedLoadKg?.takeIf { it > 0.0 }
     val reps = set.reps
     val seconds = set.durationS
+    val extra =
+        listOf(set.distanceM, set.heightM, set.calories, set.speedMps, set.paceSPerKm, set.inclinePct).any { it != null }
+    val assisted = (set.addedLoadKg ?: 0.0) < 0.0
+    if (extra || assisted || (load != null && reps == null)) {
+        val values = SetValues.of(set)
+        return setLine(values, SetValues.present(set) - Measure.RPE - Measure.RIR, assisted)
+    }
     return when {
         load != null && reps != null -> stringResource(R.string.workout_set_value, formatKg(load), reps)
         added != null && reps != null -> stringResource(R.string.card_added_value, formatKg(added), reps)

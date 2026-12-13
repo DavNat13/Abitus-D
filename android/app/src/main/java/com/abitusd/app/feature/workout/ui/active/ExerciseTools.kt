@@ -36,7 +36,10 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.clock.ui.ClockPending
 import com.abitusd.app.feature.workout.data.SessionEditor
+import com.abitusd.app.feature.workout.domain.Measures
 import com.abitusd.app.feature.workout.domain.SessionGuards
+import com.abitusd.app.feature.workout.ui.fields.MeasureChoice
+import com.abitusd.app.feature.workout.ui.fields.MeasureSheet
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -50,6 +53,7 @@ fun ExerciseTools(
 ) {
     val scope = rememberCoroutineScope()
     val editor = viewModel.editor
+    var measuring by rememberSaveable { mutableStateOf(false) }
     var swapping by rememberSaveable { mutableStateOf(false) }
     var askSwap by rememberSaveable { mutableStateOf(false) }
     val warmupText = warmupMessages()
@@ -71,6 +75,7 @@ fun ExerciseTools(
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
     ) {
+        AppChip(stringResource(R.string.measures_title), false, { measuring = true }, leadingIcon = SetIcons.Target)
         AppChip(stringResource(R.string.tools_warmup), false, {
             scope.launch { Notices.show(Notice(warmupText(editor.addWarmups(exercise.id)))) }
         }, leadingIcon = SetIcons.Warmup)
@@ -94,6 +99,13 @@ fun ExerciseTools(
         noneLabel = stringResource(R.string.tools_no_discomfort),
     )
     ExerciseNotes(block, editor)
+    if (measuring) {
+        val choice = MeasureChoice(block.measures, block.loadType, exercise.loadCount, perSide = null)
+        MeasureSheet(choice, { next ->
+            val load = if (next.loadType == block.loadType) exercise.loadType else next.loadType.key
+            scope.launch { editor.choose(exercise.id, Measures.encode(next.measures), load, next.loadCount) }
+        }) { measuring = false }
+    }
     if (swapping) {
         AlternativesSheet(exercise.exerciseId, onPick = { id ->
             swapping = false

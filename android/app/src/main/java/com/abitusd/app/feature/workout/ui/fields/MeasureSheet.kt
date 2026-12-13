@@ -1,4 +1,4 @@
-package com.abitusd.app.feature.train.ui.routines
+package com.abitusd.app.feature.workout.ui.fields
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -7,7 +7,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
-import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppChip
@@ -16,39 +15,45 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.domain.LoadType
 import com.abitusd.app.feature.workout.domain.Measure
-import com.abitusd.app.feature.workout.domain.Measures
-import com.abitusd.app.feature.workout.ui.fields.loadTypeLabel
-import com.abitusd.app.feature.workout.ui.fields.measureLabel
+
+/** What an exercise measures. [perSide] is null where sides cannot be changed (a live session). */
+data class MeasureChoice(
+    val measures: Set<Measure>,
+    val loadType: LoadType,
+    val loadCount: Int?,
+    val perSide: Boolean?,
+)
 
 /** Modal to choose what is measured, per side or not, and the kind of weight (19h). */
 @Composable
-internal fun MeasureSheet(
-    item: RoutineExerciseEntity,
-    profile: ExerciseProfile,
-    onEdit: Edit,
+fun MeasureSheet(
+    choice: MeasureChoice,
+    onChange: (MeasureChoice) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val measures = Measures.of(item.measures, profile.metricType)
+    val measures = choice.measures
     AppBottomSheet(stringResource(R.string.measures_title), onDismiss) {
         Chips {
             Measure.entries.forEach { m ->
                 AppChip(stringResource(measureLabel(m)), m in measures, {
                     val next = if (m in measures) measures - m else measures + m
                     // At least one datum stays: an empty choice would fall back to the proposal.
-                    if (next.isNotEmpty()) onEdit { it.copy(measures = Measures.encode(next)) }
+                    if (next.isNotEmpty()) onChange(choice.copy(measures = next))
                 })
             }
-            AppChip(stringResource(R.string.measures_per_side), item.perSide, {
-                onEdit { it.copy(perSide = !it.perSide) }
-            })
+            choice.perSide?.let { perSide ->
+                AppChip(stringResource(R.string.measures_per_side), perSide, {
+                    onChange(choice.copy(perSide = !perSide))
+                })
+            }
         }
         if (Measure.LOAD in measures) {
-            val chosen = LoadType.of(item.loadType, profile.equipment, profile.usesBodyweight)
+            val chosen = choice.loadType
             Label(stringResource(R.string.measures_load_type))
             Chips {
                 LoadType.entries.forEach { type ->
                     AppChip(stringResource(loadTypeLabel(type)), type == chosen, {
-                        onEdit { it.copy(loadType = type.key, loadCount = it.loadCount.takeIf { type.paired }) }
+                        onChange(choice.copy(loadType = type, loadCount = choice.loadCount.takeIf { type.paired }))
                     })
                 }
             }
@@ -56,8 +61,8 @@ internal fun MeasureSheet(
                 Label(stringResource(R.string.measures_load_count))
                 Chips {
                     listOf(1, 2).forEach { count ->
-                        AppChip(count.toString(), (item.loadCount ?: 2) == count, {
-                            onEdit { it.copy(loadCount = count) }
+                        AppChip(count.toString(), (choice.loadCount ?: 2) == count, {
+                            onChange(choice.copy(loadCount = count))
                         })
                     }
                 }

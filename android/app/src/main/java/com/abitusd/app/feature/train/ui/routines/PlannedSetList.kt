@@ -28,9 +28,13 @@ import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.workout.domain.LoadType
 import com.abitusd.app.feature.workout.domain.Measures
 import com.abitusd.app.feature.workout.domain.PlannedSet
 import com.abitusd.app.feature.workout.domain.SetPlan
+import com.abitusd.app.feature.workout.ui.fields.MeasureChoice
+import com.abitusd.app.feature.workout.ui.fields.MeasureSheet
+import com.abitusd.app.feature.workout.ui.fields.setLine
 
 /** The sets of a planned exercise, one line each; tapping one opens its modal. */
 @Composable
@@ -56,7 +60,21 @@ internal fun PlannedSetList(
         }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
     }
     open?.let { SetSheet(sets, it, measures, save) { next -> open = next } }
-    if (choosing) MeasureSheet(item, profile, onEdit) { choosing = false }
+    if (choosing) {
+        val load = LoadType.of(item.loadType, profile.equipment, profile.usesBodyweight)
+        val choice = MeasureChoice(measures, load, item.loadCount, item.perSide)
+        MeasureSheet(choice, { next ->
+            onEdit {
+                it.copy(
+                    measures = Measures.encode(next.measures),
+                    // The proposal stays unsaved until the athlete picks another kind of weight.
+                    loadType = if (next.loadType == load) it.loadType else next.loadType.key,
+                    loadCount = next.loadCount,
+                    perSide = next.perSide == true,
+                )
+            }
+        }) { choosing = false }
+    }
 }
 
 @Composable

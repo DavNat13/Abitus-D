@@ -6,6 +6,10 @@ import com.abitusd.app.core.database.session.SessionExerciseEntity
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.WorkoutSessionEntity
 import com.abitusd.app.feature.workout.domain.ExerciseTarget
+import com.abitusd.app.feature.workout.domain.LoadType
+import com.abitusd.app.feature.workout.domain.Measure
+import com.abitusd.app.feature.workout.domain.Measures
+import com.abitusd.app.feature.workout.domain.SetValues
 
 /**
  * One exercise of the session with its sets, the sets of the previous time and, when it comes
@@ -20,7 +24,19 @@ data class ExerciseBlock(
     val bodyweight: Boolean = false,
     val iconKey: String? = null,
     val defaultRestS: Int? = null,
+    val metricType: String? = null,
+    val equipment: List<String> = emptyList(),
 ) {
+    /** Chosen for this exercise, or the catalog proposal plus whatever the sets already hold. */
+    val measures: Set<Measure>
+        get() =
+            if (exercise.measures.isNotBlank()) {
+                Measures.of(exercise.measures, metricType)
+            } else {
+                Measures.defaults(metricType) + sets.flatMap { SetValues.present(it) }
+            }
+
+    val loadType get() = LoadType.of(exercise.loadType, equipment, bodyweight)
     val done get() = sets.count { it.completedAt != null }
 
     val finished get() = sets.isNotEmpty() && done == sets.size
@@ -43,6 +59,7 @@ internal data class BlockContext(
     val lastTimes: Map<String, List<SetEntity>>,
     val facts: Map<String, SessionExerciseFacts> = emptyMap(),
     val targets: Map<String, ExerciseTarget> = emptyMap(),
+    val equipment: Map<String, List<String>> = emptyMap(),
 )
 
 /** Groups the session rows into blocks in exercise order. */
@@ -63,6 +80,8 @@ internal fun buildBlocks(
             bodyweight = facts?.usesBodyweight == true,
             iconKey = facts?.iconKey,
             defaultRestS = facts?.defaultRestSeconds,
+            metricType = facts?.metricType,
+            equipment = context.equipment[e.exerciseId].orEmpty(),
         )
     }
 }

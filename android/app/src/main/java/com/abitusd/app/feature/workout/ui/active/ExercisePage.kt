@@ -58,7 +58,7 @@ fun ExercisePage(
                     val actions = actionsFor(set, viewModel, { chosen = set.id }, { editing = set.id })
                     if (set.id == open) {
                         val previous = block.lastTime.getOrNull(index)
-                        SetCard(set, index + 1, previous, block.bodyweight, block.target, actions)
+                        SetCard(set, index + 1, previous, block, actions)
                     } else {
                         SetCompact(set, index + 1, actions)
                     }
@@ -79,8 +79,7 @@ fun ExercisePage(
         SetEditorSheet(
             set = set,
             number = index + 1,
-            bodyweight = block.bodyweight,
-            target = block.target,
+            block = block,
             actions =
                 SetSheetActions(
                     onChange = { transform -> viewModel.edit(set, transform) },

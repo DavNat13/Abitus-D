@@ -33,6 +33,7 @@ class SessionBlocks
         private var nameCache: Map<String, String> = emptyMap()
         private val lastTimes = mutableMapOf<String, List<SetEntity>>()
         private val facts = mutableMapOf<String, SessionExerciseFacts>()
+        private val equipment = mutableMapOf<String, List<String>>()
         private var plannedFor: String? = null
         private var planned: List<RoutineExerciseEntity> = emptyList()
 
@@ -48,12 +49,14 @@ class SessionBlocks
             val missing = exercises.map { it.exerciseId }.filter { it !in facts }.distinct()
             if (missing.isNotEmpty()) {
                 database.libraryDao().sessionFacts(missing).forEach { facts[it.id] = it }
+                val slugs = database.periodizationDao().equipmentSlugs(missing).groupBy({ it.exerciseId }, { it.slug })
+                missing.forEach { equipment[it] = slugs[it].orEmpty() }
             }
             val targets =
                 TargetMatcher.match(exercises, planned(session)).mapNotNull { (rowId, row) ->
                     ExerciseTarget.of(row, facts[row.exerciseId]?.usesBodyweight == true)?.let { rowId to it }
                 }
-            return buildBlocks(exercises, sets, BlockContext(nameCache, lastTimes, facts, targets.toMap()))
+            return buildBlocks(exercises, sets, BlockContext(nameCache, lastTimes, facts, targets.toMap(), equipment))
         }
 
         /** The routine after the progression of the session's start day, read once per session. */
