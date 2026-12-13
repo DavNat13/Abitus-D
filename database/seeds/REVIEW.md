@@ -7,23 +7,161 @@ Archivo generado por `tools/import-exercises/build-review.mjs`. No editar a mano
 Revisar en la app o en los archivos de `exercises/` que nombre, músculos, equipo e
 indicaciones (es y en) sean correctos. Anotar errores en `REVIEW-NOTES.md` o en el chat.
 
-- calisthenics: `push_up` (Flexión de brazos), `chin_up` (Dominada supina), `bench_dip` (Fondos en banco)
+- calisthenics: `l_sit` (L-sit), `banded_bulgarian_split_squat` (Sentadilla búlgara con banda), `assisted_one_arm_push_up` (Flexión a una mano asistida)
 - core: `plank` (Plancha), `russian_twist` (Giro ruso), `jackknife_sit_up` (Abdominal en V)
 - cycling: `road_cycling` (Ciclismo en ruta), `recumbent_bike` (Bicicleta reclinada), `hill_climb_ride` (Salida con subidas)
 - functional: `farmers_walk` (Paseo del granjero), `kettlebell_snatch` (Arrancada con kettlebell), `tire_flip` (Volteo de neumático)
 - hypertrophy: `dumbbell_bench_press` (Press de banca con mancuernas), `standing_overhead_press` (Press militar de pie), `dumbbell_triceps_kickback` (Patada de tríceps con mancuerna)
 - mobility: `worlds_greatest_stretch` (El mejor estiramiento del mundo), `soleus_stretch` (Estiramiento de sóleo y tendón de Aquiles), `upper_back_stretch` (Estiramiento de espalda alta)
-- plyometrics: `box_jump` (Salto al cajón), `standing_long_jump` (Salto de longitud sin carrera), `star_jump` (Salto de estrella)
+- plyometrics: `pogo_jumps` (Saltos pogo), `fixed_leg_split_jump` (Salto en zancada sin cambiar pierna), `medicine_ball_rotational_throw` (Lanzamiento rotacional de balón)
 - powerlifting: `barbell_back_squat` (Sentadilla trasera con barra), `pin_press` (Press desde soportes), `good_morning` (Buenos días)
 - rowing: `rowing_machine` (Máquina de remo), `rowing_intervals` (Series de remo), `rowing_pick_drill` (Ejercicio técnico de remo por partes)
-- running: `treadmill_run` (Carrera en cinta), `long_run` (Tirada larga), `hill_repeats` (Cuestas)
+- running: `gallop_drill` (Galope), `ladder_two_in` (Escalera dos apoyos por cuadro), `mona_fartlek` (Fartlek Mona)
 - swimming: `freestyle` (Crol), `freestyle_kick_board` (Patada de crol con tabla), `single_arm_freestyle` (Crol a un brazo)
 - weightlifting: `snatch` (Arranque), `power_clean` (Cargada de potencia), `overhead_squat` (Sentadilla sobre la cabeza)
 
 ## Decisiones tomadas sobre datos dudosos de la fuente
 
+- `l_sit`: Textos redactados sin revision externa; pendiente de revision humana
+- `v_sit`: Textos redactados sin revision externa; pendiente de revision humana
+- `straddle_planche`: Textos redactados sin revision externa; pendiente de revision humana
+- `press_to_handstand`: Textos redactados sin revision externa; pendiente de revision humana
+- `handstand_walk`: Textos redactados sin revision externa; pendiente de revision humana
+- `one_arm_handstand`: Textos redactados sin revision externa; pendiente de revision humana
+- `manna`: Textos redactados sin revision externa; pendiente de revision humana
+- `maltese`: Textos redactados sin revision externa; pendiente de revision humana
+- `straddle_front_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `tuck_back_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `straddle_back_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `full_back_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_muscle_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `side_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `human_flag`: Textos redactados sin revision externa; pendiente de revision humana
+- `inverted_hang`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_swings`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_support`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_pullover`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_l_sit`: Textos redactados sin revision externa; pendiente de revision humana
+- `skin_the_cat`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_handstand`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_handstand_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_press`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_planche`: Textos redactados sin revision externa; pendiente de revision humana
+- `iron_cross`: Textos redactados sin revision externa; pendiente de revision humana
+- `parallel_bar_support_hold`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `paused_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `weighted_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `negative_ring_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_assisted_ring_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `chest_to_ring_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `parallel_bar_tuck_l_sit`: Textos redactados sin revision externa; pendiente de revision humana
+- `parallel_bar_planche_lean`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_planche_lean`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_push_up_high_rings`: Textos redactados sin revision externa; pendiente de revision humana
+- `elevated_ring_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `ring_pike_press`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_pull_apart`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_face_pull`: Textos redactados sin revision externa; pendiente de revision humana
+- `seated_band_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_pulldown`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_arm_band_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_chest_press`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_overhead_press`: Textos redactados sin revision externa; pendiente de revision humana
+- `lateral_band_walk`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_glute_bridge`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_romanian_deadlift`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_bulgarian_split_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_pistol_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `banded_muscle_up`: Textos redactados sin revision externa; pendiente de revision humana
 - `mixed_grip_pull_up`: source listed rhomboids and middle trapezius as primary; lats set as primary like the other pull-ups
 - `scapular_pull_up`: source listed upper trapezius; scapular depression is mainly lower trapezius and lats, changed
+- `dead_hang`: Textos redactados sin revision externa; pendiente de revision humana
+- `active_hang`: Textos redactados sin revision externa; pendiente de revision humana
+- `negative_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `neutral_grip_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `archer_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_one_arm_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `one_arm_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `table_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `feet_elevated_inverted_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_arm_inverted_row`: Textos redactados sin revision externa; pendiente de revision humana
+- `explosive_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `chest_to_bar_pull_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `negative_muscle_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `band_assisted_bar_muscle_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `hanging_knee_raise`: Textos redactados sin revision externa; pendiente de revision humana
+- `toes_to_bar`: Textos redactados sin revision externa; pendiente de revision humana
+- `l_hang`: Textos redactados sin revision externa; pendiente de revision humana
+- `tuck_hang`: Textos redactados sin revision externa; pendiente de revision humana
+- `tuck_front_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `advanced_tuck_front_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `one_leg_front_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `full_front_lever`: Textos redactados sin revision externa; pendiente de revision humana
+- `wall_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `knee_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `archer_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_one_arm_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `pike_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `elevated_pike_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `wall_handstand_hold`: Textos redactados sin revision externa; pendiente de revision humana
+- `negative_wall_handstand_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `wall_handstand_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `freestanding_handstand`: Textos redactados sin revision externa; pendiente de revision humana
+- `freestanding_handstand_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `bench_dip_straight_legs`: Textos redactados sin revision externa; pendiente de revision humana
+- `paused_bench_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `elevated_bench_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_bench_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `paused_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `static_lunge`: Textos redactados sin revision externa; pendiente de revision humana
+- `bulgarian_split_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_pistol_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `pistol_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `weighted_pistol_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `glute_bridge`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_hip_thrust`: Textos redactados sin revision externa; pendiente de revision humana
+- `bodyweight_good_morning`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_romanian_deadlift`: Textos redactados sin revision externa; pendiente de revision humana
+- `bridge_leg_curl`: Textos redactados sin revision externa; pendiente de revision humana
+- `assisted_nordic_curl`: Textos redactados sin revision externa; pendiente de revision humana
+- `knee_plank`: Textos redactados sin revision externa; pendiente de revision humana
+- `tuck_hollow`: Textos redactados sin revision externa; pendiente de revision humana
+- `hollow_body_hold`: Textos redactados sin revision externa; pendiente de revision humana
+- `dragon_flag`: Textos redactados sin revision externa; pendiente de revision humana
+- `bird_dog`: Textos redactados sin revision externa; pendiente de revision humana
+- `modified_side_plank`: Textos redactados sin revision externa; pendiente de revision humana
+- `side_plank_hip_dip`: Textos redactados sin revision externa; pendiente de revision humana
+- `side_plank_leg_raise`: Textos redactados sin revision externa; pendiente de revision humana
+- `side_plank_reach_under`: Textos redactados sin revision externa; pendiente de revision humana
+- `clamshell`: Textos redactados sin revision externa; pendiente de revision humana
+- `side_lying_hip_abduction`: Textos redactados sin revision externa; pendiente de revision humana
+- `fire_hydrant`: Textos redactados sin revision externa; pendiente de revision humana
+- `standing_hip_abduction`: Textos redactados sin revision externa; pendiente de revision humana
+- `lateral_squat`: Textos redactados sin revision externa; pendiente de revision humana
+- `lateral_squat_walk`: Textos redactados sin revision externa; pendiente de revision humana
+- `paused_calf_raise`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_calf_raise`: Textos redactados sin revision externa; pendiente de revision humana
+- `soleus_raise`: Textos redactados sin revision externa; pendiente de revision humana
+- `eccentric_calf_drop`: Textos redactados sin revision externa; pendiente de revision humana
+- `ankle_hops`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_stance`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_stance_eyes_closed`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_reach`: Textos redactados sin revision externa; pendiente de revision humana
+- `tandem_walk`: Textos redactados sin revision externa; pendiente de revision humana
+- `single_leg_balance_on_foam_pad`: Textos redactados sin revision externa; pendiente de revision humana
+- `frog_stand`: Textos redactados sin revision externa; pendiente de revision humana
+- `floor_planche_lean`: Textos redactados sin revision externa; pendiente de revision humana
+- `pseudo_planche_push_up`: Textos redactados sin revision externa; pendiente de revision humana
+- `tuck_planche`: Textos redactados sin revision externa; pendiente de revision humana
+- `full_planche`: Textos redactados sin revision externa; pendiente de revision humana
 - `side_plank`: source muscles listed only abdominals and shoulders; obliques added as the main target of the side plank
 - `russian_twist`: source listed abdominals as primary; obliques added as primary for a rotation exercise
 - `ab_wheel_rollout`: shoulders: deltoid head not clear from the name; chose deltoid_anterior
@@ -62,8 +200,47 @@ indicaciones (es y en) sean correctos. Anotar errores en `REVIEW-NOTES.md` o en 
 
 ## Ejercicios con texto propio (sin fuente externa)
 
-- `cycling_intervals`, `hill_climb_ride`, `high_cadence_drill`, `butterfly_groin_stretch`, `it_band_glute_stretch`, `doorway_chest_stretch`, `overhead_triceps_stretch`, `supine_glute_stretch`
-- `rowing_intervals`, `rowing_pick_drill`, `rowing_steady_state`, `easy_run`, `long_run`, `tempo_run`, `interval_run`, `fartlek`
-- `hill_repeats`, `strides`, `a_skip`, `high_knees`, `butt_kicks`, `carioca`, `freestyle`, `backstroke`
-- `breaststroke`, `butterfly`, `individual_medley`, `freestyle_kick_board`, `breaststroke_kick_board`, `pull_buoy_freestyle`, `catch_up_drill`, `fingertip_drag_drill`
-- `single_arm_freestyle`, `side_kick_drill`, `sculling`, `streamline_dolphin_kick`, `open_water_swim`
+- `l_sit`, `v_sit`, `straddle_planche`, `press_to_handstand`, `handstand_walk`, `one_arm_handstand`, `manna`, `maltese`
+- `straddle_front_lever`, `tuck_back_lever`, `straddle_back_lever`, `full_back_lever`, `ring_muscle_up`, `side_lever`, `human_flag`, `inverted_hang`
+- `ring_swings`, `ring_support`, `ring_row`, `ring_push_up`, `ring_pull_up`, `ring_pullover`, `ring_l_sit`, `skin_the_cat`
+- `ring_handstand`, `ring_handstand_push_up`, `ring_press`, `ring_planche`, `iron_cross`, `parallel_bar_support_hold`, `assisted_dip`, `paused_dip`
+- `weighted_dip`, `negative_ring_pull_up`, `band_assisted_ring_pull_up`, `chest_to_ring_pull_up`, `parallel_bar_tuck_l_sit`, `parallel_bar_planche_lean`, `ring_planche_lean`, `ring_push_up_high_rings`
+- `elevated_ring_push_up`, `ring_pike_press`, `band_pull_apart`, `band_face_pull`, `seated_band_row`, `band_pulldown`, `single_arm_band_row`, `band_chest_press`
+- `banded_push_up`, `band_overhead_press`, `lateral_band_walk`, `banded_squat`, `banded_glute_bridge`, `banded_romanian_deadlift`, `banded_bulgarian_split_squat`, `banded_pistol_squat`
+- `banded_dip`, `banded_muscle_up`, `dead_hang`, `active_hang`, `negative_pull_up`, `neutral_grip_pull_up`, `archer_pull_up`, `assisted_one_arm_pull_up`
+- `one_arm_pull_up`, `table_row`, `feet_elevated_inverted_row`, `single_arm_inverted_row`, `explosive_pull_up`, `chest_to_bar_pull_up`, `negative_muscle_up`, `band_assisted_bar_muscle_up`
+- `hanging_knee_raise`, `toes_to_bar`, `l_hang`, `tuck_hang`, `tuck_front_lever`, `advanced_tuck_front_lever`, `one_leg_front_lever`, `full_front_lever`
+- `wall_push_up`, `knee_push_up`, `archer_push_up`, `assisted_one_arm_push_up`, `pike_push_up`, `elevated_pike_push_up`, `wall_handstand_hold`, `negative_wall_handstand_push_up`
+- `wall_handstand_push_up`, `freestanding_handstand`, `freestanding_handstand_push_up`, `bench_dip_straight_legs`, `paused_bench_dip`, `elevated_bench_dip`, `single_leg_bench_dip`, `assisted_squat`
+- `paused_squat`, `static_lunge`, `bulgarian_split_squat`, `assisted_pistol_squat`, `pistol_squat`, `weighted_pistol_squat`, `glute_bridge`, `single_leg_hip_thrust`
+- `bodyweight_good_morning`, `single_leg_romanian_deadlift`, `bridge_leg_curl`, `assisted_nordic_curl`, `knee_plank`, `tuck_hollow`, `hollow_body_hold`, `dragon_flag`
+- `bird_dog`, `modified_side_plank`, `side_plank_hip_dip`, `side_plank_leg_raise`, `side_plank_reach_under`, `clamshell`, `side_lying_hip_abduction`, `fire_hydrant`
+- `standing_hip_abduction`, `lateral_squat`, `lateral_squat_walk`, `paused_calf_raise`, `single_leg_calf_raise`, `soleus_raise`, `eccentric_calf_drop`, `ankle_hops`
+- `single_leg_stance`, `single_leg_stance_eyes_closed`, `single_leg_reach`, `tandem_walk`, `single_leg_balance_on_foam_pad`, `frog_stand`, `floor_planche_lean`, `pseudo_planche_push_up`
+- `tuck_planche`, `full_planche`, `cycling_intervals`, `hill_climb_ride`, `high_cadence_drill`, `butterfly_groin_stretch`, `it_band_glute_stretch`, `doorway_chest_stretch`
+- `overhead_triceps_stretch`, `supine_glute_stretch`, `pogo_jumps`, `single_leg_pogo_jumps`, `side_to_side_pogo`, `single_leg_side_to_side_hops`, `forward_backward_line_hops`, `single_leg_forward_backward_hops`
+- `quarter_turn_jumps`, `half_turn_jumps`, `in_out_jumps`, `scissor_hops`, `five_dot_drill`, `hexagon_drill`, `four_square_hops`, `seal_jacks`
+- `cross_jacks`, `countermovement_jump`, `drop_squat_jump`, `approach_vertical_jump`, `pike_jump`, `butt_kick_jump`, `straddle_jump`, `frog_jumps`
+- `sumo_squat_jump`, `kneeling_jump`, `seated_box_jump`, `single_leg_box_jump`, `step_up_jump`, `drop_landing`, `snap_down`, `depth_jump_to_broad_jump`
+- `single_leg_depth_jump`, `single_leg_tuck_jump`, `single_leg_vertical_hop`, `lunge_to_knee_drive_jump`, `fixed_leg_split_jump`, `rear_foot_elevated_split_jump`, `curtsy_lunge_jump`, `lateral_lunge_jump`
+- `reverse_lunge_knee_hop`, `continuous_broad_jumps`, `standing_triple_jump`, `single_leg_broad_jump`, `single_leg_triple_hop`, `crossover_hop`, `alternate_leg_bounding`, `single_leg_bounding`
+- `power_skip`, `skip_for_distance`, `bunny_hops`, `backward_broad_jump`, `skater_jumps`, `skater_hop_and_hold`, `lateral_shuffle_over_box`, `lateral_hurdle_hops`
+- `diagonal_hops`, `depth_jump_to_lateral_bound`, `box_squat_jump`, `hurdle_stick_landing`, `single_leg_hurdle_hops`, `cone_hops`, `jump_rope_alternate_foot`, `double_unders`
+- `single_leg_rope_hops`, `lateral_rope_hops`, `clap_push_up`, `drop_push_up`, `incline_plyo_push_up`, `medicine_ball_overhead_throw`, `medicine_ball_rotational_throw`, `medicine_ball_scoop_toss`
+- `medicine_ball_shot_put`, `medicine_ball_side_slam`, `medicine_ball_squat_throw`, `medicine_ball_sit_up_throw`, `medicine_ball_underhand_throw`, `burpee_broad_jump`, `burpee_tuck_jump`, `squat_thrust_jump`
+- `prisoner_squat_jump`, `paused_squat_jump`, `single_leg_hop_and_stick`, `lateral_box_push_off`, `split_stance_pogo`, `broad_jump_to_sprint`, `depth_jump_to_sprint`, `medicine_ball_jump_throw`
+- `rowing_intervals`, `rowing_pick_drill`, `rowing_steady_state`, `gallop_drill`, `lateral_a_skip`, `backward_skip`, `fast_leg_drill`, `single_leg_high_knees`
+- `arm_swing_drill`, `rolling_start_sprint`, `crouch_start`, `sled_sprint`, `resisted_band_sprint`, `curve_running`, `figure_eight_run`, `zigzag_run`
+- `a_march`, `b_march`, `b_skip`, `c_skip`, `a_run`, `b_run`, `straight_leg_run`, `straight_leg_skip`
+- `ankling`, `ankle_dribble`, `calf_dribble`, `knee_dribble`, `wall_drill_march`, `wall_drill_switch`, `wall_drill_triples`, `falling_start`
+- `standing_start_sprint`, `three_point_start`, `push_up_start`, `wickets_run`, `ladder_one_in`, `ladder_two_in`, `ladder_lateral_quick_feet`, `ladder_icky_shuffle`
+- `fast_feet`, `toy_soldier_march`, `heel_walks`, `toe_walks`, `quick_step_carioca`, `backward_run`, `side_shuffle`, `crossover_run`
+- `leg_cycle_drill`, `hurdle_walkover`, `hill_bounding`, `uphill_tempo_run`, `five_k_pace_repeats`, `recovery_run`, `progression_run`, `negative_split_run`
+- `steady_state_run`, `cruise_intervals`, `marathon_pace_run`, `half_marathon_pace_run`, `ten_k_pace_repeats`, `repeats_200m`, `repeats_400m`, `repeats_800m`
+- `repeats_1000m`, `mile_repeats`, `yasso_800s`, `pyramid_intervals`, `over_under_intervals`, `intervals_30_30`, `intervals_15_15`, `mona_fartlek`
+- `kenyan_hills`, `hill_sprints`, `downhill_repeats`, `downhill_strides`, `flying_sprints`, `in_and_out_sprints`, `acceleration_sprints`, `medium_long_run`
+- `fast_finish_long_run`, `run_walk`, `trail_run`, `track_run`, `shuttle_run`, `stair_running`, `sand_run`, `time_trial`
+- `cooper_test`, `warm_up_jog`, `cool_down_jog`, `easy_run`, `long_run`, `tempo_run`, `interval_run`, `fartlek`
+- `hill_repeats`, `strides`, `a_skip`, `high_knees`, `butt_kicks`, `carioca`, `outdoor_walk`, `hiking`
+- `freestyle`, `backstroke`, `breaststroke`, `butterfly`, `individual_medley`, `freestyle_kick_board`, `breaststroke_kick_board`, `pull_buoy_freestyle`
+- `catch_up_drill`, `fingertip_drag_drill`, `single_arm_freestyle`, `side_kick_drill`, `sculling`, `streamline_dolphin_kick`, `open_water_swim`
