@@ -1,22 +1,17 @@
 package com.abitusd.app.feature.data.ui
 
-import android.content.Context
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.core.content.FileProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
-import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.share.FileShareRow
 import com.abitusd.app.feature.data.data.RoutineImportResult
 import com.abitusd.app.feature.data.data.RoutineShare
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,14 +42,9 @@ fun ShareRoutineButton(
     routineId: String,
     viewModel: RoutineShareViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
-    val chooser = stringResource(R.string.routine_share)
-    AppButton(
-        chooser,
-        { viewModel.export(routineId) { send(context, it, chooser) } },
-        style = AppButtonStyle.Secondary,
-        icon = AppIcons.Share,
-    )
+    FileShareRow(stringResource(R.string.routine_share), "application/json") { onFile ->
+        viewModel.export(routineId, onFile)
+    }
 }
 
 /** Shared routines are JSON, but chat apps often change the type on the way. */
@@ -96,18 +86,4 @@ fun rememberRoutineImport(viewModel: RoutineShareViewModel = hiltViewModel()): R
         }
     val ok = (result as? RoutineImportResult.Added)?.skipped == 0
     return RoutineImport({ pick.launch(IMPORT_TYPES) }, message, ok)
-}
-
-private fun send(
-    context: Context,
-    file: File,
-    chooserTitle: String,
-) {
-    val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
-    val intent =
-        Intent(Intent.ACTION_SEND)
-            .setType("application/json")
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    context.startActivity(Intent.createChooser(intent, chooserTitle))
 }

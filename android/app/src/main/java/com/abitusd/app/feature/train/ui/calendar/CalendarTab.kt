@@ -22,13 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.MonthCalendar
-import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.share.FileShareRow
 import com.abitusd.app.feature.train.domain.IcsBuilder
 import com.abitusd.app.feature.train.domain.IcsEvent
 import java.time.DayOfWeek
@@ -45,7 +43,6 @@ fun CalendarTab(
     val s by viewModel.state.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val context = LocalContext.current
-    val shareTitle = stringResource(R.string.calendar_share_title)
     Column(
         Modifier
             .fillMaxWidth()
@@ -70,21 +67,15 @@ fun CalendarTab(
         CalendarDayDetail(s, viewModel)
         WeekAvailability(viewModel::fitWeek)
         WeekTemplate(s.selected)
-        AppButton(
-            stringResource(R.string.calendar_export),
-            {
-                val events =
-                    s.scheduled
-                        .filter {
-                            it.status != CalendarViewModel.STATUS_SKIPPED &&
-                                LocalDate.parse(it.date).month == s.month.month
-                        }.map {
-                            IcsEvent(it.id, LocalDate.parse(it.date), s.routineNames[it.routineId].orEmpty())
-                        }
-                shareIcs(context, IcsBuilder.build(events), shareTitle)
-            },
-            style = AppButtonStyle.Tonal,
-            icon = AppIcons.Share,
-        )
+        FileShareRow(stringResource(R.string.calendar_export), "text/calendar") { onFile ->
+            val events =
+                s.scheduled
+                    .filter {
+                        it.status != CalendarViewModel.STATUS_SKIPPED && LocalDate.parse(it.date).month == s.month.month
+                    }.map {
+                        IcsEvent(it.id, LocalDate.parse(it.date), s.routineNames[it.routineId].orEmpty())
+                    }
+            onFile(icsFile(context, IcsBuilder.build(events)))
+        }
     }
 }

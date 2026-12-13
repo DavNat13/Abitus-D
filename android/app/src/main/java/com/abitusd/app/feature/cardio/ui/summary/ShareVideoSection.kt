@@ -11,11 +11,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.SectionTitle
 import com.abitusd.app.core.designsystem.component.SegmentedTabs
-import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.share.FileShareRow
 import kotlinx.coroutines.launch
 
 /** Video part of the image sheet: live preview, speed choice and the export button. */
@@ -32,7 +30,6 @@ fun ShareVideoSection(
     val scope = rememberCoroutineScope()
     var speed by rememberSaveable { mutableStateOf(ShareVideoSpeed.Normal) }
     var exporting by remember { mutableStateOf(false) }
-    val videoChooser = stringResource(R.string.share_video_chooser)
     SectionTitle(stringResource(R.string.share_sheet_video))
     ShareVideoPreview(card, format, colors, basemap, backdrop)
     SectionTitle(stringResource(R.string.share_sheet_speed))
@@ -41,20 +38,11 @@ fun ShareVideoSection(
         selected = ShareVideoSpeed.entries.indexOf(speed),
         onSelect = { speed = ShareVideoSpeed.entries[it] },
     )
-    AppButton(
-        stringResource(R.string.share_video_button),
-        {
-            exporting = true
-            scope.launch {
-                ShareVideo.render(context, card, format, background, colors, speed)?.let {
-                    ShareVideo.share(context, it, videoChooser)
-                }
-                exporting = false
-            }
-        },
-        style = AppButtonStyle.Secondary,
-        enabled = !exporting,
-        loading = exporting,
-        icon = AppIcons.Start,
-    )
+    FileShareRow(stringResource(R.string.share_video_button), "video/mp4", busy = exporting) { onFile ->
+        exporting = true
+        scope.launch {
+            ShareVideo.render(context, card, format, background, colors, speed)?.let(onFile)
+            exporting = false
+        }
+    }
 }

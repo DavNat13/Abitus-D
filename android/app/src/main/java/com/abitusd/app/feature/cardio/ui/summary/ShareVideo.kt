@@ -1,9 +1,7 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
 import android.content.Context
-import android.content.Intent
 import androidx.annotation.StringRes
-import androidx.core.content.FileProvider
 import com.abitusd.app.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -67,19 +65,5 @@ object ShareVideo {
                 file
             }.getOrNull()
         }
-    }
-
-    fun share(
-        context: Context,
-        file: File,
-        chooser: String,
-    ) {
-        val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
-        val send =
-            Intent(Intent.ACTION_SEND)
-                .setType("video/mp4")
-                .putExtra(Intent.EXTRA_STREAM, uri)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(send, chooser))
     }
 }

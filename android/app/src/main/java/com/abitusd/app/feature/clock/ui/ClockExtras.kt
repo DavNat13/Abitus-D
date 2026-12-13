@@ -1,7 +1,6 @@
 package com.abitusd.app.feature.clock.ui
 
 import android.app.DatePickerDialog
-import android.content.Intent
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,9 +20,11 @@ import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.share.FileShareRow
 import com.abitusd.app.feature.clock.data.ClockStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -109,7 +110,7 @@ fun ClockExtras(vm: ClockExtrasViewModel = hiltViewModel()) {
                 style = AppTheme.typography.body,
             )
         }
-        AppButton(stringResource(R.string.clock_export_csv), {
+        FileShareRow(stringResource(R.string.clock_export_csv), "text/csv") { onFile ->
             val csv =
                 buildString {
                     appendLine("name,started_at_ms,lap,split_s,total_s")
@@ -122,9 +123,9 @@ fun ClockExtras(vm: ClockExtrasViewModel = hiltViewModel()) {
                         }
                     }
                 }
-            val send = Intent(Intent.ACTION_SEND).setType("text/csv").putExtra(Intent.EXTRA_TEXT, csv)
-            context.startActivity(Intent.createChooser(send, null))
-        }, style = AppButtonStyle.Secondary, icon = AppIcons.Share)
+            val dir = File(context.cacheDir, "share").apply { mkdirs() }
+            onFile(File(dir, "abitus-clock.csv").apply { writeText(csv) })
+        }
     }
 }
 

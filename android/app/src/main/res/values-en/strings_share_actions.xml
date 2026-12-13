@@ -10,4 +10,7 @@
     <string name="share_save_failed">Could not save the image</string>
     <string name="share_copied_image">Image copied</string>
     <string name="share_app_missing">App not found</string>
+    <string name="share_action_share">Share</string>
+    <string name="share_file_saved">File saved</string>
+    <string name="share_file_save_failed">Could not save the file</string>
 </resources>
