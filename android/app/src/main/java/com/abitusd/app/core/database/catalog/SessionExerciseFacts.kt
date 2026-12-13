@@ -9,4 +9,5 @@ data class SessionExerciseFacts(
     val usesBodyweight: Boolean,
     val iconKey: String?,
     val defaultRestSeconds: Int? = null,
+    val metricType: String = "",
 )

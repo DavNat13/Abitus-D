@@ -67,7 +67,7 @@ interface ProgressDao {
             (SELECT COALESCE(SUM((m.endedAt - m.startedAt) / 60000), 0) FROM workout_sessions m
                 WHERE m.deletedAt IS NULL AND m.endedAt IS NOT NULL AND m.startedAt >= :from AND m.startedAt < :to) AS minutes,
             COALESCE(SUM(CASE WHEN s.setType != 'warmup'
-                THEN (COALESCE(s.loadKg, 0) + COALESCE(s.addedLoadKg, 0)) * COALESCE(s.reps, 0) END), 0) AS volumeKg,
+                THEN MAX(0, COALESCE(s.loadKg, 0) + COALESCE(s.addedLoadKg, 0)) * COALESCE(s.reps, 0) END), 0) AS volumeKg,
             COUNT(s.id) AS sets
         FROM workout_sessions w
         LEFT JOIN session_exercises e ON e.sessionId = w.id AND e.deletedAt IS NULL
@@ -101,7 +101,7 @@ interface ProgressDao {
     @Query(
         """
         SELECT COALESCE(x.movementPattern, 'core') AS pattern, COUNT(s.id) AS sets,
-            COALESCE(SUM((COALESCE(s.loadKg, 0) + COALESCE(s.addedLoadKg, 0)) * COALESCE(s.reps, 0)), 0) AS volumeKg
+            COALESCE(SUM(MAX(0, COALESCE(s.loadKg, 0) + COALESCE(s.addedLoadKg, 0)) * COALESCE(s.reps, 0)), 0) AS volumeKg
         FROM sets s JOIN session_exercises e ON e.id = s.sessionExerciseId
         JOIN workout_sessions w ON w.id = e.sessionId LEFT JOIN exercises x ON x.id = s.exerciseId
         WHERE s.deletedAt IS NULL AND s.completedAt IS NOT NULL AND s.setType != 'warmup'

@@ -3,6 +3,7 @@ package com.abitusd.app.feature.workout.data
 import androidx.room3.withWriteTransaction
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.sync.SyncScheduler
+import com.abitusd.app.feature.workout.domain.Measures
 import com.abitusd.app.feature.workout.domain.SessionFactory
 import com.abitusd.app.feature.workout.domain.SessionGuards
 import javax.inject.Inject
@@ -28,7 +29,8 @@ class SessionExerciseEditor
         ) {
             val now = System.currentTimeMillis()
             val position = dao.sessionExercisesOnce(sessionId).size
-            val exercise = factory.exercise(sessionId, exerciseId, position, now)
+            val exercise =
+                factory.exercise(sessionId, exerciseId, position, now).copy(measures = proposed(exerciseId))
             database.withWriteTransaction {
                 dao.upsertSessionExercises(listOf(exercise))
                 dao.upsertSets((0 until NEW_EXERCISE_SETS).map { factory.plannedSet(exercise, it, now) })
@@ -94,10 +96,30 @@ class SessionExerciseEditor
                 }
             val bodyweight = database.libraryDao().sessionFacts(listOf(exerciseId)).any { it.usesBodyweight }
             database.withWriteTransaction {
-                dao.upsertSessionExercises(listOf(row.copy(exerciseId = exerciseId, updatedAt = now, dirty = true)))
+                val swapped =
+                    row.copy(
+                        exerciseId = exerciseId,
+                        measures = proposed(exerciseId),
+                        loadType = "",
+                        loadCount = null,
+                        updatedAt = now,
+                        dirty = true,
+                    )
+                dao.upsertSessionExercises(listOf(swapped))
                 dao.upsertSets(pending.map { SessionGuards.swapped(it, exerciseId, bodyweight, now) })
             }
             syncScheduler.requestSync()
+        }
+
+        /** The measures the catalog proposes for an exercise added or swapped in mid-session. */
+        private suspend fun proposed(exerciseId: String): String {
+            val metric =
+                database
+                    .libraryDao()
+                    .sessionFacts(listOf(exerciseId))
+                    .firstOrNull()
+                    ?.metricType
+            return Measures.encode(Measures.defaults(metric))
         }
 
         private companion object {

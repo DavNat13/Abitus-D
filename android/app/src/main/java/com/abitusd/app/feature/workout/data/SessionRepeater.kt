@@ -27,8 +27,14 @@ class SessionRepeater
             val session = factory.fromRoutine(source.title, source.routineId, null, emptyList(), now).session
             val exercises =
                 dao.sessionExercisesOnce(sessionId).map {
-                    factory.exercise(session.id, it.exerciseId, it.position, now, it.groupId) to
-                        it.id
+                    factory
+                        .exercise(session.id, it.exerciseId, it.position, now, it.groupId)
+                        .copy(
+                            measures = it.measures,
+                            loadType = it.loadType,
+                            loadCount = it.loadCount,
+                            perSide = it.perSide,
+                        ) to it.id
                 }
             val sets =
                 exercises.flatMap { (e, oldId) ->
@@ -47,6 +53,14 @@ class SessionRepeater
                                 rpe = old.rpe,
                                 restS = old.restS,
                                 setType = old.setType,
+                                side = old.side,
+                                distanceM = old.distanceM,
+                                tempo = old.tempo,
+                                heightM = old.heightM,
+                                calories = old.calories,
+                                speedMps = old.speedMps,
+                                paceSPerKm = old.paceSPerKm,
+                                inclinePct = old.inclinePct,
                             )
                     }
                 }

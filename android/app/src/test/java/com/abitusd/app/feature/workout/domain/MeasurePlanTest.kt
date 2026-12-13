@@ -43,6 +43,25 @@ class MeasurePlanTest {
     }
 
     @Test
+    fun timedExerciseStartsWithTimeAndNoReps() {
+        val timed = row.copy(targetDurationS = 30)
+        val sets =
+            SessionFactory(
+                metricTypes = mapOf("e" to "duration"),
+            ).fromRoutine("t", null, null, listOf(timed), 0).sets
+        assertEquals(listOf(null, null), sets.map { it.reps })
+        assertEquals(listOf(30, 30), sets.map { it.durationS })
+    }
+
+    @Test
+    fun sidesAndAssistanceReachTheSets() {
+        val assisted = row.copy(loadType = "assisted", perSide = true, targetSets = 1)
+        val sets = SessionFactory().fromRoutine("t", null, null, listOf(assisted), 0).sets
+        assertEquals(listOf("left", "right"), sets.map { it.side })
+        assertEquals(listOf(-100.0, -100.0), sets.map { it.addedLoadKg })
+    }
+
+    @Test
     fun pyramidKeepsItsShapeWhenLoadProgresses() {
         val plan =
             SetPlan.encode(

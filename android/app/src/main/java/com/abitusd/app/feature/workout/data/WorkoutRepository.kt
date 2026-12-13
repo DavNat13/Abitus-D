@@ -51,15 +51,13 @@ class WorkoutRepository
             val planned = routineId?.let { planner.plan(routines.exercisesOnce(it), travel).exercises }.orEmpty()
             val now = System.currentTimeMillis()
             val ids = planned.map { it.exerciseId }.distinct()
-            val bodyweight =
-                ids
-                    .takeIf { it.isNotEmpty() }
-                    ?.let { database.libraryDao().sessionFacts(it) }
-                    .orEmpty()
-                    .filter { it.usesBodyweight }
-                    .map { it.id }
-                    .toSet()
-            val factory = SessionFactory(bodyweight = bodyweight)
+            val facts =
+                ids.takeIf { it.isNotEmpty() }?.let { database.libraryDao().sessionFacts(it) }.orEmpty()
+            val factory =
+                SessionFactory(
+                    bodyweight = facts.filter { it.usesBodyweight }.map { it.id }.toSet(),
+                    metricTypes = facts.associate { it.id to it.metricType },
+                )
             val built = factory.fromRoutine(title, routineId, scheduledWorkoutId, planned, now, readiness)
             database.withWriteTransaction {
                 dao.upsertSessions(listOf(built.session))

@@ -43,7 +43,7 @@ object SessionStats {
      * Load moved besides body weight: the load plus the added load (lastre) of bodyweight work.
      * Volume and records use it, like the Progress queries.
      */
-    fun externalLoad(set: SetEntity): Double = (set.loadKg ?: 0.0) + (set.addedLoadKg ?: 0.0)
+    fun externalLoad(set: SetEntity): Double = ((set.loadKg ?: 0.0) + (set.addedLoadKg ?: 0.0)).coerceAtLeast(0.0)
 
     /** Epley estimated one-repetition maximum; null when the set has no load or reps. */
     fun estimatedMax(set: SetEntity): Double? {
