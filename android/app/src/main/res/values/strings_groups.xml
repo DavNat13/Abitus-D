@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_menu">Superserie o AMRAP</string>
+    <string name="group_superset">Superserie %1$s</string>
+    <string name="group_amrap">AMRAP %1$s</string>
+    <string name="group_new_superset">Nueva superserie</string>
+    <string name="group_new_amrap">Nuevo AMRAP</string>
+    <string name="group_none">Quitar del grupo</string>
+    <string name="group_settings">Editar grupo</string>
+    <string name="group_kind_superset">Superserie</string>
+    <string name="group_kind_amrap">AMRAP</string>
+    <string name="group_rounds">Rondas</string>
+    <string name="group_time_cap">Tiempo límite (minutos)</string>
+    <string name="group_rest">Descanso entre rondas (segundos)</string>
+    <string name="group_summary_rounds">%1$d rondas</string>
+    <string name="group_summary_cap">%1$s de tiempo</string>
+    <string name="group_summary_rest">descanso %1$d s</string>
+    <string name="group_rounds_done">Rondas hechas: %1$d</string>
+    <string name="group_add_round">Sumar ronda</string>
+    <string name="group_start_amrap">Iniciar AMRAP</string>
+    <string name="personalize">Personalizar</string>
+    <string name="personalize_hint">Solo cambia esta rutina. En la biblioteca sigue como %1$s.</string>
+    <string name="personalize_name">Nombre en esta rutina</string>
+    <string name="personalize_technique">Técnica</string>
+    <string name="personalize_notes">Notas</string>
+    <string name="routine_train">Entrenar</string>
+    <string name="routine_edit">Editar</string>
+    <string name="routine_save_train">Guardar y entrenar</string>
+    <string name="clock_log_amrap_end">Terminó el AMRAP</string>
+    <string name="card_technique">Técnica: %1$s</string>
+</resources>

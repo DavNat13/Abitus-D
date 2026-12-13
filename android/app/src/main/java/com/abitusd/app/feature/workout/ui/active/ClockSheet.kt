@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
+import com.abitusd.app.core.database.planning.SessionGroupEntity
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
@@ -17,6 +18,7 @@ import com.abitusd.app.core.designsystem.component.NavRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.timer.RestEntry
 import com.abitusd.app.feature.workout.domain.SessionTimeline
 
 /** Callbacks of the clock sheet. */
@@ -27,6 +29,7 @@ internal class ClockActions(
     val onSkip: () -> Unit,
     val onStart: (Int) -> Unit,
     val onDismiss: () -> Unit,
+    val onRound: () -> Unit,
 )
 
 /**
@@ -39,7 +42,8 @@ internal fun ClockSheet(
     restEndsAt: Long?,
     restTotalS: Int,
     blocks: List<ExerciseBlock>,
-    rests: () -> List<Pair<Long, Long>>,
+    rests: () -> List<RestEntry>,
+    amrap: SessionGroupEntity?,
     actions: ClockActions,
 ) {
     val now = rememberNow()
@@ -53,7 +57,13 @@ internal fun ClockSheet(
             resting && left <= LAST_SECONDS -> colors.error
             else -> colors.primary
         }
-    val title = if (resting) R.string.clock_rest_time else R.string.clock_title
+    val running = amrap.takeIf { resting }
+    val title =
+        when {
+            running != null -> R.string.group_kind_amrap
+            resting -> R.string.clock_rest_time
+            else -> R.string.clock_title
+        }
     AppBottomSheet(stringResource(title), actions.onDismiss) {
         Column(
             Modifier.fillMaxWidth(),
@@ -65,10 +75,20 @@ internal fun ClockSheet(
                 RestRing(
                     if (restTotalS > 0) left.toFloat() / restTotalS else 0f,
                     clockText(left),
-                    stringResource(if (paused) R.string.clock_paused else R.string.clock_resting),
+                    stringResource(
+                        when {
+                            paused -> R.string.clock_paused
+                            running != null -> R.string.group_kind_amrap
+                            else -> R.string.clock_resting
+                        },
+                    ),
                     if (paused) AppIcons.Pause else AppIcons.Rest,
                     accent,
                 )
+                running?.let {
+                    AppButton(stringResource(R.string.group_add_round), actions.onRound, icon = AppIcons.Add)
+                    InfoPill(stringResource(R.string.group_rounds_done, it.roundsDone), emphasized = true)
+                }
                 ClockControls(paused, accent, actions)
                 InfoPill(stringResource(R.string.clock_session_value, session))
             } else {

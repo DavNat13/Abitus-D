@@ -18,11 +18,12 @@ class SessionRest
         suspend fun start(
             seconds: Int,
             label: String,
+            amrap: Boolean = false,
         ) {
             if (seconds <= 0) return
             val now = System.currentTimeMillis()
             val endsAt = now + seconds * MS
-            log.start(now, endsAt)
+            log.start(now, endsAt, amrap)
             dao.active()?.let { dao.setActive(it.copy(restEndsAt = endsAt, restTotalS = seconds)) }
             scheduler.start(endsAt, label)
         }

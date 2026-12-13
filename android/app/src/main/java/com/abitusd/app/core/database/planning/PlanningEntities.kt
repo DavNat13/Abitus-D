@@ -57,6 +57,9 @@ data class RoutineExerciseEntity(
     val loadCount: Int? = null,
     @ColumnInfo(defaultValue = "0") val perSide: Boolean = false,
     @ColumnInfo(defaultValue = "") val setPlan: String = "",
+    /** Name and technique only for this routine; the library exercise does not change. */
+    @ColumnInfo(defaultValue = "") val customName: String = "",
+    @ColumnInfo(defaultValue = "") val technique: String = "",
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

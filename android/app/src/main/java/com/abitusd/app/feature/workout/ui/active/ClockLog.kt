@@ -41,6 +41,7 @@ internal fun ClockLog(
         val number = block?.sets?.indexOfFirst { it.id == event.setId }?.plus(1)
         val title =
             when {
+                event.amrap -> stringResource(R.string.clock_log_amrap_end)
                 event.restEnd -> stringResource(R.string.clock_log_rest_end)
                 number != null -> stringResource(R.string.clock_log_set, block.name, number)
                 else -> stringResource(R.string.clock_log_start)

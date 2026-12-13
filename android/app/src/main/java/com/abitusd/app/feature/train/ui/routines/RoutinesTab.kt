@@ -9,12 +9,16 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.ButtonRow
@@ -31,11 +35,13 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 @Composable
 fun RoutinesTab(
     onOpenRoutine: (String?) -> Unit,
+    onTrain: (String) -> Unit,
     onTemplates: () -> Unit,
     header: LazyListScope.() -> Unit = {},
     viewModel: RoutinesViewModel = hiltViewModel(),
 ) {
     val routines by viewModel.routines.collectAsStateWithLifecycle()
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val noFolder = stringResource(R.string.train_no_folder)
     val archivedLabel = stringResource(R.string.train_archived)
     val groups =
@@ -76,7 +82,7 @@ fun RoutinesTab(
             itemsIndexed(list, key = { _, r -> r.id }) { index, routine ->
                 ListItemCard(
                     title = routine.name,
-                    onClick = { onOpenRoutine(routine.id) },
+                    onClick = { chosen = routine.id },
                     modifier = Modifier.staggeredEnter(index),
                     icon = if (routine.archived) AppIcons.Archive else AppIcons.Train,
                     meta =
@@ -88,6 +94,29 @@ fun RoutinesTab(
                 )
             }
         }
+    }
+    routines.firstOrNull { it.id == chosen }?.let { routine ->
+        TrainOrEditSheet(routine.name, {
+            chosen = null
+            onTrain(routine.id)
+        }, {
+            chosen = null
+            onOpenRoutine(routine.id)
+        }) { chosen = null }
+    }
+}
+
+/** What to do with the tapped routine. */
+@Composable
+private fun TrainOrEditSheet(
+    name: String,
+    onTrain: () -> Unit,
+    onEdit: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AppBottomSheet(name, onDismiss) {
+        AppButton(stringResource(R.string.routine_train), onTrain, icon = AppIcons.Start)
+        AppButton(stringResource(R.string.routine_edit), onEdit, style = AppButtonStyle.Secondary, icon = AppIcons.Edit)
     }
 }
 

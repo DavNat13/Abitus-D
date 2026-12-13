@@ -99,6 +99,6 @@ object SyncAdaptersModule {
                 ),
             ),
         ) + sessionAdapters(database) + periodizationAdapters(database) + athleteAdapter(database, healthKeys) +
-            clockAdapters(database) + progressAdapters(database, healthKeys)
+            clockAdapters(database) + progressAdapters(database, healthKeys) + groupAdapters(database)
     }
 }

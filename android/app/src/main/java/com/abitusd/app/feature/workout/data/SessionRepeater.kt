@@ -68,6 +68,7 @@ class SessionRepeater
                 dao.upsertSessions(listOf(session))
                 dao.upsertSessionExercises(exercises.map { it.first })
                 dao.upsertSets(sets)
+                SessionGroups(database).repeat(sessionId, session.id, now)
                 dao.setActive(ActiveSessionEntity(sessionId = session.id))
             }
             syncScheduler.requestSync()

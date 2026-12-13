@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { ATHLETE_NUMERIC_COLUMNS, athleteSchemas } from './athlete-tables.js';
 import { CARDIO_NUMERIC_COLUMNS, cardioSchemas } from './cardio-tables.js';
 import { clockSchemas } from './clock-tables.js';
+import { groupSchemas } from './group-tables.js';
 import { PROGRESS_NUMERIC_COLUMNS, progressSchemas } from './progress-tables.js';
 
 import { PERIODIZATION_NUMERIC_COLUMNS, periodizationSchemas } from './periodization-tables.js';
@@ -51,6 +52,9 @@ export const planningSchemas = {
     loadCount: optionalInt(1, 2).default(null),
     perSide: z.boolean().default(false),
     setPlan: z.string().max(12000).default(''),
+    // Migration 029; older clients omit these.
+    customName: z.string().max(80).default(''),
+    technique: z.string().max(1000).default(''),
     updatedAt,
   }),
   programs: z.strictObject({
@@ -88,6 +92,7 @@ export const planningSchemas = {
     updatedAt,
   }),
   ...sessionSchemas,
+  ...groupSchemas,
   ...periodizationSchemas,
   ...athleteSchemas,
   ...clockSchemas,

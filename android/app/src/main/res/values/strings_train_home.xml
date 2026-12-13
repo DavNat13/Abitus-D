@@ -31,7 +31,7 @@
     </plurals>
     <string name="train_tile_import">Importar rutina</string>
     <string name="train_tile_import_meta">Desde un archivo que te enviaron</string>
-    <string name="train_routines_subtitle">Tus rutinas por carpeta; toca una para editarla</string>
+    <string name="train_routines_subtitle">Tus rutinas por carpeta; toca una para entrenar o editar</string>
     <string name="train_programs_subtitle">Planes de varias semanas con sus bloques</string>
     <string name="train_calendar_subtitle">Planifica, reprograma y exporta tus sesiones</string>
     <string name="train_templates_subtitle">Crea rutinas listas en un toque y ajústalas después</string>

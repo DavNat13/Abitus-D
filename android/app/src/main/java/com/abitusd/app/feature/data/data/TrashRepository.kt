@@ -66,6 +66,8 @@ class TrashRepository
                 dao.purgeSessions(before)
                 dao.purgeRoutineExercises(before)
                 dao.purgeRoutines(before)
+                database.groupDao().purgeRoutineGroups(before)
+                database.groupDao().purgeSessionGroups(before)
             }
         }
 

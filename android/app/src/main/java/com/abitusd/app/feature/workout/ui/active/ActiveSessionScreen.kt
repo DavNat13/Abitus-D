@@ -43,6 +43,7 @@ fun ActiveSessionScreen(
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     var clock by rememberSaveable { mutableStateOf(false) }
     var seen by rememberSaveable { mutableIntStateOf(-1) }
+    var amrap by rememberSaveable { mutableStateOf<String?>(null) }
     if (picking) {
         BackHandler { picking = false }
         LibraryScreen(onOpenExercise = {
@@ -87,12 +88,23 @@ fun ActiveSessionScreen(
             })
             Spacer(Modifier.weight(1f))
         } else {
-            ExerciseList(s, viewModel, open, { opened = it }, Modifier.weight(1f))
+            ExerciseList(s, viewModel, open, { opened = it }, { group ->
+                amrap = group.id
+                clock = true
+                scope.launch { viewModel.rest.start(group.timeCapS ?: 0, group.code, amrap = true) }
+            }, Modifier.weight(1f))
         }
         s.restEndsAt?.let { RestBar(it, { clock = true }, { scope.launch { viewModel.rest.skip() } }) }
     }
     // The clock shows itself when the routine starts and every time a new rest begins.
     val done = s.blocks.sumOf { it.done }
+    var counted by rememberSaveable { mutableIntStateOf(-1) }
+    LaunchedEffect(s.loading, done) {
+        if (s.loading) return@LaunchedEffect
+        val latest = s.blocks.flatMap { it.sets }.maxByOrNull { it.completedAt ?: 0 }
+        if (counted in 0 until done) latest?.let { set -> s.nextInSuperset(set.sessionExerciseId)?.let { opened = it } }
+        counted = done
+    }
     LaunchedEffect(s.loading, done, s.restEndsAt) {
         if (s.loading) return@LaunchedEffect
         if (seen < 0) {
@@ -112,15 +124,21 @@ fun ActiveSessionScreen(
             s.restTotalS,
             s.blocks,
             viewModel.rest.log::entries,
+            s.groups.firstOrNull { it.id == amrap },
             ClockActions(
                 onAdjust = { scope.launch { viewModel.rest.adjust(it) } },
                 onPause = { scope.launch { viewModel.rest.togglePause() } },
                 onRestart = { scope.launch { viewModel.rest.restart() } },
                 onSkip = {
                     clock = false
+                    amrap = null
                     scope.launch { viewModel.rest.skip() }
                 },
-                onStart = { scope.launch { viewModel.rest.start(it, "") } },
+                onStart = {
+                    amrap = null
+                    scope.launch { viewModel.rest.start(it, "") }
+                },
+                onRound = { amrap?.let { id -> scope.launch { viewModel.groups.addRound(id) } } },
                 onDismiss = { clock = false },
             ),
         )

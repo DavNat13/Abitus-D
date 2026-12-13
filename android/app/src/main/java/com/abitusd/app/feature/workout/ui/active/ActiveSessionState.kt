@@ -1,6 +1,8 @@
 package com.abitusd.app.feature.workout.ui.active
 
 import com.abitusd.app.core.database.catalog.SessionExerciseFacts
+import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.database.planning.SessionGroupEntity
 import com.abitusd.app.core.database.session.ActiveSessionEntity
 import com.abitusd.app.core.database.session.SessionExerciseEntity
 import com.abitusd.app.core.database.session.SetEntity
@@ -26,6 +28,7 @@ data class ExerciseBlock(
     val defaultRestS: Int? = null,
     val metricType: String? = null,
     val equipment: List<String> = emptyList(),
+    val technique: String = "",
 ) {
     /** Chosen for this exercise, or the catalog proposal plus whatever the sets already hold. */
     val measures: Set<Measure>
@@ -51,6 +54,7 @@ data class ActiveSessionState(
     val restTotalS: Int = 0,
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
+    val groups: List<SessionGroupEntity> = emptyList(),
 )
 
 /** Lookups that turn session rows into blocks; targets are keyed by session exercise id. */
@@ -60,6 +64,8 @@ internal data class BlockContext(
     val facts: Map<String, SessionExerciseFacts> = emptyMap(),
     val targets: Map<String, ExerciseTarget> = emptyMap(),
     val equipment: Map<String, List<String>> = emptyMap(),
+    /** The routine row of each session exercise, for its own name and technique. */
+    val rows: Map<String, RoutineExerciseEntity> = emptyMap(),
 )
 
 /** Groups the session rows into blocks in exercise order. */
@@ -73,7 +79,8 @@ internal fun buildBlocks(
         val facts = context.facts[e.exerciseId]
         ExerciseBlock(
             exercise = e,
-            name = context.names[e.exerciseId].orEmpty(),
+            name = context.rows[e.id]?.customName?.ifBlank { null } ?: context.names[e.exerciseId].orEmpty(),
+            technique = context.rows[e.id]?.technique.orEmpty(),
             sets = byExercise[e.id].orEmpty().sortedBy { it.setIndex },
             lastTime = context.lastTimes[e.exerciseId].orEmpty(),
             target = context.targets[e.id],

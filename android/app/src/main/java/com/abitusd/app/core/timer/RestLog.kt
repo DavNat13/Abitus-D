@@ -5,6 +5,13 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** A countdown of the session: a rest, or the time cap of an AMRAP. */
+data class RestEntry(
+    val start: Long,
+    val end: Long,
+    val amrap: Boolean = false,
+)
+
 /** When each rest started and ended, kept on the device to tell the story of the session. */
 @Singleton
 class RestLog
@@ -14,31 +21,32 @@ class RestLog
     ) {
         private val prefs = context.getSharedPreferences("rest_log", Context.MODE_PRIVATE)
 
-        /** Pairs of start and end, oldest first. */
-        fun entries(): List<Pair<Long, Long>> =
+        /** Oldest first. */
+        fun entries(): List<RestEntry> =
             prefs.getString(KEY, "").orEmpty().split(';').mapNotNull { entry ->
                 val parts = entry.split(',').mapNotNull { it.toLongOrNull() }
-                if (parts.size == 2) parts[0] to parts[1] else null
+                if (parts.size == 3) RestEntry(parts[0], parts[1], parts[2] == 1L) else null
             }
 
-        /** A new rest; one still running ends now. */
+        /** A new countdown; one still running ends now. */
         fun start(
             now: Long,
             endsAt: Long,
+            amrap: Boolean = false,
         ) {
-            val before = entries().map { it.first to minOf(it.second, now) }
-            save(before + (now to endsAt))
+            val before = entries().map { it.copy(end = minOf(it.end, now)) }
+            save(before + RestEntry(now, endsAt, amrap))
         }
 
-        /** The last rest now ends at [endsAt]: adjusted, resumed or skipped. */
+        /** The last countdown now ends at [endsAt]: adjusted, resumed or skipped. */
         fun end(endsAt: Long) {
             val all = entries()
             val last = all.lastOrNull() ?: return
-            save(all.dropLast(1) + (last.first to endsAt))
+            save(all.dropLast(1) + last.copy(end = endsAt))
         }
 
-        private fun save(all: List<Pair<Long, Long>>) {
-            val text = all.takeLast(MAX).joinToString(";") { "${it.first},${it.second}" }
+        private fun save(all: List<RestEntry>) {
+            val text = all.takeLast(MAX).joinToString(";") { "${it.start},${it.end},${if (it.amrap) 1 else 0}" }
             prefs.edit().putString(KEY, text).apply()
         }
 

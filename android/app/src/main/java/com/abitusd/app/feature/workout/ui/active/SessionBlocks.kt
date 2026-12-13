@@ -52,11 +52,12 @@ class SessionBlocks
                 val slugs = database.periodizationDao().equipmentSlugs(missing).groupBy({ it.exerciseId }, { it.slug })
                 missing.forEach { equipment[it] = slugs[it].orEmpty() }
             }
+            val rows = TargetMatcher.match(exercises, planned(session))
             val targets =
-                TargetMatcher.match(exercises, planned(session)).mapNotNull { (rowId, row) ->
+                rows.mapNotNull { (rowId, row) ->
                     ExerciseTarget.of(row, facts[row.exerciseId]?.usesBodyweight == true)?.let { rowId to it }
                 }
-            return buildBlocks(exercises, sets, BlockContext(nameCache, lastTimes, facts, targets.toMap(), equipment))
+            return buildBlocks(exercises, sets, BlockContext(nameCache, lastTimes, facts, targets.toMap(), equipment, rows))
         }
 
         /** The routine after the progression of the session's start day, read once per session. */

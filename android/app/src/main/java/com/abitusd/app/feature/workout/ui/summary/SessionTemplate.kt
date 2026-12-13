@@ -11,6 +11,7 @@ class SessionTemplate
     constructor(
         private val workouts: WorkoutRepository,
         private val routines: RoutineRepository,
+        private val groups: com.abitusd.app.feature.workout.data.SessionGroups,
     ) {
         suspend fun fromSession(
             sessionId: String,
@@ -31,6 +32,6 @@ class SessionTemplate
                         targetLoadKg = done.mapNotNull { it.loadKg ?: it.addedLoadKg }.maxOrNull(),
                     )
                 }
-            routines.save(routine, planned)
+            routines.save(routine, planned, groups.asRoutine(sessionId, routine.id))
         }
     }

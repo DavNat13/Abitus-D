@@ -39,6 +39,7 @@ fun AppTextField(
     imeAction: ImeAction = ImeAction.Next,
     onImeAction: () -> Unit = {},
     enabled: Boolean = true,
+    singleLine: Boolean = true,
 ) {
     val colors = AppTheme.colors
     var visible by rememberSaveable { mutableStateOf(false) }
@@ -50,7 +51,7 @@ fun AppTextField(
         enabled = enabled,
         label = { Text(label, style = AppTheme.typography.label) },
         textStyle = AppTheme.typography.body,
-        singleLine = true,
+        singleLine = singleLine,
         isError = error != null,
         shape = AppShapes.field,
         supportingText = helper?.let { { Text(it, style = AppTheme.typography.caption) } },

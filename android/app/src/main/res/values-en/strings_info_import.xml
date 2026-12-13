@@ -3,7 +3,7 @@
     <string name="inf_rt_s">Your routines by folder. A routine is a workout with its exercises and targets.</string>
     <string name="inf_rt_1_t">Your list</string>
     <string name="inf_rt_1_p1">Routines are grouped by folder; archived ones go last.</string>
-    <string name="inf_rt_1_p2">Tap one to edit, schedule or share it.</string>
+    <string name="inf_rt_1_p2">Tap one to train or edit it; while editing you can schedule or share it.</string>
     <string name="inf_rt_2_t">Create</string>
     <string name="inf_rt_2_p1">New routine opens the empty editor.</string>
     <string name="inf_rt_2_p2">Use template goes to the catalog of ready routines.</string>

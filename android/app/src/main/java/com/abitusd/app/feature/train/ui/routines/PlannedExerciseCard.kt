@@ -20,10 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
-import com.abitusd.app.core.designsystem.component.AppBottomSheet
-import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppCard
-import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.DragHandle
 import com.abitusd.app.core.designsystem.component.MenuAction
 import com.abitusd.app.core.designsystem.component.OverflowMenu
@@ -46,16 +43,18 @@ fun PlannedExerciseCard(
     order: ItemOrder,
     onEdit: ((RoutineExerciseEntity) -> RoutineExerciseEntity) -> Unit,
     onRemove: () -> Unit,
+    onGroup: () -> Unit,
+    onPersonalize: () -> Unit,
 ) {
     val colors = AppTheme.colors
-    var grouping by rememberSaveable(item.id) { mutableStateOf(false) }
     val up = MenuAction(stringResource(R.string.routine_move_up), AppIcons.MoveUp) { order.onMove(-1) }
     val down = MenuAction(stringResource(R.string.routine_move_down), AppIcons.MoveDown) { order.onMove(1) }
     val actions =
         listOfNotNull(
             up.takeIf { order.index > 0 },
             down.takeIf { order.index < order.last },
-            MenuAction(stringResource(R.string.routine_group), RoutineIcons.Group) { grouping = true },
+            MenuAction(stringResource(R.string.personalize), AppIcons.Edit, onClick = onPersonalize),
+            MenuAction(stringResource(R.string.group_menu), RoutineIcons.Group, onClick = onGroup),
             MenuAction(stringResource(R.string.routine_remove), AppIcons.Delete, true, onRemove),
         )
     // A new exercise opens so its sets can be set right away (review, 19c).
@@ -80,13 +79,6 @@ fun PlannedExerciseCard(
                 DragHandle(name, order.index, order.last, order.onMove, order.handle)
                 Column(Modifier.weight(1f).padding(vertical = AppSpacing.xxs)) {
                     Text(name, style = AppTheme.typography.titleMedium, color = colors.textPrimary)
-                    if (item.groupId.isNotBlank()) {
-                        Text(
-                            stringResource(R.string.routine_superset, item.groupId),
-                            style = AppTheme.typography.caption,
-                            color = colors.primary,
-                        )
-                    }
                     Text(
                         targetsSummary(item, profile),
                         style = AppTheme.typography.caption,
@@ -102,25 +94,6 @@ fun PlannedExerciseCard(
             }
         }
     }
-    if (grouping) {
-        AppBottomSheet(stringResource(R.string.routine_group), { grouping = false }) {
-            GroupField(item, onEdit)
-            AppButton(stringResource(R.string.plan_done), { grouping = false }, icon = AppIcons.Check)
-        }
-    }
-}
-
-/** Superset letter; grouping gets its own element in stage 3 (19h). */
-@Composable
-private fun GroupField(
-    item: RoutineExerciseEntity,
-    onEdit: Edit,
-) {
-    AppTextField(
-        value = item.groupId,
-        onValueChange = { input -> onEdit { it.copy(groupId = input.filter(Char::isLetter).take(1).uppercase()) } },
-        label = stringResource(R.string.routine_group),
-    )
 }
 
 /** Place of a card in a reorderable list; [onMove] gets -1 or 1. */

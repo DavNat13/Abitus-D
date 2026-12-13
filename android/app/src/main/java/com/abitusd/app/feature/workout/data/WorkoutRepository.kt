@@ -63,6 +63,7 @@ class WorkoutRepository
                 dao.upsertSessions(listOf(built.session))
                 dao.upsertSessionExercises(built.exercises)
                 dao.upsertSets(built.sets)
+                SessionGroups(database).fromRoutine(routineId, built.session.id, now)
                 dao.setActive(ActiveSessionEntity(sessionId = built.session.id))
             }
             syncScheduler.requestSync()

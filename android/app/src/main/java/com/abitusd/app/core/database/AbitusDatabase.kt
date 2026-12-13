@@ -28,6 +28,8 @@ import com.abitusd.app.core.database.planning.ProgramDayEntity
 import com.abitusd.app.core.database.planning.ProgramEntity
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.database.planning.RoutineGroupEntity
+import com.abitusd.app.core.database.planning.SessionGroupEntity
 import com.abitusd.app.core.database.planning.ScheduledWorkoutEntity
 import com.abitusd.app.core.database.session.ActiveSessionEntity
 import com.abitusd.app.core.database.session.SessionDao
@@ -62,6 +64,8 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         ExerciseRelationEntity::class,
         RoutineEntity::class,
         RoutineExerciseEntity::class,
+        RoutineGroupEntity::class,
+        SessionGroupEntity::class,
         ProgramEntity::class,
         ProgramDayEntity::class,
         ScheduledWorkoutEntity::class,
@@ -78,7 +82,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.cardio.ActiveWeatherEntity::class,
         com.abitusd.app.core.database.cardio.ShoeEntity::class,
     ],
-    version = 21,
+    version = 22,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
@@ -87,7 +91,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         AutoMigration(from = 10, to = 11), AutoMigration(from = 11, to = 12), AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14), AutoMigration(from = 14, to = 15), AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17), AutoMigration(from = 17, to = 18), AutoMigration(from = 18, to = 19),
-        AutoMigration(from = 19, to = 20), AutoMigration(from = 20, to = 21),
+        AutoMigration(from = 19, to = 20), AutoMigration(from = 20, to = 21), AutoMigration(from = 21, to = 22),
     ],
 )
 @ColumnTypeConverters(StringListConverter::class)
@@ -115,13 +119,10 @@ abstract class AbitusDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
 
     abstract fun planningDao(): PlanningDao
-
+    abstract fun groupDao(): com.abitusd.app.core.database.planning.GroupDao
     abstract fun sessionDao(): SessionDao
-
     abstract fun periodizationDao(): com.abitusd.app.core.database.planning.PeriodizationDao
-
     abstract fun workoutHistoryDao(): com.abitusd.app.core.database.session.WorkoutHistoryDao
-
     abstract fun healthResealDao(): HealthResealDao
 
     companion object {

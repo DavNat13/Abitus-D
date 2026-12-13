@@ -43,6 +43,7 @@ fun TrainSectionScreen(
     section: TrainSection,
     onBack: () -> Unit,
     onOpenRoutine: (String?) -> Unit,
+    onTrain: (String) -> Unit,
     onOpenProgram: (String?) -> Unit,
     onSection: (TrainSection) -> Unit,
 ) {
@@ -62,7 +63,7 @@ fun TrainSectionScreen(
         }
         when (section) {
             TrainSection.ROUTINES -> {
-                RoutinesTab(onOpenRoutine, { onSection(TrainSection.TEMPLATES) }, header)
+                RoutinesTab(onOpenRoutine, onTrain, { onSection(TrainSection.TEMPLATES) }, header)
             }
 
             TrainSection.PROGRAMS -> {

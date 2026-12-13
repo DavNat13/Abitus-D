@@ -44,6 +44,7 @@ fun RoutineEditorScreen(
     routineId: String?,
     onBack: () -> Unit,
     onCreateExercise: () -> Unit,
+    onTrain: (String) -> Unit,
     viewModel: RoutineEditorViewModel =
         hiltViewModel<RoutineEditorViewModel, RoutineEditorViewModel.Factory>(
             key = routineId ?: "new",
@@ -52,7 +53,7 @@ fun RoutineEditorScreen(
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(viewModel) { viewModel.done.collect { onBack() } }
+    LaunchedEffect(viewModel) { viewModel.done.collect { train -> if (train == null) onBack() else onTrain(train) } }
     val leave = rememberLeaveGuard(s.changed, onBack)
     DraftKeeper(viewModel, s)
     if (s.picking) {
@@ -95,7 +96,13 @@ fun RoutineEditorScreen(
             }
         }
         s.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
-        AppButton(stringResource(R.string.routine_save), viewModel::save, icon = AppIcons.Check)
+        AppButton(stringResource(R.string.routine_save_train), { viewModel.save(train = true) }, icon = AppIcons.Start)
+        AppButton(
+            stringResource(R.string.routine_save),
+            { viewModel.save() },
+            style = AppButtonStyle.Secondary,
+            icon = AppIcons.Check,
+        )
         if (!s.isNew) {
             com.abitusd.app.feature.data.ui
                 .ShareRoutineButton(s.routine.id)

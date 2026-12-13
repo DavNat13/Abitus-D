@@ -31,6 +31,10 @@ internal fun ExerciseSets(
         val text = stringResource(R.string.workout_last_time, last.joinToString(", "))
         Text(text, style = AppTheme.typography.caption, color = colors.textSecondary)
     }
+    if (block.technique.isNotBlank()) {
+        val text = stringResource(R.string.card_technique, block.technique)
+        Text(text, style = AppTheme.typography.caption, color = colors.textSecondary)
+    }
     block.target?.let { target ->
         targetText(target)?.let { Text(it, style = AppTheme.typography.caption, color = colors.primary) }
         target.notes.takeIf { it.isNotEmpty() }?.let {

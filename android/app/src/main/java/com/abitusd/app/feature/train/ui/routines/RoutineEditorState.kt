@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.train.ui.routines
 
+import com.abitusd.app.core.database.planning.RoutineGroupEntity
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.feature.train.data.CalendarRepository
@@ -30,6 +31,7 @@ data class RoutineEditorState(
     val profiles: Map<String, ExerciseProfile> = emptyMap(),
     val volume: List<Pair<String, Double>> = emptyList(),
     val picking: Boolean = false,
+    val groups: List<RoutineGroupEntity> = emptyList(),
     val error: Int? = null,
     /** True once the user edits anything; drives the leave confirmation. */
     val changed: Boolean = false,
@@ -39,4 +41,11 @@ internal fun RoutineEditorState.loaded(
     saved: RoutineEntity?,
     savedItems: List<RoutineExerciseEntity>,
     allNames: Map<String, String>,
-) = copy(isNew = saved == null, routine = saved ?: routine, items = savedItems, names = allNames)
+    savedGroups: List<RoutineGroupEntity>,
+) = copy(
+    isNew = saved == null,
+    routine = saved ?: routine,
+    items = savedItems,
+    names = allNames,
+    groups = savedGroups,
+)

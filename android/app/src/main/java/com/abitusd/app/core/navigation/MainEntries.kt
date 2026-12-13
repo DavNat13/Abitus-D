@@ -84,7 +84,10 @@ internal fun MainEntries(
             )
         }
         entry<RoutineEditorRoute> { key ->
-            RoutineEditorScreen(key.id, onBack = back, onCreateExercise = {
+            RoutineEditorScreen(key.id, onBack = back, onTrain = {
+                stack.removeLastOrNull()
+                stack.add(PreSessionRoute(it, null))
+            }, onCreateExercise = {
                 stack.add(OwnExerciseFormRoute(pick = true))
             })
         }

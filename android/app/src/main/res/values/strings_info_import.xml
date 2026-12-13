@@ -3,7 +3,7 @@
     <string name="inf_rt_s">Tus rutinas por carpeta. Una rutina es un entrenamiento con sus ejercicios y objetivos.</string>
     <string name="inf_rt_1_t">Tu lista</string>
     <string name="inf_rt_1_p1">Las rutinas se agrupan por carpeta; las archivadas van al final.</string>
-    <string name="inf_rt_1_p2">Toca una para editarla, programarla o compartirla.</string>
+    <string name="inf_rt_1_p2">Toca una para entrenarla o editarla; al editar puedes programarla o compartirla.</string>
     <string name="inf_rt_2_t">Crear</string>
     <string name="inf_rt_2_p1">Nueva rutina abre el editor vacío.</string>
     <string name="inf_rt_2_p2">Usar plantilla lleva al catálogo de rutinas listas.</string>

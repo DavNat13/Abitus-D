@@ -40,9 +40,9 @@ class RoutineEditorViewModel
         private val profiles: ExerciseProfiles,
     ) : ViewModel() {
         private val locale = AppLocale.current()
-        private val mutable = MutableStateFlow(RoutineEditorState())
+        internal val mutable = MutableStateFlow(RoutineEditorState())
         val state: StateFlow<RoutineEditorState> = mutable.asStateFlow()
-        private val doneChannel = Channel<Unit>(Channel.BUFFERED)
+        private val doneChannel = Channel<String?>(Channel.BUFFERED)
         val done = doneChannel.receiveAsFlow()
         private val ready = CompletableDeferred<Unit>()
         private val workKey = "routine-${System.identityHashCode(this)}"
@@ -52,7 +52,8 @@ class RoutineEditorViewModel
                 val names = exerciseNames.all()
                 val routine = routineId?.let { repository.routine(it) }
                 val items = routineId?.let { repository.exercisesOnce(it) }.orEmpty()
-                mutable.update { it.loaded(routine, items, names) }
+                val groups = routineId?.let { repository.groups(it) }.orEmpty()
+                mutable.update { it.loaded(routine, items, names, groups) }
                 refreshVolume()
                 ready.complete(Unit)
             }
@@ -75,9 +76,7 @@ class RoutineEditorViewModel
         }
 
         fun editRoutine(transform: (RoutineEntity) -> RoutineEntity) =
-            mutable.update {
-                it.copy(routine = transform(it.routine), error = null, changed = true)
-            }
+            mutable.update { it.copy(routine = transform(it.routine), error = null, changed = true) }
 
         fun editItem(
             id: String,
@@ -109,15 +108,15 @@ class RoutineEditorViewModel
             return { repository.setArchived(id, archived) }
         }
 
-        fun save() {
+        fun save(train: Boolean = false) {
             val s = state.value
             if (s.routine.name.isBlank()) {
                 mutable.update { it.copy(error = R.string.routine_name_required) }
                 return
             }
             viewModelScope.launch {
-                repository.save(s.routine.copy(name = s.routine.name.trim()), s.items)
-                doneChannel.send(Unit)
+                repository.save(s.routine.copy(name = s.routine.name.trim()), s.items, s.groups)
+                doneChannel.send(s.routine.id.takeIf { train })
             }
         }
 
@@ -129,7 +128,7 @@ class RoutineEditorViewModel
             val id = state.value.routine.id
             viewModelScope.launch {
                 repository.perform(action, id, state.value.routine.archived, copySuffix, calendar)
-                doneChannel.send(Unit)
+                doneChannel.send(null)
             }
         }
 

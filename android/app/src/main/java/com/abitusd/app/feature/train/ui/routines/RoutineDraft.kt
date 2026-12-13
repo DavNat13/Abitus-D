@@ -2,6 +2,7 @@ package com.abitusd.app.feature.train.ui.routines
 
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.database.planning.RoutineGroupEntity
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -11,16 +12,17 @@ data class RoutineDraft(
     val routine: RoutineEntity,
     val items: List<RoutineExerciseEntity>,
     val picking: Boolean = false,
+    val groups: List<RoutineGroupEntity> = emptyList(),
 ) {
     fun applyTo(state: RoutineEditorState) =
-        state.copy(routine = routine, items = items, picking = picking, changed = true)
+        state.copy(routine = routine, items = items, picking = picking, groups = groups, changed = true)
 
     fun encode(): String = json.encodeToString(serializer(), this)
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
 
-        fun of(state: RoutineEditorState) = RoutineDraft(state.routine, state.items, state.picking)
+        fun of(state: RoutineEditorState) = RoutineDraft(state.routine, state.items, state.picking, state.groups)
 
         fun decode(text: String): RoutineDraft? = runCatching { json.decodeFromString(serializer(), text) }.getOrNull()
     }

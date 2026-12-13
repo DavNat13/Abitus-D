@@ -7,12 +7,14 @@ import com.abitusd.app.BuildConfig
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.feature.workout.data.SessionEditor
 import com.abitusd.app.feature.workout.data.SessionExerciseEditor
+import com.abitusd.app.feature.workout.data.SessionGroups
 import com.abitusd.app.feature.workout.data.SessionRest
 import com.abitusd.app.feature.workout.data.WorkoutRepository
 import com.abitusd.app.feature.workout.domain.SessionGuards
 import com.abitusd.app.feature.workout.domain.SetChange
 import com.abitusd.app.feature.workout.domain.UndoStack
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,10 +22,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** The active session: one fast Room write per action, undo and redo, rest by exact alarm. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -36,6 +39,7 @@ class ActiveSessionViewModel
         val exercises: SessionExerciseEditor,
         private val builder: SessionBlocks,
         val rest: SessionRest,
+        val groups: SessionGroups,
     ) : ViewModel() {
         private val undo = UndoStack()
         private val history = MutableStateFlow(0)
@@ -61,6 +65,9 @@ class ActiveSessionViewModel
                         canUndo = undo.canUndo,
                         canRedo = undo.canRedo,
                     )
+                }.flatMapLatest { s ->
+                    val id = s.session?.id ?: return@flatMapLatest flowOf(s)
+                    groups.observe(id).map { s.copy(groups = it) }
                 }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), ActiveSessionState())
 
         fun select(index: Int) = launch { workouts.setPosition(index) }
@@ -73,7 +80,7 @@ class ActiveSessionViewModel
                 change(set, set.copy(completedAt = now, performedAt = now))
                 if (BuildConfig.DEBUG) Log.d(PERF_TAG, "confirm_ms=" + (System.nanoTime() - started) / NANOS_PER_MS)
                 val block = state.value.blocks.firstOrNull { it.exercise.id == set.sessionExerciseId }
-                rest.start(SessionGuards.restSeconds(set.restS, block?.defaultRestS), block?.name.orEmpty())
+                rest.start(state.value.restAfter(set, block), block?.name.orEmpty())
             }
 
         /** Field edits while typing are saved but not kept in the undo history. */

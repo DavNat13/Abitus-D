@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_menu">Superset or AMRAP</string>
+    <string name="group_superset">Superset %1$s</string>
+    <string name="group_amrap">AMRAP %1$s</string>
+    <string name="group_new_superset">New superset</string>
+    <string name="group_new_amrap">New AMRAP</string>
+    <string name="group_none">Remove from group</string>
+    <string name="group_settings">Edit group</string>
+    <string name="group_kind_superset">Superset</string>
+    <string name="group_kind_amrap">AMRAP</string>
+    <string name="group_rounds">Rounds</string>
+    <string name="group_time_cap">Time cap (minutes)</string>
+    <string name="group_rest">Rest between rounds (seconds)</string>
+    <string name="group_summary_rounds">%1$d rounds</string>
+    <string name="group_summary_cap">%1$s cap</string>
+    <string name="group_summary_rest">rest %1$d s</string>
+    <string name="group_rounds_done">Rounds done: %1$d</string>
+    <string name="group_add_round">Add round</string>
+    <string name="group_start_amrap">Start AMRAP</string>
+    <string name="personalize">Customize</string>
+    <string name="personalize_hint">Only changes this routine. In the library it is still %1$s.</string>
+    <string name="personalize_name">Name in this routine</string>
+    <string name="personalize_technique">Technique</string>
+    <string name="personalize_notes">Notes</string>
+    <string name="routine_train">Train</string>
+    <string name="routine_edit">Edit</string>
+    <string name="routine_save_train">Save and train</string>
+    <string name="clock_log_amrap_end">AMRAP over</string>
+    <string name="card_technique">Technique: %1$s</string>
+</resources>

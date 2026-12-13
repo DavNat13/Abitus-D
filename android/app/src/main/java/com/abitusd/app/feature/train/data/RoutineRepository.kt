@@ -4,6 +4,7 @@ import androidx.room3.withWriteTransaction
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.database.planning.RoutineGroupEntity
 import com.abitusd.app.core.sync.SyncScheduler
 import java.util.UUID
 import javax.inject.Inject
@@ -31,6 +32,7 @@ class RoutineRepository
         suspend fun save(
             routine: RoutineEntity,
             exercises: List<RoutineExerciseEntity>,
+            groups: List<RoutineGroupEntity>? = null,
         ) {
             val now = System.currentTimeMillis()
             database.withWriteTransaction {
@@ -40,6 +42,7 @@ class RoutineRepository
                         .routineExercisesOnce(routine.id)
                         .filter { it.id !in keep }
                         .map { it.copy(deletedAt = now, updatedAt = now, dirty = true) }
+                groups?.let { saveGroups(routine.id, it, exercises, now) }
                 dao.upsertRoutines(listOf(routine.copy(updatedAt = now, dirty = true, deletedAt = null)))
                 dao.upsertRoutineExercises(
                     removed +
@@ -57,6 +60,21 @@ class RoutineRepository
             syncScheduler.requestSync()
         }
 
+        suspend fun groups(routineId: String) = database.groupDao().routineGroups(routineId)
+
+        /** Groups no exercise points to are removed. */
+        private suspend fun saveGroups(
+            routineId: String,
+            groups: List<RoutineGroupEntity>,
+            exercises: List<RoutineExerciseEntity>,
+            now: Long,
+        ) {
+            val used = exercises.map { it.groupId }.toSet()
+            val keep = groups.filter { it.code in used }.map { it.copy(routineId = routineId, deletedAt = null) }
+            val gone = groups(routineId).filter { old -> keep.none { it.id == old.id } }.map { it.copy(deletedAt = now) }
+            database.groupDao().upsertRoutineGroups((keep + gone).map { it.copy(updatedAt = now, dirty = true) })
+        }
+
         /** Copy with new ids for the routine and every exercise, keeping the order. */
         suspend fun duplicate(
             id: String,
@@ -66,7 +84,9 @@ class RoutineRepository
             val newId = UUID.randomUUID().toString()
             val copies =
                 exercisesOnce(id).map { it.copy(id = UUID.randomUUID().toString(), routineId = newId, serverSeq = 0) }
-            save(source.copy(id = newId, name = "${source.name} $copySuffix".take(MAX_NAME), serverSeq = 0), copies)
+            val groups = groups(id).map { it.copy(id = UUID.randomUUID().toString(), serverSeq = 0) }
+            val copy = source.copy(id = newId, name = "${source.name} $copySuffix".take(MAX_NAME), serverSeq = 0)
+            save(copy, copies, groups)
             return newId
         }
 
@@ -87,6 +107,9 @@ class RoutineRepository
                     dao.routineExercisesOnce(id).map { it.copy(deletedAt = now, updatedAt = now, dirty = true) },
                 )
             }
+            database.groupDao().upsertRoutineGroups(
+                groups(id).map { it.copy(deletedAt = now, updatedAt = now, dirty = true) },
+            )
             syncScheduler.requestSync()
         }
 
