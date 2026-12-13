@@ -8,13 +8,13 @@ import com.abitusd.app.R
  * They live here because AppIcons is at the 150-line limit.
  */
 internal object ShareIcons {
-    @DrawableRes val Save = R.drawable.ic_library_add
+    @DrawableRes val Save = R.drawable.ic_action_download
 
-    @DrawableRes val Copy = R.drawable.ic_content_copy
-
-    @DrawableRes val Link = R.drawable.ic_link
+    @DrawableRes val Copy = R.drawable.ic_action_image
 
     @DrawableRes val Share = R.drawable.ic_ios_share
 
-    @DrawableRes val More = R.drawable.ic_more_vert
+    @DrawableRes val More = R.drawable.ic_action_more
+
+    @DrawableRes val Route = R.drawable.ic_action_route
 }

@@ -30,10 +30,12 @@ import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val PREVIEW_SCALE = 1f
+private const val SETTLE_MS = 400L
 private val PREVIEW_HEIGHT = 360.dp
 
 /** Sheet to pick the shape and template of the activity image, with a live preview, quick actions and the video. */
@@ -49,6 +51,11 @@ fun ShareImageSheet(
     var format by rememberSaveable { mutableStateOf(ShareFormat.Portrait) }
     var template by rememberSaveable { mutableStateOf(ShareTemplate.Complete) }
     var exporting by remember { mutableStateOf(false) }
+    // Thumbnails and video wait until the sheet is up; drawing everything at once delayed it for seconds.
+    val settled by produceState(false) {
+        delay(SETTLE_MS)
+        value = true
+    }
     val background = template.background
     val colors = background.colors(palette)
     val basemap by produceState<ShareBasemap?>(null, card, format, template) {
@@ -93,15 +100,13 @@ fun ShareImageSheet(
             selected = ShareFormat.entries.indexOf(format),
             onSelect = { format = ShareFormat.entries[it] },
         )
-        SectionTitle(stringResource(R.string.share_sheet_template))
-        ShareTemplateGrid(card, format, template, palette) { template = it }
         SectionTitle(stringResource(R.string.share_sheet_actions))
-        ShareQuickActions(enabled = !exporting) { action ->
+        ShareQuickActions(enabled = !exporting) { action, target ->
             exporting = true
             scope.launch {
                 try {
                     ShareActions
-                        .perform(context, action, card, format, background, template.layout, colors, chooser)
+                        .perform(context, action, card, format, background, template.layout, colors, chooser, target)
                         ?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
                 } catch (e: Exception) {
                     Toast.makeText(context, R.string.share_save_failed, Toast.LENGTH_SHORT).show()
@@ -110,6 +115,8 @@ fun ShareImageSheet(
                 }
             }
         }
-        ShareVideoSection(card, format, videoBackground, videoColors, videoBasemap, backdrop)
+        SectionTitle(stringResource(R.string.share_sheet_template))
+        if (settled) ShareTemplateGrid(card, format, template, palette) { template = it }
+        if (settled) ShareVideoSection(card, format, videoBackground, videoColors, videoBasemap, backdrop)
     }
 }

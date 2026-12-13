@@ -105,9 +105,9 @@ internal class SceneBuilder(
 
     fun route(
         box: ShareRect,
-        faint: Boolean = false,
+        behind: Boolean = false,
     ) {
-        items += Placed.Route(box, faint)
+        items += Placed.Route(box, behind)
     }
 
     fun badge(

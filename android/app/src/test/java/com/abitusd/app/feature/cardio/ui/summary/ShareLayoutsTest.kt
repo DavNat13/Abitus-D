@@ -95,14 +95,8 @@ class ShareLayoutsTest {
     }
 
     @Test
-    fun linkBuildsTheActivityDeepLink() {
-        assertEquals("abitusd://activity/abc", ShareActions.link("abc"))
-    }
-
-    @Test
-    fun actionsPointToTheirPackages() {
-        assertEquals("com.instagram.android", ShareAction.Instagram.pkg)
-        assertEquals("com.whatsapp", ShareAction.WhatsApp.pkg)
-        assertNull(ShareAction.Save.pkg)
+    fun carouselStartsWithSaveAndEndsWithTheSystemSheet() {
+        assertEquals(ShareAction.Save, ShareAction.entries.first())
+        assertEquals(ShareAction.More, ShareAction.entries.last())
     }
 }

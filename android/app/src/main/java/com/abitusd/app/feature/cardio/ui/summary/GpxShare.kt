@@ -14,10 +14,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.FileProvider
 import com.abitusd.app.R
 import com.abitusd.app.core.database.cardio.CardioHistoryRow
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.ActionRail
+import com.abitusd.app.core.designsystem.component.RailAction
 import com.abitusd.app.core.designsystem.component.SectionTitle
-import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
@@ -52,31 +51,26 @@ fun shareGpx(
 private const val SHORT_ID = 8
 private const val DETAIL_SCALE = 1f
 
-/** Button that shares this activity's route as GPX. */
+/** Share actions of this activity: the image card sheet (11g A8) and, with a route, the GPX file. */
 @Composable
-fun GpxButton(row: CardioHistoryRow) {
-    val context = LocalContext.current
-    val chooser = stringResource(R.string.cardio_share_gpx)
-    AppButton(
-        chooser,
-        { shareGpx(context, row, chooser) },
-        style = AppButtonStyle.Tonal,
-        icon = AppIcons.Share,
-    )
-}
-
-/** Button that opens the image card sheet (shape, background, preview, video) for this activity (11g A8). */
-@Composable
-fun ShareImageButton(
+fun CardioShareActions(
     row: CardioHistoryRow,
     unit: DistanceUnit,
     date: String,
+    hasRoute: Boolean,
 ) {
+    val context = LocalContext.current
     var open by rememberSaveable { mutableStateOf(false) }
-    val chooser = stringResource(R.string.cardio_share_image)
+    val imageChooser = stringResource(R.string.cardio_share_image)
+    val gpxChooser = stringResource(R.string.cardio_share_gpx)
     val card = rememberShareCard(row, unit, date)
-    AppButton(chooser, { open = true }, style = AppButtonStyle.Tonal, icon = AppIcons.Share)
-    if (open) ShareImageSheet(card, chooser) { open = false }
+    ActionRail(
+        listOfNotNull(
+            RailAction(imageChooser, ShareIcons.Share) { open = true },
+            RailAction(gpxChooser, ShareIcons.Route) { shareGpx(context, row, gpxChooser) }.takeIf { hasRoute },
+        ),
+    )
+    if (open) ShareImageSheet(card, imageChooser) { open = false }
 }
 
 /** The activity's video, looping on the detail screen; the same frames as the export. */

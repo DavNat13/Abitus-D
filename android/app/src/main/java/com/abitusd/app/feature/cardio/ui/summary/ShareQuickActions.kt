@@ -1,50 +1,51 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import android.content.ComponentName
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
-import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.core.designsystem.component.ActionRail
+import com.abitusd.app.core.designsystem.component.RailAction
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-private const val COLUMNS = 2
-
-/** Quick actions under the template grid, two per row so labels fit; actions for apps not installed are left out. */
+/** Carousel with every option: save and copy, then each app that accepts the image, then the system sheet. */
 @Composable
 internal fun ShareQuickActions(
     enabled: Boolean,
-    onAction: (ShareAction) -> Unit,
+    onAction: (ShareAction, ComponentName?) -> Unit,
 ) {
     val context = LocalContext.current
-    val actions =
-        remember(context) {
-            ShareAction.entries.filter { it.pkg == null || ShareActions.installed(context, it.pkg) }
+    val targets by produceState(emptyList<ShareTarget>(), context) {
+        value = withContext(Dispatchers.IO) { ShareTargets.load(context) }
+    }
+    // The export takes a moment: the pressed item shows it is working.
+    var pressed by remember { mutableStateOf<Any?>(null) }
+
+    @Composable
+    fun own(action: ShareAction) =
+        RailAction(stringResource(action.label), action.icon, busy = !enabled && pressed == action) {
+            pressed = action
+            onAction(action, null)
         }
-    Column(
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        actions.chunked(COLUMNS).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                row.forEach { action ->
-                    AppButton(
-                        stringResource(action.label),
-                        { onAction(action) },
-                        modifier = Modifier.weight(1f),
-                        style = AppButtonStyle.Tonal,
-                        enabled = enabled,
-                        icon = action.icon,
-                    )
-                }
-                repeat(COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+
+    val apps =
+        targets.map { target ->
+            RailAction(target.label, appIcon = target.icon, busy = !enabled && pressed == target.component) {
+                pressed = target.component
+                onAction(ShareAction.App, target.component)
             }
         }
-    }
+    ActionRail(
+        listOf(
+            own(ShareAction.Save),
+            own(ShareAction.CopyImage),
+        ) + apps + own(ShareAction.More),
+        enabled = enabled,
+    )
 }

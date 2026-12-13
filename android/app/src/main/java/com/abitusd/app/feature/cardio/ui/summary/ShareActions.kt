@@ -3,6 +3,7 @@ package com.abitusd.app.feature.cardio.ui.summary
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.annotation.DrawableRes
@@ -11,34 +12,20 @@ import com.abitusd.app.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Quick actions under the preview. An action with [pkg] is shown only when that app is installed. */
+/** Actions of the share carousel; [App] sends to one of the [ShareTargets], which brings its own name and icon. */
 internal enum class ShareAction(
-    @StringRes val label: Int,
-    @DrawableRes val icon: Int,
-    val pkg: String? = null,
+    @StringRes val label: Int = 0,
+    @DrawableRes val icon: Int = 0,
 ) {
     Save(R.string.share_action_save, ShareIcons.Save),
     CopyImage(R.string.share_action_copy_image, ShareIcons.Copy),
-    CopyLink(R.string.share_action_copy_link, ShareIcons.Link),
-    Instagram(R.string.share_action_instagram, ShareIcons.Share, ShareActions.INSTAGRAM),
-    WhatsApp(R.string.share_action_whatsapp, ShareIcons.Share, ShareActions.WHATSAPP),
+    App,
     More(R.string.share_action_more, ShareIcons.More),
 }
 
 /** Runs a quick action on the card exported at full size; nothing leaves the phone except what the athlete sends. */
 internal object ShareActions {
-    const val INSTAGRAM = "com.instagram.android"
-    const val WHATSAPP = "com.whatsapp"
-    private const val LINK_PREFIX = "abitusd://activity/"
     private const val EXPORT_SCALE = 2f
-
-    /** Deep link to the activity; opens it only where the app is installed. */
-    fun link(id: String): String = LINK_PREFIX + id
-
-    fun installed(
-        context: Context,
-        pkg: String,
-    ): Boolean = context.packageManager.getLaunchIntentForPackage(pkg) != null
 
     /** Exports the card, runs [action] and returns the text to show, if any. */
     suspend fun perform(
@@ -50,6 +37,7 @@ internal object ShareActions {
         layout: ShareLayout,
         colors: ShareColors,
         chooser: String,
+        target: ComponentName? = null,
     ): Int? {
         val zone = ShareLayoutPlan.mapZone(layout, format, card.place.isNotBlank())
         val export = background.map?.let { captureBasemap(context, card.route, format, it.url, EXPORT_SCALE, zone) }
@@ -57,19 +45,20 @@ internal object ShareActions {
             withContext(Dispatchers.Default) {
                 ShareImage.render(card, format, colors, export, EXPORT_SCALE, layout)
             }
-        return withContext(Dispatchers.IO) { run(context, action, bitmap, card.id, chooser) }
+        return withContext(Dispatchers.IO) { run(context, action, bitmap, chooser, target) }
     }
 
     private fun run(
         context: Context,
         action: ShareAction,
         bitmap: Bitmap,
-        id: String,
         chooser: String,
+        target: ComponentName?,
     ): Int? =
         when (action) {
-            ShareAction.Save ->
+            ShareAction.Save -> {
                 if (ShareSave.toGallery(context, bitmap) != null) R.string.share_saved else R.string.share_save_failed
+            }
 
             ShareAction.CopyImage -> {
                 val uri = ShareImage.cacheUri(context, bitmap, "abitus-${System.currentTimeMillis()}.png")
@@ -77,12 +66,9 @@ internal object ShareActions {
                 R.string.share_copied_image
             }
 
-            ShareAction.CopyLink -> {
-                copy(context, ClipData.newPlainText("Abitus-D", link(id)))
-                R.string.share_copied_link
+            ShareAction.App -> {
+                sendTo(context, target, bitmap, chooser)
             }
-
-            ShareAction.Instagram, ShareAction.WhatsApp -> sendTo(context, action.pkg, bitmap, chooser)
 
             ShareAction.More -> {
                 ShareImage.share(context, bitmap, chooser)
@@ -92,12 +78,12 @@ internal object ShareActions {
 
     private fun sendTo(
         context: Context,
-        pkg: String?,
+        target: ComponentName?,
         bitmap: Bitmap,
         chooser: String,
     ): Int? =
         try {
-            ShareImage.share(context, bitmap, chooser, pkg)
+            ShareImage.share(context, bitmap, chooser, target)
             null
         } catch (_: ActivityNotFoundException) {
             R.string.share_app_missing

@@ -20,7 +20,7 @@ internal class ScenePainter(
             when (item) {
                 is Placed.Text -> text(item)
                 is Placed.Rule -> rule(item)
-                is Placed.Route -> route(item.box, item.faint)
+                is Placed.Route -> route(item.box)
                 is Placed.Badge -> badge(item)
                 is Placed.Logo -> logo(item)
                 is Placed.Fill -> fill(item)
@@ -83,15 +83,10 @@ internal class ScenePainter(
         }
 
     /** The route, in one solid stroke; a map draws it at the snapshot's own pixels. */
-    private fun route(
-        box: ShareRect,
-        faint: Boolean,
-    ) {
+    private fun route(box: ShareRect) {
         val area = if (basemap != null) box else box.inset(ROUTE_MARGIN * u)
         val points = ShareCanvas.routePoints(card, basemap, w, area)
-        if (faint) c.saveLayerAlpha(null, FAINT_ALPHA)
         ShareRoute.draw(c, points.take(ceil(points.size * progress).toInt()), colors, u)
-        if (faint) c.restore()
     }
 
     private fun badge(b: Placed.Badge) {
@@ -132,7 +127,6 @@ internal class ScenePainter(
     private companion object {
         const val WHITE = 0xFFFFFFFF.toInt()
         const val BRAND_INK = 0xFF101632.toInt()
-        const val FAINT_ALPHA = 0xB3
         const val ALPHA_35 = 0x59
         const val ALPHA_40 = 0x66
         const val ALPHA_45 = 0x73

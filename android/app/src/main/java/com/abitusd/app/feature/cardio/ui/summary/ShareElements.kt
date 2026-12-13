@@ -37,7 +37,7 @@ internal sealed interface Placed {
 
     data class Route(
         override val box: ShareRect,
-        val faint: Boolean = false,
+        val behind: Boolean = false,
     ) : Placed
 
     data class Badge(

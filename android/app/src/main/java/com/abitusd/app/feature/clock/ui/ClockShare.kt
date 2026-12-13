@@ -16,10 +16,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.GroupDivider
-import com.abitusd.app.core.designsystem.component.GroupList
-import com.abitusd.app.core.designsystem.component.GroupRow
-import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.component.ActionRail
+import com.abitusd.app.core.designsystem.component.RailAction
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.clock.data.ClockProfiles
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -68,26 +66,25 @@ fun ClockShare(
     val chooser = stringResource(R.string.clock_share)
     val fallback = stringResource(R.string.clock_title)
     val name = draft.name.ifBlank { fallback }
-    // Sharing actions as one grouped list instead of four outlined buttons (redesign 19c).
-    GroupList {
-        GroupRow(chooser, icon = AppIcons.Share, onClick = {
-            val json = ClockProfiles.exportJson(name, draft.mode, draft.spec)
-            val send =
-                Intent(Intent.ACTION_SEND)
-                    .setType("application/json")
-                    .putExtra(Intent.EXTRA_TEXT, json)
-                    .putExtra(Intent.EXTRA_TITLE, "$name.abitusd.json")
-            context.startActivity(Intent.createChooser(send, chooser))
-        })
-        GroupDivider()
-        GroupRow(stringResource(R.string.clock_import), icon = AppIcons.Add, onClick = { picker.launch("*/*") })
-        GroupDivider()
-        GroupRow(stringResource(R.string.clock_qr_show), icon = AppIcons.Info, onClick = { qr = true })
-        GroupDivider()
-        GroupRow(stringResource(R.string.clock_qr_scan), icon = AppIcons.Search, onClick = {
-            scanner.launch(qrScanOptions(prompt))
-        })
-    }
+    val importLabel = stringResource(R.string.clock_import)
+    val qrLabel = stringResource(R.string.clock_qr_show)
+    val scanLabel = stringResource(R.string.clock_qr_scan)
+    ActionRail(
+        listOf(
+            RailAction(chooser, R.drawable.ic_ios_share) {
+                val json = ClockProfiles.exportJson(name, draft.mode, draft.spec)
+                val send =
+                    Intent(Intent.ACTION_SEND)
+                        .setType("application/json")
+                        .putExtra(Intent.EXTRA_TEXT, json)
+                        .putExtra(Intent.EXTRA_TITLE, "$name.abitusd.json")
+                context.startActivity(Intent.createChooser(send, chooser))
+            },
+            RailAction(importLabel, R.drawable.ic_action_import) { picker.launch("*/*") },
+            RailAction(qrLabel, R.drawable.ic_action_qr) { qr = true },
+            RailAction(scanLabel, R.drawable.ic_action_scan) { scanner.launch(qrScanOptions(prompt)) },
+        ),
+    )
     if (qr) ProfileQrSheet(ClockProfiles.exportJson(name, draft.mode, draft.spec)) { qr = false }
 }
 

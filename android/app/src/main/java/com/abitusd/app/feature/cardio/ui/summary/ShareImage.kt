@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.cardio.ui.summary
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -93,20 +94,20 @@ object ShareImage {
         return FileProvider.getUriForFile(context, context.packageName + ".files", file)
     }
 
-    /** Sends the PNG to the system chooser, or straight to [pkg] when given (Instagram, WhatsApp). */
+    /** Sends the PNG to the system chooser, or straight to [target] when given. */
     fun share(
         context: Context,
         bitmap: Bitmap,
         chooser: String,
-        pkg: String? = null,
+        target: ComponentName? = null,
     ) {
         val send =
             Intent(Intent.ACTION_SEND)
                 .setType("image/png")
                 .putExtra(Intent.EXTRA_STREAM, cacheUri(context, bitmap))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        if (pkg != null) {
-            context.startActivity(send.setPackage(pkg))
+        if (target != null) {
+            context.startActivity(send.setComponent(target))
         } else {
             context.startActivity(Intent.createChooser(send, chooser))
         }
