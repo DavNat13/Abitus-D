@@ -37,6 +37,7 @@ class RoutineEditorViewModel
         private val calendar: CalendarRepository,
         private val volumes: VolumeCalculator,
         private val exerciseNames: ExerciseNames,
+        private val profiles: ExerciseProfiles,
     ) : ViewModel() {
         private val locale = AppLocale.current()
         private val mutable = MutableStateFlow(RoutineEditorState())
@@ -138,7 +139,8 @@ class RoutineEditorViewModel
                     state.value.items.map { PlannedSets(it.exerciseId, it.targetSets ?: 0) },
                     locale,
                 )
-            mutable.update { it.copy(volume = volume) }
+            val catalog = profiles.of(state.value.items.map { it.exerciseId })
+            mutable.update { it.copy(volume = volume, profiles = catalog) }
         }
 
         @AssistedFactory

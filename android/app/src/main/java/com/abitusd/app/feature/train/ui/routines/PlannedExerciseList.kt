@@ -30,6 +30,7 @@ internal fun PlannedExerciseList(
         PlannedExerciseCard(
             item = item,
             name = name,
+            profile = state.profiles[item.exerciseId] ?: ExerciseProfile(),
             order = ItemOrder(index, state.items.lastIndex, handle, dragging) { delta -> move(index, index + delta) },
             onEdit = { transform -> viewModel.editItem(item.id, transform) },
             onRemove = {

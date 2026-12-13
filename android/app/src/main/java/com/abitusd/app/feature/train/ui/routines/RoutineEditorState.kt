@@ -27,6 +27,7 @@ data class RoutineEditorState(
     val routine: RoutineEntity = RoutineRepository.newRoutine(),
     val items: List<RoutineExerciseEntity> = emptyList(),
     val names: Map<String, String> = emptyMap(),
+    val profiles: Map<String, ExerciseProfile> = emptyMap(),
     val volume: List<Pair<String, Double>> = emptyList(),
     val picking: Boolean = false,
     val error: Int? = null,

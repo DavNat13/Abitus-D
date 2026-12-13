@@ -24,10 +24,10 @@ import androidx.compose.ui.semantics.stateDescription
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.designsystem.component.AppCard
+import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.DragHandle
 import com.abitusd.app.core.designsystem.component.MenuAction
 import com.abitusd.app.core.designsystem.component.MoveButtons
-import com.abitusd.app.core.designsystem.component.NumberField
 import com.abitusd.app.core.designsystem.component.OverflowMenu
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
@@ -43,22 +43,16 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 fun PlannedExerciseCard(
     item: RoutineExerciseEntity,
     name: String,
+    profile: ExerciseProfile,
     order: ItemOrder,
     onEdit: ((RoutineExerciseEntity) -> RoutineExerciseEntity) -> Unit,
     onRemove: () -> Unit,
 ) {
     val colors = AppTheme.colors
     val actions = listOf(MenuAction(stringResource(R.string.routine_remove), AppIcons.Delete, true, onRemove))
-    // A new exercise without targets opens so they can be set right away (review, 19c).
-    val noTargets =
-        listOfNotNull(
-            item.targetSets,
-            item.targetRepsMin,
-            item.targetRepsMax,
-            item.targetLoadKg,
-            item.restSeconds,
-        ).isEmpty()
-    var expanded by rememberSaveable(item.id) { mutableStateOf(noTargets) }
+    // A new exercise opens so its sets can be set right away (review, 19c).
+    val fresh = item.targetRepsMin == null && item.targetDurationS == null && item.setPlan.isEmpty()
+    var expanded by rememberSaveable(item.id) { mutableStateOf(fresh) }
     val state = stringResource(if (expanded) R.string.state_expanded else R.string.state_collapsed)
     val lifted = if (order.dragging) Modifier.border(AppSizes.borderFocus, colors.primary, AppShapes.card) else Modifier
     AppCard(lifted) {
@@ -100,7 +94,7 @@ fun PlannedExerciseCard(
                     }
                     if (!expanded) {
                         Text(
-                            targetsSummary(item),
+                            targetsSummary(item, profile),
                             style = AppTheme.typography.caption,
                             color = colors.textSecondary,
                         )
@@ -109,9 +103,27 @@ fun PlannedExerciseCard(
                 }
                 OverflowMenu(stringResource(R.string.common_more_actions), actions)
             }
-            if (expanded) Box(Modifier.padding(horizontal = AppSpacing.sm)) { TargetsGrid(item, onEdit) }
+            if (expanded) {
+                Column(Modifier.padding(horizontal = AppSpacing.sm)) {
+                    PlannedSetList(item, profile, onEdit)
+                    GroupField(item, onEdit)
+                }
+            }
         }
     }
+}
+
+/** Superset letter; grouping gets its own element in stage 3 (19h). */
+@Composable
+private fun GroupField(
+    item: RoutineExerciseEntity,
+    onEdit: Edit,
+) {
+    AppTextField(
+        value = item.groupId,
+        onValueChange = { input -> onEdit { it.copy(groupId = input.filter(Char::isLetter).take(1).uppercase()) } },
+        label = stringResource(R.string.routine_group),
+    )
 }
 
 /** Place of a card in a reorderable list; [onMove] gets -1 or 1. */

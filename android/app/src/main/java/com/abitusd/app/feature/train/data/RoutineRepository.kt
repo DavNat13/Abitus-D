@@ -106,14 +106,10 @@ class RoutineRepository
                 exerciseId = exerciseId,
                 position = 0,
                 targetSets = DEFAULT_SETS,
-                targetRepsMin = DEFAULT_REPS_MIN,
-                targetRepsMax = DEFAULT_REPS_MAX,
                 restSeconds = restSeconds,
                 updatedAt = 0,
             )
 
             private const val DEFAULT_SETS = 3
-            private const val DEFAULT_REPS_MIN = 8
-            private const val DEFAULT_REPS_MAX = 12
         }
     }

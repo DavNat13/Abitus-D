@@ -60,6 +60,30 @@ object SetPlan {
         )
 
     /**
+     * Writes the sets edited by the athlete into [row]: the plan itself, and the common targets
+     * of its first work set, which the summary, progression and volume read.
+     */
+    fun apply(
+        row: RoutineExerciseEntity,
+        sets: List<PlannedSet>,
+    ): RoutineExerciseEntity {
+        val kept = sets.take(MAX_SETS).ifEmpty { listOf(PlannedSet()) }
+        val base = summary(kept) ?: PlannedSet()
+        return row.copy(
+            setPlan = encode(kept),
+            targetSets = kept.size,
+            targetRepsMin = base.repsMin,
+            targetRepsMax = base.repsMax ?: base.repsMin,
+            targetLoadKg = base.loadKg,
+            targetRpe = base.rpe,
+            targetRir = base.rir,
+            targetDurationS = base.durationS,
+            targetDistanceM = base.distanceM,
+            restSeconds = base.restS,
+        )
+    }
+
+    /**
      * The sets to perform today. Without a plan they copy the common targets. With one, a
      * progression or deload that changed the common targets of [row] is carried to every set:
      * loads are scaled, reps and time shifted, effort replaced.
