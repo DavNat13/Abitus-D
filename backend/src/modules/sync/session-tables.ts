@@ -38,6 +38,11 @@ export const sessionSchemas = {
     groupId: z.string().max(40),
     notes: z.string().max(500),
     discomfort: z.string().max(40),
+    // Migration 027; older clients omit these.
+    measures: z.string().max(120).default(''),
+    loadType: z.string().max(20).default(''),
+    loadCount: optionalInt(1, 2).default(null),
+    perSide: z.boolean().default(false),
     updatedAt: instant,
   }),
   sets: z.strictObject({
@@ -57,6 +62,11 @@ export const sessionSchemas = {
     rir: optionalInt(0, 10),
     restS: optionalInt(0, 3600),
     tempo: z.string().max(12),
+    heightM: optionalNum(0, 20).default(null),
+    calories: optionalInt(0, 100_000).default(null),
+    speedMps: optionalNum(0, 100).default(null),
+    paceSPerKm: optionalInt(0, 36_000).default(null),
+    inclinePct: optionalNum(-50, 100).default(null),
     completedAt: instant.nullable(),
     notes: z.string().max(500),
     updatedAt: instant,
@@ -71,6 +81,9 @@ export const SESSION_NUMERIC_COLUMNS = [
   'added_load_kg',
   'distance_m',
   'rpe',
+  'height_m',
+  'speed_mps',
+  'incline_pct',
 ];
 
 /** timestamptz columns other than updated_at, sent as ISO strings. */

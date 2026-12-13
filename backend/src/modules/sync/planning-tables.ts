@@ -45,6 +45,12 @@ export const planningSchemas = {
     targetDistanceM: optionalNum(0, 1_000_000),
     restSeconds: optionalInt(0, 3600),
     notes: z.string().max(500),
+    // Migration 027; older clients omit these.
+    measures: z.string().max(120).default(''),
+    loadType: z.string().max(20).default(''),
+    loadCount: optionalInt(1, 2).default(null),
+    perSide: z.boolean().default(false),
+    setPlan: z.string().max(12000).default(''),
     updatedAt,
   }),
   programs: z.strictObject({
