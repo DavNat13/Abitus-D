@@ -31,7 +31,8 @@ enum class LoadType(
             usesBodyweight: Boolean,
         ): LoadType =
             entries.firstOrNull { it.key == stored }
+                ?: ADDED.takeIf { usesBodyweight || "bodyweight" in equipmentSlugs }
                 ?: entries.firstOrNull { it.equipment != null && it.equipment in equipmentSlugs }
-                ?: if (usesBodyweight) ADDED else BARBELL
+                ?: BARBELL
     }
 }

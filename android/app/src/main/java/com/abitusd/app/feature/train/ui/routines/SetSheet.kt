@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -18,8 +19,10 @@ import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppChip
 import com.abitusd.app.core.designsystem.component.AppTextField
+import com.abitusd.app.core.designsystem.component.NavRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.feature.workout.domain.LoadType
 import com.abitusd.app.feature.workout.domain.Measure
 import com.abitusd.app.feature.workout.domain.PlannedSet
 import com.abitusd.app.feature.workout.ui.active.typeLabel
@@ -32,6 +35,7 @@ internal fun SetSheet(
     sets: List<PlannedSet>,
     index: Int,
     measures: Set<Measure>,
+    loadType: LoadType,
     onSets: (List<PlannedSet>) -> Unit,
     onIndex: (Int?) -> Unit,
 ) {
@@ -41,7 +45,7 @@ internal fun SetSheet(
     }
     AppBottomSheet(stringResource(R.string.plan_set, index + 1), { onIndex(null) }) {
         // Keyed by set: after duplicating or moving, the fields show the set now on screen.
-        key(index) { SetValueFields(set, measures, change) }
+        key(index) { SetValueFields(set, measures, change, loadType = loadType) }
         var rest by remember(index) { mutableStateOf(set.restS?.toString().orEmpty()) }
         AppTextField(
             value = rest,
@@ -52,13 +56,22 @@ internal fun SetSheet(
             label = stringResource(R.string.field_rest),
             keyboardType = KeyboardType.Number,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-            SetType.ALL.forEach { type ->
-                AppChip(stringResource(typeLabel(type)), set.type == type, { change { it.copy(type = type) } })
+        var types by rememberSaveable { mutableStateOf(false) }
+        var more by rememberSaveable { mutableStateOf(false) }
+        NavRow(stringResource(R.string.plan_type_row, stringResource(typeLabel(set.type))), { types = !types })
+        if (types) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                SetType.ALL.forEach { type ->
+                    AppChip(stringResource(typeLabel(type)), set.type == type, {
+                        types = false
+                        change { it.copy(type = type) }
+                    })
+                }
             }
         }
+        NavRow(stringResource(R.string.common_more_actions), { more = !more })
+        if (more) SetActionsRow(sets, index, onSets, onIndex)
         AppButton(stringResource(R.string.plan_done), { onIndex(null) }, icon = AppIcons.Check)
-        SetActionsRow(sets, index, onSets, onIndex)
     }
 }
 

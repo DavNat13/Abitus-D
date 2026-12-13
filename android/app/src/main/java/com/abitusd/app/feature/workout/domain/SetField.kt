@@ -33,6 +33,7 @@ object SetFieldText {
     private const val KMH_PER_MPS = 3.6
     private const val S_PER_MIN = 60
     private const val MAX_TEMPO = 12
+    private const val MAX_EFFORT = 10.0
 
     fun read(
         set: PlannedSet,
@@ -54,6 +55,17 @@ object SetFieldText {
             SetField.RIR -> set.rir?.toString()
         }.orEmpty()
 
+    /** Whether [text] may be typed: RPE and RIR stop at 10. */
+    fun accepts(
+        field: SetField,
+        text: String,
+    ): Boolean {
+        if (field != SetField.RPE && field != SetField.RIR) return true
+        if (text.isEmpty()) return true
+        val value = text.replace(',', '.').toDoubleOrNull() ?: return false
+        return value in 0.0..MAX_EFFORT
+    }
+
     fun write(
         set: PlannedSet,
         field: SetField,
@@ -73,7 +85,7 @@ object SetFieldText {
             SetField.SPEED -> set.copy(speedMps = decimal?.let { (it / KMH_PER_MPS).coerceIn(0.0, 100.0) })
             SetField.PACE -> set.copy(paceSPerKm = seconds(text))
             SetField.INCLINE -> set.copy(inclinePct = decimal?.coerceIn(-50.0, 100.0))
-            SetField.RPE -> set.copy(rpe = decimal?.coerceIn(1.0, 10.0))
+            SetField.RPE -> set.copy(rpe = decimal?.coerceIn(0.0, MAX_EFFORT))
             SetField.RIR -> set.copy(rir = whole?.coerceIn(0, 10))
         }
     }

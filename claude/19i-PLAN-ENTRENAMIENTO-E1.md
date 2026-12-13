@@ -13,12 +13,12 @@ Diseño: `19h-DISENO-ENTRENAMIENTO.md` (aprobado el 2026-12-13, con el grupo com
 
 ## Tareas (cada una con pruebas y commit)
 
-- [ ] 1. Dominio puro en `feature/workout/domain`: `Measure.kt` (`Measure`, `Measures.of(csv, metricType)`, `Measures.encode`), `LoadType.kt` (`LoadType.of(key, equipmentSlugs, usesBodyweight)`), `SetPlan.kt` (`PlannedSet`, `SetPlan.decode/encode/expand`). Pruebas `MeasureTest`, `LoadTypeTest`, `SetPlanTest`.
-- [ ] 2. Datos: Room 21 con `AutoMigration(20, 21)`, `database/migrations/027_measures.sql`, esquemas zod con valores por defecto y prueba de sincronización antigua y nueva.
-- [ ] 3. `SessionFactory` aplica medidas, carga, lado y plan por serie; `SessionStats` y las consultas de volumen no restan por asistencia. Pruebas en `SessionFactoryTest`.
-- [ ] 4. Editor de rutina: tarjeta que muestra solo las medidas activas, modal "Qué medir", modal "Peso" y modal de cada serie (añadir, duplicar, reordenar, quitar).
-- [ ] 5. Sesión en vivo: la serie muestra y edita las medidas activas; modal para cambiarlas sin tocar la rutina.
-- [ ] 6. Verificación: `testDebugUnitTest`, `assembleDebug`, pruebas del backend, scripts de `tools/`, emulador y memoria.
+- [x] 1. Dominio puro en `feature/workout/domain`: `Measure.kt` (`Measure`, `Measures.of(csv, metricType)`, `Measures.encode`), `LoadType.kt` (`LoadType.of(key, equipmentSlugs, usesBodyweight)`), `SetPlan.kt` (`PlannedSet`, `SetPlan.decode/encode/expand`). Pruebas `MeasureTest`, `LoadTypeTest`, `SetPlanTest`.
+- [x] 2. Datos: Room 21 con `AutoMigration(20, 21)`, `database/migrations/027_measures.sql`, esquemas zod con valores por defecto y prueba de sincronización antigua y nueva.
+- [x] 3. `SessionFactory` aplica medidas, carga, lado y plan por serie; `SessionStats` y las consultas de volumen no restan por asistencia. Pruebas en `SessionFactoryTest`.
+- [x] 4. Editor de rutina: tarjeta que muestra solo las medidas activas, modal "Qué medir", modal "Peso" y modal de cada serie (añadir, duplicar, reordenar, quitar).
+- [x] 5. Sesión en vivo: la serie muestra y edita las medidas activas; modal para cambiarlas sin tocar la rutina.
+- [x] 6. Verificación: `testDebugUnitTest`, `assembleDebug`, pruebas del backend, scripts de `tools/`, emulador y memoria.
 
 ## Casos a vigilar
 

@@ -1,6 +1,7 @@
 package com.abitusd.app.feature.workout.data
 
 import com.abitusd.app.core.database.AbitusDatabase
+import com.abitusd.app.core.timer.RestLog
 import com.abitusd.app.core.timer.RestScheduler
 import javax.inject.Inject
 
@@ -10,6 +11,7 @@ class SessionRest
     constructor(
         private val database: AbitusDatabase,
         private val scheduler: RestScheduler,
+        val log: RestLog,
     ) {
         private val dao get() = database.sessionDao()
 
@@ -18,25 +20,63 @@ class SessionRest
             label: String,
         ) {
             if (seconds <= 0) return
-            val endsAt = System.currentTimeMillis() + seconds * MS
+            val now = System.currentTimeMillis()
+            val endsAt = now + seconds * MS
+            log.start(now, endsAt)
             dao.active()?.let { dao.setActive(it.copy(restEndsAt = endsAt, restTotalS = seconds)) }
             scheduler.start(endsAt, label)
         }
 
         suspend fun skip() {
             scheduler.cancel()
+            log.end(System.currentTimeMillis())
             dao.active()?.let { dao.setActive(it.copy(restEndsAt = null, restTotalS = 0)) }
         }
 
-        suspend fun addFifteen() {
+        /** Adds or removes [seconds]; removing all that is left ends the rest. */
+        suspend fun adjust(seconds: Int) {
             val active = dao.active() ?: return
-            val endsAt = (active.restEndsAt ?: return) + EXTRA_S * MS
-            dao.setActive(active.copy(restEndsAt = endsAt, restTotalS = active.restTotalS + EXTRA_S))
-            scheduler.start(endsAt, "")
+            val stored = active.restEndsAt ?: return
+            val total = (active.restTotalS + seconds).coerceAtLeast(1)
+            val now = System.currentTimeMillis()
+            val left = remainingMs(stored, now) + seconds * MS
+            if (left <= 0) return skip()
+            // A negative end means paused: it keeps the time left, not an instant.
+            val endsAt = if (stored < 0) -left else now + left
+            dao.setActive(active.copy(restEndsAt = endsAt, restTotalS = total))
+            if (stored > 0) {
+                log.end(endsAt)
+                scheduler.start(endsAt, "")
+            }
         }
+
+        /** Stops the countdown and the alarm, or starts them again with the time left. */
+        suspend fun togglePause() {
+            val active = dao.active() ?: return
+            val stored = active.restEndsAt ?: return
+            val now = System.currentTimeMillis()
+            val endsAt = if (stored < 0) now - stored else -remainingMs(stored, now).coerceAtLeast(1)
+            dao.setActive(active.copy(restEndsAt = endsAt))
+            if (endsAt > 0) {
+                log.end(endsAt)
+                scheduler.start(endsAt, "")
+            } else {
+                scheduler.cancel()
+            }
+        }
+
+        /** Counts the whole rest again from now. */
+        suspend fun restart() {
+            val total = dao.active()?.restTotalS ?: return
+            start(total, "")
+        }
+
+        private fun remainingMs(
+            stored: Long,
+            now: Long,
+        ) = if (stored < 0) -stored else stored - now
 
         private companion object {
             const val MS = 1000L
-            const val EXTRA_S = 15
         }
     }

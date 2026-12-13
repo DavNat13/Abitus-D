@@ -12,7 +12,7 @@
     <string name="info_sync_d">Shows the changes waiting to be sent and the last sync. Everything is saved on the phone first; "Sync now" retries right away.</string>
     <string name="info_learn_t">Learn</string>
     <string name="info_learn_d">Glossary with RPE, RIR, 1RM, deload and other terms. Underlined terms in these sheets open it too.</string>
-    <string name="info_session_clock_d">The clock icon in the header opens it without leaving the session. "Clock for this exercise" opens it with the exercise name, and stopwatch laps are saved in the session notes.</string>
+    <string name="info_session_clock_d">Clock, in the tools on top, shows the rest and the session log. Stopwatch and timers open from there; their laps are saved to the notes.</string>
     <string name="info_athlete_steps_t">Five optional steps</string>
     <string name="info_athlete_steps_d">Body, experience, goal and availability, health and starting point. Save or skip each step; you can edit everything later in Profile.</string>
     <string name="info_athlete_health_t">Health history</string>

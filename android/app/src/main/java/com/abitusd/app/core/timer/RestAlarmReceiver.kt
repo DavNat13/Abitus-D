@@ -17,6 +17,8 @@ class RestAlarmReceiver : BroadcastReceiver() {
 
     @Inject lateinit var scheduler: RestScheduler
 
+    @Inject lateinit var log: RestLog
+
     override fun onReceive(
         context: Context,
         intent: Intent,
@@ -45,12 +47,14 @@ class RestAlarmReceiver : BroadcastReceiver() {
 
             ACTION_SKIP -> {
                 scheduler.cancel()
+                log.end(System.currentTimeMillis())
                 if (active != null) dao.setActive(active.copy(restEndsAt = null))
             }
 
             ACTION_ADD -> {
                 val endsAt = active?.restEndsAt ?: return
                 val next = endsAt + EXTRA_MS
+                log.end(next)
                 dao.setActive(active.copy(restEndsAt = next, restTotalS = active.restTotalS + EXTRA_S))
                 scheduler.start(next, "")
             }

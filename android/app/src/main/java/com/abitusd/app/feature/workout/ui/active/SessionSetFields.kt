@@ -20,7 +20,7 @@ internal fun SessionSetFields(
     key(set.id) {
         SetValueFields(SetValues.of(set), block.measures, { transform ->
             onChange { SetValues.write(it, transform(SetValues.of(it)), added, assisted) }
-        }, performed = true)
+        }, performed = true, loadType = block.loadType)
     }
 }
 

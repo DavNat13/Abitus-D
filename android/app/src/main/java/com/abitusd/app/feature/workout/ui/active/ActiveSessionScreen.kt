@@ -3,22 +3,19 @@ package com.abitusd.app.feature.workout.ui.active
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -30,7 +27,7 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.library.ui.list.LibraryScreen
 import kotlinx.coroutines.launch
 
-/** Active session: one exercise per page (swipe), header with time and actions, rest bar. */
+/** Active session on one screen: header, tools, every exercise as a card and the clock. */
 @Composable
 fun ActiveSessionScreen(
     onBack: () -> Unit,
@@ -43,6 +40,9 @@ fun ActiveSessionScreen(
     var ask by rememberSaveable { mutableStateOf(Ask.NONE) }
     var picking by rememberSaveable { mutableStateOf(false) }
     var plates by remember { mutableStateOf<Double?>(null) }
+    var opened by rememberSaveable { mutableStateOf<String?>(null) }
+    var clock by rememberSaveable { mutableStateOf(false) }
+    var seen by rememberSaveable { mutableIntStateOf(-1) }
     if (picking) {
         BackHandler { picking = false }
         LibraryScreen(onOpenExercise = {
@@ -64,51 +64,67 @@ fun ActiveSessionScreen(
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
-        SessionHeader(session?.title.orEmpty(), leave)
-        SessionPages(s, viewModel, { picking = true }) { plates = it }
-        s.restEndsAt?.let { endsAt ->
-            RestBar(endsAt, s.restTotalS, {
-                scope.launch { viewModel.rest.addFifteen() }
-            }, { scope.launch { viewModel.rest.skip() } })
+        val sets = s.blocks.flatMap { it.sets }
+        val done = sets.count { it.completedAt != null }
+        SessionHeader(session?.title.orEmpty(), session?.startedAt, done, sets.size, leave) {
+            if (session != null) ask = Ask.FINISH
         }
-        SessionBottomBar(
-            startedAt = session?.startedAt,
+        // The one the athlete opened; else the first with work left. Empty means all folded.
+        val open = opened ?: s.blocks.firstOrNull { !it.finished }?.exercise?.id
+        SessionTools(
+            onClock = { clock = true },
+            onPlates = {
+                val block = s.blocks.firstOrNull { it.exercise.id == open } ?: s.blocks.firstOrNull()
+                plates = block?.sets?.firstOrNull()?.loadKg ?: 0.0
+            },
+            onAdd = { picking = true },
             onHistory = { ask = Ask.HISTORY }.takeIf { s.canUndo || s.canRedo },
-            onMap = { ask = Ask.MAP },
-            onFinish = { if (session != null) ask = Ask.FINISH },
+        )
+        if (!s.loading && s.blocks.isEmpty()) {
+            val add = stringResource(R.string.workout_add_exercise)
+            EmptyState(AppIcons.Train, stringResource(R.string.workout_no_exercises), actionLabel = add, onAction = {
+                picking = true
+            })
+            Spacer(Modifier.weight(1f))
+        } else {
+            ExerciseList(s, viewModel, open, { opened = it }, Modifier.weight(1f))
+        }
+        s.restEndsAt?.let { RestBar(it, { clock = true }, { scope.launch { viewModel.rest.skip() } }) }
+    }
+    // The clock shows itself when the routine starts and every time a new rest begins.
+    val done = s.blocks.sumOf { it.done }
+    LaunchedEffect(s.loading, done, s.restEndsAt) {
+        if (s.loading) return@LaunchedEffect
+        if (seen < 0) {
+            clock = done == 0
+            seen = done
+        } else if (done > seen && s.restEndsAt != null) {
+            clock = true
+            seen = done
+        } else if (done < seen) {
+            seen = done
+        }
+    }
+    if (clock) {
+        ClockSheet(
+            session?.startedAt,
+            s.restEndsAt,
+            s.restTotalS,
+            s.blocks,
+            viewModel.rest.log::entries,
+            ClockActions(
+                onAdjust = { scope.launch { viewModel.rest.adjust(it) } },
+                onPause = { scope.launch { viewModel.rest.togglePause() } },
+                onRestart = { scope.launch { viewModel.rest.restart() } },
+                onSkip = {
+                    clock = false
+                    scope.launch { viewModel.rest.skip() }
+                },
+                onStart = { scope.launch { viewModel.rest.start(it, "") } },
+                onDismiss = { clock = false },
+            ),
         )
     }
     SessionQuestions(ask, s, viewModel, { ask = Ask.NONE }, onBack) { session?.let { onFinish(it.id) } }
-    ExerciseMap(ask == Ask.MAP, s, viewModel, { ask = Ask.NONE }) {
-        ask = Ask.NONE
-        picking = true
-    }
     plates?.let { PlateCalculatorSheet(it) { plates = null } }
-}
-
-/** The exercise pages, or the empty state with Add exercise; [onPlates] opens the calculator. */
-@Composable
-private fun ColumnScope.SessionPages(
-    s: ActiveSessionState,
-    viewModel: ActiveSessionViewModel,
-    onAdd: () -> Unit,
-    onPlates: (Double) -> Unit,
-) {
-    if (!s.loading && s.blocks.isEmpty()) {
-        val add = stringResource(R.string.workout_add_exercise)
-        EmptyState(AppIcons.Train, stringResource(R.string.workout_no_exercises), actionLabel = add, onAction = {
-            onAdd()
-        })
-    } else if (s.blocks.isNotEmpty()) {
-        val pager = rememberPagerState(initialPage = s.index) { s.blocks.size }
-        LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect(viewModel::select) }
-        LaunchedEffect(s.index) { if (pager.settledPage != s.index) pager.animateScrollToPage(s.index) }
-        // Pages are keyed by exercise, so reordering keeps the exercise on screen.
-        val keyOf = { page: Int -> s.blocks[page].exercise.id }
-        HorizontalPager(pager, Modifier.weight(1f), beyondViewportPageCount = 1, key = keyOf) {
-            val block = s.blocks[it]
-            ExercisePage(block, it, s.blocks.size, viewModel) { onPlates(block.sets.firstOrNull()?.loadKg ?: 0.0) }
-        }
-    }
-    if (s.blocks.isEmpty()) Spacer(Modifier.weight(1f))
 }

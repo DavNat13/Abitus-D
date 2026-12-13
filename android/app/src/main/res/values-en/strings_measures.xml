@@ -57,4 +57,10 @@
     <string name="side_left">Left side</string>
     <string name="side_right">Right side</string>
     <string name="unit_kg_assisted">%1$s kg of assistance</string>
+    <string name="field_load_added">Added weight (kg)</string>
+    <string name="field_load_assisted">Assistance (kg)</string>
+    <string name="measures_row">Measures: %1$s</string>
+    <string name="measures_more">More data</string>
+    <string name="measures_kind_row">Kind of weight: %1$s</string>
+    <string name="plan_type_row">Set type: %1$s</string>
 </resources>

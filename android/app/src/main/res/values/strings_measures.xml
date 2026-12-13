@@ -57,4 +57,10 @@
     <string name="side_left">Lado izquierdo</string>
     <string name="side_right">Lado derecho</string>
     <string name="unit_kg_assisted">%1$s kg de asistencia</string>
+    <string name="field_load_added">Lastre (kg)</string>
+    <string name="field_load_assisted">Asistencia (kg)</string>
+    <string name="measures_row">Qué medir: %1$s</string>
+    <string name="measures_more">Más datos</string>
+    <string name="measures_kind_row">Tipo de peso: %1$s</string>
+    <string name="plan_type_row">Tipo de serie: %1$s</string>
 </resources>

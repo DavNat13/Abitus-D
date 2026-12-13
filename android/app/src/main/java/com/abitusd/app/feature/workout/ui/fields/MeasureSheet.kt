@@ -5,11 +5,16 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppChip
+import com.abitusd.app.core.designsystem.component.NavRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
@@ -33,28 +38,28 @@ fun MeasureSheet(
 ) {
     val measures = choice.measures
     AppBottomSheet(stringResource(R.string.measures_title), onDismiss) {
-        Chips {
-            Measure.entries.forEach { m ->
-                AppChip(stringResource(measureLabel(m)), m in measures, {
-                    val next = if (m in measures) measures - m else measures + m
-                    // At least one datum stays: an empty choice would fall back to the proposal.
-                    if (next.isNotEmpty()) onChange(choice.copy(measures = next))
-                })
-            }
-            choice.perSide?.let { perSide ->
-                AppChip(stringResource(R.string.measures_per_side), perSide, {
-                    onChange(choice.copy(perSide = !perSide))
-                })
-            }
+        var more by rememberSaveable { mutableStateOf(measures.any { it !in MAIN }) }
+        var kinds by rememberSaveable { mutableStateOf(false) }
+        val toggle: (Measure) -> Unit = { m ->
+            val next = if (m in measures) measures - m else measures + m
+            // At least one datum stays: an empty choice would fall back to the proposal.
+            if (next.isNotEmpty()) onChange(choice.copy(measures = next))
         }
+        Chips { MAIN.forEach { MeasureChip(it, measures, toggle) } }
+        NavRow(stringResource(R.string.measures_more), { more = !more })
+        if (more) Chips { Measure.entries.filterNot { it in MAIN }.forEach { MeasureChip(it, measures, toggle) } }
         if (Measure.LOAD in measures) {
             val chosen = choice.loadType
-            Label(stringResource(R.string.measures_load_type))
-            Chips {
-                LoadType.entries.forEach { type ->
-                    AppChip(stringResource(loadTypeLabel(type)), type == chosen, {
-                        onChange(choice.copy(loadType = type, loadCount = choice.loadCount.takeIf { type.paired }))
-                    })
+            val kind = stringResource(loadTypeLabel(chosen))
+            NavRow(stringResource(R.string.measures_kind_row, kind), { kinds = !kinds })
+            if (kinds) {
+                Chips {
+                    LoadType.entries.forEach { type ->
+                        AppChip(stringResource(loadTypeLabel(type)), type == chosen, {
+                            kinds = false
+                            onChange(choice.copy(loadType = type, loadCount = choice.loadCount.takeIf { type.paired }))
+                        })
+                    }
                 }
             }
             if (chosen.paired) {
@@ -68,8 +73,24 @@ fun MeasureSheet(
                 }
             }
         }
+        choice.perSide?.let { perSide ->
+            Chips {
+                AppChip(stringResource(R.string.measures_per_side), perSide, {
+                    onChange(choice.copy(perSide = !perSide))
+                })
+            }
+        }
         AppButton(stringResource(R.string.plan_done), onDismiss, icon = AppIcons.Check)
     }
+}
+
+@Composable
+private fun MeasureChip(
+    measure: Measure,
+    chosen: Set<Measure>,
+    onToggle: (Measure) -> Unit,
+) {
+    AppChip(stringResource(measureLabel(measure)), measure in chosen, { onToggle(measure) })
 }
 
 @Composable
@@ -85,3 +106,6 @@ private fun Chips(content: @Composable () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
     ) { content() }
 }
+
+private val MAIN =
+    listOf(Measure.REPS, Measure.DURATION, Measure.DISTANCE, Measure.LOAD, Measure.RPE, Measure.RIR)

@@ -12,7 +12,7 @@
     <string name="info_sync_d">Muestra los cambios que faltan por enviar y la última sincronización. Todo se guarda primero en el teléfono; con "Sincronizar ahora" reintentas al instante.</string>
     <string name="info_learn_t">Aprende</string>
     <string name="info_learn_d">Glosario con RPE, RIR, 1RM, descarga y otros términos. Los términos subrayados en estas hojas también lo abren.</string>
-    <string name="info_session_clock_d">El icono del reloj del encabezado lo abre sin salir de la sesión. "Reloj para este ejercicio" lo abre con su nombre, y las vueltas del cronómetro se guardan en las notas de la sesión.</string>
+    <string name="info_session_clock_d">Reloj, en las herramientas de arriba, muestra el descanso y el registro de la sesión. Desde ahí se abren el cronómetro y los temporizadores, cuyas vueltas se guardan en las notas.</string>
     <string name="info_athlete_steps_t">Cinco pasos opcionales</string>
     <string name="info_athlete_steps_d">Cuerpo, experiencia, objetivo y disponibilidad, salud y punto de partida. Guarda o salta cada paso; todo se edita después en Perfil.</string>
     <string name="info_athlete_health_t">Salud previa</string>

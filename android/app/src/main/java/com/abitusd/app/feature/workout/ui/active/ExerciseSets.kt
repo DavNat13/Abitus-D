@@ -1,76 +1,57 @@
 package com.abitusd.app.feature.workout.ui.active
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.database.session.SetEntity
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
-import com.abitusd.app.core.designsystem.component.AppCard
-import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.component.Notice
 import com.abitusd.app.core.designsystem.component.Notices
-import com.abitusd.app.core.designsystem.icon.AppIcons
-import com.abitusd.app.core.designsystem.theme.AppSpacing
+import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.domain.SessionGuards
 
-/**
- * One exercise of the session as a card: header with today's target, the set being worked open
- * with its tiles, the other sets in one line each, add set and the tools of the exercise.
- */
+/** Today's target in one line, then the sets; the first pending one is open. */
 @Composable
-fun ExercisePage(
+internal fun ExerciseSets(
     block: ExerciseBlock,
-    position: Int,
-    total: Int,
     viewModel: ActiveSessionViewModel,
-    onPlates: () -> Unit,
 ) {
     var editing by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     var chosen by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    var asking by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     val pending = block.sets.filter { it.completedAt == null }
     val open = pending.firstOrNull { it.id == chosen }?.id ?: pending.firstOrNull()?.id
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = AppSpacing.md)
-            .padding(top = AppSpacing.xxs, bottom = AppSpacing.fabClearance),
-    ) {
-        AppCard {
-            Column(Modifier.padding(AppSpacing.md), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                ExerciseHeader(block, position, total)
-                if (block.sets.isEmpty()) {
-                    EmptyState(AppIcons.Train, stringResource(R.string.card_no_sets))
-                }
-                block.sets.forEachIndexed { index, set ->
-                    val actions = actionsFor(set, viewModel, { chosen = set.id }, { editing = set.id })
-                    if (set.id == open) {
-                        val previous = block.lastTime.getOrNull(index)
-                        SetCard(set, index + 1, previous, block, actions)
-                    } else {
-                        SetCompact(set, index + 1, actions)
-                    }
-                }
-                AppButton(stringResource(R.string.workout_add_set), {
-                    viewModel.addSet(block)
-                }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
-                ExerciseTools(block, viewModel, onPlates)
-            }
+    val colors = AppTheme.colors
+    val last = block.lastTime.map { setValue(it) }.filter { it.isNotBlank() }
+    if (last.isNotEmpty()) {
+        val text = stringResource(R.string.workout_last_time, last.joinToString(", "))
+        Text(text, style = AppTheme.typography.caption, color = colors.textSecondary)
+    }
+    block.target?.let { target ->
+        targetText(target)?.let { Text(it, style = AppTheme.typography.caption, color = colors.primary) }
+        target.notes.takeIf { it.isNotEmpty() }?.let {
+            Text(
+                stringResource(R.string.card_routine_note, it),
+                style = AppTheme.typography.caption,
+                color = colors.textSecondary,
+            )
         }
     }
-    var asking by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    if (block.sets.isEmpty()) {
+        Text(stringResource(R.string.card_no_sets), style = AppTheme.typography.body, color = colors.textSecondary)
+    }
+    block.sets.forEachIndexed { index, set ->
+        val actions = actionsFor(set, viewModel, { chosen = set.id }, { editing = set.id })
+        if (set.id == open) {
+            ActiveSet(set, index + 1, block, actions)
+        } else {
+            SetRow(set, index + 1, actions)
+        }
+    }
     val undo = stringResource(R.string.notice_undo)
     val index = block.sets.indexOfFirst { it.id == editing }
     if (index >= 0) {

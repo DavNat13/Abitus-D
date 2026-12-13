@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_options">Opciones</string>
+    <string name="tools_plates_short">Discos</string>
+    <string name="tools_add_short">Ejercicio</string>
+    <string name="clock_session_time">Tiempo de sesión</string>
+    <string name="clock_rest_time">Descanso</string>
+    <string name="clock_more_timers">Cronómetro y temporizadores</string>
+    <string name="clock_minimize">Minimizar</string>
+    <string name="clock_restart_short">Reiniciar</string>
+    <string name="clock_resting">En descanso</string>
+    <string name="clock_session_value">Sesión: %1$s</string>
+    <string name="clock_start_rest">Iniciar un descanso</string>
+    <string name="clock_log">Registro</string>
+    <string name="clock_log_start">Inicio del entrenamiento</string>
+    <string name="clock_log_set">%1$s: serie %2$d completada</string>
+    <string name="clock_log_rest_end">Terminó el descanso, sigue la próxima serie</string>
+</resources>

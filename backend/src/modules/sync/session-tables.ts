@@ -58,7 +58,7 @@ export const sessionSchemas = {
     addedLoadKg: optionalNum(-500, 500),
     durationS: optionalInt(0, 86400),
     distanceM: optionalNum(0, 1_000_000),
-    rpe: optionalNum(1, 10),
+    rpe: optionalNum(0, 10),
     rir: optionalInt(0, 10),
     restS: optionalInt(0, 3600),
     tempo: z.string().max(12),

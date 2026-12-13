@@ -1,14 +1,11 @@
 package com.abitusd.app.feature.train.ui.routines
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,13 +20,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.designsystem.component.AppBottomSheet
+import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.DragHandle
 import com.abitusd.app.core.designsystem.component.MenuAction
-import com.abitusd.app.core.designsystem.component.MoveButtons
 import com.abitusd.app.core.designsystem.component.OverflowMenu
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.icon.RoutineIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -49,7 +48,16 @@ fun PlannedExerciseCard(
     onRemove: () -> Unit,
 ) {
     val colors = AppTheme.colors
-    val actions = listOf(MenuAction(stringResource(R.string.routine_remove), AppIcons.Delete, true, onRemove))
+    var grouping by rememberSaveable(item.id) { mutableStateOf(false) }
+    val up = MenuAction(stringResource(R.string.routine_move_up), AppIcons.MoveUp) { order.onMove(-1) }
+    val down = MenuAction(stringResource(R.string.routine_move_down), AppIcons.MoveDown) { order.onMove(1) }
+    val actions =
+        listOfNotNull(
+            up.takeIf { order.index > 0 },
+            down.takeIf { order.index < order.last },
+            MenuAction(stringResource(R.string.routine_group), RoutineIcons.Group) { grouping = true },
+            MenuAction(stringResource(R.string.routine_remove), AppIcons.Delete, true, onRemove),
+        )
     // A new exercise opens so its sets can be set right away (review, 19c).
     val fresh = item.targetRepsMin == null && item.targetDurationS == null && item.setPlan.isEmpty()
     var expanded by rememberSaveable(item.id) { mutableStateOf(fresh) }
@@ -70,45 +78,34 @@ fun PlannedExerciseCard(
                 horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
             ) {
                 DragHandle(name, order.index, order.last, order.onMove, order.handle)
-                val superset = item.groupId.isNotBlank()
-                Box(
-                    Modifier
-                        .size(AppSizes.headerBadge)
-                        .background(if (superset) colors.primary else colors.primaryContainer, AppShapes.pill),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        if (superset) item.groupId else (order.index + 1).toString(),
-                        style = AppTheme.typography.label,
-                        color = if (superset) colors.onPrimary else colors.onPrimaryContainer,
-                    )
-                }
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f).padding(vertical = AppSpacing.xxs)) {
                     Text(name, style = AppTheme.typography.titleMedium, color = colors.textPrimary)
-                    if (superset) {
+                    if (item.groupId.isNotBlank()) {
                         Text(
                             stringResource(R.string.routine_superset, item.groupId),
                             style = AppTheme.typography.caption,
                             color = colors.primary,
                         )
                     }
-                    if (!expanded) {
-                        Text(
-                            targetsSummary(item, profile),
-                            style = AppTheme.typography.caption,
-                            color = colors.textSecondary,
-                        )
-                    }
-                    MoveButtons(name, order.index, order.last, order.onMove)
+                    Text(
+                        targetsSummary(item, profile),
+                        style = AppTheme.typography.caption,
+                        color = colors.textSecondary,
+                    )
                 }
                 OverflowMenu(stringResource(R.string.common_more_actions), actions)
             }
             if (expanded) {
                 Column(Modifier.padding(horizontal = AppSpacing.sm)) {
                     PlannedSetList(item, profile, onEdit)
-                    GroupField(item, onEdit)
                 }
             }
+        }
+    }
+    if (grouping) {
+        AppBottomSheet(stringResource(R.string.routine_group), { grouping = false }) {
+            GroupField(item, onEdit)
+            AppButton(stringResource(R.string.plan_done), { grouping = false }, icon = AppIcons.Check)
         }
     }
 }

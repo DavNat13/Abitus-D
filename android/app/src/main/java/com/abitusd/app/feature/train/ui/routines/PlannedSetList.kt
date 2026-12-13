@@ -23,6 +23,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
+import com.abitusd.app.core.designsystem.component.NavRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
@@ -34,6 +35,7 @@ import com.abitusd.app.feature.workout.domain.PlannedSet
 import com.abitusd.app.feature.workout.domain.SetPlan
 import com.abitusd.app.feature.workout.ui.fields.MeasureChoice
 import com.abitusd.app.feature.workout.ui.fields.MeasureSheet
+import com.abitusd.app.feature.workout.ui.fields.measureLabel
 import com.abitusd.app.feature.workout.ui.fields.setLine
 
 /** The sets of a planned exercise, one line each; tapping one opens its modal. */
@@ -49,19 +51,18 @@ internal fun PlannedSetList(
     var open by rememberSaveable(item.id) { mutableStateOf<Int?>(null) }
     var choosing by rememberSaveable(item.id) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
-        AppButton(stringResource(R.string.measures_edit), {
-            choosing = true
-        }, style = AppButtonStyle.Secondary, icon = AppIcons.Calculator)
+        val names = measures.map { stringResource(measureLabel(it)) }.joinToString(", ")
+        NavRow(stringResource(R.string.measures_row, names), { choosing = true })
         sets.forEachIndexed { index, set ->
             SetLine(index, set, measures) { open = index }
         }
         AppButton(stringResource(R.string.plan_add_set), {
             save(sets + (sets.lastOrNull() ?: PlannedSet()))
-        }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
+        }, style = AppButtonStyle.Text, icon = AppIcons.Add)
     }
-    open?.let { SetSheet(sets, it, measures, save) { next -> open = next } }
+    val load = LoadType.of(item.loadType, profile.equipment, profile.usesBodyweight)
+    open?.let { SetSheet(sets, it, measures, load, save) { next -> open = next } }
     if (choosing) {
-        val load = LoadType.of(item.loadType, profile.equipment, profile.usesBodyweight)
         val choice = MeasureChoice(measures, load, item.loadCount, item.perSide)
         MeasureSheet(choice, { next ->
             onEdit {

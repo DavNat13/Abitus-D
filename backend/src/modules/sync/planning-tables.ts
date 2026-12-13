@@ -39,7 +39,7 @@ export const planningSchemas = {
     targetRepsMin: optionalInt(0, 1000),
     targetRepsMax: optionalInt(0, 1000),
     targetLoadKg: optionalNum(0, 2000),
-    targetRpe: optionalNum(1, 10),
+    targetRpe: optionalNum(0, 10),
     targetRir: optionalInt(0, 10),
     targetDurationS: optionalInt(0, 86400),
     targetDistanceM: optionalNum(0, 1_000_000),
