@@ -53,7 +53,13 @@ internal fun SetRow(
             .fillMaxWidth()
             .heightIn(min = AppSizes.touchTarget)
             .clip(AppShapes.field)
-            .background(if (done) colors.successContainer else colors.surfaceSoft)
+            .background(
+                when {
+                    set.failed -> colors.warningContainer
+                    done -> colors.successContainer
+                    else -> colors.surfaceSoft
+                },
+            )
             .clickable(role = Role.Button, onClick = actions.onOpen)
             .padding(start = AppSpacing.sm),
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
@@ -62,7 +68,11 @@ internal fun SetRow(
         Text(number.toString(), style = AppTheme.typography.label, color = colors.textSecondary)
         Column(Modifier.weight(1f)) {
             Text(
-                setSummary(set).ifBlank { stringResource(R.string.plan_set_empty) },
+                if (set.failed) {
+                    stringResource(R.string.set_failed)
+                } else {
+                    setSummary(set).ifBlank { stringResource(R.string.plan_set_empty) }
+                },
                 style = AppTheme.typography.body,
                 color = colors.textPrimary,
             )
@@ -70,7 +80,11 @@ internal fun SetRow(
         }
         if (done) {
             Box(Modifier.size(AppSizes.touchTarget), contentAlignment = Alignment.Center) {
-                Icon(painterResource(AppIcons.Check), stringResource(R.string.card_done), tint = colors.successText)
+                if (set.failed) {
+                    Icon(painterResource(AppIcons.Close), stringResource(R.string.set_failed), tint = colors.warning)
+                } else {
+                    Icon(painterResource(AppIcons.Check), stringResource(R.string.card_done), tint = colors.successText)
+                }
             }
         } else {
             IconButton(actions.onComplete, Modifier.size(AppSizes.touchTarget)) {
@@ -131,6 +145,5 @@ private fun setTags(set: SetEntity): String? {
             else -> null
         }
     val type = if (set.setType == SetType.NORMAL) null else stringResource(typeLabel(set.setType))
-    val missed = if (set.failed) stringResource(R.string.set_failed) else null
-    return listOfNotNull(missed, type, side, set.notes.ifBlank { null }).joinToString(", ").ifEmpty { null }
+    return listOfNotNull(type, side, set.notes.ifBlank { null }).joinToString(", ").ifEmpty { null }
 }

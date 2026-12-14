@@ -13,6 +13,7 @@
     <string name="clock_start_rest">Start a rest</string>
     <string name="clock_log">Log</string>
     <string name="clock_log_start">Workout started</string>
+    <string name="clock_log_set_failed">%1$s: set %2$d missed</string>
     <string name="clock_log_set">%1$s: set %2$d completed</string>
     <string name="clock_log_rest_end">Rest over, next set</string>
 </resources>

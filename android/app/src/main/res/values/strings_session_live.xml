@@ -13,6 +13,7 @@
     <string name="clock_start_rest">Iniciar un descanso</string>
     <string name="clock_log">Registro</string>
     <string name="clock_log_start">Inicio del entrenamiento</string>
+    <string name="clock_log_set_failed">%1$s: serie %2$d fallida</string>
     <string name="clock_log_set">%1$s: serie %2$d completada</string>
     <string name="clock_log_rest_end">Terminó el descanso, sigue la próxima serie</string>
 </resources>

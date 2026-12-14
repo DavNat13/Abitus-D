@@ -49,8 +49,8 @@ internal fun SetEditorSheet(
         AppButton(stringResource(R.string.workout_done), close, icon = AppIcons.Check)
         if (Measure.REPS in block.measures && !set.failed) {
             AppButton(stringResource(R.string.set_mark_failed), {
-                close()
-                actions.onFail()
+                actions.onFail(note.trim().take(MAX_NOTE))
+                actions.onDismiss()
             }, style = AppButtonStyle.Secondary, icon = AppIcons.Close)
         }
         AppButton(stringResource(R.string.workout_remove_set), {
@@ -65,7 +65,7 @@ internal class SetSheetActions(
     val onChange: ((SetEntity) -> SetEntity) -> Unit,
     val onType: (String) -> Unit,
     val onRemove: () -> Unit,
-    val onFail: () -> Unit,
+    val onFail: (note: String) -> Unit,
     val onDismiss: () -> Unit,
 )
 

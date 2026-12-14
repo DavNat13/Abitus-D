@@ -86,7 +86,10 @@ class ActiveSessionViewModel
             }
 
         /** Tried and missed: done with zero reps, and rests like any other set. */
-        fun fail(set: SetEntity) = confirm(set.copy(reps = 0, completedAt = null), set)
+        fun fail(
+            set: SetEntity,
+            note: String,
+        ) = confirm(set.copy(reps = 0, notes = note), set)
 
         /** Field edits while typing are saved but not kept in the undo history. */
         fun edit(

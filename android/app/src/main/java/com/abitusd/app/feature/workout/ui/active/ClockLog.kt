@@ -20,6 +20,7 @@ import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.workout.domain.failed
 import com.abitusd.app.feature.workout.domain.TimelineEvent
 
 /** The story of the session, newest first, with the time of each moment since the start. */
@@ -43,7 +44,11 @@ internal fun ClockLog(
             when {
                 event.amrap -> stringResource(R.string.clock_log_amrap_end)
                 event.restEnd -> stringResource(R.string.clock_log_rest_end)
-                number != null -> stringResource(R.string.clock_log_set, block.name, number)
+                number != null -> {
+                    val missed = block.sets.firstOrNull { it.id == event.setId }?.failed == true
+                    val line = if (missed) R.string.clock_log_set_failed else R.string.clock_log_set
+                    stringResource(line, block.name, number)
+                }
                 else -> stringResource(R.string.clock_log_start)
             }
         val icon =
@@ -52,7 +57,7 @@ internal fun ClockLog(
                 number != null -> AppIcons.Check
                 else -> AppIcons.Start
             }
-        val value = block?.sets?.firstOrNull { it.id == event.setId }?.let { setSummary(it) }
+        val value = block?.sets?.firstOrNull { it.id == event.setId }?.let { setSummary(it).takeUnless { _ -> it.failed } }
         // Time since the moment before: what the set or the rest took.
         val lap = events.getOrNull(index + 1)?.let { "+" + elapsed(it.at, event.at) }
         Row(
