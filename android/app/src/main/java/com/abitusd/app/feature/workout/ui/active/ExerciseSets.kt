@@ -13,6 +13,7 @@ import com.abitusd.app.core.designsystem.component.Notice
 import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.domain.SessionGuards
+import com.abitusd.app.feature.workout.domain.UnusualSet
 
 /** Today's target in one line, then the sets; the first pending one is open. */
 @Composable
@@ -23,6 +24,8 @@ internal fun ExerciseSets(
     var editing by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     var chosen by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     var asking by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    var doubting by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    val earlier = block.lastTime + block.sets
     val pending = block.sets.filter { it.completedAt == null }
     val open = pending.firstOrNull { it.id == chosen }?.id ?: pending.firstOrNull()?.id
     val colors = AppTheme.colors
@@ -49,7 +52,8 @@ internal fun ExerciseSets(
         Text(stringResource(R.string.card_no_sets), style = AppTheme.typography.body, color = colors.textSecondary)
     }
     block.sets.forEachIndexed { index, set ->
-        val actions = actionsFor(set, viewModel, { chosen = set.id }, { editing = set.id })
+        val complete = { if (UnusualSet.check(set, earlier) == null) viewModel.confirm(set) else doubting = set.id }
+        val actions = actionsFor(set, viewModel, complete, { chosen = set.id }, { editing = set.id })
         if (set.id == open) {
             ActiveSet(set, index + 1, block, actions)
         } else {
@@ -81,6 +85,9 @@ internal fun ExerciseSets(
                 ),
         )
     }
+    block.sets.firstOrNull { it.id == doubting }?.let { set ->
+        UnusualSetDialog(set, earlier, { viewModel.confirm(set) }) { doubting = null }
+    }
     val askIndex = block.sets.indexOfFirst { it.id == asking }
     if (askIndex >= 0) {
         RemoveSetDialog(askIndex + 1, { viewModel.remove(block.sets[askIndex]) }) { asking = null }
@@ -91,11 +98,12 @@ internal fun ExerciseSets(
 private fun actionsFor(
     set: SetEntity,
     viewModel: ActiveSessionViewModel,
+    onComplete: () -> Unit,
     onChoose: () -> Unit,
     onOptions: () -> Unit,
 ) = SetActions(
     onChange = { transform -> viewModel.edit(set, transform) },
-    onComplete = { viewModel.confirm(set) },
+    onComplete = onComplete,
     onOptions = onOptions,
     onOpen = if (set.completedAt == null) onChoose else onOptions,
 )

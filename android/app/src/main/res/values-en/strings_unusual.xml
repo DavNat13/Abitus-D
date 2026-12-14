@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unusual_title">Check the value</string>
+    <string name="unusual_load">You are about to log %1$s kg. Last time your heaviest set of this exercise was %2$s kg.</string>
+    <string name="unusual_reps">You are about to log %1$d reps. Last time the most you did on this exercise was %2$d.</string>
+    <string name="unusual_keep">It is right</string>
+    <string name="unusual_fix">Fix it</string>
+</resources>
