@@ -29,7 +29,7 @@ object UnusualSet {
         set: SetEntity,
         earlier: List<SetEntity>,
     ): UnusualValue? {
-        val done = earlier.filter { it.id != set.id && it.completedAt != null && it.deletedAt == null }
+        val done = earlier.filter { it.id != set.id && it.completedAt != null && it.deletedAt == null && !it.failed }
         val bestKg = done.mapNotNull { load(it) }.maxOrNull()
         val kg = load(set)
         if (kg != null && bestKg != null && kg >= bestKg * LOAD_FACTOR && kg - bestKg >= LOAD_GAP_KG) {

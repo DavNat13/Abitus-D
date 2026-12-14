@@ -73,15 +73,20 @@ class ActiveSessionViewModel
         fun select(index: Int) = launch { workouts.setPosition(index) }
 
         /** Confirms the set as it is and starts its rest; without its own rest, a default one (19e F). */
-        fun confirm(set: SetEntity) =
-            launch {
+        fun confirm(
+            set: SetEntity,
+            before: SetEntity = set,
+        ) = launch {
                 val now = System.currentTimeMillis()
                 val started = System.nanoTime()
-                change(set, set.copy(completedAt = now, performedAt = now))
+                change(before, set.copy(completedAt = now, performedAt = now))
                 if (BuildConfig.DEBUG) Log.d(PERF_TAG, "confirm_ms=" + (System.nanoTime() - started) / NANOS_PER_MS)
                 val block = state.value.blocks.firstOrNull { it.exercise.id == set.sessionExerciseId }
                 rest.start(state.value.restAfter(set, block), block?.name.orEmpty())
             }
+
+        /** Tried and missed: done with zero reps, and rests like any other set. */
+        fun fail(set: SetEntity) = confirm(set.copy(reps = 0, completedAt = null), set)
 
         /** Field edits while typing are saved but not kept in the undo history. */
         fun edit(

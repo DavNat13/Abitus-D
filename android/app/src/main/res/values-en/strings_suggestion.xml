@@ -8,4 +8,7 @@
     </plurals>
     <string name="suggest_use">Use</string>
     <string name="suggest_ignore">Ignore</string>
+    <string name="set_failed">Missed</string>
+    <string name="set_mark_failed">I could not complete it</string>
+    <string name="suggest_failed">The last set was missed.</string>
 </resources>

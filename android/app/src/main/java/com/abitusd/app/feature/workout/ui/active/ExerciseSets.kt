@@ -87,6 +87,7 @@ internal fun ExerciseSets(
                             Notices.show(Notice(removed, undo) { viewModel.restore(set) })
                         }
                     },
+                    onFail = { viewModel.fail(set) },
                     onDismiss = { editing = null },
                 ),
         )

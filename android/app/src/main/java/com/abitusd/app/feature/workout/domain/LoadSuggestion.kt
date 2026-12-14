@@ -12,6 +12,7 @@ data class Suggestion(
     val reserve: Int?,
     val planned: Int?,
     val missedReps: Int = 0,
+    val failed: Boolean = false,
 )
 
 /**
@@ -46,14 +47,14 @@ object LoadSuggestion {
         val kg = (used * (1 + change) / STEP_KG).roundToInt() * STEP_KG
         // Rounding to plates must not turn a small change into none or into the opposite one.
         if (kg <= 0.0 || (kg - used) * points <= 0.0 || kg == load(pending)) return null
-        return Suggestion(pending.id, kg, reserve.takeIf { planned != null }, planned, missed)
+        return Suggestion(pending.id, kg, reserve.takeIf { planned != null }, planned, missed, last.failed)
     }
 
     private fun missed(
         set: SetEntity,
         target: ExerciseTarget,
     ): Int {
-        val low = target.repsLow ?: return 0
+        val low = target.repsLow ?: return if (set.failed) 1 else 0
         val reps = set.reps ?: return 0
         return (low - reps).coerceAtLeast(0)
     }

@@ -29,6 +29,7 @@ import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.workout.domain.failed
 
 /** Callbacks of one set. */
 internal class SetActions(
@@ -130,5 +131,6 @@ private fun setTags(set: SetEntity): String? {
             else -> null
         }
     val type = if (set.setType == SetType.NORMAL) null else stringResource(typeLabel(set.setType))
-    return listOfNotNull(type, side, set.notes.ifBlank { null }).joinToString(", ").ifEmpty { null }
+    val missed = if (set.failed) stringResource(R.string.set_failed) else null
+    return listOfNotNull(missed, type, side, set.notes.ifBlank { null }).joinToString(", ").ifEmpty { null }
 }

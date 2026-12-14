@@ -31,7 +31,9 @@ internal fun LoadSuggestionNote(
     val colors = AppTheme.colors
     val kg = NumberFormat.getNumberInstance().format(suggestion.kg)
     val reason =
-        if (suggestion.missedReps > 0) {
+        if (suggestion.failed) {
+            stringResource(R.string.suggest_failed)
+        } else if (suggestion.missedReps > 0) {
             pluralStringResource(R.plurals.suggest_missed, suggestion.missedReps, suggestion.missedReps)
         } else {
             stringResource(R.string.suggest_reserve, suggestion.reserve ?: 0, suggestion.planned ?: 0)

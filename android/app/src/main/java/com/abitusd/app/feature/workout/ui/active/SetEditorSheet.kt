@@ -17,6 +17,8 @@ import com.abitusd.app.core.designsystem.component.AppDropdown
 import com.abitusd.app.core.designsystem.component.AppTextField
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.feature.workout.domain.Measure
+import com.abitusd.app.feature.workout.domain.failed
 
 /**
  * Options of one set: the same tiles as the card (to correct a done set), plus type, note and
@@ -45,6 +47,12 @@ internal fun SetEditorSheet(
             imeAction = ImeAction.Done,
         )
         AppButton(stringResource(R.string.workout_done), close, icon = AppIcons.Check)
+        if (Measure.REPS in block.measures && !set.failed) {
+            AppButton(stringResource(R.string.set_mark_failed), {
+                close()
+                actions.onFail()
+            }, style = AppButtonStyle.Secondary, icon = AppIcons.Close)
+        }
         AppButton(stringResource(R.string.workout_remove_set), {
             actions.onRemove()
             actions.onDismiss()
@@ -57,6 +65,7 @@ internal class SetSheetActions(
     val onChange: ((SetEntity) -> SetEntity) -> Unit,
     val onType: (String) -> Unit,
     val onRemove: () -> Unit,
+    val onFail: () -> Unit,
     val onDismiss: () -> Unit,
 )
 

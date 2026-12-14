@@ -94,7 +94,7 @@ object ExerciseProgress {
         bodyweightKg: Double?,
         formula: OneRmFormula,
     ) = Records(
-        maxLoadKg = sets.mapNotNull { load(it, metricType, bodyweightKg) }.maxOrNull(),
+        maxLoadKg = sets.filter { it.reps != 0 }.mapNotNull { load(it, metricType, bodyweightKg) }.maxOrNull(),
         bestE1rm =
             sets
                 .mapNotNull { s ->
