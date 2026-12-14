@@ -4,6 +4,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -83,19 +85,21 @@ internal fun ExerciseCard(
                     verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
                 ) {
                     ExerciseSets(block, viewModel)
-                    Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                    // With large text the two buttons go one under the other instead of cutting words.
+                    FlowRow(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
                         AppButton(
                             stringResource(R.string.workout_add_set),
                             { viewModel.addSet(block) },
-                            Modifier.weight(1f),
-                            AppButtonStyle.Text,
+                            style = AppButtonStyle.Text,
                             icon = AppIcons.Add,
                         )
                         AppButton(
                             stringResource(R.string.tools_options),
                             { options = true },
-                            Modifier.weight(1f),
-                            AppButtonStyle.Text,
+                            style = AppButtonStyle.Text,
                             icon = AppIcons.More,
                         )
                     }
