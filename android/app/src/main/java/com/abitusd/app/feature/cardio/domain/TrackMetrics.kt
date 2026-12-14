@@ -16,8 +16,6 @@ data class Progress(
 )
 
 object TrackMetrics {
-    /** Altitude changes below this are GPS noise (hysteresis). */
-    const val ELEVATION_THRESHOLD_M = 3.0
     private const val MS_PER_S = 1000.0
     private const val MIN_PACE_DISTANCE_M = 10.0
     private const val METERS_PER_KM = 1000.0
@@ -47,20 +45,9 @@ object TrackMetrics {
     /** Gain and loss with a hysteresis threshold; null without altitude. */
     fun elevation(altitudes: List<Double>): Pair<Double?, Double?> {
         if (altitudes.isEmpty()) return null to null
-        var gain = 0.0
-        var loss = 0.0
-        var anchor = altitudes.first()
-        for (alt in altitudes) {
-            val diff = alt - anchor
-            if (diff >= ELEVATION_THRESHOLD_M) {
-                gain += diff
-                anchor = alt
-            } else if (diff <= -ELEVATION_THRESHOLD_M) {
-                loss -= diff
-                anchor = alt
-            }
-        }
-        return gain to loss
+        val meter = ElevationMeter()
+        altitudes.forEach(meter::add)
+        return meter.gainM to meter.lossM
     }
 
     /** Seconds per km, or null when the distance is too short to mean anything. */

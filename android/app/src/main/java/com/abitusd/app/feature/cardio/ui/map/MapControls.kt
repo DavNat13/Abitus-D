@@ -17,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.icon.CardioIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSizes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -32,10 +33,14 @@ fun MapControls(
     onZoomOut: () -> Unit,
     onToggleSize: () -> Unit,
     modifier: Modifier = Modifier,
+    showSize: Boolean = true,
+    onLayers: (() -> Unit)? = null,
 ) {
     Column(modifier.padding(AppSpacing.xs), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
         MapButton(AppIcons.Add, stringResource(R.string.cardio_map_zoom_in), onZoomIn)
         MapButton(AppIcons.Remove, stringResource(R.string.cardio_map_zoom_out), onZoomOut)
+        onLayers?.let { MapButton(CardioIcons.Layers, stringResource(R.string.map_style), it) }
+        if (!showSize) return@Column
         MapButton(
             AppIcons.ExpandMore,
             stringResource(if (expanded) R.string.cardio_map_collapse else R.string.cardio_map_expand),
@@ -46,15 +51,16 @@ fun MapControls(
 }
 
 @Composable
-private fun MapButton(
+internal fun MapButton(
     @DrawableRes icon: Int,
     label: String,
     onClick: () -> Unit,
     iconModifier: Modifier = Modifier,
+    modifier: Modifier = Modifier,
 ) {
     val c = AppTheme.colors
     Box(
-        Modifier
+        modifier
             .size(AppSizes.touchTarget)
             .background(c.surface, AppShapes.button)
             .border(AppSizes.borderThin, c.outline, AppShapes.button),

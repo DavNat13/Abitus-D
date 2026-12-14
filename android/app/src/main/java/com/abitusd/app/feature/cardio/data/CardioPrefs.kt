@@ -3,6 +3,7 @@ package com.abitusd.app.feature.cardio.data
 import android.content.Context
 import androidx.core.content.edit
 import com.abitusd.app.core.i18n.DistanceUnit
+import com.abitusd.app.feature.cardio.domain.CardioActivity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,6 +19,8 @@ data class CardioSettings(
     val voice: Boolean = true,
     val weather: Boolean = true,
     val mapStyle: String = "positron",
+    /** Map picked on the live screen, per activity key. */
+    val activityMaps: Map<String, String> = emptyMap(),
     val defaultShoe: String? = null,
     val weeklyGoalM: Double? = null,
     val swimYards: Boolean = false,
@@ -50,6 +53,10 @@ class CardioPrefs
                     voice = prefs.getBoolean(VOICE, true),
                     weather = prefs.getBoolean(WEATHER, true),
                     mapStyle = prefs.getString(MAP_STYLE, null) ?: "positron",
+                    activityMaps =
+                        CardioActivity.entries
+                            .mapNotNull { a -> prefs.getString(MAP_STYLE + a.key, null)?.let { a.key to it } }
+                            .toMap(),
                     defaultShoe = prefs.getString(DEFAULT_SHOE, null),
                     weeklyGoalM = prefs.getFloat(WEEKLY_GOAL, 0f).takeIf { it > 0 }?.toDouble(),
                     swimYards = prefs.getBoolean(SWIM_YARDS, false),
@@ -67,6 +74,7 @@ class CardioPrefs
                 putBoolean(VOICE, value.voice)
                 putBoolean(WEATHER, value.weather)
                 putString(MAP_STYLE, value.mapStyle)
+                value.activityMaps.forEach { (activity, style) -> putString(MAP_STYLE + activity, style) }
                 putString(DEFAULT_SHOE, value.defaultShoe)
                 putFloat(WEEKLY_GOAL, value.weeklyGoalM?.toFloat() ?: 0f)
                 putBoolean(SWIM_YARDS, value.swimYards)

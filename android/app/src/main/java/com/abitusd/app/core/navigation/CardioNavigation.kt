@@ -5,6 +5,8 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.abitusd.app.feature.cardio.ui.home.CardioActions
 import com.abitusd.app.feature.cardio.ui.home.CardioScreen
+import com.abitusd.app.feature.cardio.ui.home.StartRequest
+import com.abitusd.app.feature.cardio.ui.ready.CardioReadyScreen
 import com.abitusd.app.feature.cardio.ui.live.CardioLiveScreen
 import com.abitusd.app.feature.cardio.ui.manual.ManualCardioScreen
 import com.abitusd.app.feature.cardio.ui.screens.CardioSectionScreen
@@ -17,6 +19,11 @@ import kotlinx.serialization.Serializable
 ) : NavKey
 
 @Serializable data object CardioLiveRoute : NavKey
+
+/** Map, signal and summary before a GPS activity; recording starts from its button. */
+@Serializable data class CardioReadyRoute(
+    val request: StartRequest,
+) : NavKey
 
 @Serializable data object PoolSwimRoute : NavKey
 
@@ -32,6 +39,7 @@ import kotlinx.serialization.Serializable
 fun cardioActions(stack: NavBackStack<NavKey>) =
     CardioActions(
         onLive = { stack.add(CardioLiveRoute) },
+        onReady = { stack.add(CardioReadyRoute(it)) },
         onPool = { stack.add(PoolSwimRoute) },
         onManual = { stack.add(ManualCardioRoute(it)) },
         onOpen = { stack.add(CardioSummaryRoute(it)) },
@@ -51,8 +59,14 @@ fun EntryProviderScope<NavKey>.cardioEntries(
         })
     }
     entry<CardioSummaryRoute> { key ->
-        CardioSummaryScreen(key.sessionId, onBack = back, onLive = {
+        CardioSummaryScreen(key.sessionId, onBack = back, onReady = {
             stack.removeAll { it is CardioSummaryRoute }
+            stack.add(CardioReadyRoute(it))
+        })
+    }
+    entry<CardioReadyRoute> { key ->
+        CardioReadyScreen(key.request, onBack = back, onStarted = {
+            stack.removeAll { it is CardioReadyRoute }
             stack.add(CardioLiveRoute)
         })
     }

@@ -8,6 +8,7 @@ import com.abitusd.app.feature.cardio.data.CardioLive
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioService
+import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.RouteSimplifier
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -41,7 +42,7 @@ class CardioLiveViewModel
     constructor(
         @param:ApplicationContext private val context: Context,
         private val recorder: CardioRecorder,
-        prefs: CardioPrefs,
+        private val prefs: CardioPrefs,
     ) : ViewModel() {
         private val ticks =
             flow {
@@ -74,6 +75,11 @@ class CardioLiveViewModel
                 restored = true
             }
         }
+
+        fun pickMap(
+            activity: CardioActivity,
+            style: String,
+        ) = prefs.set(prefs.settings.value.let { it.copy(activityMaps = it.activityMaps + (activity.key to style)) })
 
         fun togglePause() {
             viewModelScope.launch { recorder.togglePause() }

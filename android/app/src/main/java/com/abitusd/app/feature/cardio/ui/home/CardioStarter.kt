@@ -21,13 +21,13 @@ import com.abitusd.app.feature.cardio.ui.hub.LocationGate
 import com.abitusd.app.feature.cardio.ui.hub.rememberLocationGate
 
 /**
- * Starts a GPS activity behind the location permission, explained first (09c). With an activity
- * already running it opens that one instead; a refusal leaves [denied] set for the notice.
+ * Opens the ready screen of a GPS activity behind the location permission, explained first (09c).
+ * With an activity already running it opens that one instead; a refusal leaves [denied] set.
  */
 @Stable
 class CardioStarter(
     internal var gate: LocationGate,
-    internal var launch: (CardioActivity, String, String) -> Unit,
+    internal var onReady: (StartRequest) -> Unit,
     internal var running: () -> Boolean,
     internal var onLive: () -> Unit,
 ) {
@@ -35,13 +35,14 @@ class CardioStarter(
         private set
     var explain by mutableStateOf(false)
         private set
-    private var pending: Triple<CardioActivity, String, String>? = null
+    private var pending: StartRequest? = null
 
     fun start(
         activity: CardioActivity,
         test: String = "",
         workout: String = "",
     ) {
+        val request = StartRequest(activity.key, test, workout)
         denied = null
         when {
             running() -> {
@@ -49,20 +50,20 @@ class CardioStarter(
             }
 
             gate.hasPermission() -> {
-                launch(activity, test, workout)
+                onReady(request)
             }
 
             else -> {
-                pending = Triple(activity, test, workout)
+                pending = request
                 explain = true
             }
         }
     }
 
     fun onPermission(granted: Boolean) {
-        val asked = pending
+        val asked = pending ?: return
         pending = null
-        if (asked != null && granted) launch(asked.first, asked.second, asked.third) else denied = asked?.first
+        if (granted) onReady(asked) else denied = CardioActivity.of(asked.activity)
     }
 
     fun continueExplain() {
@@ -80,18 +81,17 @@ class CardioStarter(
 @Composable
 fun rememberCardioStarter(
     viewModel: CardioHubViewModel,
-    onLive: () -> Unit,
+    actions: CardioActions,
 ): CardioStarter {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val holder = remember { arrayOfNulls<CardioStarter>(1) }
     val gate = rememberLocationGate { granted -> holder[0]?.onPermission(granted) }
-    val launch: (CardioActivity, String, String) -> Unit = { a, t, w -> viewModel.start(a, onLive, t, w) }
-    val starter = remember { CardioStarter(gate, launch, { false }, onLive) }
+    val starter = remember { CardioStarter(gate, actions.onReady, { false }, actions.onLive) }
     holder[0] = starter
     starter.gate = gate
-    starter.launch = launch
+    starter.onReady = actions.onReady
     starter.running = { s.active != null }
-    starter.onLive = onLive
+    starter.onLive = actions.onLive
     if (starter.explain) LocationExplainSheet(starter::continueExplain, starter::dismissExplain)
     return starter
 }

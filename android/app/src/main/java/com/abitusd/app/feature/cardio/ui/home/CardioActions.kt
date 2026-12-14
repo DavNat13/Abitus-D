@@ -9,6 +9,7 @@ enum class CardioScreen { WEEK, MANUAL, TRAINING, PERFORMANCE, HEALTH, HISTORY, 
 /** Navigation callbacks of the cardio tab, passed down from the shell. */
 data class CardioActions(
     val onLive: () -> Unit,
+    val onReady: (StartRequest) -> Unit,
     val onPool: () -> Unit,
     val onManual: (String) -> Unit,
     val onOpen: (String) -> Unit,

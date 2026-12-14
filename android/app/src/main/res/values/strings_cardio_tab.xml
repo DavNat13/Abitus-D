@@ -4,7 +4,7 @@
     <string name="nav_cardio">Cardio</string>
     <string name="cardio_tab_subtitle">Sal a correr, registra y revisa tu progreso</string>
     <string name="cardio_quick_start">Empezar con GPS</string>
-    <string name="cardio_quick_start_hint">Un toque y empieza a medir</string>
+    <string name="cardio_quick_start_hint">Ves el mapa y empiezas cuando quieras</string>
     <string name="cardio_explore">Todo el cardio</string>
     <string name="cardio_week_open">Ver la semana</string>
     <string name="cardio_week_goal_progress">Meta semanal: %1$s de %2$s %3$s</string>

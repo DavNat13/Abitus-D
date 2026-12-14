@@ -38,6 +38,11 @@ android {
         }
     }
 
+    // Free ArcGIS Location Platform key for the satellite map (abitusd.esriKey), never in the repository.
+    val esriKey = providers.gradleProperty("abitusd.esriKey").orNull.orEmpty()
+    require(esriKey.all { it.isLetterOrDigit() || it in "._-" }) { "abitusd.esriKey has unexpected characters" }
+    defaultConfig.buildConfigField("String", "ESRI_KEY", "\"$esriKey\"")
+
     buildTypes {
         debug {
             // Emulator alias of the development machine; cleartext allowed only in debug.

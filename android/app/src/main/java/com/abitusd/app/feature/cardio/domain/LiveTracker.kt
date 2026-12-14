@@ -7,6 +7,9 @@ data class LiveStats(
     val paceSPerKm: Double?,
     val autoPaused: Boolean,
     val splitsDone: Int,
+    /** Accumulated climb and current altitude in m; null without altitude. */
+    val gainM: Double? = null,
+    val altitudeM: Double? = null,
 )
 
 /**
@@ -26,6 +29,7 @@ class LiveTracker(
     private var last: GeoPoint? = null
     private var slowSince: Long? = null
     private var autoPaused = false
+    private val climb = ElevationMeter()
     private val window = ArrayDeque<Pair<Double, Double>>()
 
     /** Returns null when the fix is rejected by the filter. The point records the auto pause. */
@@ -35,6 +39,7 @@ class LiveTracker(
         last = point
         if (previous != null && !point.paused) detectStop(previous, point)
         val stored = point.copy(autoPaused = !point.paused && autoPaused)
+        if (!stored.paused) climb.add(stored.altitudeM)
         val (meters, seconds) = acc.add(stored)
         if (seconds > 0 || meters > 0) {
             window.addLast(seconds to meters)
@@ -61,7 +66,16 @@ class LiveTracker(
 
     fun stats(): LiveStats {
         val pace = TrackMetrics.paceSPerKm(window.sumOf { it.second }, window.sumOf { it.first })
-        return LiveStats(acc.distanceM, acc.movingS, pace, autoPaused, (acc.distanceM / splitUnitM).toInt())
+        val altitude = climb.altitudeM
+        return LiveStats(
+            acc.distanceM,
+            acc.movingS,
+            pace,
+            autoPaused,
+            (acc.distanceM / splitUnitM).toInt(),
+            gainM = altitude?.let { climb.gainM },
+            altitudeM = altitude,
+        )
     }
 
     private companion object {

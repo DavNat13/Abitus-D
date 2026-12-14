@@ -39,7 +39,7 @@ fun CardioHomeScreen(
 ) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val failed by viewModel.startFailed.collectAsStateWithLifecycle()
-    val starter = rememberCardioStarter(viewModel, actions.onLive)
+    val starter = rememberCardioStarter(viewModel, actions)
     Column(
         modifier
             .fillMaxSize()

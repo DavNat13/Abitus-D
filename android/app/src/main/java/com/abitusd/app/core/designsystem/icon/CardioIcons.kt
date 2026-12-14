@@ -19,5 +19,7 @@ object CardioIcons {
 
     @DrawableRes val Route = R.drawable.ic_directions_run
 
+    @DrawableRes val Layers = R.drawable.ic_layers
+
     @DrawableRes val Settings = R.drawable.ic_tune
 }

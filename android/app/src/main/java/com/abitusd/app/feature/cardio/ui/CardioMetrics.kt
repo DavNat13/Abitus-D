@@ -28,7 +28,8 @@ data class Metric(
 
 /**
  * Hero of a cardio screen on the brand gradient: the main figure in large tabular digits with
- * its unit in the warm accent, then up to three secondary figures in columns. Values and units
+ * its unit in the warm accent, then up to three secondary figures in columns.
+ * Every figure has its name first. Values and units
  * are separate so long units never wrap the number; each figure reads as one sentence.
  */
 @Composable
@@ -81,23 +82,18 @@ private fun SmallMetric(
 ) {
     val c = AppTheme.colors
     Column(modifier.clearAndSetSemantics { contentDescription = "${m.label} ${m.value} ${m.unit}" }) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(AppSpacing.xxxs)) {
-            Text(m.value, style = AppTheme.typography.titleLarge, color = c.onHero, maxLines = 1)
-            if (m.unit.isNotEmpty()) {
-                Text(
-                    m.unit,
-                    style = AppTheme.typography.caption,
-                    color = c.heroAccent,
-                    maxLines = 1,
-                )
-            }
-        }
         Text(
             m.label,
             style = AppTheme.typography.caption,
-            color = c.onHero,
+            color = c.heroAccent,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(AppSpacing.xxxs)) {
+            Text(m.value, style = AppTheme.typography.titleLarge, color = c.onHero, maxLines = 1)
+            if (m.unit.isNotEmpty()) {
+                Text(m.unit, style = AppTheme.typography.caption, color = c.heroAccent, maxLines = 1)
+            }
+        }
     }
 }

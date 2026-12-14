@@ -17,6 +17,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.cardio.data.PoolSaver
+import com.abitusd.app.feature.cardio.ui.home.StartRequest
 import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.RunningRecords
 import com.abitusd.app.feature.cardio.ui.CardioFormat
@@ -35,7 +36,7 @@ import java.time.ZoneId
 fun CardioSummaryScreen(
     sessionId: String,
     onBack: () -> Unit,
-    onLive: () -> Unit = {},
+    onReady: (StartRequest) -> Unit = {},
     viewModel: CardioSummaryViewModel =
         hiltViewModel<CardioSummaryViewModel, CardioSummaryViewModel.Factory>(
             key = "cardio-$sessionId",
@@ -77,7 +78,7 @@ fun CardioSummaryScreen(
         ConditionsCard(s.session, t.weather, viewModel::saveConditions)
         CardioShareActions(row, unit, date?.let { dayLabel(it) }.orEmpty(), hasRoute = s.route.size > 1)
         ShareVideoDetail(row, unit, date?.let { dayLabel(it) }.orEmpty())
-        BrickButton(sessionId, s.disciplines, onLive)
+        BrickButton(sessionId, s.disciplines, onReady)
     }
 }
 

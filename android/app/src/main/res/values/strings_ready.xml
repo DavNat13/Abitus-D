@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_style_cycle">Ciclovías</string>
+    <string name="map_style_satellite">Satélite</string>
+    <string name="map_credit_open">OpenFreeMap, © OpenStreetMap</string>
+    <string name="map_credit_esri">Powered by Esri</string>
+    <string name="ready_start">Comenzar</string>
+    <string name="ready_get_set">Prepárate</string>
+    <string name="ready_signal_searching">Buscando señal GPS</string>
+    <string name="ready_signal_weak">Señal GPS débil</string>
+    <string name="ready_signal_good">Señal GPS lista</string>
+    <string name="ready_free">Actividad libre</string>
+    <string name="ready_auto_pause_on">Con pausa automática al detenerte</string>
+    <string name="ready_auto_pause_off">Sin pausa automática</string>
+    <string name="ready_test_hint">La prueba termina sola</string>
+    <string name="live_gain">Desnivel</string>
+    <string name="live_altitude">Altitud</string>
+    <string name="live_options">Opciones de la actividad</string>
+    <string name="unit_meters_short">m</string>
+</resources>

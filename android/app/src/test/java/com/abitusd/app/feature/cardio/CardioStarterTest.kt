@@ -2,6 +2,7 @@ package com.abitusd.app.feature.cardio
 
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.ui.home.CardioStarter
+import com.abitusd.app.feature.cardio.ui.home.StartRequest
 import com.abitusd.app.feature.cardio.ui.hub.LocationGate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -9,9 +10,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Start of a GPS activity from the cardio tab and its screens: permission, refusal and running. */
+/** Start of a GPS activity from the cardio tab and its screens: permission, refusal and running. Nothing is recorded here. */
 class CardioStarterTest {
-    private val launched = mutableListOf<Triple<CardioActivity, String, String>>()
+    private val launched = mutableListOf<StartRequest>()
     private var asked = 0
     private var opened = 0
 
@@ -20,15 +21,15 @@ class CardioStarterTest {
         running: Boolean = false,
     ) = CardioStarter(
         LocationGate({ permission }, { asked++ }),
-        { a, t, w -> launched += Triple(a, t, w) },
+        { launched += it },
         { running },
         { opened++ },
     )
 
     @Test
-    fun withPermissionOneTapStartsTheActivity() {
+    fun withPermissionATapOnlyOpensTheReadyScreen() {
         starter(permission = true).start(CardioActivity.RUN)
-        assertEquals(listOf(Triple(CardioActivity.RUN, "", "")), launched)
+        assertEquals(listOf(StartRequest("run")), launched)
     }
 
     @Test
@@ -39,7 +40,7 @@ class CardioStarterTest {
     }
 
     @Test
-    fun withoutPermissionItExplainsAsksAndStartsWhenGranted() {
+    fun withoutPermissionItExplainsAsksAndOpensWhenGranted() {
         val s = starter(permission = false)
         s.start(CardioActivity.RUN, "cooper", "")
         assertTrue(s.explain)
@@ -47,7 +48,7 @@ class CardioStarterTest {
         assertFalse(s.explain)
         assertEquals(1, asked)
         s.onPermission(true)
-        assertEquals(listOf(Triple(CardioActivity.RUN, "cooper", "")), launched)
+        assertEquals(listOf(StartRequest("run", "cooper", "")), launched)
         assertNull(s.denied)
     }
 

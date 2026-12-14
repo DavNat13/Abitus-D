@@ -40,7 +40,8 @@ private const val EXPANDED_HEIGHT = 520
  * Route over a MapLibre base map that updates on its own from OpenFreeMap. Without network,
  * or if the style fails to load, the neutral trace of [RouteTrace] is drawn instead (09c).
  * [follow] keeps the camera on the last point during a live activity. The touch listener only
- * stops the parent scroll and returns false, so the map keeps its clicks.
+ * stops the parent scroll and returns false, so the map keeps its clicks. With [fill] the map
+ * takes all the space given to it (live and ready screens) and cannot be resized.
  */
 @SuppressLint("ClickableViewAccessibility")
 @Composable
@@ -52,10 +53,12 @@ fun RouteMap(
     style: MapStyle = MapStyle.POSITRON,
     colors: List<Int>? = null,
     marker: Pair<Double, Double>? = null,
+    fill: Boolean = false,
+    onLayers: (() -> Unit)? = null,
 ) {
     var failed by remember { mutableStateOf(false) }
     if (failed) {
-        RouteTrace(points, description, modifier)
+        RouteTrace(points, description, if (fill) modifier.fillMaxSize() else modifier)
         return
     }
     val context = LocalContext.current
@@ -65,6 +68,7 @@ fun RouteMap(
     val dark = AppTheme.colors.isDark
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
     var loaded by remember { mutableStateOf<Style?>(null) }
+    val cycleway = AppTheme.colors.successText.toArgb()
     var expanded by remember { mutableStateOf(false) }
     val reduce = rememberReduceMotion()
     val height by animateDpAsState(
@@ -101,7 +105,9 @@ fun RouteMap(
     LaunchedEffect(expanded) { map?.let { RouteLayer.frame(it, points, follow) } }
     LaunchedEffect(map, style) {
         val shown = if (dark && style == MapStyle.POSITRON) MapStyle.DARK else style
+        loaded = null
         map?.setStyle(Style.Builder().fromUri(shown.url)) { s ->
+            if (shown == MapStyle.CYCLE) s.addCycleways(cycleway)
             RouteLayer.install(s, color)
             loaded = s
         }
@@ -115,10 +121,10 @@ fun RouteMap(
         val s = loaded ?: return@LaunchedEffect
         marker?.let { RouteLayer.marker(s, it) }
     }
+    val size = if (fill) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(height)
     Box(
         modifier
-            .fillMaxWidth()
-            .height(height)
+            .then(size)
             .clip(AppShapes.card),
     ) {
         AndroidView({ view }, Modifier.fillMaxSize())
@@ -128,6 +134,9 @@ fun RouteMap(
             onZoomOut = { map?.animateCamera(CameraUpdateFactory.zoomOut()) },
             onToggleSize = { expanded = !expanded },
             modifier = Modifier.align(Alignment.TopEnd),
+            showSize = !fill,
+            onLayers = onLayers,
         )
+        MapCredit(style, Modifier.align(Alignment.BottomEnd))
     }
 }

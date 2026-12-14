@@ -4,7 +4,7 @@
     <string name="nav_cardio">Cardio</string>
     <string name="cardio_tab_subtitle">Go for a run, log it and review your progress</string>
     <string name="cardio_quick_start">Start with GPS</string>
-    <string name="cardio_quick_start_hint">One tap and it starts measuring</string>
+    <string name="cardio_quick_start_hint">See the map and start when you want</string>
     <string name="cardio_explore">All of cardio</string>
     <string name="cardio_week_open">See the week</string>
     <string name="cardio_week_goal_progress">Weekly goal: %1$s of %2$s %3$s</string>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_style_cycle">Cycleways</string>
+    <string name="map_style_satellite">Satellite</string>
+    <string name="map_credit_open">OpenFreeMap, © OpenStreetMap</string>
+    <string name="map_credit_esri">Powered by Esri</string>
+    <string name="ready_start">Start</string>
+    <string name="ready_get_set">Get set</string>
+    <string name="ready_signal_searching">Looking for GPS signal</string>
+    <string name="ready_signal_weak">Weak GPS signal</string>
+    <string name="ready_signal_good">GPS signal ready</string>
+    <string name="ready_free">Free activity</string>
+    <string name="ready_auto_pause_on">With auto pause when you stop</string>
+    <string name="ready_auto_pause_off">Without auto pause</string>
+    <string name="ready_test_hint">The test ends on its own</string>
+    <string name="live_gain">Climb</string>
+    <string name="live_altitude">Altitude</string>
+    <string name="live_options">Activity options</string>
+    <string name="unit_meters_short">m</string>
+</resources>

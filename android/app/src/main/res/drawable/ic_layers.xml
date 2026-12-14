@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Own drawing with the grid and weight of the Material Symbols set: stacked map layers. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateX="0" android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:fillType="evenOdd"
+            android:pathData="M480-850L880-560L480-270L80-560ZM480-751L216-560L480-369L744-560ZM127-390L480-134L833-390L880-322L480-32L80-322Z" />
+    </group>
+</vector>
