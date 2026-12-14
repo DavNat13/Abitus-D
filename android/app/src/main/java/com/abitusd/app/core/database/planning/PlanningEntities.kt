@@ -28,6 +28,8 @@ data class RoutineEntity(
     val folder: String = "",
     val colorKey: String = "",
     val archived: Boolean = false,
+    /** Training days, bit 0 = Monday (19j). */
+    @ColumnInfo(defaultValue = "0") val weekdays: Int = 0,
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

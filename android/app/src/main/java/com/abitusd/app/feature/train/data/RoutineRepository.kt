@@ -17,6 +17,7 @@ class RoutineRepository
     constructor(
         private val database: AbitusDatabase,
         private val syncScheduler: SyncScheduler,
+        private val schedule: RoutineSchedule,
     ) {
         private val dao get() = database.planningDao()
 
@@ -35,6 +36,7 @@ class RoutineRepository
             groups: List<RoutineGroupEntity>? = null,
         ) {
             val now = System.currentTimeMillis()
+            val previous = dao.routine(routine.id)
             database.withWriteTransaction {
                 val keep = exercises.map { it.id }.toSet()
                 val removed =
@@ -57,6 +59,7 @@ class RoutineRepository
                         },
                 )
             }
+            schedule.apply(previous, routine.copy(deletedAt = null))
             syncScheduler.requestSync()
         }
 
@@ -85,7 +88,9 @@ class RoutineRepository
             val copies =
                 exercisesOnce(id).map { it.copy(id = UUID.randomUUID().toString(), routineId = newId, serverSeq = 0) }
             val groups = groups(id).map { it.copy(id = UUID.randomUUID().toString(), serverSeq = 0) }
-            val copy = source.copy(id = newId, name = "${source.name} $copySuffix".take(MAX_NAME), serverSeq = 0)
+            val name = "${source.name} $copySuffix".take(MAX_NAME)
+            // The copy keeps no training days: two routines would claim the same day.
+            val copy = source.copy(id = newId, name = name, weekdays = 0, serverSeq = 0)
             save(copy, copies, groups)
             return newId
         }

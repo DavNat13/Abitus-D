@@ -28,6 +28,7 @@ export const planningSchemas = {
     folder: z.string().max(60),
     colorKey: z.string().max(20),
     archived: z.boolean(),
+    weekdays: z.number().int().min(0).max(127).default(0),
     updatedAt,
   }),
   routine_exercises: z.strictObject({

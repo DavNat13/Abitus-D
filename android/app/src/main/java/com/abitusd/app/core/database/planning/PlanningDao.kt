@@ -18,6 +18,10 @@ interface PlanningDao {
 
     @Upsert suspend fun upsertScheduled(rows: List<ScheduledWorkoutEntity>)
 
+    /** Deleted rows too: a day the athlete removed must not come back. */
+    @Query("SELECT * FROM scheduled_workouts WHERE routineId = :routineId")
+    suspend fun scheduledOfRoutine(routineId: String): List<ScheduledWorkoutEntity>
+
     @Query("SELECT * FROM routines WHERE dirty = 1")
     suspend fun dirtyRoutines(): List<RoutineEntity>
 
