@@ -113,4 +113,7 @@ interface SessionDao {
 
     @Query("DELETE FROM sets")
     suspend fun clearSets()
+
+    @Query("SELECT routineId FROM workout_sessions WHERE deletedAt IS NULL AND startedAt >= :since AND routineId IS NOT NULL")
+    suspend fun routinesStartedSince(since: Long): List<String>
 }

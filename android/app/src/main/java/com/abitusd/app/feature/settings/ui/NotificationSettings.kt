@@ -34,6 +34,8 @@ class NotificationSettingsViewModel
     ) : ViewModel() {
         val values = app.values
 
+        fun dayReminder(on: Boolean) = app.update { it.copy(dayReminder = on) }
+
         fun quiet(on: Boolean) = app.update { it.copy(quietHours = on) }
 
         fun start(hour: Int) = app.update { it.copy(quietStart = hour) }
@@ -62,6 +64,14 @@ fun NotificationSettings(viewModel: NotificationSettingsViewModel = hiltViewMode
         }
     }
     GroupList {
+        SettingToggle(
+            R.string.settings_day_reminder,
+            R.string.settings_day_reminder_hint,
+            values.dayReminder,
+            AppIcons.Calendar,
+            viewModel::dayReminder,
+        )
+        GroupDivider()
         SettingToggle(
             R.string.settings_quiet,
             R.string.settings_quiet_hint,

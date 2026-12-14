@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_reminder">Training day reminder</string>
+    <string name="settings_day_reminder_hint">At 8:00 and, if still pending, at 15:00</string>
+</resources>

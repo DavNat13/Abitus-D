@@ -65,6 +65,19 @@ class CalendarRepository
             write(listOf(row.copy(status = "done", sessionId = sessionId)))
         }
 
+        /** A routine trained straight from the list also closes today's plan for it. */
+        suspend fun markToday(
+            routineId: String,
+            sessionId: String,
+        ) {
+            val today = LocalDate.now().toString()
+            val row =
+                dao
+                    .scheduledBetweenOnce(today, today)
+                    .firstOrNull { it.routineId == routineId && it.status == "planned" } ?: return
+            markDone(row.id, sessionId)
+        }
+
         /** Missed workout (10f): moves every planned workout from [from] onward by [days]. */
         suspend fun pushPlan(
             from: LocalDate,

@@ -82,6 +82,7 @@
         </provider>
         <receiver android:name=".core.timer.RestAlarmReceiver" android:exported="false" />
         <receiver android:name=".core.timer.WorkoutReminderReceiver" android:exported="false" />
+        <receiver android:name=".core.timer.DayReminderReceiver" android:exported="false" />
         <receiver android:name=".feature.clock.data.ClockReceiver" android:exported="false" />
         <service
             android:name=".feature.clock.data.ClockService"

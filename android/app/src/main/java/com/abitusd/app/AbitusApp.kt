@@ -1,5 +1,8 @@
 package com.abitusd.app
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import android.app.Application
 import android.content.Context
 import androidx.hilt.work.HiltWorkerFactory
@@ -20,6 +23,8 @@ class AbitusApp :
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
 
+    @Inject lateinit var routineSchedule: com.abitusd.app.feature.train.data.RoutineSchedule
+
     override fun onCreate() {
         super.onCreate()
         com.abitusd.app.core.update.CrashLog
@@ -32,6 +37,10 @@ class AbitusApp :
         // Created up front so Settings can open its system page before the first activity.
         com.abitusd.app.feature.cardio.data.CardioNotifications
             .createChannel(this)
+        com.abitusd.app.core.timer.DayReminders
+            .arm(this)
+        // Adds to the calendar the weeks that entered the window since the last start.
+        CoroutineScope(Dispatchers.IO).launch { routineSchedule.refill() }
     }
 
     override val workManagerConfiguration: Configuration

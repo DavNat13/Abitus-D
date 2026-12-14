@@ -107,7 +107,12 @@ class WorkoutRepository
                 dao.upsertSessions(listOf(ended))
                 dao.clearActive()
             }
-            session.scheduledWorkoutId?.let { calendar.markDone(it, sessionId) }
+            val planned = session.scheduledWorkoutId
+            if (planned != null) {
+                calendar.markDone(planned, sessionId)
+            } else {
+                session.routineId?.let { calendar.markToday(it, sessionId) }
+            }
             syncScheduler.requestSync()
         }
 

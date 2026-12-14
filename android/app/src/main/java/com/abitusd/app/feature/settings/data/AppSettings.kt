@@ -15,6 +15,7 @@ data class AppSettingsValues(
     val quietHours: Boolean = false,
     val quietStart: Int = QuietHours.DEFAULT_START,
     val quietEnd: Int = QuietHours.DEFAULT_END,
+    val dayReminder: Boolean = true,
 )
 
 /** Quiet hours for reminders; the window may cross midnight (22 to 7). Pure. */
@@ -63,6 +64,7 @@ class AppSettings
                     quietHours = prefs.getBoolean(QUIET, false),
                     quietStart = prefs.getInt(QUIET_START, QuietHours.DEFAULT_START),
                     quietEnd = prefs.getInt(QUIET_END, QuietHours.DEFAULT_END),
+                    dayReminder = prefs.getBoolean(DAY_REMINDER, true),
                 ),
             )
         val values: StateFlow<AppSettingsValues> = mutable.asStateFlow()
@@ -74,6 +76,7 @@ class AppSettings
                 putBoolean(QUIET, v.quietHours)
                 putInt(QUIET_START, v.quietStart)
                 putInt(QUIET_END, v.quietEnd)
+                putBoolean(DAY_REMINDER, v.dayReminder)
             }
             mutable.value = v
         }
@@ -84,5 +87,6 @@ class AppSettings
             const val QUIET = "quiet_hours"
             const val QUIET_START = "quiet_start"
             const val QUIET_END = "quiet_end"
+            const val DAY_REMINDER = "training_day_reminder"
         }
     }
