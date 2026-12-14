@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.train.data.RoutineRepository
+import com.abitusd.app.feature.workout.data.Comeback
 import com.abitusd.app.feature.workout.data.PreviousSession
 import com.abitusd.app.feature.workout.data.SessionPlanner
 import com.abitusd.app.feature.workout.data.WorkoutRepository
 import com.abitusd.app.feature.workout.domain.Readiness
+import com.abitusd.app.feature.workout.domain.ReturnPlan
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -20,11 +22,20 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** Lighter loads offered after a pause: off until the person turns it on. */
+data class PreviewReturn(
+    val percent: Int = 0,
+    val days: Long = 0,
+    val hasLoads: Boolean = false,
+    val on: Boolean = false,
+)
+
 data class PreSessionState(
     val title: String? = null,
     val exercises: List<PreviewLine> = emptyList(),
     val block: PreviewBlock = PreviewBlock(),
     val travel: Boolean = false,
+    val comeback: PreviewReturn = PreviewReturn(),
     val minutes: Int = 0,
     val readiness: Readiness = Readiness(),
     val starting: Boolean = false,
@@ -43,6 +54,7 @@ class PreSessionViewModel
         private val names: ExerciseNames,
         private val previous: PreviousSession,
         private val planner: SessionPlanner,
+        private val comeback: Comeback,
     ) : ViewModel() {
         private val mutable = MutableStateFlow(PreSessionState())
         val state: StateFlow<PreSessionState> = mutable.asStateFlow()
@@ -62,13 +74,24 @@ class PreSessionViewModel
             viewModelScope.launch { refresh() }
         }
 
+        fun setComeback(on: Boolean) {
+            mutable.update { it.copy(comeback = it.comeback.copy(on = on)) }
+            viewModelScope.launch { refresh() }
+        }
+
         private suspend fun refresh() {
             val planned = routineId?.let { routines.exercisesOnce(it) }.orEmpty()
             val plan = planner.plan(planned, state.value.travel)
             val all = names.all()
+            val days = comeback.days(plan.exercises.map { it.exerciseId })
+            val offer = comeback.cutFor(days)
+            val applied = if (state.value.comeback.on) offer else 0
+            val shown = plan.copy(exercises = ReturnPlan.apply(plan.exercises, applied))
+            val loads = plan.exercises.any { it.targetLoadKg != null }
             mutable.update {
                 it.copy(
-                    exercises = PreviewPlan.lines(plan, all),
+                    comeback = it.comeback.copy(percent = offer, days = days ?: 0, hasLoads = loads),
+                    exercises = PreviewPlan.lines(shown, all),
                     block = PreviewPlan.block(plan, all),
                     minutes = PreviewPlan.minutes(plan.exercises),
                 )
@@ -90,7 +113,8 @@ class PreSessionViewModel
                     return@launch
                 }
                 val s = state.value
-                workouts.start(s.title ?: freeTitle, routineId, scheduledWorkoutId, s.readiness, s.travel)
+                val cut = if (s.comeback.on) s.comeback.percent else 0
+                workouts.start(s.title ?: freeTitle, routineId, scheduledWorkoutId, s.readiness, s.travel, cut)
                 startedChannel.send(Unit)
             }
         }

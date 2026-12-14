@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="return_title">Back after a break</string>
+    <string name="return_reason">%1$d days have passed since you last trained these exercises. Strength holds for about 3 weeks; after that it is wise to come back lighter.</string>
+    <string name="return_switch">Lower the loads by %1$d%%</string>
+    <string name="return_advice">Start %1$d%% below last time and build up as you feel.</string>
+</resources>

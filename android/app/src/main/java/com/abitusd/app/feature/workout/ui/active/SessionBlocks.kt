@@ -8,7 +8,9 @@ import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.WorkoutSessionEntity
 import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.train.data.RoutineRepository
+import com.abitusd.app.feature.workout.data.Comeback
 import com.abitusd.app.feature.workout.data.SessionPlanner
+import com.abitusd.app.feature.workout.domain.ReturnPlan
 import com.abitusd.app.feature.workout.data.WorkoutRepository
 import com.abitusd.app.feature.workout.domain.ExerciseTarget
 import com.abitusd.app.feature.workout.domain.TargetMatcher
@@ -28,6 +30,7 @@ class SessionBlocks
         private val names: ExerciseNames,
         private val routines: RoutineRepository,
         private val planner: SessionPlanner,
+        private val comeback: Comeback,
         private val database: AbitusDatabase,
     ) {
         private var nameCache: Map<String, String> = emptyMap()
@@ -70,6 +73,7 @@ class SessionBlocks
                     ?.let { routines.exercisesOnce(it) }
                     ?.takeIf { it.isNotEmpty() }
                     ?.let { planner.plan(it, travel = false, today = day, excludeSessionId = session.id).exercises }
+                    ?.let { ReturnPlan.apply(it, comeback.percentOf(session.id)) }
                     .orEmpty()
             plannedFor = session.id
             return planned

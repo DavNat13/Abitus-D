@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="return_title">De vuelta tras una pausa</string>
+    <string name="return_reason">Han pasado %1$d días desde la última vez que entrenaste estos ejercicios. La fuerza tarda unas 3 semanas en bajar; después conviene volver con menos carga.</string>
+    <string name="return_switch">Bajar las cargas un %1$d %%</string>
+    <string name="return_advice">Empieza con un %1$d %% menos que la última vez y sube según cómo te sientas.</string>
+</resources>

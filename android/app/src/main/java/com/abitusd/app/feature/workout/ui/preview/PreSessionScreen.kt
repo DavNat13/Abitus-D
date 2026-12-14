@@ -80,6 +80,7 @@ fun PreSessionScreen(
                 )
             }
         }
+        ReturnSection(s.comeback, viewModel::setComeback)
         if (routineId != null) PlanSection(s.block, s.travel, viewModel::setTravel)
         SectionCard(stringResource(R.string.workout_readiness), icon = AppIcons.Rest) {
             val none = stringResource(R.string.workout_not_set)

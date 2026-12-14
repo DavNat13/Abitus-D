@@ -107,15 +107,7 @@ fun RouteMap(
         val shown = if (dark && style == MapStyle.POSITRON) MapStyle.DARK else style
         loaded = null
         val target = map ?: return@LaunchedEffect
-        val builder =
-            if (shown == MapStyle.SATELLITE) {
-                val json = EsriStyle.load(shown.url)
-                // Without the satellite style, the detailed map is better than an empty one.
-                json?.let { Style.Builder().fromJson(it) } ?: Style.Builder().fromUri(MapStyle.LIBERTY.url)
-            } else {
-                Style.Builder().fromUri(shown.url)
-            }
-        target.setStyle(builder) { s ->
+        target.setStyle(EsriStyle.builder(shown)) { s ->
             if (shown == MapStyle.CYCLE) s.addCycleways(cycleway)
             RouteLayer.install(s, color)
             loaded = s

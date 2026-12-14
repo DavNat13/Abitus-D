@@ -6,6 +6,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
+import org.maplibre.android.maps.Style
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -18,6 +19,14 @@ internal object EsriStyle {
     private const val TIMEOUT_MS = 10_000
 
     private var cached: String? = null
+
+    /** How to load [style]; without the satellite one, the detailed map beats an empty one. */
+    suspend fun builder(style: MapStyle): Style.Builder =
+        if (style == MapStyle.SATELLITE) {
+            load(style.url)?.let { Style.Builder().fromJson(it) } ?: Style.Builder().fromUri(MapStyle.LIBERTY.url)
+        } else {
+            Style.Builder().fromUri(style.url)
+        }
 
     fun clean(style: String): String {
         val root = Json.parseToJsonElement(style).jsonObject

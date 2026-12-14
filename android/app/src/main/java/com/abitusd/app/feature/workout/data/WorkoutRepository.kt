@@ -8,6 +8,7 @@ import com.abitusd.app.core.sync.SyncScheduler
 import com.abitusd.app.feature.train.data.CalendarRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
 import com.abitusd.app.feature.workout.domain.Readiness
+import com.abitusd.app.feature.workout.domain.ReturnPlan
 import com.abitusd.app.feature.workout.domain.SessionFactory
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -21,6 +22,7 @@ class WorkoutRepository
         private val routines: RoutineRepository,
         private val calendar: CalendarRepository,
         private val syncScheduler: SyncScheduler,
+        private val comeback: Comeback,
         private val planner: SessionPlanner,
     ) {
         private val dao get() = database.sessionDao()
@@ -47,8 +49,10 @@ class WorkoutRepository
             scheduledWorkoutId: String?,
             readiness: Readiness,
             travel: Boolean = false,
+            returnCut: Int = 0,
         ): String {
-            val planned = routineId?.let { planner.plan(routines.exercisesOnce(it), travel).exercises }.orEmpty()
+            val base = routineId?.let { planner.plan(routines.exercisesOnce(it), travel).exercises }.orEmpty()
+            val planned = ReturnPlan.apply(base, returnCut)
             val now = System.currentTimeMillis()
             val ids = planned.map { it.exerciseId }.distinct()
             val facts =
@@ -66,6 +70,7 @@ class WorkoutRepository
                 SessionGroups(database).fromRoutine(routineId, built.session.id, now)
                 dao.setActive(ActiveSessionEntity(sessionId = built.session.id))
             }
+            comeback.remember(built.session.id, returnCut)
             syncScheduler.requestSync()
             return built.session.id
         }

@@ -9,15 +9,17 @@ Hecho en la 1.1.0:
 - Tabla de porcentajes y calculadora de intentos (`LoadTable.kt`, Inicio > Herramientas). Porcentajes pendientes de revisión de un entrenador.
 - Generador de rutinas por reglas: cubierto en parte por «Plan a tu medida» (etapa 5).
 
+Hecho el 2026-12-14 (segunda tanda):
+- Carga sugerida según RIR y repeticiones que faltaron (`LoadSuggestion.kt`; 4 % por punto según Helms y otros 2018, tope 10 % propio). No cambia nada sin pulsar «Usar».
+- Serie fallida (completada con 0 repeticiones, `FailedSet.kt`): no cuenta como récord.
+- Plan de regreso (`ReturnPlan.kt`): desde 21 días propone 10 % menos y desde 56 días 20 % (criterio propio); interruptor apagado por defecto.
+
 Ya existía antes, al menos en parte: calentamientos automáticos (`WarmupPlan.kt`), plantilla exprés de 20 minutos, campos de tempo y lado en la tabla de series (revisar si la interfaz los usa).
 
 Siguiente orden propuesto, por valor y riesgo:
-1. Autorregulación por RIR: sugerir la carga siguiente a partir del RIR de la serie anterior (regla pura con pruebas).
-2. Marcar serie fallida y que cuente distinto en el veredicto.
-3. Plan de regreso tras una pausa (cargas reducidas, con aviso).
-4. Modo gimnasio sin distracciones y vista compacta.
-5. Objetivos con fecha.
-6. El resto de la fase.
+1. Modo gimnasio sin distracciones y vista compacta.
+2. Objetivos con fecha.
+3. El resto de la fase.
 
 ## Fases 11b, 12, 13 y passkeys (etapas 8 a 11)
 
