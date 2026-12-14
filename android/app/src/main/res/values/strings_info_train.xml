@@ -37,7 +37,7 @@
     <string name="inf_cl_3_t">La semana</string>
     <string name="inf_cl_3_p1">Ajustar la semana a mi disponibilidad: eliges los días que puedes entrenar y los entrenamientos se mueven a esos días; si sobran, se juntan en el último como doble sesión.</string>
     <string name="inf_cl_3_p2">Guardar la semana como plantilla la guarda en Programas para repetirla.</string>
-    <string name="inf_cl_3_p3">Volumen planificado: series por músculo de la semana, con un rango objetivo opcional.</string>
+    <string name="inf_cl_3_p3">Volumen de la semana: tarjeta con las series planificadas; el mapa del cuerpo incluye un rango objetivo opcional por músculo.</string>
     <string name="inf_cl_4_t">Exportar</string>
     <string name="inf_cl_4_d">Exportar al calendario (ICS) comparte un archivo con los entrenamientos del mes, para abrirlo en el calendario del teléfono.</string>
     <string name="inf_tp_s">Rutinas listas para crear en un toque y ajustar después.</string>

@@ -1,5 +1,8 @@
 package com.abitusd.app.feature.train.ui.calendar
 
+import com.abitusd.app.core.designsystem.component.SectionHeader
+import com.abitusd.app.core.designsystem.component.GroupList
+import com.abitusd.app.core.designsystem.component.GroupDivider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -61,11 +64,17 @@ fun CalendarDayDetail(
         AppButton(
             stringResource(R.string.calendar_add),
             { choosing = true },
-            style = AppButtonStyle.Tonal,
+            style = AppButtonStyle.Text,
             icon = AppIcons.Add,
         )
     }
-    if (s.weekVolume.isNotEmpty()) WeekVolumeCard(s.weekVolume)
+    if (s.weekVolume.isNotEmpty()) WeekVolume(s.weekVolume, s.weekSetCount)
+    SectionHeader(stringResource(R.string.calendar_week_section))
+    GroupList {
+        WeekAvailability(viewModel::fitWeek)
+        GroupDivider()
+        WeekTemplate(s.selected)
+    }
     if (choosing) {
         AppBottomSheet(stringResource(R.string.calendar_choose_routine), { choosing = false }) {
             if (s.routineNames.isEmpty()) Hint(stringResource(R.string.train_no_routines))

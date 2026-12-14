@@ -85,7 +85,7 @@ fun RoutineEditorScreen(
         AppButton(stringResource(R.string.routine_add_exercise), {
             viewModel.setPicking(true)
         }, style = AppButtonStyle.Tonal, icon = AppIcons.Add)
-        if (s.volume.isNotEmpty()) VolumeRowButton(s.volume, sets, female)
+        if (s.volume.isNotEmpty()) RoutineVolume(s.volume, sets, female)
         s.error?.let { StatusBanner(stringResource(it), StatusKind.Error) }
         if (!s.isNew) RoutineActions(s.routine.id, s.routine.archived, viewModel)
     }

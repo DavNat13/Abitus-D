@@ -29,6 +29,7 @@ enum class VolumeZone(
 
 /** Planned sets of one muscle with what the sheet needs to draw it. */
 data class VolumeRow(
+    val id: Int,
     val name: String,
     val sets: Double,
     val key: String,

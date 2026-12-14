@@ -1,29 +1,40 @@
 package com.abitusd.app.feature.train.ui.routines
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppChip
-import com.abitusd.app.core.designsystem.component.SectionHeader
 import com.abitusd.app.core.designsystem.icon.AppIcons
+import com.abitusd.app.core.designsystem.theme.AppShapes
+import com.abitusd.app.core.designsystem.theme.AppSizes
+import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
-import com.abitusd.app.feature.workout.domain.Measure
 import com.abitusd.app.feature.workout.domain.PlannedSet
-import com.abitusd.app.core.database.session.SetType
-import com.abitusd.app.feature.workout.ui.fields.Chips
-import com.abitusd.app.feature.workout.ui.fields.LoadOptions
-import com.abitusd.app.feature.workout.ui.fields.MeasureChip
 import com.abitusd.app.feature.workout.ui.fields.MeasureChoice
-import com.abitusd.app.feature.workout.ui.fields.SetValueFields
-import com.abitusd.app.feature.workout.ui.active.typeLabel
 
 /** Everything of one planned set in a single sheet, with nothing folded away (19j). */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SetSheet(
+    name: String,
     sets: List<PlannedSet>,
     index: Int,
     choice: MeasureChoice,
@@ -35,48 +46,41 @@ internal fun SetSheet(
     val change: ((PlannedSet) -> PlannedSet) -> Unit = { f ->
         onSets(sets.mapIndexed { i, s -> if (i == index) f(s) else s })
     }
-    val done: @Composable () -> Unit = {
-        AppButton(stringResource(R.string.plan_done), { onIndex(null) }, icon = AppIcons.Check)
-    }
-    AppBottomSheet(stringResource(R.string.plan_set, index + 1), { onIndex(null) }, footer = done) {
-        SetSelector(sets, index, onSets, onIndex)
-        SetGroup.entries.forEach { group ->
-            val measures = choice.measures intersect group.measures
-            if (measures.isNotEmpty()) {
-                SectionHeader(stringResource(group.title))
-                // Keyed by set: after duplicating or moving, the fields show the set now on screen.
-                key(index, measures) { SetValueFields(set, measures, change, loadType = choice.loadType) }
-                if (group == SetGroup.LOAD) LoadOptions(choice, onChoice)
-            }
+    val colors = AppTheme.colors
+    ModalBottomSheet(
+        onDismissRequest = { onIndex(null) },
+        modifier = Modifier.statusBarsPadding(),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = AppShapes.sheet,
+        containerColor = colors.background,
+        contentColor = colors.textPrimary,
+        scrimColor = colors.ink.copy(alpha = SCRIM_ALPHA),
+        dragHandle = null,
+    ) {
+        SetSheetHero(name, sets, index, onSets, onIndex)
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState())
+                .padding(AppSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+        ) {
+            ValueCards(index, set, choice, onChoice, change)
+            RestCard(index, set.restS) { rest -> change { it.copy(restS = rest) } }
+            SetTypeCard(set.type) { type -> change { it.copy(type = type) } }
+            MeasuresCard(choice, onChoice)
+            SetActions(sets, index, onSets, onIndex)
         }
-        RestSection(index, set.restS) { rest -> change { it.copy(restS = rest) } }
-        SectionHeader(stringResource(R.string.set_sheet_type))
-        Chips {
-            SetType.ALL.forEach { type ->
-                AppChip(stringResource(typeLabel(type)), set.type == type, { change { it.copy(type = type) } })
-            }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(colors.surface)
+                .padding(horizontal = AppSpacing.screenMargin, vertical = AppSpacing.sm)
+                .navigationBarsPadding(),
+        ) {
+            AppButton(stringResource(R.string.plan_done), { onIndex(null) }, icon = AppIcons.Check)
         }
-        SectionHeader(stringResource(R.string.measures_title))
-        Chips { Measure.entries.forEach { MeasureChip(it, choice, onChoice) } }
-        Text(
-            stringResource(R.string.set_sheet_whole_exercise),
-            style = AppTheme.typography.caption,
-            color = AppTheme.colors.textSecondary,
-        )
-        if (Measure.LOAD !in choice.measures) LoadOptions(choice, onChoice)
-        SetActions(sets, index, onSets, onIndex)
     }
 }
 
-private enum class SetGroup(
-    val title: Int,
-    val measures: Set<Measure>,
-) {
-    WORK(R.string.set_sheet_work, setOf(Measure.REPS, Measure.DURATION, Measure.DISTANCE)),
-    LOAD(R.string.set_sheet_load, setOf(Measure.LOAD)),
-    EFFORT(R.string.set_sheet_effort, setOf(Measure.RPE, Measure.RIR)),
-    OTHER(
-        R.string.set_sheet_other,
-        setOf(Measure.TEMPO, Measure.HEIGHT, Measure.CALORIES, Measure.SPEED, Measure.PACE, Measure.INCLINE),
-    ),
-}
+private const val SCRIM_ALPHA = 0.4f

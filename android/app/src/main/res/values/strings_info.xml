@@ -42,11 +42,11 @@
     <string name="info_screen_detail">Ejercicio</string>
     <string name="info_screen_own">Ejercicio propio</string>
     <string name="info_screen_profile">Perfil</string>
-    <string name="info_routine_data_d">Nombre, carpeta para agruparla en la lista y notas.</string>
+    <string name="info_routine_data_d">Nombre y, en Carpeta y notas, dónde se agrupa en la lista y tus apuntes.</string>
     <string name="info_routine_ex_d">Cada tarjeta es un ejercicio con su número o letra de superserie y, plegada, un resumen de sus objetivos.</string>
-    <string name="info_routine_menu_d">Los tres puntos de cada ejercicio ofrecen Quitar; aparece un aviso con Deshacer.</string>
-    <string name="info_volume_d">Series por músculo: cuenta entera el músculo principal y media el secundario. La barra compara con el músculo más trabajado.</string>
-    <string name="info_routine_actions_d">Guarda o entrena con los botones de abajo. En \"Días de entrenamiento\" eliges qué días toca la rutina o programas una fecha suelta. En una rutina ya guardada, \"Acciones\" permite guardar el archivo, compartir, duplicar o archivar (con Deshacer), y los tres puntos de arriba permiten eliminarla.</string>
+    <string name="info_routine_menu_d">Los tres puntos de cada ejercicio permiten moverlo, personalizarlo, unirlo en una superserie o AMRAP, o quitarlo (con Deshacer).</string>
+    <string name="info_volume_d">La tarjeta muestra las series planificadas y los músculos que más reciben. Ver mapa del cuerpo los colorea de frente y espalda y los lista por zonas; los secundarios cuentan la mitad.</string>
+    <string name="info_routine_actions_d">Guardar y Entrenar están siempre abajo; Entrenar guarda y empieza la sesión. En una rutina ya guardada, Acciones guarda el archivo, comparte, duplica (sin copiar los días) o archiva, y los tres puntos de arriba la eliminan.</string>
     <string name="info_program_data_d">Nombre del programa y cuántas semanas dura.</string>
     <string name="info_program_week_t">Semanas y días</string>
     <string name="info_program_week_d">Toca un día para elegir una rutina, descanso, descanso activo o dejarlo sin asignar.</string>

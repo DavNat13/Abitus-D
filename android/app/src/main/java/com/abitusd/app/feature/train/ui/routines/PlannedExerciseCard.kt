@@ -89,7 +89,7 @@ fun PlannedExerciseCard(
             }
             if (expanded) {
                 Column(Modifier.padding(horizontal = AppSpacing.sm)) {
-                    PlannedSetList(item, profile, onEdit)
+                    PlannedSetList(item, name, profile, onEdit)
                 }
             }
         }

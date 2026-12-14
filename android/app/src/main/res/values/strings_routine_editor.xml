@@ -8,7 +8,6 @@
     <string name="routine_schedule_date">Programar una fecha suelta</string>
     <string name="routine_schedule_confirm">Programar</string>
     <string name="routine_folder_notes">Carpeta y notas</string>
-    <string name="routine_volume_row">Volumen planificado: %1$s</string>
     <string name="routine_volume_title">Volumen planificado</string>
     <string name="routine_volume_help">Series que suma esta rutina por músculo. Los músculos secundarios cuentan la mitad.</string>
     <string name="volume_zone_torso">Torso</string>
@@ -21,4 +20,14 @@
     </plurals>
     <string name="routine_volume_front">Mapa corporal de frente</string>
     <string name="routine_volume_back">Mapa corporal de espalda</string>
+    <string name="calendar_volume_help">Series planificadas esta semana por músculo. Los músculos secundarios cuentan la mitad.</string>
+    <string name="calendar_week_section">Semana</string>
+    <string name="calendar_week_volume_short">Volumen de la semana</string>
+    <string name="availability_hint">Mueve las sesiones a los días que puedas</string>
+    <string name="template_week_hint">Crea un programa con estas sesiones</string>
+    <string name="volume_open_map">Ver mapa del cuerpo</string>
+    <plurals name="volume_more_muscles">
+        <item quantity="one">y %d músculo más</item>
+        <item quantity="other">y %d músculos más</item>
+    </plurals>
 </resources>

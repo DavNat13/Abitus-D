@@ -37,7 +37,7 @@
     <string name="inf_cl_3_t">The week</string>
     <string name="inf_cl_3_p1">Fit the week to my availability: you pick the days you can train and the workouts move to them; extras are combined on the last one as a double session.</string>
     <string name="inf_cl_3_p2">Save the week as a template saves it in Programs so you can repeat it.</string>
-    <string name="inf_cl_3_p3">Planned volume: sets per muscle for the week, with an optional target range.</string>
+    <string name="inf_cl_3_p3">Week volume: a card with the planned sets; the body map adds an optional target range per muscle.</string>
     <string name="inf_cl_4_t">Export</string>
     <string name="inf_cl_4_d">Export to calendar (ICS) shares a file with the month\'s workouts, to open in your phone calendar.</string>
     <string name="inf_tp_s">Ready routines to create in one tap and adjust later.</string>

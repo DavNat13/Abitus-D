@@ -27,7 +27,7 @@ class VolumeCalculator
             return byMuscle(sets, locale).mapNotNull { volume ->
                 val group = groups[volume.id] ?: return@mapNotNull null
                 val zone = VolumeZone.of(group.slug, group.bodyRegion)
-                VolumeRow(volume.name, volume.sets, group.svgKey, zone)
+                VolumeRow(volume.id, volume.name, volume.sets, group.svgKey, zone)
             }
         }
 

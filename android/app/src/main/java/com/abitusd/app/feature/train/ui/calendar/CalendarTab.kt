@@ -65,8 +65,6 @@ fun CalendarTab(
             }
         }
         CalendarDayDetail(s, viewModel)
-        WeekAvailability(viewModel::fitWeek)
-        WeekTemplate(s.selected)
         FileShareRow(stringResource(R.string.calendar_export), "text/calendar") { onFile ->
             val events =
                 s.scheduled

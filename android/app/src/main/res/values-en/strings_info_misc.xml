@@ -31,11 +31,11 @@
     <string name="inf_li_5_d">Adds your own exercise that is not in the library. It also appears as Create exercise when choosing exercises for a routine; once saved it is added to it.</string>
     <string name="inf_li_6_t">Your own exercises</string>
     <string name="inf_li_6_d">They carry the person icon and the Own label in the list, the search and the dropdowns. The Own filter shows only yours.</string>
-    <string name="inf_re_s">Build a routine: its exercises with sets, reps, load and rest.</string>
+    <string name="inf_re_s">Build a routine: its days, its exercises and how each set goes.</string>
     <string name="inf_re_3_t">Add exercise</string>
     <string name="inf_re_3_d">Opens the library. If the exercise does not exist, Create exercise opens the own exercise form and, once saved, it is added to the routine.</string>
-    <string name="inf_re_7_t">Share</string>
-    <string name="inf_re_7_d">Share routine sends a .abitus-rutina.json file that someone else can import from Train, Import routine. Its format is explained there.</string>
+    <string name="inf_re_7_t">Save file and share</string>
+    <string name="inf_re_7_d">Under Actions, Save file or Share create an .abitus-rutina.json file that someone else can import from Train, Import routine.</string>
     <string name="inf_pe_s">Define the weeks of the program, which routine is due each day and how it progresses.</string>
     <string name="inf_de_s">How the exercise is done, which muscles it works and which variants it has.</string>
     <string name="inf_ow_s">Create an exercise that is not in the library. It is saved in your account and marked as your own.</string>

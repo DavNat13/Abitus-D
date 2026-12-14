@@ -40,7 +40,6 @@
     <string name="routine_unarchive">Unarchive</string>
     <string name="routine_delete">Delete</string>
     <string name="routine_name_required">Enter a name for the routine.</string>
-    <string name="routine_volume">Planned volume per muscle (sets)</string>
     <string name="routine_superset">Superset %1$s</string>
     <string name="unit_kg">kg</string>
 

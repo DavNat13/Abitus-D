@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ia_re_1_t">Objetivos de cada ejercicio</string>
-    <string name="ia_re_1_d">Toca la tarjeta para desplegarlos; plegada muestra un resumen. Un ejercicio nuevo se abre solo.</string>
-    <string name="ia_re_1_p1">Series; Reps mín. y Reps máx. (un rango de repeticiones).</string>
-    <string name="ia_re_1_p2">Carga (kg), RPE (de 1 a 10) y RIR (de 0 a 10).</string>
-    <string name="ia_re_1_p3">Descanso en segundos, hasta 3600.</string>
-    <string name="ia_re_1_p4">Superserie (letra): una letra marca el ejercicio como parte de una superserie y la tarjeta muestra esa letra en vez del número; vacío es sin superserie.</string>
+    <string name="ia_re_1_t">Series de cada ejercicio</string>
+    <string name="ia_re_1_d">Toca la tarjeta del ejercicio para ver sus series y toca una serie: todo se configura en una sola hoja.</string>
+    <string name="ia_re_1_p1">Arriba, los números saltan de una serie a otra y el signo más añade una.</string>
+    <string name="ia_re_1_p2">Trabajo y Esfuerzo: se escriben a mano; RPE y RIR van de 0 a 10 y una barra muestra la intensidad.</string>
+    <string name="ia_re_1_p3">Descanso: escribe los segundos (hasta 3600) o usa los atajos de 0:30 a 3:00.</string>
+    <string name="ia_re_1_p4">Debajo eliges el tipo de serie y qué se mide (vale para todo el ejercicio), y puedes duplicar, copiar a todas, mover o eliminar la serie.</string>
     <string name="ia_re_2_t">Ordenar</string>
-    <string name="ia_re_2_d">Mantén pulsada el asa de la tarjeta y arrastra, o usa los botones Subir y Bajar bajo el nombre.</string>
-    <string name="ia_re_n1">Nada se guarda hasta pulsar Guardar rutina; si sales con cambios, la app pregunta antes de descartarlos.</string>
+    <string name="ia_re_2_d">Mantén pulsada el asa de la tarjeta y arrastra, o usa Subir y Bajar en sus tres puntos.</string>
+    <string name="ia_re_n1">Nada se guarda hasta pulsar Guardar o Entrenar; si sales con cambios, la app pregunta antes de descartarlos.</string>
     <string name="ia_pe_1_t">Bloques: crear y ordenar</string>
     <string name="ia_pe_1_p1">Sin bloques puedes Crear un mesociclo de 4 semanas o Agregar bloque.</string>
     <string name="ia_pe_1_p2">Con bloques aparece la línea de tiempo con el total de semanas y una tarjeta por bloque.</string>

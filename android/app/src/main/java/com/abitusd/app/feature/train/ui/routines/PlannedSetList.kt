@@ -42,6 +42,7 @@ import com.abitusd.app.feature.workout.ui.fields.setLine
 @Composable
 internal fun PlannedSetList(
     item: RoutineExerciseEntity,
+    name: String,
     profile: ExerciseProfile,
     onEdit: Edit,
 ) {
@@ -73,7 +74,7 @@ internal fun PlannedSetList(
             )
         }
     }
-    open?.let { SetSheet(sets, it, choice, choose, save) { next -> open = next } }
+    open?.let { SetSheet(name, sets, it, choice, choose, save) { next -> open = next } }
     if (choosing) MeasureSheet(choice, choose) { choosing = false }
 }
 

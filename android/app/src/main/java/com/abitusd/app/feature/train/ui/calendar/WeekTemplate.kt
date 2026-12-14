@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.train.ui.calendar
 
+import com.abitusd.app.core.designsystem.component.GroupRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalConfiguration
@@ -9,10 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
-import com.abitusd.app.core.designsystem.component.StatusBanner
-import com.abitusd.app.core.designsystem.component.StatusKind
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.train.data.CalendarRepository
 import com.abitusd.app.feature.train.data.ProgramRepository
@@ -73,11 +70,10 @@ fun WeekTemplate(
     val locale = LocalConfiguration.current.locales[0]
     val monday = selected.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
     val name = stringResource(R.string.template_week_name, monday.format(DateTimeFormatter.ofPattern("d MMM", locale)))
-    AppButton(
+    GroupRow(
         stringResource(R.string.template_week_save),
-        { viewModel.save(selected, name) },
-        style = AppButtonStyle.Tonal,
+        supporting = stringResource(if (done) R.string.template_week_saved else R.string.template_week_hint),
         icon = AppIcons.Duplicate,
+        onClick = { viewModel.save(selected, name) },
     )
-    if (done) StatusBanner(stringResource(R.string.template_week_saved), StatusKind.Success)
 }

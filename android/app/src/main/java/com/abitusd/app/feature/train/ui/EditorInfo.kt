@@ -16,6 +16,7 @@ object EditorInfo {
             sections =
                 listOf(
                     InfoSection(AppIcons.Notes, R.string.routine_details, R.string.info_routine_data_d),
+                    InfoSection(AppIcons.Calendar, R.string.routine_days, R.string.info_routine_days_d),
                     InfoSection(AppIcons.Steps, R.string.routine_exercises, R.string.info_routine_ex_d),
                     InfoSection(
                         AppIcons.Edit,
@@ -32,7 +33,7 @@ object EditorInfo {
                     InfoSection(AppIcons.MoveUp, R.string.ia_re_2_t, R.string.ia_re_2_d),
                     InfoSection(AppIcons.Add, R.string.inf_re_3_t, R.string.inf_re_3_d),
                     InfoSection(AppIcons.More, R.string.common_more_actions, R.string.info_routine_menu_d),
-                    InfoSection(AppIcons.Muscles, R.string.routine_volume, R.string.info_volume_d),
+                    InfoSection(AppIcons.Muscles, R.string.routine_volume_title, R.string.info_volume_d),
                     InfoSection(AppIcons.Today, R.string.routine_actions, R.string.info_routine_actions_d),
                     InfoSection(AppIcons.Share, R.string.inf_re_7_t, R.string.inf_re_7_d),
                 ),

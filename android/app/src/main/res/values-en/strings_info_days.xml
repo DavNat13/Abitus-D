@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_routine_days_d">Mark the training days. They repeat every week and fill the calendar for the next 8 weeks; Schedule a single date adds one session. On those days you get a reminder at 8:00 and another at 15:00 if it is still pending.</string>
+    <string name="inf_cl_1_p3">Routines with fixed days show up on their own; removing or moving a session leaves the others as they are.</string>
+    <string name="ia_st_not_p3">Training day reminder: at 8:00 and, if still pending, at 15:00. It can be turned off.</string>
+</resources>

@@ -1,5 +1,9 @@
 package com.abitusd.app.feature.train.ui.calendar
 
+import com.abitusd.app.feature.train.ui.routines.VolumeCard
+import com.abitusd.app.feature.progress.ui.body.BodyViewModel
+import com.abitusd.app.feature.train.data.VolumeRow
+import com.abitusd.app.feature.train.ui.routines.VolumeSheet
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,11 +21,8 @@ import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
 import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.ListItemCard
-import com.abitusd.app.core.designsystem.component.SectionCard
-import com.abitusd.app.core.designsystem.component.VolumeBars
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.sync.SyncScheduler
-import com.abitusd.app.feature.train.data.MuscleVolume
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -68,23 +69,40 @@ class MuscleTargetsViewModel
         }
     }
 
-/** Planned sets of the week against the targets, with a sheet to edit them. */
+/** The week's volume, shown like in a routine, plus the weekly targets and a sheet to edit them. */
 @Composable
-fun WeekVolumeCard(
-    volume: List<MuscleVolume>,
+fun WeekVolume(
+    volume: List<VolumeRow>,
+    total: Int,
     viewModel: MuscleTargetsViewModel = hiltViewModel(),
+    body: BodyViewModel = hiltViewModel(),
 ) {
     val targets by viewModel.targets.collectAsStateWithLifecycle()
+    val female by body.female.collectAsStateWithLifecycle()
+    var shown by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
-    SectionCard(stringResource(R.string.calendar_week_volume), icon = AppIcons.Muscles) {
-        VolumeBars(
-            volume.map { it.name to it.sets },
-            targets = volume.map { v -> targets[v.id]?.let { it.minSets..it.maxSets } },
-        )
-        AppButton(stringResource(R.string.targets_open), {
-            open = true
-        }, style = AppButtonStyle.Text, icon = AppIcons.Progression)
+    VolumeCard(
+        stringResource(R.string.calendar_week_volume_short),
+        total,
+        volume,
+        { shown = true },
+        targets.mapValues { it.value.minSets..it.value.maxSets },
+    )
+    if (shown) {
+        val ranges = targets.mapValues { it.value.minSets..it.value.maxSets }
+        VolumeSheet(
+            stringResource(R.string.calendar_week_volume),
+            stringResource(R.string.calendar_volume_help),
+            volume,
+            female,
+            { shown = false },
+            ranges,
+        ) {
+            AppButton(stringResource(R.string.targets_open), {
+                open = true
+            }, style = AppButtonStyle.Text, icon = AppIcons.Progression)
+        }
     }
     if (open) {
         AppBottomSheet(stringResource(R.string.targets_title), { open = false }) {

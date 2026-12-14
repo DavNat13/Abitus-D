@@ -35,6 +35,7 @@ internal object SettingsRows {
                 R.string.settings_notifications_about,
                 R.string.ia_st_not_p1,
                 R.string.ia_st_not_p2,
+                R.string.ia_st_not_p3,
             ),
             row(
                 AppIcons.Safety,

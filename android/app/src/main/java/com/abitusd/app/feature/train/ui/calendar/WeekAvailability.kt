@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.train.ui.calendar
 
+import com.abitusd.app.core.designsystem.component.GroupRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,7 +12,6 @@ import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.AppButton
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.component.AppMultiDropdown
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.icon.AppIcons
@@ -23,11 +23,11 @@ import java.time.format.TextStyle
 @Composable
 fun WeekAvailability(onApply: (Set<Int>) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    AppButton(
+    GroupRow(
         stringResource(R.string.availability_open),
-        { open = true },
-        style = AppButtonStyle.Tonal,
+        supporting = stringResource(R.string.availability_hint),
         icon = AppIcons.Reschedule,
+        onClick = { open = true },
     )
     if (!open) return
     val locale = LocalConfiguration.current.locales[0]

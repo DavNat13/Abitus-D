@@ -77,7 +77,7 @@ object TrainInfo {
                     InfoSection(
                         AppIcons.Today,
                         R.string.inf_cl_1_t,
-                        points = listOf(R.string.inf_cl_1_p1, R.string.inf_cl_1_p2),
+                        points = listOf(R.string.inf_cl_1_p1, R.string.inf_cl_1_p2, R.string.inf_cl_1_p3),
                     ),
                     InfoSection(
                         AppIcons.More,

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ia_re_1_t">Targets of each exercise</string>
-    <string name="ia_re_1_d">Tap the card to unfold them; folded, it shows a summary. A new exercise opens by itself.</string>
-    <string name="ia_re_1_p1">Sets; Min reps and Max reps (a range of repetitions).</string>
-    <string name="ia_re_1_p2">Load (kg), RPE (1 to 10) and RIR (0 to 10).</string>
-    <string name="ia_re_1_p3">Rest in seconds, up to 3600.</string>
-    <string name="ia_re_1_p4">Superset (letter): a letter marks the exercise as part of a superset and the card shows it instead of the number; empty means no superset.</string>
+    <string name="ia_re_1_t">The sets of each exercise</string>
+    <string name="ia_re_1_d">Tap the exercise card to see its sets and tap a set: everything is set up in one sheet.</string>
+    <string name="ia_re_1_p1">At the top, the numbers jump between sets and the plus sign adds one.</string>
+    <string name="ia_re_1_p2">Work and Effort are typed in; RPE and RIR go from 0 to 10 and a bar shows the intensity.</string>
+    <string name="ia_re_1_p3">Rest: type the seconds (up to 3600) or use the shortcuts from 0:30 to 3:00.</string>
+    <string name="ia_re_1_p4">Below you choose the set type and what is measured (for the whole exercise), and you can duplicate, copy to all, move or delete the set.</string>
     <string name="ia_re_2_t">Reorder</string>
-    <string name="ia_re_2_d">Press and hold the handle on the card and drag, or use the Move up and Move down buttons under the name.</string>
-    <string name="ia_re_n1">Nothing is saved until you tap Save routine; if you leave with changes, the app asks before discarding them.</string>
+    <string name="ia_re_2_d">Press and hold the card handle and drag, or use Move up and Move down in its three dots.</string>
+    <string name="ia_re_n1">Nothing is saved until you press Save or Train; if you leave with changes, the app asks before discarding them.</string>
     <string name="ia_pe_1_t">Blocks: create and order</string>
     <string name="ia_pe_1_p1">With no blocks you can Create a 4-week mesocycle or Add block.</string>
     <string name="ia_pe_1_p2">With blocks, a timeline with the total weeks and one card per block appear.</string>

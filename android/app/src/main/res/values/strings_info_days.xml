@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_routine_days_d">Marca los días que toca. Se repiten cada semana y llenan el calendario con las próximas 8 semanas; Programar una fecha suelta añade una sola sesión. Esos días recibes un aviso a las 8:00 y otro a las 15:00 si sigue pendiente.</string>
+    <string name="inf_cl_1_p3">Las rutinas con días fijos aparecen solas; quitar o mover una sesión no cambia las demás.</string>
+    <string name="ia_st_not_p3">Aviso de día de entrenamiento: a las 8:00 y, si sigue pendiente, a las 15:00. Se puede apagar.</string>
+</resources>

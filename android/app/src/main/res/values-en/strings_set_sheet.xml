@@ -3,15 +3,23 @@
     <string name="set_sheet_type">Set type</string>
     <string name="set_sheet_whole_exercise">What you measure, the kind of weight and \"Per side\" apply to the whole exercise.</string>
     <string name="set_sheet_work">Work</string>
-    <string name="set_sheet_load">Load</string>
     <string name="set_sheet_effort">Effort</string>
     <string name="set_sheet_other">Other</string>
     <string name="set_sheet_rest">Rest</string>
-    <string name="set_sheet_seconds">%1$d s</string>
     <string name="set_sheet_duplicate">Duplicate</string>
     <string name="set_sheet_copy_all">Copy to all</string>
     <string name="set_sheet_up">Move up</string>
     <string name="set_sheet_down">Move down</string>
     <string name="set_sheet_delete">Delete</string>
     <string name="measures_kind">Kind of weight</string>
+    <string name="set_sheet_of">of %1$d</string>
+    <string name="set_effort_light">Light</string>
+    <string name="set_effort_moderate">Moderate</string>
+    <string name="set_effort_hard">Hard</string>
+    <string name="set_effort_max">All out</string>
+    <plurals name="set_effort_left">
+        <item quantity="one">about %d rep left</item>
+        <item quantity="other">about %d reps left</item>
+    </plurals>
+    <string name="set_rest_caption">Tap to type the seconds</string>
 </resources>

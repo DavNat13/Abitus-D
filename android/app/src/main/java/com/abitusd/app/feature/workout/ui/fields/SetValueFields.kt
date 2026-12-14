@@ -35,14 +35,17 @@ fun SetValueFields(
     onChange: ((PlannedSet) -> PlannedSet) -> Unit,
     performed: Boolean = false,
     loadType: LoadType? = null,
+    tiles: Boolean = false,
 ) {
-    val perRow = if (LocalDensity.current.fontScale >= LARGE_TEXT) 1 else 2
+    val large = LocalDensity.current.fontScale >= LARGE_TEXT
+    val perRow = if (large) 1 else if (tiles) TILES_PER_ROW else 2
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
         val fields = SetFieldText.fields(measures).filterNot { performed && it == SetField.REPS_MAX }
         fields.chunked(perRow).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                row.forEach { ValueField(set, it, onChange, loadLabel(it, loadType), Modifier.weight(1f)) }
-                if (row.size < perRow) Spacer(Modifier.weight(1f))
+                row.forEach { ValueField(set, it, onChange, loadLabel(it, loadType), Modifier.weight(1f), tiles) }
+                // Tiles stretch to fill their row; plain fields keep their column.
+                if (row.size < perRow && !tiles) Spacer(Modifier.weight(1f))
             }
         }
     }
@@ -55,6 +58,7 @@ private fun ValueField(
     onChange: ((PlannedSet) -> PlannedSet) -> Unit,
     label: Int,
     modifier: Modifier,
+    tile: Boolean,
 ) {
     // The typed text is kept as is while editing ("5:", "7,"); the set gets the parsed value.
     // Stored text uses a dot; the field shows the separator of the language.
@@ -68,17 +72,18 @@ private fun ValueField(
         val typed = SetFieldText.read(SetFieldText.write(set, field, text), field)
         if (!focused && typed != SetFieldText.read(set, field)) text = stored
     }
-    AppTextField(
-        value = text,
-        onValueChange = { input ->
-            if (!SetFieldText.accepts(field, input)) return@AppTextField
+    val type: (String) -> Unit = { input ->
+        if (SetFieldText.accepts(field, input)) {
             text = input.take(MAX_CHARS)
             onChange { SetFieldText.write(it, field, text) }
-        },
-        label = stringResource(label),
-        modifier = modifier.fillMaxWidth().onFocusChanged { focused = it.hasFocus },
-        keyboardType = keyboardOf(field.keyboard),
-    )
+        }
+    }
+    val sized = modifier.fillMaxWidth().onFocusChanged { focused = it.hasFocus }
+    if (tile) {
+        ValueTile(text, type, stringResource(label), sized, keyboardOf(field.keyboard))
+    } else {
+        AppTextField(text, type, stringResource(label), sized, keyboardType = keyboardOf(field.keyboard))
+    }
 }
 
 /** The weight field says what the number is when it is lastre or assistance. */
@@ -100,4 +105,5 @@ private fun keyboardOf(keyboard: FieldKeyboard) =
     }
 
 private const val LARGE_TEXT = 1.5f
+private const val TILES_PER_ROW = 3
 private const val MAX_CHARS = 12
