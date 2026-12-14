@@ -112,6 +112,7 @@ class RoutineRepository
                     dao.routineExercisesOnce(id).map { it.copy(deletedAt = now, updatedAt = now, dirty = true) },
                 )
             }
+            schedule.apply(routine, routine.copy(deletedAt = now))
             database.groupDao().upsertRoutineGroups(
                 groups(id).map { it.copy(deletedAt = now, updatedAt = now, dirty = true) },
             )

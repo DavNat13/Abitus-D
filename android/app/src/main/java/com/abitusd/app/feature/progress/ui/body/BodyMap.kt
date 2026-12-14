@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.progress.ui.body
 
+import androidx.compose.ui.unit.Dp
 import android.graphics.Region
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -50,6 +51,7 @@ fun BodyMap(
     description: String,
     onTap: (String) -> Unit,
     modifier: Modifier = Modifier,
+    height: Dp = AppSizes.bodyMapHeight,
 ) {
     val colors = AppTheme.colors
     val resources = LocalContext.current.resources
@@ -72,7 +74,7 @@ fun BodyMap(
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Canvas(
             Modifier
-                .height(AppSizes.bodyMapHeight)
+                .height(height)
                 .aspectRatio(art.width / art.height)
                 .semantics { contentDescription = description }
                 .pointerInput(regions) {

@@ -33,7 +33,7 @@ object EditorInfo {
                     InfoSection(AppIcons.Add, R.string.inf_re_3_t, R.string.inf_re_3_d),
                     InfoSection(AppIcons.More, R.string.common_more_actions, R.string.info_routine_menu_d),
                     InfoSection(AppIcons.Muscles, R.string.routine_volume, R.string.info_volume_d),
-                    InfoSection(AppIcons.Today, R.string.routine_schedule, R.string.info_routine_actions_d),
+                    InfoSection(AppIcons.Today, R.string.routine_actions, R.string.info_routine_actions_d),
                     InfoSection(AppIcons.Share, R.string.inf_re_7_t, R.string.inf_re_7_d),
                 ),
             notices = listOf(InfoNotice(R.string.ia_re_n1)),

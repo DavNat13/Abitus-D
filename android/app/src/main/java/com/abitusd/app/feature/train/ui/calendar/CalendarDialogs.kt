@@ -35,6 +35,7 @@ import java.time.ZoneOffset
 internal fun RescheduleDialog(
     initial: LocalDate,
     onDismiss: () -> Unit,
+    confirm: Int = R.string.calendar_reschedule,
     onPick: (LocalDate) -> Unit,
 ) {
     val state =
@@ -47,7 +48,7 @@ internal fun RescheduleDialog(
             TextButton(onClick = {
                 state.selectedDateMillis?.let { onPick(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }
                 onDismiss()
-            }) { Text(stringResource(R.string.calendar_reschedule)) }
+            }) { Text(stringResource(confirm)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.detail_cancel)) } },
     ) { DatePicker(state) }

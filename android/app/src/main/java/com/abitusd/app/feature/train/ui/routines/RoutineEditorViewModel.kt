@@ -94,7 +94,6 @@ class RoutineEditorViewModel
         fun addExercise(exerciseId: String) {
             viewModelScope.launch {
                 ready.await()
-                // Names are reloaded because an exercise created a moment ago is not in them yet.
                 val names = exerciseNames.all()
                 val item = RoutineRepository.newExercise(state.value.routine.id, exerciseId, null)
                 mutable.update { it.copy(items = it.items + item, names = names, picking = false, changed = true) }
@@ -120,21 +119,22 @@ class RoutineEditorViewModel
             }
         }
 
+        /** Puts the saved routine on one date, without leaving the editor. */
+        fun scheduleOn(date: java.time.LocalDate): kotlinx.coroutines.Job =
+            viewModelScope.launch { calendar.schedule(state.value.routine.id, date) }
+
         /** Runs an action on the saved routine and closes the editor. */
-        fun run(
-            action: RoutineAction,
-            copySuffix: String = "",
-        ) {
+        fun run(action: RoutineAction, copySuffix: String = "") {
             val id = state.value.routine.id
             viewModelScope.launch {
-                repository.perform(action, id, state.value.routine.archived, copySuffix, calendar)
+                repository.perform(action, id, state.value.routine.archived, copySuffix)
                 doneChannel.send(null)
             }
         }
 
         private suspend fun refreshVolume() {
             val volume =
-                volumes.perMuscle(
+                volumes.rows(
                     state.value.items.map { PlannedSets(it.exerciseId, it.targetSets ?: 0) },
                     locale,
                 )

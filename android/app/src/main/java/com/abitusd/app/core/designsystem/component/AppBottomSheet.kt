@@ -43,6 +43,7 @@ fun AppBottomSheet(
     onDismiss: () -> Unit,
     @DrawableRes icon: Int? = null,
     closeLabel: String? = null,
+    footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -64,14 +65,23 @@ fun AppBottomSheet(
     ) {
         Column(
             Modifier
+                .weight(1f, fill = false)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppSpacing.screenMargin)
-                .padding(top = AppSpacing.md, bottom = AppSpacing.xl)
-                .navigationBarsPadding(),
+                .padding(top = AppSpacing.md, bottom = if (footer == null) AppSpacing.xl else AppSpacing.md)
+                .then(if (footer == null) Modifier.navigationBarsPadding() else Modifier),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
             SheetHeader(title, icon, closeLabel, onDismiss)
             content()
+        }
+        footer?.let {
+            Box(
+                Modifier
+                    .padding(horizontal = AppSpacing.screenMargin)
+                    .padding(bottom = AppSpacing.md)
+                    .navigationBarsPadding(),
+            ) { it() }
         }
     }
 }

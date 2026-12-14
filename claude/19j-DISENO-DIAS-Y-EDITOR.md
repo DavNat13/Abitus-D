@@ -32,10 +32,10 @@ Descripción breve ("Series que suma esta rutina por músculo; los músculos sec
 Todo en una hoja, sin filas que escondan opciones. De arriba abajo:
 
 1. Selector de serie (1, 2, 3 y añadir).
-2. Tipo de serie: todos los tipos a la vista.
-3. Qué se mide: todas las medidas como chips; al activar una aparece su campo.
-4. Campos agrupados: Trabajo, Carga (con tipo de peso y "Por lado"), Esfuerzo y Otros.
-5. Descanso con campo y atajos (30, 60, 90, 120, 180 s).
+2. Campos agrupados: Trabajo, Carga (con tipo de peso y "Por lado"), Esfuerzo y Otros.
+3. Descanso con campo y atajos (30, 60, 90, 120, 180 s).
+4. Tipo de serie: todos los tipos a la vista.
+5. Qué se mide: todas las medidas como chips; al activar una aparece su campo arriba.
 6. Acciones en círculos: Duplicar, Copiar a todas, Subir, Bajar, Eliminar.
 7. Listo, fijo al final.
 

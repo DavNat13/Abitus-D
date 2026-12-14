@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sheet_type">Tipo de serie</string>
+    <string name="set_sheet_whole_exercise">Lo que mides, el tipo de peso y \"Por lado\" valen para todo el ejercicio.</string>
+    <string name="set_sheet_work">Trabajo</string>
+    <string name="set_sheet_load">Carga</string>
+    <string name="set_sheet_effort">Esfuerzo</string>
+    <string name="set_sheet_other">Otros</string>
+    <string name="set_sheet_rest">Descanso</string>
+    <string name="set_sheet_seconds">%1$d s</string>
+    <string name="set_sheet_duplicate">Duplicar</string>
+    <string name="set_sheet_copy_all">Copiar a todas</string>
+    <string name="set_sheet_up">Subir</string>
+    <string name="set_sheet_down">Bajar</string>
+    <string name="set_sheet_delete">Eliminar</string>
+    <string name="measures_kind">Tipo de peso</string>
+</resources>

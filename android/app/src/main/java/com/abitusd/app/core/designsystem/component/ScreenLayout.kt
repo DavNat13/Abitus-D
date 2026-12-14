@@ -1,5 +1,6 @@
 package com.abitusd.app.core.designsystem.component
 
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ fun FormScreen(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     info: (@Composable () -> Unit)? = null,
+    bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -56,6 +58,7 @@ fun FormScreen(
                 Modifier
                     .widthIn(max = AppSizes.maxContentWidth)
                     .fillMaxWidth()
+                    .padding(bottom = if (bottomBar != null) AppSizes.bottomBarSpace else 0.dp)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = AppSpacing.screenMargin, vertical = AppSpacing.md),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
@@ -85,6 +88,9 @@ fun FormScreen(
                 Text(text = subtitle, style = AppTheme.typography.body, color = colors.textSecondary)
             }
             content()
+        }
+        if (bottomBar != null) {
+            Box(Modifier.align(Alignment.BottomCenter).widthIn(max = AppSizes.maxContentWidth)) { bottomBar() }
         }
     }
 }

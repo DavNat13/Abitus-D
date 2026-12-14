@@ -2,6 +2,11 @@
 
 Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al terminar cualquier tarea relevante. Mantén las entradas cortas, fechadas y con el motivo.
 
+## 2026-12-13 - Días de entrenamiento y editor (19j)
+
+- Hecho y solo en local (sin push): días en la rutina (migración 030, aplicada en local), sesiones de 8 semanas, avisos 8:00 y 15:00, editor y modal de volumen nuevos, modal de series en una sola hoja.
+- Pendiente: el autor pidió más diseño en el modal de series (boceto enviado, sin aprobar); migrar Neon con 030 antes de cualquier push; probar calendario, ajustes, tema oscuro, letra grande y sincronización.
+
 ## Estado actual
 
 - Fecha de creación de la documentación: 2026-11-22.

@@ -18,6 +18,19 @@ class VolumeCalculator
             locale: String,
         ): List<Pair<String, Double>> = byMuscle(sets, locale).map { it.name to it.sets }
 
+        /** [byMuscle] with the drawing key and zone of each muscle. */
+        suspend fun rows(
+            sets: List<PlannedSets>,
+            locale: String,
+        ): List<VolumeRow> {
+            val groups = library.muscleGroupRows().associateBy { it.id }
+            return byMuscle(sets, locale).mapNotNull { volume ->
+                val group = groups[volume.id] ?: return@mapNotNull null
+                val zone = VolumeZone.of(group.slug, group.bodyRegion)
+                VolumeRow(volume.name, volume.sets, group.svgKey, zone)
+            }
+        }
+
         /** Planned sets per muscle group with its id, largest first. */
         suspend fun byMuscle(
             sets: List<PlannedSets>,

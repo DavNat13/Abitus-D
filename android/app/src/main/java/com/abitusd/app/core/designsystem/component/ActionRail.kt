@@ -1,5 +1,7 @@
 package com.abitusd.app.core.designsystem.component
 
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.sizeIn
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -54,12 +56,15 @@ fun ActionRail(
     actions: List<RailAction>,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    fill: Boolean = false,
 ) {
+    val scroll = rememberScrollState()
     Row(
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-        modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        modifier = modifier.fillMaxWidth().then(if (fill) Modifier else Modifier.horizontalScroll(scroll)),
     ) {
-        actions.forEach { RailItem(it, enabled) }
+        // With [fill] every action shares the width, so none hides past the edge.
+        actions.forEach { RailItem(it, enabled, if (fill) Modifier.weight(1f) else Modifier.width(ItemWidth)) }
     }
 }
 
@@ -67,6 +72,7 @@ fun ActionRail(
 private fun RailItem(
     action: RailAction,
     enabled: Boolean,
+    size: Modifier,
 ) {
     val colors = AppTheme.colors
     val interaction = remember { MutableInteractionSource() }
@@ -74,8 +80,7 @@ private fun RailItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         modifier =
-            Modifier
-                .width(ItemWidth)
+            size
                 .alpha(if (enabled || action.busy) 1f else DISABLED_ALPHA)
                 .pressScale(interaction, AppMotion.PRESS_SCALE_BUTTON)
                 .clickable(
@@ -91,7 +96,7 @@ private fun RailItem(
             Image(app, contentDescription = null, modifier = Modifier.size(CircleSize))
         } else {
             Box(
-                Modifier.size(CircleSize).clip(CircleShape).background(colors.surfaceSoft),
+                Modifier.sizeIn(maxWidth = CircleSize).fillMaxWidth().aspectRatio(1f).clip(CircleShape).background(colors.surfaceSoft),
                 contentAlignment = Alignment.Center,
             ) {
                 if (action.busy) {

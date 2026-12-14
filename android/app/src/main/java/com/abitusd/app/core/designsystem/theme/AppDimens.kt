@@ -51,6 +51,13 @@ object AppSizes {
     val codeBox = 48.dp
     val maxContentWidth = 480.dp
     val bodyMapHeight = 440.dp
+
+    /** Two bodies side by side in a sheet. */
+    val bodyMapSmall = 260.dp
+
+    /** Room a fixed bottom bar takes from a form. */
+    val bottomBarSpace = 88.dp
+    val dayCircle = 40.dp
     val statTileMin = 112.dp
     val iconTiny = 16.dp
 

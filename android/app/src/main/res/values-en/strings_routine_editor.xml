@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="routine_actions">Actions</string>
+    <string name="routine_save_file">Save file</string>
+    <string name="routine_days">Training days</string>
+    <string name="routine_days_weekly">Repeats every week</string>
+    <string name="routine_days_none">No fixed days</string>
+    <string name="routine_schedule_date">Schedule a single date</string>
+    <string name="routine_schedule_confirm">Schedule</string>
+    <string name="routine_folder_notes">Folder and notes</string>
+    <string name="routine_volume_row">Planned volume: %1$s</string>
+    <string name="routine_volume_title">Planned volume</string>
+    <string name="routine_volume_help">Sets this routine adds per muscle. Secondary muscles count half.</string>
+    <string name="volume_zone_torso">Torso</string>
+    <string name="volume_zone_arms">Arms</string>
+    <string name="volume_zone_legs">Legs</string>
+    <string name="volume_zone_core">Core</string>
+    <plurals name="routine_exercise_count">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <string name="routine_volume_front">Front body map</string>
+    <string name="routine_volume_back">Back body map</string>
+</resources>

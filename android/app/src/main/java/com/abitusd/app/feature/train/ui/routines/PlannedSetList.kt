@@ -61,21 +61,20 @@ internal fun PlannedSetList(
         }, style = AppButtonStyle.Text, icon = AppIcons.Add)
     }
     val load = LoadType.of(item.loadType, profile.equipment, profile.usesBodyweight)
-    open?.let { SetSheet(sets, it, measures, load, save) { next -> open = next } }
-    if (choosing) {
-        val choice = MeasureChoice(measures, load, item.loadCount, item.perSide)
-        MeasureSheet(choice, { next ->
-            onEdit {
-                it.copy(
-                    measures = Measures.encode(next.measures),
-                    // The proposal stays unsaved until the athlete picks another kind of weight.
-                    loadType = if (next.loadType == load) it.loadType else next.loadType.key,
-                    loadCount = next.loadCount,
-                    perSide = next.perSide == true,
-                )
-            }
-        }) { choosing = false }
+    val choice = MeasureChoice(measures, load, item.loadCount, item.perSide)
+    val choose: (MeasureChoice) -> Unit = { next ->
+        onEdit {
+            it.copy(
+                measures = Measures.encode(next.measures),
+                // The proposal stays unsaved until the athlete picks another kind of weight.
+                loadType = if (next.loadType == load) it.loadType else next.loadType.key,
+                loadCount = next.loadCount,
+                perSide = next.perSide == true,
+            )
+        }
     }
+    open?.let { SetSheet(sets, it, choice, choose, save) { next -> open = next } }
+    if (choosing) MeasureSheet(choice, choose) { choosing = false }
 }
 
 @Composable

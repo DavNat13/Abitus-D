@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.data.ui
 
+import com.abitusd.app.core.designsystem.component.RailAction
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -36,15 +37,20 @@ class RoutineShareViewModel
         fun import(uri: android.net.Uri) = viewModelScope.launch { imported.value = share.import(uri) }
     }
 
-/** Sends the routine as a file through the share sheet (chat apps, email, Drive). */
+/** The routine actions: save it as a file, send it (chat apps, email, Drive) and [extra] ones. */
 @Composable
-fun ShareRoutineButton(
+fun RoutineFileActions(
     routineId: String,
+    extra: List<RailAction>,
     viewModel: RoutineShareViewModel = hiltViewModel(),
 ) {
-    FileShareRow(stringResource(R.string.routine_share), "application/json") { onFile ->
-        viewModel.export(routineId, onFile)
-    }
+    FileShareRow(
+        stringResource(R.string.routine_actions),
+        "application/json",
+        saveText = R.string.routine_save_file,
+        withWhatsApp = false,
+        extra = extra,
+    ) { onFile -> viewModel.export(routineId, onFile) }
 }
 
 /** Shared routines are JSON, but chat apps often change the type on the way. */

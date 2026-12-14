@@ -1,13 +1,12 @@
 package com.abitusd.app.feature.train.ui.routines
 
+import com.abitusd.app.feature.train.data.VolumeRow
 import com.abitusd.app.core.database.planning.RoutineGroupEntity
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
-import com.abitusd.app.feature.train.data.CalendarRepository
 import com.abitusd.app.feature.train.data.RoutineRepository
-import java.time.LocalDate
 
-enum class RoutineAction { DUPLICATE, ARCHIVE, DELETE, SCHEDULE_TODAY }
+enum class RoutineAction { DUPLICATE, ARCHIVE, DELETE }
 
 /** Runs [action] on the saved routine [id]. */
 internal suspend fun RoutineRepository.perform(
@@ -15,12 +14,10 @@ internal suspend fun RoutineRepository.perform(
     id: String,
     archived: Boolean,
     copySuffix: String,
-    calendar: CalendarRepository,
 ) = when (action) {
     RoutineAction.DUPLICATE -> duplicate(id, copySuffix)
     RoutineAction.ARCHIVE -> setArchived(id, !archived)
     RoutineAction.DELETE -> delete(id)
-    RoutineAction.SCHEDULE_TODAY -> calendar.schedule(id, LocalDate.now())
 }
 
 data class RoutineEditorState(
@@ -29,7 +26,7 @@ data class RoutineEditorState(
     val items: List<RoutineExerciseEntity> = emptyList(),
     val names: Map<String, String> = emptyMap(),
     val profiles: Map<String, ExerciseProfile> = emptyMap(),
-    val volume: List<Pair<String, Double>> = emptyList(),
+    val volume: List<VolumeRow> = emptyList(),
     val picking: Boolean = false,
     val groups: List<RoutineGroupEntity> = emptyList(),
     val error: Int? = null,

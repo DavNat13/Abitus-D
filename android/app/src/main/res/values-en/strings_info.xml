@@ -46,7 +46,7 @@
     <string name="info_routine_ex_d">Each card is an exercise with its number or superset letter and, when folded, a summary of its targets.</string>
     <string name="info_routine_menu_d">The three dots on each exercise offer Remove; a notice with Undo appears.</string>
     <string name="info_volume_d">Sets per muscle: the main muscle counts in full and the secondary one half. The bar compares with the most worked muscle.</string>
-    <string name="info_routine_actions_d">Save routine saves the changes. On an already saved routine you can also Schedule in the calendar (adds it for today), Duplicate, Archive (notice with Undo; it moves to Archived) or Delete (asks for confirmation).</string>
+    <string name="info_routine_actions_d">Save or train with the buttons at the bottom. Under \"Training days\" you choose the days of the routine or schedule a single date. On a saved routine, \"Actions\" saves the file, shares, duplicates or archives (with Undo), and the three dots at the top delete it.</string>
     <string name="info_program_data_d">Program name and how many weeks it lasts.</string>
     <string name="info_program_week_t">Weeks and days</string>
     <string name="info_program_week_d">Tap a day to choose a routine, rest, active rest or leave it unassigned.</string>

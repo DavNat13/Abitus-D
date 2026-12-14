@@ -46,7 +46,7 @@
     <string name="info_routine_ex_d">Cada tarjeta es un ejercicio con su número o letra de superserie y, plegada, un resumen de sus objetivos.</string>
     <string name="info_routine_menu_d">Los tres puntos de cada ejercicio ofrecen Quitar; aparece un aviso con Deshacer.</string>
     <string name="info_volume_d">Series por músculo: cuenta entera el músculo principal y media el secundario. La barra compara con el músculo más trabajado.</string>
-    <string name="info_routine_actions_d">Guardar rutina guarda los cambios. En una rutina ya guardada también puedes Programar en el calendario (la agrega para hoy), Duplicar, Archivar (aviso con Deshacer; pasa a Archivadas) o Eliminar (pide confirmación).</string>
+    <string name="info_routine_actions_d">Guarda o entrena con los botones de abajo. En \"Días de entrenamiento\" eliges qué días toca la rutina o programas una fecha suelta. En una rutina ya guardada, \"Acciones\" permite guardar el archivo, compartir, duplicar o archivar (con Deshacer), y los tres puntos de arriba permiten eliminarla.</string>
     <string name="info_program_data_d">Nombre del programa y cuántas semanas dura.</string>
     <string name="info_program_week_t">Semanas y días</string>
     <string name="info_program_week_d">Toca un día para elegir una rutina, descanso, descanso activo o dejarlo sin asignar.</string>

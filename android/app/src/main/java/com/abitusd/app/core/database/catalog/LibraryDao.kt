@@ -96,6 +96,9 @@ interface LibraryDao {
     )
     fun muscleGroups(locale: String): Flow<List<NamedRef>>
 
+    @Query("SELECT * FROM muscle_groups")
+    suspend fun muscleGroupRows(): List<MuscleGroupEntity>
+
     @Query(
         """
         SELECT q.id, COALESCE(t1.name, t2.name, q.slug) AS name FROM equipment q
