@@ -10,11 +10,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.EmptyState
@@ -37,6 +39,7 @@ import com.abitusd.app.core.i18n.dayLabel
 internal fun HomeMain(
     s: HomeState,
     onGoTrain: () -> Unit,
+    onGoCardio: () -> Unit,
 ) {
     val colors = AppTheme.colors
     val all = s.today.filterNot { it.activeRest }
@@ -44,9 +47,9 @@ internal fun HomeMain(
     if (training.isNotEmpty()) {
         HeroCard(
             stringResource(R.string.home_today),
-            training.first().routineName,
-            stringResource(R.string.home_go_train),
-            onGoTrain,
+            training.first().title(),
+            stringResource(if (training.first().cardioKey != null) R.string.home_go_cardio else R.string.home_go_train),
+            if (training.first().cardioKey != null) onGoCardio else onGoTrain,
         ) {
             if (training.size > 1) {
                 Text(
@@ -60,7 +63,7 @@ internal fun HomeMain(
     }
     val line =
         when {
-            all.isNotEmpty() -> stringResource(R.string.home_done_today, all.first().routineName)
+            all.isNotEmpty() -> stringResource(R.string.home_done_today, all.first().title())
             s.today.any { it.activeRest } -> stringResource(R.string.home_active_rest_line)
             else -> stringResource(R.string.home_rest_line)
         }
@@ -81,9 +84,9 @@ internal fun HomeMain(
     } else {
         HeroCard(
             stringResource(R.string.home_next, dayLabel(next.date)),
-            next.routineName,
+            next.title(),
             stringResource(R.string.home_view_plan),
-            onGoTrain,
+            if (next.cardioKey != null) onGoCardio else onGoTrain,
         )
     }
 }
@@ -131,3 +134,7 @@ internal fun HomeWeek(s: HomeState) {
 }
 
 internal const val STATUS_DONE = "done"
+
+@Composable
+internal fun HomeWorkout.title(): String =
+    cardioKey?.let { WorkoutLabels.name(LocalContext.current, it) } ?: routineName

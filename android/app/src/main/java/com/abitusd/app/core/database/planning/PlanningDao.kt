@@ -49,6 +49,10 @@ interface PlanningDao : ScheduleCleanupQueries {
     @Query("SELECT * FROM program_days WHERE id = :id")
     suspend fun programDay(id: String): ProgramDayEntity?
 
+    /** Days of a running plan, oldest first. */
+    @Query("SELECT * FROM scheduled_workouts WHERE cardioKey IS NOT NULL AND deletedAt IS NULL ORDER BY date")
+    fun cardioDays(): Flow<List<ScheduledWorkoutEntity>>
+
     @Query("SELECT * FROM scheduled_workouts WHERE id = :id")
     suspend fun scheduled(id: String): ScheduledWorkoutEntity?
 

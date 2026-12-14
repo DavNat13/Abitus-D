@@ -21,6 +21,7 @@ import com.abitusd.app.feature.cardio.ui.hub.ActivityList
 import com.abitusd.app.feature.cardio.ui.hub.CardioHubViewModel
 import com.abitusd.app.feature.cardio.ui.hub.CardioSettingsCard
 import com.abitusd.app.feature.cardio.ui.hub.ShoesCard
+import com.abitusd.app.feature.cardio.ui.plan.PlanSection
 
 /** Title and subtitle of each screen opened from the cardio front page. */
 @StringRes
@@ -33,6 +34,7 @@ internal fun CardioScreen.title(): Int =
         CardioScreen.HEALTH -> R.string.cardio_tile_health
         CardioScreen.HISTORY -> R.string.cardio_tile_history
         CardioScreen.GEAR -> R.string.cardio_tile_gear
+        CardioScreen.PLAN -> R.string.plan_entry
     }
 
 @StringRes
@@ -45,6 +47,7 @@ internal fun CardioScreen.subtitle(): Int =
         CardioScreen.HEALTH -> R.string.cardio_health_subtitle
         CardioScreen.HISTORY -> R.string.cardio_history_subtitle
         CardioScreen.GEAR -> R.string.cardio_gear_subtitle
+        CardioScreen.PLAN -> R.string.plan_entry_hint
     }
 
 /** Information sheet of each screen opened from the cardio front page. */
@@ -57,6 +60,7 @@ internal fun CardioScreen.info(): ScreenInfo =
         CardioScreen.HEALTH -> CardioScreensInfo.health
         CardioScreen.HISTORY -> CardioScreensInfo.history
         CardioScreen.GEAR -> CardioScreensInfo.gear
+        CardioScreen.PLAN -> CardioScreensInfo.training
     }
 
 /** One screen of the cardio tab (19e, task C), with its header and back arrow. */
@@ -97,6 +101,10 @@ fun CardioSectionScreen(
 
             CardioScreen.HISTORY -> {
                 HistorySection(s, actions)
+            }
+
+            CardioScreen.PLAN -> {
+                PlanSection(s.records, s.settings.unit, actions, viewModel)
             }
 
             CardioScreen.GEAR -> {

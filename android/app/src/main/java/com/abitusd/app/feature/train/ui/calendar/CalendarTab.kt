@@ -27,6 +27,7 @@ import com.abitusd.app.core.designsystem.component.MonthCalendar
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.share.FileShareRow
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import com.abitusd.app.feature.train.domain.IcsBuilder
 import com.abitusd.app.feature.train.domain.IcsEvent
 import java.time.DayOfWeek
@@ -71,7 +72,7 @@ fun CalendarTab(
                     .filter {
                         it.status != CalendarViewModel.STATUS_SKIPPED && LocalDate.parse(it.date).month == s.month.month
                     }.map {
-                        IcsEvent(it.id, LocalDate.parse(it.date), s.routineNames[it.routineId].orEmpty())
+                        IcsEvent(it.id, LocalDate.parse(it.date), it.cardioKey?.let { key -> WorkoutLabels.name(context, key) } ?: s.routineNames[it.routineId].orEmpty())
                     }
             onFile(icsFile(context, IcsBuilder.build(events)))
         }

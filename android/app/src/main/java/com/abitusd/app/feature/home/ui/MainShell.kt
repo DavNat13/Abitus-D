@@ -85,6 +85,7 @@ fun MainShell(
                         onOpenClock,
                         onOpenWeather,
                         { onSelect(MainTab.TRAIN) },
+                        { onSelect(MainTab.CARDIO) },
                         modifier,
                         onOpenSearch,
                     )

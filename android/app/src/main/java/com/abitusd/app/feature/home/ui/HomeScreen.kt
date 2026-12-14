@@ -42,6 +42,7 @@ fun HomeScreen(
     onOpenClock: () -> Unit,
     onOpenWeather: () -> Unit,
     onGoTrain: () -> Unit,
+    onGoCardio: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSearch: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
@@ -81,12 +82,12 @@ fun HomeScreen(
                 repeat(SKELETON_ROWS) { SkeletonListItem() }
                 return@Column
             }
-            HomeMain(s, onGoTrain)
+            HomeMain(s, onGoTrain, onGoCardio)
             val todayTraining = s.today.any { !it.activeRest && it.status != STATUS_DONE }
             s.next?.takeIf { todayTraining }?.let { next ->
                 ListItemCard(
-                    next.routineName,
-                    onGoTrain,
+                    next.title(),
+                    if (next.cardioKey != null) onGoCardio else onGoTrain,
                     icon = AppIcons.Calendar,
                     meta = stringResource(R.string.home_next, dayLabel(next.date)),
                 )

@@ -21,7 +21,10 @@ class WorkoutOutlineTest {
 
     @Test
     fun aContinuousRunStaysAsThreeSingleBlocks() {
-        val blocks = WorkoutOutline.blocks(WorkoutTemplates.plan(WorkoutTemplates.TEN_K, 1).steps)
+        val blocks =
+            WorkoutOutline.blocks(
+                listOf(WorkoutStep(REST, 300), WorkoutStep(WORK, 600), WorkoutStep(REST, 300)),
+            )
 
         assertEquals(listOf(1, 1, 1), blocks.map { it.times })
     }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.database.planning.ScheduledWorkoutEntity
@@ -32,6 +33,7 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.dayLabel
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import com.abitusd.app.feature.train.ui.routines.Hint
 import java.time.LocalDate
 
@@ -51,12 +53,10 @@ fun CalendarDayDetail(
         rows.forEachIndexed { index, row ->
             if (index > 0) HorizontalDivider(color = AppTheme.colors.outline)
             val name =
-                if (row.routineId ==
-                    null
-                ) {
-                    stringResource(R.string.program_active_rest_day)
-                } else {
-                    s.routineNames[row.routineId].orEmpty()
+                when {
+                    row.cardioKey != null -> WorkoutLabels.name(LocalContext.current, row.cardioKey)
+                    row.routineId == null -> stringResource(R.string.program_active_rest_day)
+                    else -> s.routineNames[row.routineId].orEmpty()
                 }
             WorkoutRow(row, name, viewModel, { moving = row }) { timing = row to name }
         }

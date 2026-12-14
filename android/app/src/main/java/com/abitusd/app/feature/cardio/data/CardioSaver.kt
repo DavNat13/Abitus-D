@@ -12,6 +12,7 @@ import com.abitusd.app.feature.cardio.domain.CardioSummaries
 import com.abitusd.app.feature.cardio.domain.FieldTest
 import com.abitusd.app.feature.cardio.domain.GeoPoint
 import com.abitusd.app.feature.cardio.domain.GradePace
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -29,6 +30,7 @@ class CardioSaver
         private val sync: SyncScheduler,
         private val weatherLog: WeatherLog,
         private val prefs: CardioPrefs,
+        private val plan: PlanRepository,
     ) {
         private val dao = database.cardioDao()
         private val sessions = database.sessionDao()
@@ -121,6 +123,7 @@ class CardioSaver
                 dao.clearActive()
                 dao.clearWeather()
             }
+            WorkoutTracker.decode(active.workout)?.let { plan.complete(it.key, active.sessionId) }
             sync.requestSync()
         }
 

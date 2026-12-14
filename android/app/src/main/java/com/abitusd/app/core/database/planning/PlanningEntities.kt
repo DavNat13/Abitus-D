@@ -110,6 +110,8 @@ data class ScheduledWorkoutEntity(
     val sessionId: String? = null,
     val rescheduledFrom: String? = null,
     val plannedTime: String? = null,
+    /** Session of a running plan ("p1..."); its steps are rebuilt from this key. */
+    val cardioKey: String? = null,
     override val updatedAt: Long,
     override val deletedAt: Long? = null,
     override val dirty: Boolean = false,

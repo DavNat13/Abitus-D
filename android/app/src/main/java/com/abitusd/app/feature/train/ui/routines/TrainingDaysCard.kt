@@ -69,7 +69,7 @@ internal fun TrainingDaysCard(
 }
 
 @Composable
-private fun DayCircle(
+internal fun DayCircle(
     day: DayOfWeek,
     on: Boolean,
     onClick: () -> Unit,

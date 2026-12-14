@@ -22,6 +22,8 @@ data class HomeWorkout(
     val routineName: String,
     val status: String,
     val activeRest: Boolean = false,
+    /** Set for a day of the running plan; its name is made from the key. */
+    val cardioKey: String? = null,
 )
 
 data class HomeState(
@@ -48,9 +50,9 @@ class HomeViewModel
                 val names = list.associate { it.id to it.name }
 
                 fun ScheduledWorkoutEntity.toHome() =
-                    HomeWorkout(LocalDate.parse(date), names[routineId].orEmpty(), status, routineId == null)
+                    HomeWorkout(LocalDate.parse(date), names[routineId].orEmpty(), status, routineId == null && cardioKey == null, cardioKey)
                 val active = rows.filter { it.status != STATUS_SKIPPED }
-                val training = active.filter { it.routineId != null }
+                val training = active.filter { it.routineId != null || it.cardioKey != null }
                 val week = training.filter { LocalDate.parse(it.date) < weekStart.plusDays(DAYS_PER_WEEK) }
                 HomeState(
                     loading = false,

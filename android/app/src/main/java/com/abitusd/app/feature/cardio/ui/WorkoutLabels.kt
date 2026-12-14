@@ -5,8 +5,10 @@ import com.abitusd.app.R
 import com.abitusd.app.feature.cardio.domain.StepRole
 import com.abitusd.app.feature.cardio.domain.WorkoutOutline
 import com.abitusd.app.feature.cardio.domain.WorkoutStep
-import com.abitusd.app.feature.cardio.domain.WorkoutTemplates
 import com.abitusd.app.feature.cardio.domain.WorkoutTracker
+import com.abitusd.app.feature.cardio.domain.plan.PlanSpec
+import com.abitusd.app.feature.cardio.ui.plan.PlanFormat
+import java.util.Locale
 
 /** Names and step texts of running workouts. Distances in m, times in s. */
 object WorkoutLabels {
@@ -24,7 +26,14 @@ object WorkoutLabels {
         key: String,
     ): String {
         val m = PLAN.matchEntire(key)
+        val session = PlanSpec.parse(key)
         return when {
+            session != null -> {
+                val (spec, week, index) = session
+                val goal = PlanFormat.goal(context, spec.distance)
+                context.getString(R.string.plan_session_name, goal, week + 1, index + 1)
+            }
+
             PRESETS[key] != null -> {
                 context.getString(PRESETS.getValue(key))
             }
@@ -43,12 +52,30 @@ object WorkoutLabels {
         }
     }
 
-    /** Keys of the workouts the app names itself: the presets and the plan sessions of every target and week. */
+    /** Keys of the workouts the app names itself: the presets and old plan weeks. */
     fun automaticKeys(): List<String> =
         PRESETS.keys.toList() +
-            listOf(WorkoutTemplates.FIVE_K, WorkoutTemplates.TEN_K).flatMap { target ->
-                (1..WorkoutTemplates.PLAN_WEEKS).map { "plan$target-w$it" }
-            }
+            listOf(FIVE_K, TEN_K).flatMap { distance -> (1..OLD_WEEKS).map { "plan$distance-w$it" } }
+
+    /** True for the name the app gives a plan session, in the language of [context]. */
+    fun isPlanName(
+        context: Context,
+        title: String,
+    ): Boolean =
+        PlanSpec.DISTANCES.any { distance ->
+            val goal = PlanFormat.goal(context, distance)
+            val pattern = context.getString(R.string.plan_session_name, goal, FIRST_MARK, SECOND_MARK)
+            val (start, rest) = pattern.split(FIRST_MARK.toString(), limit = 2)
+            val (middle, end) = rest.split(SECOND_MARK.toString(), limit = 2)
+            Regex(Regex.escape(start) + "\\d+" + Regex.escape(middle) + "\\d+" + Regex.escape(end)).matches(title)
+        }
+
+    private const val OLD_WEEKS = 8
+    private const val KM_M = 1000.0
+    private const val FIVE_K = 5
+    private const val TEN_K = 10
+    private const val FIRST_MARK = 991
+    private const val SECOND_MARK = 992
 
     /** Session title for a workout JSON, or null when there is none. */
     fun title(
@@ -72,9 +99,14 @@ object WorkoutLabels {
                     StepRole.COOL_DOWN -> R.string.workout_cool_down
                 },
             )
+        val meters = step.distanceM ?: 0.0
         val amount =
             step.durationS?.let { CardioFormat.duration(it.toLong()) }
-                ?: context.getString(R.string.cardio_meters, (step.distanceM ?: 0.0).toInt())
+                ?: if (meters >= KM_M) {
+                    context.getString(R.string.plan_km_step, String.format(Locale.getDefault(), "%.1f", meters / KM_M))
+                } else {
+                    context.getString(R.string.cardio_meters, meters.toInt())
+                }
         return context.getString(R.string.workout_step, kind, amount)
     }
 }

@@ -79,7 +79,6 @@ internal fun CardioAccess(
                 stringResource(
                     R.string.cardio_tile_training_meta,
                     WorkoutTemplates.presets.size,
-                    PLANS,
                     FieldTest.entries.size,
                 ),
             ) { go(CardioScreen.TRAINING) },
@@ -103,4 +102,3 @@ internal fun CardioAccess(
 }
 
 /** The 5 and 10 km plans of the workouts screen. */
-private const val PLANS = 2

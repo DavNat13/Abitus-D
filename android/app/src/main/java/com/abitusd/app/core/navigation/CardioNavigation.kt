@@ -39,6 +39,7 @@ import kotlinx.serialization.Serializable
 fun cardioActions(stack: NavBackStack<NavKey>) =
     CardioActions(
         onLive = { stack.add(CardioLiveRoute) },
+        onAthlete = { stack.add(AthleteRoute) },
         onReady = { stack.add(CardioReadyRoute(it)) },
         onPool = { stack.add(PoolSwimRoute) },
         onManual = { stack.add(ManualCardioRoute(it)) },

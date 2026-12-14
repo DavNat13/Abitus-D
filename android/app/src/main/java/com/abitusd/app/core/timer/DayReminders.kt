@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.abitusd.app.core.database.AbitusDatabase
+import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 import com.abitusd.app.feature.settings.data.AppSettings
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -63,7 +64,7 @@ class DayReminderReceiver : BroadcastReceiver() {
         val result = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                pendingNames().takeIf { it.isNotEmpty() }?.let {
+                pendingNames(context).takeIf { it.isNotEmpty() }?.let {
                     WorkoutReminders.show(context, it.joinToString(", "))
                 }
             } finally {
@@ -72,17 +73,21 @@ class DayReminderReceiver : BroadcastReceiver() {
         }
     }
 
-    private suspend fun pendingNames(): List<String> {
+    private suspend fun pendingNames(context: Context): List<String> {
         val today = LocalDate.now()
         val since = today.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val started = database.sessionDao().routinesStartedSince(since).toSet()
         val planning = database.planningDao()
-        return planning
-            .scheduledBetweenOnce(today.toString(), today.toString())
-            .filter { it.status == "planned" && it.routineId !in started }
-            .mapNotNull { row -> row.routineId?.let { planning.routine(it) } }
-            .filter { it.deletedAt == null }
-            .map { it.name }
-            .distinct()
+        val rows =
+            planning
+                .scheduledBetweenOnce(today.toString(), today.toString())
+                .filter { it.status == "planned" && (it.routineId == null || it.routineId !in started) }
+        val routines =
+            rows
+                .mapNotNull { row -> row.routineId?.let { planning.routine(it) } }
+                .filter { it.deletedAt == null }
+                .map { it.name }
+        val runs = rows.mapNotNull { row -> row.cardioKey?.let { WorkoutLabels.name(context, it) } }
+        return (routines + runs).distinct()
     }
 }

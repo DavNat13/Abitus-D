@@ -31,14 +31,4 @@ class WorkoutTest {
         assertEquals(w, WorkoutTracker.decode(WorkoutTracker.encode(w)))
         assertEquals(null, WorkoutTracker.decode(""))
     }
-
-    @Test
-    fun plansProgressWeekByWeek() {
-        val first = WorkoutTemplates.plan(WorkoutTemplates.FIVE_K, 1)
-        val last = WorkoutTemplates.plan(WorkoutTemplates.FIVE_K, WorkoutTemplates.PLAN_WEEKS)
-        val run = { w: CardioWorkout -> w.steps.filter { it.kind == work }.maxOf { it.durationS!! } }
-        assertTrue(run(last) > run(first))
-        val tenK = WorkoutTemplates.plan(WorkoutTemplates.TEN_K, WorkoutTemplates.PLAN_WEEKS)
-        assertEquals(45 * 60, tenK.steps[1].durationS)
-    }
 }

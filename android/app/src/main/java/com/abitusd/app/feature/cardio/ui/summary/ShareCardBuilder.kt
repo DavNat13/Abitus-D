@@ -74,7 +74,7 @@ fun rememberShareCard(
     val automatic = automaticTitles(context)
     return remember(row.sessionId, row.title, unit, date, place, figures, extra, watermark, splits, startLabel) {
         ShareCard(
-            title = customTitle(row.title, automatic),
+            title = if (isPlanTitle(context, row.title)) "" else customTitle(row.title, automatic),
             date = date,
             figures = figures,
             polyline = t.polyline,

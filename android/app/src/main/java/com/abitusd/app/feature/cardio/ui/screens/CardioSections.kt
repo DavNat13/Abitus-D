@@ -68,7 +68,7 @@ internal fun TrainingSection(
     val failed by viewModel.startFailed.collectAsStateWithLifecycle()
     val starter = rememberCardioStarter(viewModel, actions)
     StartNotices(starter, failed, actions.onManual)
-    WorkoutsCard { starter.start(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }
+    WorkoutsCard({ actions.onScreen(CardioScreen.PLAN) }) { starter.start(CardioActivity.RUN, "", WorkoutTracker.encode(it)) }
     TestsCard { starter.start(CardioActivity.RUN, it.key, "") }
 }
 

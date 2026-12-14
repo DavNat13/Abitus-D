@@ -36,3 +36,12 @@ internal fun automaticTitles(context: Context): Set<String> {
     val fromWorkouts = WorkoutLabels.automaticKeys().flatMap { listOf(WorkoutLabels.name(context, it), WorkoutLabels.name(english, it)) }
     return (fromRes + fromWorkouts).toSet()
 }
+
+/** A plan session name in either language; they are too many to list. */
+internal fun isPlanTitle(
+    context: Context,
+    title: String,
+): Boolean = WorkoutLabels.isPlanName(context, title.trim()) || WorkoutLabels.isPlanName(english(context), title.trim())
+
+private fun english(context: Context): Context =
+    context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) })

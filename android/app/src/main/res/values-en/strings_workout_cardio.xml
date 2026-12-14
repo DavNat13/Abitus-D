@@ -5,8 +5,6 @@
     <string name="workout_8x1min">Intervals 8 x 1 min</string>
     <string name="workout_fartlek">Fartlek by feel</string>
     <string name="workout_plan_session">%1$d km plan, week %2$d</string>
-    <string name="workout_plan">%1$d km plan</string>
-    <string name="workout_plan_hint">%1$d weeks of run and walk, 3 runs a week</string>
     <string name="workout_section">Workouts</string>
     <string name="workout_title">Workout</string>
     <string name="workout_work">Work</string>

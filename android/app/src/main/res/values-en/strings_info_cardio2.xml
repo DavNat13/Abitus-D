@@ -3,7 +3,7 @@
     <string name="inf_ct_s">Guided workouts and tests that follow your run with GPS.</string>
     <string name="inf_ct_1_t">Workouts</string>
     <string name="inf_ct_1_p1">Intervals of 6 x 400 m, 5 x 1 km and 8 x 1 min, and fartlek by feel.</string>
-    <string name="inf_ct_1_p2">Multi-week run and walk plans, with 3 outings per week.</string>
+    <string name="inf_ct_1_p2">Plans from 1 km to the marathon, with distance, time and pace for every run.</string>
     <string name="inf_ct_1_p3">Tapping one starts a GPS run that guides you step by step.</string>
     <string name="inf_ct_2_t">Tests</string>
     <string name="inf_ct_2_p1">Cooper test: run as far as you can in 12 minutes; it ends on its own.</string>

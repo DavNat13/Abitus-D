@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.AppBottomSheet
 import com.abitusd.app.core.designsystem.component.GroupDivider
 import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
@@ -20,9 +19,11 @@ import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 
 /** Intervals, fartlek and the 5 or 10 km plans; picking one shows its detail before anything starts. */
 @Composable
-fun WorkoutsCard(onStart: (CardioWorkout) -> Unit) {
+fun WorkoutsCard(
+    onPlans: () -> Unit,
+    onStart: (CardioWorkout) -> Unit,
+) {
     val context = LocalContext.current
-    var plan by remember { mutableStateOf<Int?>(null) }
     var chosen by remember { mutableStateOf<CardioWorkout?>(null) }
     SectionTitle(stringResource(R.string.workout_section))
     GroupList {
@@ -30,29 +31,12 @@ fun WorkoutsCard(onStart: (CardioWorkout) -> Unit) {
             GroupRow(WorkoutLabels.name(context, w.key), icon = AppIcons.Timer, onClick = { chosen = w })
             GroupDivider()
         }
-        listOf(WorkoutTemplates.FIVE_K, WorkoutTemplates.TEN_K).forEachIndexed { i, km ->
-            if (i > 0) GroupDivider()
-            GroupRow(
-                stringResource(R.string.workout_plan, km),
-                supporting = stringResource(R.string.workout_plan_hint, WorkoutTemplates.PLAN_WEEKS),
-                icon = AppIcons.Calendar,
-                onClick = { plan = km },
-            )
-        }
-    }
-    plan?.let { km ->
-        AppBottomSheet(stringResource(R.string.workout_plan, km), { plan = null }) {
-            GroupList {
-                for (week in 1..WorkoutTemplates.PLAN_WEEKS) {
-                    if (week > 1) GroupDivider()
-                    val w = WorkoutTemplates.plan(km, week)
-                    GroupRow(WorkoutLabels.name(context, w.key), icon = AppIcons.Start, onClick = {
-                        plan = null
-                        chosen = w
-                    })
-                }
-            }
-        }
+        GroupRow(
+            stringResource(R.string.plan_entry),
+            supporting = stringResource(R.string.plan_entry_hint),
+            icon = AppIcons.Calendar,
+            onClick = onPlans,
+        )
     }
     chosen?.let { w ->
         WorkoutDetailSheet(

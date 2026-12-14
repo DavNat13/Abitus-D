@@ -23,7 +23,7 @@
     <string name="cardio_tile_history">History</string>
     <string name="cardio_tile_gear">Gear and settings</string>
     <string name="cardio_tile_manual_meta">%1$d activities, with or without GPS</string>
-    <string name="cardio_tile_training_meta">%1$d workouts, %2$d plans and %3$d tests</string>
+    <string name="cardio_tile_training_meta">%1$d workouts, 1 to 42 km plans and %2$d tests</string>
     <string name="cardio_tile_prediction">Predicted 5 km: %1$s</string>
     <string name="cardio_tile_records">Running records: %1$d</string>
     <string name="cardio_tile_no_data">No data yet</string>

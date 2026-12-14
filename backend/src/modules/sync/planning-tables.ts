@@ -3,6 +3,7 @@
 // columns can ever be written by the generic sync (identifiers are never user input).
 import { z } from 'zod';
 import { ATHLETE_NUMERIC_COLUMNS, athleteSchemas } from './athlete-tables.js';
+import { calendarSchemas } from './calendar-tables.js';
 import { CARDIO_NUMERIC_COLUMNS, cardioSchemas } from './cardio-tables.js';
 import { clockSchemas } from './clock-tables.js';
 import { groupSchemas } from './group-tables.js';
@@ -77,21 +78,7 @@ export const planningSchemas = {
     activeRest: z.boolean(),
     updatedAt,
   }),
-  scheduled_workouts: z.strictObject({
-    id: z.uuid(),
-    date: isoDate,
-    routineId: z.uuid().nullable(),
-    programDayId: z.uuid().nullable(),
-    status: z.enum(['planned', 'done', 'skipped']),
-    sessionId: z.uuid().nullable(),
-    rescheduledFrom: isoDate.nullable(),
-    plannedTime: z
-      .string()
-      .regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)
-      .nullable()
-      .default(null),
-    updatedAt,
-  }),
+  ...calendarSchemas,
   ...sessionSchemas,
   ...groupSchemas,
   ...periodizationSchemas,
