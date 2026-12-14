@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suggest_title">Suggested for the next one: %1$s kg</string>
+    <string name="suggest_reserve">You logged %1$d reps in reserve and the routine asks for %2$d.</string>
+    <plurals name="suggest_missed">
+        <item quantity="one">%1$d rep short of the routine minimum.</item>
+        <item quantity="other">%1$d reps short of the routine minimum.</item>
+    </plurals>
+    <string name="suggest_use">Use</string>
+    <string name="suggest_ignore">Ignore</string>
+</resources>

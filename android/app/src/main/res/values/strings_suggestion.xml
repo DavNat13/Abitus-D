@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suggest_title">Sugerencia para la siguiente: %1$s kg</string>
+    <string name="suggest_reserve">Anotaste %1$d repeticiones en reserva y la rutina pide %2$d.</string>
+    <plurals name="suggest_missed">
+        <item quantity="one">Faltó %1$d repetición para el mínimo de la rutina.</item>
+        <item quantity="other">Faltaron %1$d repeticiones para el mínimo de la rutina.</item>
+    </plurals>
+    <string name="suggest_use">Usar</string>
+    <string name="suggest_ignore">Ignorar</string>
+</resources>

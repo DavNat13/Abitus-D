@@ -12,6 +12,7 @@ import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.designsystem.component.Notice
 import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.feature.workout.domain.LoadSuggestion
 import com.abitusd.app.feature.workout.domain.SessionGuards
 import com.abitusd.app.feature.workout.domain.UnusualSet
 
@@ -25,6 +26,8 @@ internal fun ExerciseSets(
     var chosen by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     var asking by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
     var doubting by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    var ignored by rememberSaveable(block.exercise.id) { mutableStateOf<String?>(null) }
+    val suggestion = LoadSuggestion.next(block.sets, block.target)
     val earlier = block.lastTime + block.sets
     val pending = block.sets.filter { it.completedAt == null }
     val open = pending.firstOrNull { it.id == chosen }?.id ?: pending.firstOrNull()?.id
@@ -56,6 +59,9 @@ internal fun ExerciseSets(
         val actions = actionsFor(set, viewModel, complete, { chosen = set.id }, { editing = set.id })
         if (set.id == open) {
             ActiveSet(set, index + 1, block, actions)
+            suggestion?.takeIf { it.setId == set.id && ignored != "${it.setId}:${it.kg}" }?.let {
+                LoadSuggestionNote(it, { viewModel.edit(set, withLoad(it.kg)) }) { ignored = "${it.setId}:${it.kg}" }
+            }
         } else {
             SetRow(set, index + 1, actions)
         }
@@ -93,6 +99,9 @@ internal fun ExerciseSets(
         RemoveSetDialog(askIndex + 1, { viewModel.remove(block.sets[askIndex]) }) { asking = null }
     }
 }
+
+private fun withLoad(kg: Double): (SetEntity) -> SetEntity =
+    { if (it.loadKg != null) it.copy(loadKg = kg) else it.copy(addedLoadKg = kg) }
 
 /** Pending sets open in place; done sets open the options sheet to be corrected. */
 private fun actionsFor(
