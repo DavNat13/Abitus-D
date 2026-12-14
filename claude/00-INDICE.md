@@ -64,6 +64,7 @@ Carpeta de contexto para Claude Code. Cada archivo cubre un área; léelo antes 
 | 19c-PROMPT-REDISENO-GLOBAL.md | Prompt de rediseño de todas las pantallas, antes de seguir 6 y 6b | Antes de retomar 19b |
 | 19d-PROMPT-FASE-7.md | Prompt y plan aprobado de las Fases 7 y 7c | Al empezar la Fase 7 |
 | 19e-PROMPT-MEJORAS-RUTINAS-Y-CARDIO.md | Prompt orquestado: ejercicios propios, Cardio en la barra, pasos y capturas de la sesión activa | Antes de implementar esas mejoras |
+| 20-PLAN-1.1.0.md | Plan aprobado de la 1.1.0: cambios del autor, fases 11 a 13 y reglas de trabajo autónomo | Al construir la 1.1.0 |
 
 Regla de tamaño: los `.md` no tienen tope de líneas (decisión del autor, 2026-12-09); aun así conviene mantenerlos cortos. Cuando un tema crece, se divide en un archivo principal y complementarios con sufijo `b`, `c` y se actualiza esta tabla.
 

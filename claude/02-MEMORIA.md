@@ -8,6 +8,7 @@ Archivo vivo. Claude Code lo lee al iniciar cada sesión y lo actualiza al termi
 - Modal de series rico aprobado y hecho. Calendario: acciones de la semana en una tarjeta y volumen como tarjeta destacada que abre el mapa; en la rutina el volumen sigue como fila (decisión del autor, no cambiarlo). Hojas de información actualizadas.
 - 2026-12-13: Neon migrado (030) por el autor, commits subidos y desplegados en Vercel (/health y /ready en verde). Pendiente: reconstruir el APK; sin probar el disparo real de los avisos, la sincronización de días, TalkBack ni las acciones de una rutina guardada.
 - 2026-12-14: borrar rutina o programa quita sus sesiones pendientes (las hechas quedan); restaurar una rutina devuelve sus días; borrar un entrenamiento reabre su día. "Sincronizar ahora" y el arranque ya no esperan el reintento atrasado. Probado en emulador contra el backend local (rutina y programa; no la restauración de un entrenamiento). Pendiente: un cambio que el servidor rechaza se marca como enviado sin avisar; APK sin reconstruir.
+- 2026-12-14: aprobado el plan 1.1.0 (`20-PLAN-1.1.0.md`): cambios del autor y fases 11 a 13 en una sola versión; se ejecuta en otro chat, sin push sin permiso.
 
 ## Estado actual
 
