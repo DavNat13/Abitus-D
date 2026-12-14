@@ -1,9 +1,6 @@
 package com.abitusd.app.feature.train.ui.routines
 
-import com.abitusd.app.core.designsystem.icon.AppIcons
-import com.abitusd.app.core.designsystem.component.SectionCard
-import com.abitusd.app.core.designsystem.component.AppButtonStyle
-import com.abitusd.app.core.designsystem.component.AppButton
+import com.abitusd.app.core.designsystem.component.NavRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,52 +26,20 @@ import com.abitusd.app.feature.progress.ui.body.BodyMap
 import com.abitusd.app.feature.train.data.VolumeRow
 import com.abitusd.app.feature.train.data.VolumeZone
 
-/** Planned volume in view: the total and the busiest muscles; the sheet shows where they are. */
+/** A row with the total of planned sets; the sheet shows where on the body they land. */
 @Composable
-internal fun VolumeCard(
-    title: String,
-    total: Int,
-    rows: List<VolumeRow>,
-    onOpen: () -> Unit,
-    targets: Map<Int, IntRange> = emptyMap(),
-) {
-    val colors = AppTheme.colors
-    SectionCard(title, icon = AppIcons.Muscles) {
-        Text(
-            pluralStringResource(R.plurals.volume_sets, total, total.toString()),
-            style = AppTheme.typography.headline,
-            color = colors.primary,
-        )
-        val top = rows.take(TOP_MUSCLES)
-        VolumeBars(top.map { it.name to it.sets }, targets = top.map { targets[it.id] })
-        val rest = rows.size - top.size
-        if (rest > 0) {
-            Text(
-                pluralStringResource(R.plurals.volume_more_muscles, rest, rest),
-                style = AppTheme.typography.caption,
-                color = colors.textSecondary,
-            )
-        }
-        AppButton(
-            stringResource(R.string.volume_open_map),
-            onOpen,
-            style = AppButtonStyle.Tonal,
-            icon = AppIcons.Muscles,
-        )
-    }
-}
-
-/** The routine's volume card with its sheet. */
-@Composable
-internal fun RoutineVolume(
+internal fun VolumeRowButton(
     rows: List<VolumeRow>,
     sets: Int,
     female: Boolean,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
-    val title = stringResource(R.string.routine_volume_title)
-    VolumeCard(title, sets, rows, { open = true })
-    if (open) VolumeSheet(title, stringResource(R.string.routine_volume_help), rows, female, { open = false })
+    val count = pluralStringResource(R.plurals.volume_sets, sets, sets.toString())
+    NavRow(stringResource(R.string.routine_volume_row, count), { open = true })
+    if (open) {
+        val title = stringResource(R.string.routine_volume_title)
+        VolumeSheet(title, stringResource(R.string.routine_volume_help), rows, female, { open = false })
+    }
 }
 
 /** Body figures and zone lists; [targets] draws the weekly band and [extra] goes at the end. */
@@ -119,5 +84,3 @@ internal fun VolumeSheet(
         extra()
     }
 }
-
-private const val TOP_MUSCLES = 3

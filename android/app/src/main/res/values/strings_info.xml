@@ -45,7 +45,7 @@
     <string name="info_routine_data_d">Nombre y, en Carpeta y notas, dónde se agrupa en la lista y tus apuntes.</string>
     <string name="info_routine_ex_d">Cada tarjeta es un ejercicio con su número o letra de superserie y, plegada, un resumen de sus objetivos.</string>
     <string name="info_routine_menu_d">Los tres puntos de cada ejercicio permiten moverlo, personalizarlo, unirlo en una superserie o AMRAP, o quitarlo (con Deshacer).</string>
-    <string name="info_volume_d">La tarjeta muestra las series planificadas y los músculos que más reciben. Ver mapa del cuerpo los colorea de frente y espalda y los lista por zonas; los secundarios cuentan la mitad.</string>
+    <string name="info_volume_d">Series por músculo: toca Volumen planificado para ver el mapa del cuerpo de frente y espalda y la lista por zonas. Los músculos secundarios cuentan la mitad.</string>
     <string name="info_routine_actions_d">Guardar y Entrenar están siempre abajo; Entrenar guarda y empieza la sesión. En una rutina ya guardada, Acciones guarda el archivo, comparte, duplica (sin copiar los días) o archiva, y los tres puntos de arriba la eliminan.</string>
     <string name="info_program_data_d">Nombre del programa y cuántas semanas dura.</string>
     <string name="info_program_week_t">Semanas y días</string>

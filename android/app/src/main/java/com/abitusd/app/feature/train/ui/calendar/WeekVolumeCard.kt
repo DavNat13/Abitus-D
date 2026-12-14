@@ -1,6 +1,6 @@
 package com.abitusd.app.feature.train.ui.calendar
 
-import com.abitusd.app.feature.train.ui.routines.VolumeCard
+import androidx.compose.material3.Text
 import com.abitusd.app.feature.progress.ui.body.BodyViewModel
 import com.abitusd.app.feature.train.data.VolumeRow
 import com.abitusd.app.feature.train.ui.routines.VolumeSheet
@@ -82,13 +82,7 @@ fun WeekVolume(
     var shown by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
-    VolumeCard(
-        stringResource(R.string.calendar_week_volume_short),
-        total,
-        volume,
-        { shown = true },
-        targets.mapValues { it.value.minSets..it.value.maxSets },
-    )
+    VolumeCard(stringResource(R.string.calendar_week_volume_short), total, { shown = true })
     if (shown) {
         val ranges = targets.mapValues { it.value.minSets..it.value.maxSets }
         VolumeSheet(

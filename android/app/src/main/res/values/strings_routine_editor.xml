@@ -25,9 +25,6 @@
     <string name="calendar_week_volume_short">Volumen de la semana</string>
     <string name="availability_hint">Mueve las sesiones a los días que puedas</string>
     <string name="template_week_hint">Crea un programa con estas sesiones</string>
-    <string name="volume_open_map">Ver mapa del cuerpo</string>
-    <plurals name="volume_more_muscles">
-        <item quantity="one">y %d músculo más</item>
-        <item quantity="other">y %d músculos más</item>
-    </plurals>
+    <string name="volume_open_map">Toca para ver el mapa del cuerpo</string>
+    <string name="routine_volume_row">Volumen planificado: %1$s</string>
 </resources>

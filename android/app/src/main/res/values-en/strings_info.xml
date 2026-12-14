@@ -45,7 +45,7 @@
     <string name="info_routine_data_d">Name and, under Folder and notes, where it is grouped in the list and your notes.</string>
     <string name="info_routine_ex_d">Each card is an exercise with its number or superset letter and, when folded, a summary of its targets.</string>
     <string name="info_routine_menu_d">The three dots of each exercise move it, customize it, join it in a superset or AMRAP, or remove it (with Undo).</string>
-    <string name="info_volume_d">The card shows the planned sets and the muscles that get the most. See the body map colors them front and back and lists them by zone; secondary muscles count half.</string>
+    <string name="info_volume_d">Sets per muscle: tap Planned volume for the body map, front and back, and the list by zone. Secondary muscles count half.</string>
     <string name="info_routine_actions_d">Save and Train are always at the bottom; Train saves and starts the session. On a saved routine, Actions saves the file, shares, duplicates (without its days) or archives, and the three dots at the top delete it.</string>
     <string name="info_program_data_d">Program name and how many weeks it lasts.</string>
     <string name="info_program_week_t">Weeks and days</string>
