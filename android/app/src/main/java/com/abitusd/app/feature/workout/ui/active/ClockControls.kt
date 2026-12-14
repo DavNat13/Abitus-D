@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,13 +42,21 @@ internal fun ClockControls(
             val text = if (step > 0) "+$step" else step.toString()
             Box(
                 Modifier
-                    .size(AppSpacing.xxl, AppSpacing.xxl)
+                    // Grows with large text: "-15" must never be cut.
+                    .sizeIn(minWidth = AppSpacing.xxl, minHeight = AppSpacing.xxl)
                     .clip(AppShapes.pill)
                     .background(if (step > 0) colors.primaryContainer else colors.surfaceSoft)
                     .clickable(role = Role.Button) { actions.onAdjust(step) },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(text, style = AppTheme.typography.titleMedium, color = colors.textPrimary)
+                Text(
+                    text,
+                    Modifier.padding(horizontal = AppSpacing.xs),
+                    style = AppTheme.typography.titleMedium,
+                    color = colors.textPrimary,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
     }
