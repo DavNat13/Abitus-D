@@ -25,6 +25,7 @@ fun EntryProviderScope<NavKey>.trainEntries(
             onTrain = { stack.add(PreSessionRoute(it, null)) },
             onOpenProgram = { stack.add(ProgramEditorRoute(it)) },
             onSection = { stack.add(TrainSectionRoute(it)) },
+            onAthlete = { stack.add(AthleteRoute) },
         )
     }
 }

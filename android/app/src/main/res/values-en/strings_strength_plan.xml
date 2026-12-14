@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tpl_own">Your own plan</string>
+    <string name="tpl_own_desc">From your equipment, days, goal and time</string>
+    <string name="tpl_upper_a">Upper body A</string>
+    <string name="tpl_upper_b">Upper body B</string>
+    <string name="tpl_lower_a">Lower body A</string>
+    <string name="tpl_lower_b">Lower body B</string>
+    <string name="tpl_own_profile">Your athlete profile is missing data for the plan: level, days, minutes per session and where you train or your equipment.</string>
+    <string name="tpl_own_profile_action">Complete profile</string>
+    <string name="tpl_own_care">You told us about a limitation or injury: review every exercise, swap the ones that bother you and ask a professional.</string>
+    <string name="tpl_missing">With the equipment in your profile you cannot do %1$d exercises of this template.</string>
+    <string name="tpl_adapt">Adapt to my equipment</string>
+    <string name="tpl_adapted">Adapted to your equipment.</string>
+    <string name="tpl_own_no_pull">Without a bar, bands or dumbbells this plan hardly trains your back. Add what you have to your profile.</string>
+</resources>

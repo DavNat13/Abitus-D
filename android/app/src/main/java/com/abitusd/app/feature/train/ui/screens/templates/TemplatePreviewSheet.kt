@@ -17,6 +17,7 @@ import com.abitusd.app.core.designsystem.icon.PlanIcons
 internal fun TemplatePreviewSheet(
     open: OpenTemplate,
     onCreate: () -> Unit,
+    onAdapt: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val preview = open.preview
@@ -27,11 +28,30 @@ internal fun TemplatePreviewSheet(
         footer = { Actions(open, onCreate, onDismiss) },
     ) {
         if (!preview.ready) {
-            StatusBanner(stringResource(R.string.train_template_needs_catalog), StatusKind.Warning, icon = InfoIcons.Warning)
+            StatusBanner(
+                stringResource(R.string.train_template_needs_catalog),
+                StatusKind.Warning,
+                icon = InfoIcons.Warning,
+            )
         }
         if (open.alreadyCreated) {
             StatusBanner(stringResource(R.string.tpl_preview_already), StatusKind.Warning, icon = InfoIcons.Warning)
         }
+        if (open.care) {
+            StatusBanner(stringResource(R.string.tpl_own_care), StatusKind.Warning, icon = InfoIcons.Warning)
+        }
+        if (open.noPull) {
+            StatusBanner(stringResource(R.string.tpl_own_no_pull), StatusKind.Warning, icon = InfoIcons.Warning)
+        }
+        if (open.missing > 0) {
+            StatusBanner(
+                stringResource(R.string.tpl_missing, open.missing),
+                StatusKind.Warning,
+                icon = InfoIcons.Warning,
+            )
+            AppButton(stringResource(R.string.tpl_adapt), onAdapt, style = AppButtonStyle.Secondary)
+        }
+        if (open.adapted) StatusBanner(stringResource(R.string.tpl_adapted), StatusKind.Success)
         TemplateSummary(preview)
         if (preview.ready) {
             TemplateEquipmentCard(preview)

@@ -4,9 +4,11 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abitusd.app.R
+import com.abitusd.app.feature.train.data.StrengthPlanner
 import com.abitusd.app.feature.train.data.TemplateInstaller
 import com.abitusd.app.feature.train.data.TemplatePreviewLoader
 import com.abitusd.app.feature.train.domain.PlanTemplate
+import com.abitusd.app.feature.train.domain.StrengthPlan
 import com.abitusd.app.feature.train.domain.TemplatePreview
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +22,13 @@ data class OpenTemplate(
     val preview: TemplatePreview,
     val alreadyCreated: Boolean,
     val creating: Boolean = false,
+    /** Declared limitation or injury: warn before creating. */
+    val care: Boolean = false,
+    /** Exercises the profile's equipment cannot do. */
+    val missing: Int = 0,
+    val adapted: Boolean = false,
+    /** Own plan with nothing that trains pulling. */
+    val noPull: Boolean = false,
 )
 
 /** Templates screen: preview first, create only on confirmation. */
@@ -29,7 +38,10 @@ class TemplatesViewModel
     constructor(
         private val loader: TemplatePreviewLoader,
         private val installer: TemplateInstaller,
+        private val planner: StrengthPlanner,
     ) : ViewModel() {
+        private val mutableNeedsProfile = MutableStateFlow(false)
+        val needsProfile: StateFlow<Boolean> = mutableNeedsProfile.asStateFlow()
         private val mutableOpen = MutableStateFlow<OpenTemplate?>(null)
         val open: StateFlow<OpenTemplate?> = mutableOpen.asStateFlow()
 
@@ -41,9 +53,55 @@ class TemplatesViewModel
         fun show(template: PlanTemplate) {
             mutableMessage.value = null
             viewModelScope.launch {
-                mutableOpen.value = OpenTemplate(loader.preview(template), loader.alreadyCreated(template))
+                val profile = planner.profile()
+                mutableOpen.value = opened(template, missing = planner.missing(template, profile))
             }
         }
+
+        /** The plan built from the profile, or the notice to complete it. */
+        fun showOwn() {
+            mutableMessage.value = null
+            viewModelScope.launch {
+                val profile = planner.profile()
+                if (!planner.complete(profile)) {
+                    mutableNeedsProfile.value = true
+                    return@launch
+                }
+                val plan = planner.build(profile)
+                if (plan == null) {
+                    mutableMessage.value = R.string.train_template_needs_catalog
+                } else {
+                    mutableOpen.value =
+                        opened(plan, care = planner.needsCare(profile)).copy(noPull = !StrengthPlan.pulls(plan))
+                }
+            }
+        }
+
+        fun adapt() {
+            val current = mutableOpen.value ?: return
+            viewModelScope.launch {
+                val profile = planner.profile()
+                val template = planner.adapt(current.preview.template, profile)
+                mutableOpen.value = opened(template, care = planner.needsCare(profile), adapted = true)
+            }
+        }
+
+        fun dismissProfile() {
+            mutableNeedsProfile.value = false
+        }
+
+        private suspend fun opened(
+            template: PlanTemplate,
+            care: Boolean = false,
+            missing: Int = 0,
+            adapted: Boolean = false,
+        ) = OpenTemplate(
+            loader.preview(template),
+            loader.alreadyCreated(template),
+            care = care,
+            missing = missing,
+            adapted = adapted,
+        )
 
         fun dismiss() {
             mutableOpen.value = null

@@ -36,7 +36,16 @@ class TemplateInstaller
                                     groupId = te.group,
                                 )
                         }
-                    routines.save(routine.copy(folder = context.getString(template.name)), exercises)
+                    // A plan without program weeks trains on fixed weekdays of the calendar.
+                    val days =
+                        template.schedule
+                            .filter { (_, routineIndex) -> routineIndex == template.routines.indexOf(tr) }
+                            .fold(0) { mask, (day, _) -> mask or (1 shl day) }
+                    val weekdays = if (template.weeks == 0) days else 0
+                    routines.save(
+                        routine.copy(folder = context.getString(template.name), weekdays = weekdays),
+                        exercises,
+                    )
                     routine.id
                 }
             if (template.weeks > 0) {

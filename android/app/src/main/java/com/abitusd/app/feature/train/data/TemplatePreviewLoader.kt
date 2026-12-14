@@ -40,6 +40,13 @@ class TemplatePreviewLoader
             return TemplatePreviews.build(template, facts)
         }
 
+        /** Required equipment of every exercise a plan could use; a missing slug is not in the catalog yet. */
+        suspend fun equipment(slugs: List<String>): Map<String, Set<String>> =
+            library
+                .exerciseFacts(slugs, AppLocale.current(), englishNames.disciplines.value.toList())
+                .groupBy { it.slug }
+                .mapValues { (_, rows) -> rows.mapNotNull { it.equipmentSlug }.toSet() }
+
         /** Whether routines of [template] already exist, whatever the language they were created in. */
         suspend fun alreadyCreated(template: PlanTemplate): Boolean {
             val names = APP_LANGUAGES.map { localized(it).getString(template.name) }

@@ -46,6 +46,7 @@ fun TrainSectionScreen(
     onTrain: (String) -> Unit,
     onOpenProgram: (String?) -> Unit,
     onSection: (TrainSection) -> Unit,
+    onAthlete: () -> Unit,
 ) {
     val colors = AppTheme.colors
     val title: @Composable () -> Unit = { SectionTitleBlock(section) }
@@ -78,7 +79,7 @@ fun TrainSectionScreen(
             }
 
             TrainSection.TEMPLATES -> {
-                TemplatesSection(header)
+                TemplatesSection(header, onAthlete)
             }
         }
     }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tpl_own">Plan a tu medida</string>
+    <string name="tpl_own_desc">Según tu equipo, tus días, tu meta y el tiempo que tienes</string>
+    <string name="tpl_upper_a">Tren superior A</string>
+    <string name="tpl_upper_b">Tren superior B</string>
+    <string name="tpl_lower_a">Tren inferior A</string>
+    <string name="tpl_lower_b">Tren inferior B</string>
+    <string name="tpl_own_profile">Para armar tu plan faltan datos del perfil de atleta: nivel, días, minutos por sesión y dónde entrenas o con qué equipo.</string>
+    <string name="tpl_own_profile_action">Completar perfil</string>
+    <string name="tpl_own_care">Declaraste una limitación o molestia: revisa cada ejercicio, cambia los que te molesten y consulta a un profesional.</string>
+    <string name="tpl_missing">Con el equipo de tu perfil no puedes hacer %1$d ejercicios de esta plantilla.</string>
+    <string name="tpl_adapt">Adaptar a mi equipo</string>
+    <string name="tpl_adapted">Adaptada a tu equipo.</string>
+    <string name="tpl_own_no_pull">Sin barra, bandas ni mancuernas este plan casi no trabaja la espalda. Añade a tu perfil lo que tengas.</string>
+</resources>
