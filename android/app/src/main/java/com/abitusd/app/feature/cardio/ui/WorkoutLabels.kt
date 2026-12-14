@@ -2,6 +2,8 @@ package com.abitusd.app.feature.cardio.ui
 
 import android.content.Context
 import com.abitusd.app.R
+import com.abitusd.app.feature.cardio.domain.StepRole
+import com.abitusd.app.feature.cardio.domain.WorkoutOutline
 import com.abitusd.app.feature.cardio.domain.WorkoutStep
 import com.abitusd.app.feature.cardio.domain.WorkoutTemplates
 import com.abitusd.app.feature.cardio.domain.WorkoutTracker
@@ -54,19 +56,20 @@ object WorkoutLabels {
         workout: String,
     ): String? = WorkoutTracker.decode(workout)?.let { name(context, it.key) }
 
-    /** Spoken and shown text of a step: "Trabajo, 400 m" or "Recuperación, 1:30". */
+    /** Spoken and shown text of step [index] of [total]: "Trabajo, 400 m" or "Calentamiento, 10:00". */
     fun step(
         context: Context,
         step: WorkoutStep,
+        index: Int,
+        total: Int,
     ): String {
         val kind =
             context.getString(
-                if (step.kind ==
-                    WorkoutTracker.WORK
-                ) {
-                    R.string.workout_work
-                } else {
-                    R.string.workout_easy
+                when (WorkoutOutline.role(index, total, step.kind)) {
+                    StepRole.WARM_UP -> R.string.workout_warm_up
+                    StepRole.WORK -> R.string.workout_work
+                    StepRole.RECOVERY -> R.string.workout_easy
+                    StepRole.COOL_DOWN -> R.string.workout_cool_down
                 },
             )
         val amount =

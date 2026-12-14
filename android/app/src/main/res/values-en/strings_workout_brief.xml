@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brief_continue">Continue</string>
+    <string name="brief_minutes">About %1$d minutes</string>
+    <string name="brief_purpose">What it is for</string>
+    <string name="brief_effort">Effort</string>
+    <string name="brief_steps">Segments, in order</string>
+    <string name="brief_times">%1$d times: %2$s</string>
+    <string name="brief_prepare">Before you start</string>
+    <string name="brief_prepare_body">Do not run with a fever, feeling unwell or with pain that changes your stride.</string>
+    <string name="brief_prepare_gear">Running shoes, clothes for the weather and water when it is hot.</string>
+    <string name="brief_prepare_route">Pick a flat, safe route without crossings that force you to stop.</string>
+    <string name="brief_prepare_maximal">This is a maximal effort. If you have a heart condition, high blood pressure, symptoms during exercise or have not trained for a long time, see a health professional first.</string>
+    <string name="brief_400_purpose">Improve speed and running form with short repetitions and recovery between them.</string>
+    <string name="brief_400_effort">Repetitions at 8 out of 10: fast but even from first to last. Warm up and cool down at 3 out of 10.</string>
+    <string name="brief_1000_purpose">Raise the pace you can hold in 5 and 10 km races.</string>
+    <string name="brief_1000_effort">Repetitions at 7 to 8 out of 10: hard, only short sentences. Recover jogging or walking.</string>
+    <string name="brief_1min_purpose">Get used to changes of pace without measuring distances.</string>
+    <string name="brief_1min_effort">Work minutes at 8 out of 10. During recovery ease off until you can talk.</string>
+    <string name="brief_fartlek_purpose">Play with pace by feel: variety and endurance without watching the clock.</string>
+    <string name="brief_fartlek_effort">Lively parts at 7 out of 10; easy parts at conversation pace.</string>
+    <string name="brief_plan_purpose">Slowly extend the time you can run, with walk breaks when they help.</string>
+    <string name="brief_plan_effort">Conversation pace, 4 to 6 out of 10. If you cannot talk, slow down.</string>
+    <string name="brief_cooper_purpose">Measure your endurance: the longest distance you cover in 12 minutes estimates your VO2 max.</string>
+    <string name="brief_cooper_effort">The most you can hold for 12 minutes, at an even pace. Warm up 10 minutes first.</string>
+    <string name="brief_5k_purpose">Know your current 5 km time and predict other distances.</string>
+    <string name="brief_5k_effort">The most you can hold for 5 km, without starting too fast. Warm up 10 minutes first.</string>
+</resources>

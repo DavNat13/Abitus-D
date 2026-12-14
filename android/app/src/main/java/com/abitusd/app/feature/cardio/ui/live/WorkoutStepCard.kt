@@ -25,7 +25,7 @@ fun WorkoutStepCard(
             InfoPill(stringResource(R.string.cardio_workout_done), emphasized = true)
             return@SectionCard
         }
-        InfoPill(WorkoutLabels.step(context, status.step), emphasized = true)
+        InfoPill(WorkoutLabels.step(context, status.step, status.index, total), emphasized = true)
         val left =
             if (status.step.durationS != null) {
                 CardioFormat.duration(Math.round(status.remaining))

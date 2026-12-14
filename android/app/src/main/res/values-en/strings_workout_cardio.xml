@@ -11,6 +11,8 @@
     <string name="workout_title">Workout</string>
     <string name="workout_work">Work</string>
     <string name="workout_easy">Recovery</string>
+    <string name="workout_warm_up">Warm up</string>
+    <string name="workout_cool_down">Cool down</string>
     <string name="workout_step">%1$s, %2$s</string>
     <string name="cardio_workout_done">Workout complete</string>
     <string name="workout_left">Left</string>

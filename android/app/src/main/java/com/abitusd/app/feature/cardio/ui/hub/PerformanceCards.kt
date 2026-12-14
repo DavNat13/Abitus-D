@@ -1,6 +1,10 @@
 package com.abitusd.app.feature.cardio.ui.hub
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.GroupDivider
@@ -57,6 +61,7 @@ fun PredictionCard(
 /** Field tests that end on their own: Cooper (12 minutes) and 5 km. */
 @Composable
 fun TestsCard(onStart: (FieldTest) -> Unit) {
+    var chosen by remember { mutableStateOf<FieldTest?>(null) }
     SectionTitle(stringResource(R.string.cardio_tests))
     GroupList {
         FieldTest.entries.forEachIndexed { i, t ->
@@ -66,8 +71,22 @@ fun TestsCard(onStart: (FieldTest) -> Unit) {
                 stringResource(t.label),
                 supporting = stringResource(hint),
                 icon = AppIcons.Timer,
-                onClick = { onStart(t) },
+                onClick = { chosen = t },
             )
         }
+    }
+    chosen?.let { t ->
+        val hint = if (t == FieldTest.COOPER) R.string.cardio_test_cooper_hint else R.string.cardio_test_5k_hint
+        WorkoutDetailSheet(
+            stringResource(t.label),
+            WorkoutBrief.of(t),
+            steps = emptyList(),
+            summary = stringResource(hint),
+            onContinue = {
+                chosen = null
+                onStart(t)
+            },
+            onDismiss = { chosen = null },
+        )
     }
 }

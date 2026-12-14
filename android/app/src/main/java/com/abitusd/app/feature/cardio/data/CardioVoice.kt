@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech
 import com.abitusd.app.R
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.core.i18n.UnitConversion
+import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.WorkoutLabels
 
 /**
@@ -46,6 +47,7 @@ class CardioVoice(
         enabled: Boolean,
     ) {
         val status = live.workout ?: return
+        val steps = WorkoutTracker.decode(live.active.workout)?.steps?.size ?: 0
         val index = if (status.done) Int.MAX_VALUE else status.index
         if (index == lastStep) return
         lastStep = index
@@ -55,7 +57,7 @@ class CardioVoice(
                     R.string.cardio_workout_done,
                 )
             } else {
-                WorkoutLabels.step(context, status.step)
+                WorkoutLabels.step(context, status.step, status.index, steps)
             }
         if (enabled) tts.speak(text, TextToSpeech.QUEUE_ADD, null, "workout")
     }

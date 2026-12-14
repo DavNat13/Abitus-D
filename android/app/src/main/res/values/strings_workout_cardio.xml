@@ -11,6 +11,8 @@
     <string name="workout_title">Entrenamiento</string>
     <string name="workout_work">Trabajo</string>
     <string name="workout_easy">Recuperación</string>
+    <string name="workout_warm_up">Calentamiento</string>
+    <string name="workout_cool_down">Vuelta a la calma</string>
     <string name="workout_step">%1$s, %2$s</string>
     <string name="cardio_workout_done">Entrenamiento completo</string>
     <string name="workout_left">Falta</string>

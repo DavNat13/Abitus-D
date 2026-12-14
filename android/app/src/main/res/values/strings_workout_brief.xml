@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brief_continue">Continuar</string>
+    <string name="brief_minutes">Unos %1$d minutos</string>
+    <string name="brief_purpose">Para qué sirve</string>
+    <string name="brief_effort">Esfuerzo</string>
+    <string name="brief_steps">Tramos, en orden</string>
+    <string name="brief_times">%1$d veces: %2$s</string>
+    <string name="brief_prepare">Antes de empezar</string>
+    <string name="brief_prepare_body">No corras con fiebre, malestar o dolor que cambie tu forma de pisar.</string>
+    <string name="brief_prepare_gear">Calzado para correr, ropa acorde al clima y agua si hace calor.</string>
+    <string name="brief_prepare_route">Elige un recorrido plano y seguro, sin cruces que te obliguen a parar.</string>
+    <string name="brief_prepare_maximal">Es un esfuerzo máximo. Si tienes una enfermedad del corazón, presión alta, síntomas al hacer ejercicio o llevas tiempo sin entrenar, consulta antes a un profesional de la salud.</string>
+    <string name="brief_400_purpose">Mejorar la velocidad y la técnica de carrera con repeticiones cortas y recuperación entre ellas.</string>
+    <string name="brief_400_effort">Las repeticiones, 8 de 10: rápido pero igual de la primera a la última. La entrada en calor y la vuelta a la calma, 3 de 10.</string>
+    <string name="brief_1000_purpose">Subir el ritmo que puedes sostener en carreras de 5 y 10 km.</string>
+    <string name="brief_1000_effort">Las repeticiones, 7 a 8 de 10: exigente, solo puedes decir frases cortas. Recupera trotando suave o caminando.</string>
+    <string name="brief_1min_purpose">Acostumbrarte a cambios de ritmo sin necesidad de medir distancias.</string>
+    <string name="brief_1min_effort">Los minutos de trabajo, 8 de 10. En la recuperación baja hasta poder hablar.</string>
+    <string name="brief_fartlek_purpose">Jugar con el ritmo según tus sensaciones: suma variedad y resistencia sin mirar el reloj.</string>
+    <string name="brief_fartlek_effort">En los tramos vivos, 7 de 10; en los suaves, ritmo de conversación.</string>
+    <string name="brief_plan_purpose">Aumentar de a poco el tiempo que puedes correr, con caminata entre tramos cuando corresponde.</string>
+    <string name="brief_plan_effort">Ritmo de conversación, 4 a 6 de 10. Si no puedes hablar, baja el ritmo.</string>
+    <string name="brief_cooper_purpose">Medir tu resistencia: la mayor distancia que recorres en 12 minutos sirve para estimar tu VO2 máx.</string>
+    <string name="brief_cooper_effort">El máximo que puedas mantener los 12 minutos, con un ritmo parejo. Calienta 10 minutos antes.</string>
+    <string name="brief_5k_purpose">Saber tu marca actual en 5 km y predecir otros tiempos.</string>
+    <string name="brief_5k_effort">El máximo que puedas mantener los 5 km, sin salir demasiado rápido. Calienta 10 minutos antes.</string>
+</resources>
