@@ -16,11 +16,11 @@
     <string name="routine_details">Datos de la rutina</string>
     <string name="routine_exercises">Ejercicios</string>
     <string name="routine_delete_title">Eliminar rutina</string>
-    <string name="routine_delete_text">La rutina se borra de todos tus dispositivos. Los entrenamientos ya programados no se modifican.</string>
+    <string name="routine_delete_text">La rutina se borra de todos tus dispositivos y sus sesiones pendientes salen del calendario. Puedes recuperarla desde la papelera durante 30 días.</string>
     <string name="form_section_basics">Datos básicos</string>
     <string name="form_section_type">Tipo de ejercicio</string>
     <string name="program_delete_title">Eliminar programa</string>
-    <string name="program_delete_text">El programa se borra de todos tus dispositivos. Los entrenamientos ya programados no se modifican.</string>
+    <string name="program_delete_text">El programa se borra de todos tus dispositivos y sus sesiones pendientes salen del calendario. Las que ya hiciste se conservan.</string>
     <string name="home_today">Entrenamiento de hoy</string>
     <string name="home_go_train">Ir a Entrenar</string>
     <string name="home_more_today">y %1$d más hoy</string>

@@ -113,6 +113,7 @@ class RoutineRepository
                 )
             }
             schedule.apply(routine, routine.copy(deletedAt = now))
+            dao.dropOrphanedSchedule(now)
             database.groupDao().upsertRoutineGroups(
                 groups(id).map { it.copy(deletedAt = now, updatedAt = now, dirty = true) },
             )

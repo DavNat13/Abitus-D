@@ -51,7 +51,7 @@ class SyncStatusViewModel
         }
 
         fun retry() {
-            scheduler.requestSync()
+            scheduler.requestSync(now = true)
             viewModelScope.launch {
                 delay(RETRY_REFRESH_MS)
                 refresh()

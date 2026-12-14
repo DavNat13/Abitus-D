@@ -44,13 +44,18 @@ class SyncScheduler
     constructor(
         @param:ApplicationContext private val context: Context,
     ) {
-        fun requestSync() {
+        /**
+         * [now] drops a queued retry: behind one, a new request waits out its backoff (hours after
+         * a long outage). Used on app start and by "Sync now".
+         */
+        fun requestSync(now: Boolean = false) {
             val request =
                 OneTimeWorkRequestBuilder<SyncWorker>()
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                     .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, BACKOFF_SECONDS, TimeUnit.SECONDS)
                     .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE, request)
+            val policy = if (now) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.APPEND_OR_REPLACE
+            WorkManager.getInstance(context).enqueueUniqueWork(WORK_NAME, policy, request)
         }
 
         fun cancel() {

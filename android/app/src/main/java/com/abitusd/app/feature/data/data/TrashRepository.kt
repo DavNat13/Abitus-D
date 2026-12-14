@@ -1,5 +1,6 @@
 package com.abitusd.app.feature.data.data
 
+import com.abitusd.app.feature.train.data.RoutineSchedule
 import androidx.room3.withWriteTransaction
 import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.session.TrashItem
@@ -19,6 +20,7 @@ class TrashRepository
     constructor(
         private val database: AbitusDatabase,
         private val syncScheduler: SyncScheduler,
+        private val schedule: RoutineSchedule,
     ) {
         private val dao get() = database.workoutHistoryDao()
 
@@ -34,6 +36,7 @@ class TrashRepository
                 dao.trashSets(id, at)
                 dao.trashSessionExercises(id, at)
                 dao.trashSession(id, at)
+                database.planningDao().reopenScheduled(id, at)
             }
             syncScheduler.requestSync()
         }
@@ -44,6 +47,7 @@ class TrashRepository
                 dao.restoreSets(item.id, item.deletedAt, now)
                 dao.restoreSessionExercises(item.id, item.deletedAt, now)
                 dao.restoreSession(item.id, now)
+                database.planningDao().closeScheduled(item.id, now)
             }
             syncScheduler.requestSync()
         }
@@ -54,6 +58,8 @@ class TrashRepository
                 dao.restoreRoutineExercises(item.id, item.deletedAt, now)
                 dao.restoreRoutine(item.id, now)
             }
+            // Its training days come back to the calendar with it.
+            database.planningDao().routine(item.id)?.let { schedule.apply(it.copy(deletedAt = now), it) }
             syncScheduler.requestSync()
         }
 

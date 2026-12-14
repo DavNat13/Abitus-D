@@ -47,6 +47,7 @@ class ProgramRepository
                 dao.upsertProgramDays(
                     removed + keep.map { it.copy(programId = program.id, updatedAt = now, dirty = true) },
                 )
+                dao.dropOrphanedSchedule(now)
             }
             syncScheduler.requestSync()
         }
@@ -69,6 +70,8 @@ class ProgramRepository
                     )
                 }
             calendar.write(rows)
+            // A day may still point to a routine deleted since the program was written.
+            dao.dropOrphanedSchedule(System.currentTimeMillis())
         }
 
         suspend fun delete(id: String) {

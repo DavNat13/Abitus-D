@@ -25,6 +25,9 @@ class RoutineSchedule
 
         /** Adds the weeks that entered the window since the last time. */
         suspend fun refill() {
+            // Also clears what older deletions, here or on another device, left in the calendar.
+            val dropped = database.planningDao().dropOrphanedSchedule(System.currentTimeMillis())
+            if (dropped > 0) syncScheduler.requestSync()
             database.planningDao().routines().first().forEach {
                 if (active(it) != 0) write(it.id, active(it), active(it))
             }

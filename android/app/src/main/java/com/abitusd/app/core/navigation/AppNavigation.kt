@@ -33,7 +33,7 @@ class RootViewModel
             viewModelScope.launch { sessions.restore() }
             // Every sign-in (or app start with a session) syncs catalog and own data.
             viewModelScope.launch {
-                sessions.state.filterIsInstance<SessionState.SignedIn>().collect { syncScheduler.requestSync() }
+                sessions.state.filterIsInstance<SessionState.SignedIn>().collect { syncScheduler.requestSync(now = true) }
             }
         }
     }

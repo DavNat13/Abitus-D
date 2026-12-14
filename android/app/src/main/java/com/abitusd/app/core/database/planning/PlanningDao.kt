@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 /** Planning reads and writes. Every query skips soft-deleted rows unless it is for sync. */
 @Dao
-interface PlanningDao {
+interface PlanningDao : ScheduleCleanupQueries {
     @Upsert suspend fun upsertRoutines(rows: List<RoutineEntity>)
 
     @Upsert suspend fun upsertRoutineExercises(rows: List<RoutineExerciseEntity>)
