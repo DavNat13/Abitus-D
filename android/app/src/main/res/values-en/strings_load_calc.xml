@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_calc_title">Percentages and attempts</string>
+    <string name="load_calc_help">Enter a weight and the reps you did with it (1 to 10).</string>
+    <string name="load_calc_weight">Weight (kg)</string>
+    <string name="load_calc_reps">Reps</string>
+    <string name="load_calc_max">Estimated max: %1$s kg</string>
+    <string name="load_calc_attempts">Competition attempts</string>
+    <string name="load_calc_note">Orientative: a safe first attempt, a second close to your max and a third to beat it.</string>
+    <string name="load_calc_table">Percentage table</string>
+    <string name="load_calc_kg">%1$s kg</string>
+    <string name="load_calc_percent">%1$d %% of max</string>
+</resources>

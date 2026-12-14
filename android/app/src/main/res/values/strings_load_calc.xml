@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_calc_title">Porcentajes e intentos</string>
+    <string name="load_calc_help">Escribe un peso y las repeticiones que hiciste con él (de 1 a 10).</string>
+    <string name="load_calc_weight">Peso (kg)</string>
+    <string name="load_calc_reps">Repeticiones</string>
+    <string name="load_calc_max">Máximo estimado: %1$s kg</string>
+    <string name="load_calc_attempts">Intentos de competencia</string>
+    <string name="load_calc_note">Orientativo: un primer intento seguro, un segundo cercano a tu máximo y un tercero para superarlo.</string>
+    <string name="load_calc_table">Tabla de porcentajes</string>
+    <string name="load_calc_kg">%1$s kg</string>
+    <string name="load_calc_percent">%1$d %% del máximo</string>
+</resources>
