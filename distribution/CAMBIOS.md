@@ -1,5 +1,12 @@
 # Cambios de Abitus-D
 
+## 1.1.0 (en preparación)
+
+- Vista previa de plantillas y detalle de la rutina antes de entrenar.
+- Cardio: pantalla previa, mapa en vivo con cifras, descripción de cada modo y mapas según la actividad.
+- Planes de carrera de 1 km a maratón y plan de fuerza según tu equipo.
+- Aviso de valores fuera de lo habitual, porcentajes e intentos, y aviso de cambios que el servidor no aceptó.
+
 ## 1.0.0 (en preparación)
 
 Primera versión para el grupo de amigos.
