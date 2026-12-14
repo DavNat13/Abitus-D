@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_title">New version %1$s available</string>
-    <string name="update_note">Downloaded from Drive: tap to see the page with the link</string>
+    <string name="update_note">Tap to open the Drive folder and download it</string>
     <string name="crash_title">Report of the last error</string>
     <string name="crash_note">Tap to send it to support by email. It only holds the version and where the app failed, none of your data.</string>
     <string name="crash_subject">Abitus-D error report</string>

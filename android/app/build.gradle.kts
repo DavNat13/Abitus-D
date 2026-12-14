@@ -43,6 +43,12 @@ android {
     require(esriKey.all { it.isLetterOrDigit() || it in "._-" }) { "abitusd.esriKey has unexpected characters" }
     defaultConfig.buildConfigField("String", "ESRI_KEY", "\"$esriKey\"")
 
+    // Shared folder with the APK (abitusd.downloadUrl). Kept out of the public repository; without it
+    // the update notice opens the release page.
+    val downloadUrl = providers.gradleProperty("abitusd.downloadUrl").orNull.orEmpty()
+    require(downloadUrl.all { it.isLetterOrDigit() || it in ":/._-?=&" }) { "abitusd.downloadUrl is not a plain link" }
+    defaultConfig.buildConfigField("String", "DOWNLOAD_URL", "\"$downloadUrl\"")
+
     buildTypes {
         debug {
             // Emulator alias of the development machine; cleartext allowed only in debug.

@@ -90,4 +90,6 @@
     <string name="plan_session_name">Plan %1$s, semana %2$d, sesión %3$d</string>
     <string name="plan_active">Plan: %1$s</string>
     <string name="plan_days_hint">Elige entre 2 y 5. Deja al menos un día de descanso entre las salidas exigentes.</string>
+    <string name="plan_reach_too_short">Con tu ritmo actual la salida más larga no llegaría ni a la mitad de esta distancia, así que no ofrecemos este plan. Completa antes una distancia menor.</string>
+    <string name="plan_reach_short">Tu salida más larga quedará bastante por debajo de la distancia de la carrera. Considera empezar por una distancia menor o caminar tramos.</string>
 </resources>

@@ -3,12 +3,14 @@ import { z } from 'zod';
 
 const isoDate = z.iso.date();
 const updatedAt = z.iso.datetime({ offset: true });
-// Migration 031. Optional without default: a 1.0 client omits it and must not clear it.
+// Migration 031. The app never clears a plan key, so null means "I do not have it" (a 1.0 client,
+// or a phone that pulled the day before upgrading) and must not erase the stored one.
 const cardioKey = z
   .string()
   .regex(/^p1\.[0-9a-z.]{1,40}$/)
   .nullable()
-  .optional();
+  .optional()
+  .transform((key) => key ?? undefined);
 
 export const calendarSchemas = {
   scheduled_workouts: z.strictObject({

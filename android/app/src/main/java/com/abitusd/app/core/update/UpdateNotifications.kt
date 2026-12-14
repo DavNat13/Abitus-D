@@ -8,6 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.content.edit
+import com.abitusd.app.BuildConfig
 import com.abitusd.app.R
 import com.abitusd.app.core.timer.canNotify
 import com.abitusd.app.core.timer.notifyIfAllowed
@@ -39,7 +40,7 @@ object UpdateNotifications {
             PendingIntent.getActivity(
                 context,
                 ID,
-                Intent(Intent.ACTION_VIEW, Uri.parse(update.url)),
+                Intent(Intent.ACTION_VIEW, Uri.parse(downloadPage(update))),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         val text = context.getString(R.string.update_note)
@@ -58,3 +59,6 @@ object UpdateNotifications {
         prefs.edit { putString(NOTIFIED, update.version) }
     }
 }
+
+/** The shared folder when this build has one, else the release page. */
+internal fun downloadPage(update: AvailableUpdate): String = BuildConfig.DOWNLOAD_URL.ifBlank { update.url }

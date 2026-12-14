@@ -22,7 +22,13 @@ class PlanRepository
         /** Replaces whatever was pending; days already done stay as history. */
         suspend fun accept(sessions: List<DatedSession>) {
             cancel()
-            calendar.write(
+            val done =
+                days
+                    .first()
+                    .filter { it.status != PLANNED }
+                    .map { it.id }
+                    .toSet()
+            val rows =
                 sessions.map {
                     ScheduledWorkoutEntity(
                         id = UUID.nameUUIDFromBytes("cardio|${it.key}|${it.date}".toByteArray()).toString(),
@@ -30,8 +36,8 @@ class PlanRepository
                         cardioKey = it.key,
                         updatedAt = 0,
                     )
-                },
-            )
+                }
+            calendar.write(rows.filterNot { it.id in done })
         }
 
         suspend fun cancel() {

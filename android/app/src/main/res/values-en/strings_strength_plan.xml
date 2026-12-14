@@ -13,4 +13,6 @@
     <string name="tpl_adapt">Adapt to my equipment</string>
     <string name="tpl_adapted">Adapted to your equipment.</string>
     <string name="tpl_own_no_pull">Without a bar, bands or dumbbells this plan hardly trains your back. Add what you have to your profile.</string>
+    <string name="tpl_adapt_none">With your equipment a routine would be left empty, so it cannot be adapted.</string>
+    <string name="tpl_days_taken">You already have routines on some of those days. The new ones are not placed on taken days; you can pick them in each routine.</string>
 </resources>

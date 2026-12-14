@@ -20,3 +20,10 @@ Pedido del autor (2026-12-14): planes para 1, 2, 3, 5, 6, 7, 8, 10, 12, 15, 18 k
 - NHS Couch to 5K (correr y caminar, descansos) y OMS (actividad semanal y fuerza).
 
 Los factores de ritmo y las distancias pico son criterio propio: **pendientes de revisión de un entrenador** (regla 16).
+
+## Límites de seguridad (revisión del 2026-12-14)
+
+- Desde 15 km: si la salida más larga queda bajo el 50 % de la distancia, el plan no se ofrece; bajo el 70 % avisa (`PlanReach.kt`).
+- Nunca dos semanas seguidas en la salida más larga.
+- La carrera se mueve a la fecha objetivo cuando hay margen.
+- Criterio propio, pendiente de revisión de un entrenador.

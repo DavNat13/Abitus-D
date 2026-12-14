@@ -27,4 +27,15 @@ class PlanCalendarTest {
         assertEquals(today, PlanCalendar.start(today, today.plusWeeks(1), weeks))
         assertEquals(today, PlanCalendar.start(today, null, weeks))
     }
+
+    @Test
+    fun `the race falls on the target date when there is room`() {
+        val today = LocalDate.of(2026, 12, 14)
+        val days = PlanCalendar.defaultDays(3)
+        val weeks = RunningPlan.weeks(spec).size
+        val target = today.plusWeeks(weeks + 3L).plusDays(6)
+        val dated = PlanCalendar.dates(spec, days, PlanCalendar.start(today, target, weeks), target)
+        assertEquals(target, dated.last().date)
+        assertTrue(dated.zipWithNext().all { (a, b) -> a.date.isBefore(b.date) })
+    }
 }

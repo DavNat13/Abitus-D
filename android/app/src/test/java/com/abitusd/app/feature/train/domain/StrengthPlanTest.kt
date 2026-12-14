@@ -118,6 +118,15 @@ class StrengthPlanTest {
     }
 
     @Test
+    fun `bodyweight exercises never get heavy low reps`() {
+        inputs.forEach { input ->
+            exercises(StrengthPlan.build(input, catalog))
+                .filter { catalog.getValue(it.slug) == setOf("bodyweight") && !StrengthSlots.timed(it.slug) }
+                .forEach { assertTrue("${it.slug} $input", it.repsMin >= 8) }
+        }
+    }
+
+    @Test
     fun `gear from the profile uses the catalog names`() {
         assertEquals(
             setOf("bodyweight", "bands", "dumbbell"),

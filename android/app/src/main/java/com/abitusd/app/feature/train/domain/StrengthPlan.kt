@@ -64,34 +64,27 @@ object StrengthPlan {
                                 slot?.slugs?.firstOrNull { it !in used && StrengthSlots.fits(it, available, catalog) }
                             other?.let {
                                 used += it
-                                planned.withSlug(it, catalog[it] == setOf("bodyweight"))
+                                planned.withSlug(it).easedIf(catalog[it] == BODYWEIGHT)
                             }
                         }
                     routine.copy(exercises = exercises)
                 },
         )
 
-    /** Heavy low-rep schemes make no sense on a bodyweight stand-in. */
-    private fun TemplateExercise.withSlug(
-        other: String,
-        bodyweight: Boolean,
-    ) = when {
-        StrengthSlots.timed(other) -> {
-            copy(slug = other, repsMin = TIMED_MIN, repsMax = TIMED_MAX)
+    private fun TemplateExercise.withSlug(other: String) =
+        when {
+            StrengthSlots.timed(other) -> copy(slug = other, repsMin = TIMED_MIN, repsMax = TIMED_MAX)
+            StrengthSlots.timed(slug) -> copy(slug = other, repsMin = REPS_MIN, repsMax = REPS_MAX)
+            else -> copy(slug = other)
         }
 
-        bodyweight && repsMin < REPS_MIN -> {
-            copy(slug = other, repsMin = REPS_MIN, repsMax = REPS_MAX, restSeconds = BASE_REST)
+    /** Heavy low-rep schemes with long rests make no sense with only bodyweight. */
+    private fun TemplateExercise.easedIf(bodyweight: Boolean) =
+        if (bodyweight && !StrengthSlots.timed(slug) && repsMin < REPS_MIN) {
+            copy(repsMin = REPS_MIN, repsMax = REPS_MAX, restSeconds = BASE_REST)
+        } else {
+            this
         }
-
-        StrengthSlots.timed(slug) -> {
-            copy(slug = other, repsMin = REPS_MIN, repsMax = REPS_MAX)
-        }
-
-        else -> {
-            copy(slug = other)
-        }
-    }
 
     private fun fill(
         slots: List<Slot>,
@@ -110,7 +103,7 @@ object StrengthPlan {
             .mapNotNull { slot ->
                 slot.slugs
                     .firstOrNull { it !in used && StrengthSlots.fits(it, input.available, catalog) }
-                    ?.let { used.add(it).run { exercise(it, slot.main, input) } }
+                    ?.let { used.add(it).run { exercise(it, slot.main, input).easedIf(catalog[it] == BODYWEIGHT) } }
             }.take(count)
     }
 
@@ -131,6 +124,7 @@ object StrengthPlan {
         }
     }
 
+    private val BODYWEIGHT = setOf("bodyweight")
     private const val TIMED_MIN = 30
     private const val TIMED_MAX = 45
     private const val REPS_MIN = 8

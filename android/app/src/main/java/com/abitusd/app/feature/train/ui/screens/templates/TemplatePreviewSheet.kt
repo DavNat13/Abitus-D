@@ -40,6 +40,9 @@ internal fun TemplatePreviewSheet(
         if (open.care) {
             StatusBanner(stringResource(R.string.tpl_own_care), StatusKind.Warning, icon = InfoIcons.Warning)
         }
+        if (open.daysTaken) {
+            StatusBanner(stringResource(R.string.tpl_days_taken), StatusKind.Warning, icon = InfoIcons.Warning)
+        }
         if (open.noPull) {
             StatusBanner(stringResource(R.string.tpl_own_no_pull), StatusKind.Warning, icon = InfoIcons.Warning)
         }

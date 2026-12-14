@@ -111,7 +111,8 @@ const toCamel = (key: string): string =>
 export function toColumns(row: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(row)) {
-    if (key !== 'id' && key !== 'updatedAt') out[toSnake(key)] = value;
+    // An undefined value is a column the client did not send: it is left as it is.
+    if (key !== 'id' && key !== 'updatedAt' && value !== undefined) out[toSnake(key)] = value;
   }
   return out;
 }

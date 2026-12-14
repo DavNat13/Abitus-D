@@ -43,6 +43,13 @@ describe('sync of running plan days', () => {
     expect(await stored(id)).toMatchObject({ cardioKey: 'p1.5.f.0.3.n.0.0' });
   });
 
+  it('keeps the plan key when an upgraded phone that never received it sends null', async () => {
+    const id = randomUUID();
+    await push(day(id, '2026-11-22T10:00:00Z', { cardioKey: 'p1.5.f.0.3.n.0.0' }));
+    await push(day(id, '2026-11-22T11:00:00Z', { cardioKey: null }));
+    expect(await stored(id)).toMatchObject({ cardioKey: 'p1.5.f.0.3.n.0.0' });
+  });
+
   it('rejects a key that is not a plan session', async () => {
     const id = randomUUID();
     await push(day(id, '2026-11-22T10:00:00Z', { cardioKey: "x'; drop table" }));

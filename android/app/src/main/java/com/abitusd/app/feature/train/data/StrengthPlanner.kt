@@ -50,13 +50,18 @@ class StrengthPlanner
             if (p.place == null && p.equipment.isBlank()) {
                 0
             } else {
-                StrengthPlan.missing(template, available(p), catalog(template))
+                val known = catalog(template)
+                if (known.isEmpty()) 0 else StrengthPlan.missing(template, available(p), known)
             }
 
+        /** Null when some routine would be left without exercises. */
         suspend fun adapt(
             template: PlanTemplate,
             p: AthleteProfileEntity,
-        ): PlanTemplate = StrengthPlan.adapt(template, available(p), catalog(template))
+        ): PlanTemplate? =
+            StrengthPlan
+                .adapt(template, available(p), catalog(template))
+                .takeIf { plan -> plan.routines.all { it.exercises.isNotEmpty() } }
 
         private fun available(p: AthleteProfileEntity) = StrengthGear.available(p.place, p.equipment)
 

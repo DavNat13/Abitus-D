@@ -90,4 +90,6 @@
     <string name="plan_session_name">%1$s plan, week %2$d, session %3$d</string>
     <string name="plan_active">Plan: %1$s</string>
     <string name="plan_days_hint">Pick 2 to 5. Keep a rest day between demanding runs.</string>
+    <string name="plan_reach_too_short">At your current pace the longest run would not reach half of this distance, so this plan is not offered. Complete a shorter distance first.</string>
+    <string name="plan_reach_short">Your longest run will stay well below the race distance. Consider a shorter goal first, or walk parts of it.</string>
 </resources>

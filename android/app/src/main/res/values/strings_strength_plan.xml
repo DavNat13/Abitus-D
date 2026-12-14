@@ -13,4 +13,6 @@
     <string name="tpl_adapt">Adaptar a mi equipo</string>
     <string name="tpl_adapted">Adaptada a tu equipo.</string>
     <string name="tpl_own_no_pull">Sin barra, bandas ni mancuernas este plan casi no trabaja la espalda. Añade a tu perfil lo que tengas.</string>
+    <string name="tpl_adapt_none">Con tu equipo alguna rutina quedaría vacía, así que no se puede adaptar.</string>
+    <string name="tpl_days_taken">Ya tienes rutinas en algunos de esos días. Las nuevas no se ponen en los días ocupados; puedes elegirlos en cada rutina.</string>
 </resources>

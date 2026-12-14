@@ -29,6 +29,8 @@ data class OpenTemplate(
     val adapted: Boolean = false,
     /** Own plan with nothing that trains pulling. */
     val noPull: Boolean = false,
+    /** Some of its days already have a routine; those are created without a day. */
+    val daysTaken: Boolean = false,
 )
 
 /** Templates screen: preview first, create only on confirmation. */
@@ -82,6 +84,11 @@ class TemplatesViewModel
             viewModelScope.launch {
                 val profile = planner.profile()
                 val template = planner.adapt(current.preview.template, profile)
+                if (template == null) {
+                    mutableMessage.value = R.string.tpl_adapt_none
+                    mutableOpen.value = null
+                    return@launch
+                }
                 mutableOpen.value = opened(template, care = planner.needsCare(profile), adapted = true)
             }
         }
@@ -101,7 +108,14 @@ class TemplatesViewModel
             care = care,
             missing = missing,
             adapted = adapted,
+            daysTaken = daysTaken(template),
         )
+
+        private suspend fun daysTaken(template: PlanTemplate): Boolean {
+            if (template.weeks > 0) return false
+            val busy = installer.busyDays()
+            return template.schedule.any { (day, _) -> busy and (1 shl day) != 0 }
+        }
 
         fun dismiss() {
             mutableOpen.value = null

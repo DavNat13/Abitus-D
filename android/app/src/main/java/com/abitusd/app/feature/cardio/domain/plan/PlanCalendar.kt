@@ -35,16 +35,23 @@ object PlanCalendar {
         return if (spare > 0) today.plusWeeks(spare) else today
     }
 
-    /** One date per session, in order, on the chosen weekdays from [from]. */
+    /** One date per session, on the chosen weekdays from [from]; the race moves to [race] if later. */
     fun dates(
         spec: PlanSpec,
         days: Set<DayOfWeek>,
         from: LocalDate,
+        race: LocalDate? = null,
     ): List<DatedSession> {
         require(days.size == spec.days)
         val dates = generateSequence(from) { it.plusDays(1) }.filter { it.dayOfWeek in days }.iterator()
-        return RunningPlan.weeks(spec).flatMapIndexed { week, sessions ->
-            sessions.indices.map { DatedSession(dates.next(), spec.key(week, it)) }
-        }
+        val dated =
+            RunningPlan.weeks(spec).flatMapIndexed { week, sessions ->
+                sessions.indices.map { DatedSession(dates.next(), spec.key(week, it)) }
+            }
+        val end = dated.last().date
+        if (race == null || race.isBefore(end)) return dated
+        val shift = ChronoUnit.WEEKS.between(end, race)
+        val moved = dated.map { it.copy(date = it.date.plusWeeks(shift)) }
+        return moved.dropLast(1) + moved.last().copy(date = race)
     }
 }

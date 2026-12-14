@@ -54,7 +54,7 @@ fun UpdateRow(viewModel: UpdateViewModel = hiltViewModel()) {
             stringResource(R.string.update_title, available.version),
             supporting = stringResource(R.string.update_note),
             icon = AppIcons.Sync,
-            onClick = { open(context, available.url) },
+            onClick = { open(context, downloadPage(available)) },
         )
     }
 }

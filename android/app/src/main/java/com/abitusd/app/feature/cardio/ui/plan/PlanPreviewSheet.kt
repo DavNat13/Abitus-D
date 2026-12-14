@@ -20,6 +20,7 @@ import com.abitusd.app.feature.cardio.domain.plan.DatedSession
 import com.abitusd.app.feature.cardio.domain.plan.PlanCalendar
 import com.abitusd.app.feature.cardio.domain.plan.PlanMetrics
 import com.abitusd.app.feature.cardio.domain.plan.PlanPaces
+import com.abitusd.app.feature.cardio.domain.plan.PlanReach
 import com.abitusd.app.feature.cardio.domain.plan.RunningPlan
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -35,10 +36,14 @@ internal fun PlanPreviewSheet(
     onAccept: (List<DatedSession>) -> Unit,
 ) {
     val spec = answers.spec(profile)
+    val reach = PlanReach.of(spec)
     val weeks = remember(spec) { RunningPlan.weeks(spec) }
     val today = LocalDate.now()
     val start = PlanCalendar.start(today, answers.target, weeks.size)
-    val dated = remember(spec, answers.weekdays, start) { PlanCalendar.dates(spec, answers.weekdays, start) }
+    val dated =
+        remember(spec, answers.weekdays, start, answers.target) {
+            PlanCalendar.dates(spec, answers.weekdays, start, answers.target)
+        }
     val end = dated.last().date
     val paces = PlanPaces(spec.pace)
     val amounts = weeks.map { PlanMetrics.week(it, paces) }
@@ -55,10 +60,15 @@ internal fun PlanPreviewSheet(
         footer = {
             ButtonRow(
                 first = { AppButton(stringResource(R.string.common_cancel), onDismiss, it, AppButtonStyle.Secondary) },
-                second = { AppButton(stringResource(R.string.plan_accept), { onAccept(dated) }, it) },
+                second = {
+                    val offered = reach != PlanReach.TOO_SHORT
+                    AppButton(stringResource(R.string.plan_accept), { onAccept(dated) }, it, enabled = offered)
+                },
             )
         },
     ) {
+        if (reach == PlanReach.TOO_SHORT) Warning(R.string.plan_reach_too_short)
+        if (reach == PlanReach.SHORT) Warning(R.string.plan_reach_short)
         PlanText(stringResource(R.string.plan_summary, weeks.size, spec.days))
         PlanText(stringResource(R.string.plan_starts, planDate(dated.first().date), planDate(end)))
         PlanText(stringResource(R.string.plan_rest, rest), soft = true)

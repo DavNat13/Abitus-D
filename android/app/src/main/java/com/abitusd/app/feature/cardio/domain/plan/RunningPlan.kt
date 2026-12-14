@@ -68,10 +68,12 @@ object RunningPlan {
     ): List<Double> {
         val least = PlanShape.minWeeks(spec.distance) - done - PlanShape.taper(spec.distance).size - 1
         val floor = maxOf(least, if (spec.improve) IMPROVE_WEEKS else 1)
-        var long = startKm.coerceIn(minOf(1.0, peak), peak)
+        var long = startKm.coerceIn(minOf(1.0, peak), maxOf(minOf(1.0, peak), peak * START_SHARE))
         val longs = mutableListOf<Double>()
         while ((long < peak || longs.size < floor) && longs.size < MAX_BUILD) {
-            if (longs.size % CUT_EVERY == CUT_EVERY - 1 && long < peak) {
+            val climbing = long < peak && longs.size % CUT_EVERY == CUT_EVERY - 1
+            // A week that rounds to the peak counts as the peak: the next one is lighter.
+            if (climbing || (longs.lastOrNull() ?: 0.0) > peak - ROUNDING) {
                 longs += long * CUT
             } else {
                 val step = (long * GROWTH).coerceIn(MIN_STEP, MAX_STEP) * (if (spec.gentle) GENTLE else 1.0)
@@ -123,6 +125,8 @@ object RunningPlan {
     private const val MAX_BUILD = 40
     private const val CUT_EVERY = 4
     private const val CUT = 0.75
+    private const val ROUNDING = 0.25
+    private const val START_SHARE = 0.75
     private const val GROWTH = 0.1
     private const val MIN_STEP = 0.75
     private const val MAX_STEP = 1.5
