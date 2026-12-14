@@ -1,8 +1,5 @@
 package com.abitusd.app
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import android.app.Application
 import android.content.Context
 import androidx.hilt.work.HiltWorkerFactory
@@ -10,6 +7,9 @@ import androidx.work.Configuration
 import com.abitusd.app.core.i18n.AppLanguage
 import com.abitusd.app.core.timer.RestNotifications
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Application entry. WorkManager uses Hilt to build workers (on-demand initialization). */
@@ -37,6 +37,10 @@ class AbitusApp :
         // Created up front so Settings can open its system page before the first activity.
         com.abitusd.app.feature.cardio.data.CardioNotifications
             .createChannel(this)
+        com.abitusd.app.core.update.UpdateNotifications
+            .createChannel(this)
+        com.abitusd.app.core.update.UpdateWorker
+            .schedule(this)
         com.abitusd.app.core.timer.DayReminders
             .arm(this)
         // Adds to the calendar the weeks that entered the window since the last start.

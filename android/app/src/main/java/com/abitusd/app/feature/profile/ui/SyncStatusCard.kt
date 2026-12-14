@@ -21,6 +21,7 @@ import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.component.SectionCard
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppTheme
+import com.abitusd.app.core.sync.RejectedChanges
 import com.abitusd.app.core.sync.SyncEngine
 import com.abitusd.app.core.sync.SyncScheduler
 import com.abitusd.app.core.sync.SyncTableAdapter
@@ -33,6 +34,7 @@ import javax.inject.Inject
 data class SyncStatus(
     val pending: Int = 0,
     val lastAt: Long? = null,
+    val rejected: Int = 0,
 )
 
 @HiltViewModel
@@ -47,7 +49,8 @@ class SyncStatusViewModel
 
         suspend fun refresh() {
             val pending = adapters.sumOf { it.pending().size }
-            status.value = SyncStatus(pending, syncState.get(SyncEngine.LAST_SYNC_KEY)?.toLongOrNull())
+            val rejected = RejectedChanges.count(syncState.get(SyncEngine.REJECTED_KEY))
+            status.value = SyncStatus(pending, syncState.get(SyncEngine.LAST_SYNC_KEY)?.toLongOrNull(), rejected)
         }
 
         fun retry() {
@@ -91,6 +94,14 @@ fun SyncStatusCard(viewModel: SyncStatusViewModel = hiltViewModel()) {
             supporting = last?.let { stringResource(R.string.sync_last, it) } ?: stringResource(R.string.sync_never),
             icon = if (s.pending > 0) AppIcons.Offline else AppIcons.Success,
         )
+        if (s.rejected > 0) {
+            GroupDivider()
+            GroupRow(
+                pluralStringResource(R.plurals.sync_rejected, s.rejected, s.rejected),
+                supporting = stringResource(R.string.sync_rejected_hint),
+                icon = AppIcons.Error,
+            )
+        }
         GroupDivider()
         GroupRow(stringResource(R.string.sync_retry), icon = AppIcons.Sync, onClick = viewModel::retry)
     }

@@ -38,6 +38,10 @@ class SyncEngine
             for (batch in pending.chunked(BATCH)) {
                 val result = apiCall { api.push(PushRequest(batch.map { it.second.change })) }
                 if (result !is ApiResult.Success) return !result.needsRetry()
+                val refused = result.value.rejected.map { it.id }
+                val stored = syncState.get(REJECTED_KEY)
+                val merged = RejectedChanges.merge(stored, result.value.accepted, refused)
+                syncState.put(SyncStateEntity(REJECTED_KEY, merged))
                 val handled = (result.value.accepted + result.value.rejected.map { it.id }).toSet()
                 batch
                     .filter { (_, p) -> p.id in handled }
@@ -64,6 +68,7 @@ class SyncEngine
 
         companion object {
             const val LAST_SYNC_KEY = "last_sync_at"
+            const val REJECTED_KEY = "rejected_ids"
             private const val BATCH = 200
             private const val CURSOR_KEY = "pull_cursor"
         }

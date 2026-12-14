@@ -1,7 +1,9 @@
 package com.abitusd.app.feature.data.domain
 
+import com.abitusd.app.core.database.planning.GroupKind
 import com.abitusd.app.core.database.planning.RoutineEntity
 import com.abitusd.app.core.database.planning.RoutineExerciseEntity
+import com.abitusd.app.core.database.planning.RoutineGroupEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
@@ -44,5 +46,19 @@ class RoutineFileTest {
         assertNull(back.exercises[1].targetRpe)
         assertNull(RoutineFile.decode("{\"name\":\"x\",\"exercises\":[]}", emptySet()))
         assertNull(RoutineFile.decode("no json", emptySet()))
+    }
+
+    @Test
+    fun `supersets and amrap travel with the routine and unknown kinds are dropped`() {
+        val routine = RoutineEntity("r", "A", updatedAt = 0)
+        val groups =
+            listOf(
+                RoutineGroupEntity("g1", "r", "A", GroupKind.AMRAP, rounds = 5, timeCapS = 600, updatedAt = 0),
+                RoutineGroupEntity("g2", "r", "B", "other", updatedAt = 0),
+            )
+        val back = RoutineFile.decode(RoutineFile.encode(routine, emptyList(), emptyMap(), groups), emptySet())!!
+        assertEquals(listOf("A"), back.groups.map { it.code })
+        assertEquals(600, back.groups.single().timeCapS)
+        assertEquals(back.routine.id, back.groups.single().routineId)
     }
 }

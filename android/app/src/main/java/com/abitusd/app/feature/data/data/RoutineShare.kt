@@ -57,7 +57,9 @@ class RoutineShare
                         ).trim('-')
                         .ifEmpty { "rutina" }
                         .take(MAX_FILE)
-                File(dir, "$safe.abitus-rutina.json").apply { writeText(RoutineFile.encode(routine, exercises, names)) }
+                File(dir, "$safe.abitus-rutina.json").apply {
+                    writeText(RoutineFile.encode(routine, exercises, names, routines.groups(routineId)))
+                }
             }
 
         /** Adds the routine in [uri] unless the same routine (name and exercises) is already here. */
@@ -81,7 +83,7 @@ class RoutineShare
                 if (sameName.any { r -> routines.exercisesOnce(r.id).map { it.exerciseId } == wanted }) {
                     return@withContext RoutineImportResult.AlreadyThere(parsed.routine.name)
                 }
-                routines.save(parsed.routine, parsed.exercises)
+                routines.save(parsed.routine, parsed.exercises, parsed.groups)
                 RoutineImportResult.Added(parsed.routine.name, parsed.skipped)
             }
 
