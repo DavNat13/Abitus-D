@@ -143,8 +143,7 @@ object AppIcons {
     @DrawableRes val Theme = R.drawable.ic_contrast
 
     @DrawableRes val Distance = R.drawable.ic_straighten
-
     @DrawableRes val Week = R.drawable.ic_calendar_view_week
-
     @DrawableRes val OwnExercise = R.drawable.ic_account_circle
+    @DrawableRes val CheckCircle = R.drawable.ic_check_circle
 }

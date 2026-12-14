@@ -10,6 +10,7 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.EmptyState
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.feature.progress.ui.EvaluationsTab
+import com.abitusd.app.feature.progress.ui.GoalsTab
 import com.abitusd.app.feature.progress.ui.ProgressExercise
 import com.abitusd.app.feature.progress.ui.ProgressRecords
 import com.abitusd.app.feature.progress.ui.ProgressState
@@ -74,6 +75,10 @@ private fun AnalysisContent(
 
         ProgressSection.TRENDS -> {
             ProgressTrends(s, viewModel::isStagnant) { actions.onOpen(ProgressTarget(ProgressSection.EXERCISES, it)) }
+        }
+
+        ProgressSection.GOALS -> {
+            GoalsTab(s)
         }
 
         else -> {

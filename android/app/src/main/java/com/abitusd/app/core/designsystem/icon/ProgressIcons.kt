@@ -16,6 +16,8 @@ object ProgressIcons {
 
     @DrawableRes val Records = R.drawable.ic_star
 
+    @DrawableRes val Goals = R.drawable.ic_check_circle
+
     @DrawableRes val Habits = R.drawable.ic_flag
 
     @DrawableRes val Load = R.drawable.ic_speed

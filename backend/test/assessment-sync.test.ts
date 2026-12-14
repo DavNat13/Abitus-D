@@ -66,6 +66,21 @@ describe('phase 6b sync: tags, assessments and pauses', () => {
     expect(await pull('training_pauses', p.id)).toMatchObject(p);
   });
 
+  it('round trips a dated goal and rejects a target that is not positive', async () => {
+    const g = {
+      id: randomUUID(),
+      exerciseId: randomUUID(),
+      target: 100,
+      startValue: 82.5,
+      startedOn: '2026-11-30',
+      dueOn: '2027-02-22',
+      updatedAt,
+    };
+    expect((await push('goals', g)).json<PushResult>().accepted).toContain(g.id);
+    expect(await pull('goals', g.id)).toMatchObject(g);
+    expect((await push('goals', { ...g, id: randomUUID(), target: 0 })).statusCode).toBe(400);
+  });
+
   it('keeps session tags and defaults them for older clients', async () => {
     const base = {
       routineId: null,

@@ -17,6 +17,7 @@ enum class ProgressSection(
     EXERCISES(R.string.progress_tab_exercises, R.string.pg_sec_exercises_sub, ProgressIcons.Exercises),
     TRENDS(R.string.pg_sec_trends, R.string.pg_sec_trends_sub, ProgressIcons.Trends),
     RECORDS(R.string.progress_records, R.string.pg_sec_records_sub, ProgressIcons.Records),
+    GOALS(R.string.goals_title, R.string.goals_sub, ProgressIcons.Goals),
     HABITS(R.string.pg_sec_habits, R.string.pg_sec_habits_sub, ProgressIcons.Habits),
     LOAD(R.string.pg_sec_load, R.string.pg_sec_load_sub, ProgressIcons.Load),
     HISTORY(R.string.workout_history, R.string.pg_sec_history_sub, ProgressIcons.History),

@@ -42,6 +42,7 @@ class LocalDataCleaner
                 clearAssessments()
                 clearPauses()
             }
+            database.goalDao().clear()
             database.cardioDao().run {
                 clearActive()
                 clearPoints()

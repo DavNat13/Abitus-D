@@ -43,6 +43,16 @@ export const progressSchemas = {
     reason: z.string().max(80),
     updatedAt: z.iso.datetime({ offset: true }),
   }),
+  // Dated goals; the order of the two dates is enforced by the database check constraint.
+  goals: z.strictObject({
+    id: z.uuid(),
+    exerciseId: z.uuid(),
+    target: z.number().gt(0).max(100_000),
+    startValue: z.number().min(0).max(100_000),
+    startedOn: z.iso.date(),
+    dueOn: z.iso.date(),
+    updatedAt: z.iso.datetime({ offset: true }),
+  }),
 } as const;
 
 export const PROGRESS_NUMERIC_COLUMNS = [

@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
 import com.abitusd.app.feature.progress.data.ExerciseAnalysis
 import com.abitusd.app.feature.progress.domain.BodyTrends
+import com.abitusd.app.feature.progress.ui.GoalsViewModel
 import com.abitusd.app.feature.progress.ui.HabitsViewModel
 import com.abitusd.app.feature.progress.ui.LoadViewModel
 import com.abitusd.app.feature.progress.ui.MeasurementsViewModel
@@ -33,6 +34,7 @@ private fun trainingMetas(
     val habits by hiltViewModel<HabitsViewModel>().state.collectAsStateWithLifecycle()
     val load by hiltViewModel<LoadViewModel>().state.collectAsStateWithLifecycle()
     val history by hiltViewModel<HistoryViewModel>().items.collectAsStateWithLifecycle()
+    val goals by hiltViewModel<GoalsViewModel>().goals.collectAsStateWithLifecycle()
     val sessions = s.thisWeek?.sessions ?: 0
     val record = ProgressHomeFacts.bestRecord(s.analyses)
     val percent = load.planWeek.percent
@@ -55,6 +57,8 @@ private fun trainingMetas(
                 record?.let { stringResource(R.string.pg_tile_records, it.name, kg(it.records.bestE1rm ?: 0.0)) }
                     ?: stringResource(R.string.pg_tile_records_none)
             ),
+        ProgressSection.GOALS to
+            if (goals.isEmpty()) stringResource(R.string.goals_tile_none) else count(R.plurals.goals_tile, goals.size),
         ProgressSection.HABITS to
             (
                 habits.streaks?.let { stringResource(R.string.pg_tile_habits, it.thisWeek, it.goal) }

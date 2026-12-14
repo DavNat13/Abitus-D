@@ -44,6 +44,7 @@ fun ProgressSectionScreen(
             ProgressSection.TRENDS,
             ProgressSection.RECORDS,
             ProgressSection.ASSESS,
+            ProgressSection.GOALS,
             -> {
                 AnalysisSection(target, actions)
             }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goals_title">Goals</string>
+    <string name="goals_sub">A dated mark for each exercise</string>
+    <string name="goals_empty">You have no goals yet.</string>
+    <string name="goals_new">New goal</string>
+    <string name="goals_note">The route is a straight line from your starting mark. It is the app\'s own reference, not a prescription.</string>
+    <string name="goals_remove">Remove goal</string>
+    <string name="goals_remove_title">Remove this goal</string>
+    <string name="goals_remove_body">Your workouts are not deleted.</string>
+    <string name="goals_values">%1$s of %2$s</string>
+    <string name="goals_on_track">On track</string>
+    <string name="goals_behind">Behind</string>
+    <string name="goals_achieved">Achieved</string>
+    <string name="goals_expired">Past date</string>
+    <string name="goals_due">Date: %1$s.</string>
+    <string name="goals_pace">By today %1$s was expected. You need to add %2$s per week.</string>
+    <string name="goals_rate_reps">%1$.1f reps</string>
+    <string name="goals_rate_seconds">%1$.1f s</string>
+    <string name="goals_save">Save goal</string>
+    <string name="goals_now">Your current mark: %1$s</string>
+    <string name="goals_target_kg">Target: estimated 1RM (kg)</string>
+    <string name="goals_target_reps">Target: reps</string>
+    <string name="goals_target_seconds">Target: seconds</string>
+    <string name="goals_weeks">Weeks to get there</string>
+    <string name="goals_above_now">The target must be above your current mark.</string>
+    <string name="goals_hard_pace">That is a fast pace: adding more than 2 % a week is rarely kept up. You can save it anyway or allow more weeks.</string>
+    <string name="goals_info_1">Each goal compares your best mark of the last 4 weeks with the planned route.</string>
+    <string name="goals_info_2">For lifting the mark is the estimated 1RM; for bodyweight work, reps or time.</string>
+    <plurals name="goals_weeks_left">
+        <item quantity="one">%1$d week left.</item>
+        <item quantity="other">%1$d weeks left.</item>
+    </plurals>
+    <plurals name="goals_tile">
+        <item quantity="one">%1$d goal</item>
+        <item quantity="other">%1$d goals</item>
+    </plurals>
+    <string name="goals_tile_none">None yet</string>
+</resources>

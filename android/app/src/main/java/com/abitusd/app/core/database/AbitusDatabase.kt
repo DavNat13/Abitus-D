@@ -51,6 +51,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.progress.BodyMeasurementEntity::class,
         com.abitusd.app.core.database.progress.AssessmentEntity::class,
         com.abitusd.app.core.database.progress.TrainingPauseEntity::class,
+        com.abitusd.app.core.database.progress.GoalEntity::class,
         DisciplineEntity::class,
         DisciplineTextEntity::class,
         MuscleGroupEntity::class,
@@ -82,7 +83,7 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         com.abitusd.app.core.database.cardio.ActiveWeatherEntity::class,
         com.abitusd.app.core.database.cardio.ShoeEntity::class,
     ],
-    version = 24,
+    version = 25,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
@@ -91,7 +92,8 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
         AutoMigration(from = 10, to = 11), AutoMigration(from = 11, to = 12), AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14), AutoMigration(from = 14, to = 15), AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17), AutoMigration(from = 17, to = 18), AutoMigration(from = 18, to = 19),
-        AutoMigration(from = 19, to = 20), AutoMigration(from = 20, to = 21), AutoMigration(from = 21, to = 22), AutoMigration(from = 22, to = 23), AutoMigration(from = 23, to = 24),
+        AutoMigration(from = 19, to = 20), AutoMigration(from = 20, to = 21), AutoMigration(from = 21, to = 22),
+        AutoMigration(from = 22, to = 23), AutoMigration(from = 23, to = 24), AutoMigration(from = 24, to = 25),
     ],
 )
 @ColumnTypeConverters(StringListConverter::class)
@@ -99,25 +101,16 @@ import com.abitusd.app.core.database.session.WorkoutSessionEntity
 @Suppress("TooManyFunctions")
 abstract class AbitusDatabase : RoomDatabase() {
     abstract fun athleteDao(): com.abitusd.app.core.database.athlete.AthleteDao
-
     abstract fun clockDao(): com.abitusd.app.core.database.clock.ClockDao
-
     abstract fun progressDao(): com.abitusd.app.core.database.progress.ProgressDao
-
     abstract fun measurementDao(): com.abitusd.app.core.database.progress.MeasurementDao
-
     abstract fun assessmentDao(): com.abitusd.app.core.database.progress.AssessmentDao
-
+    abstract fun goalDao(): com.abitusd.app.core.database.progress.GoalDao
     abstract fun cardioDao(): com.abitusd.app.core.database.cardio.CardioDao
-
     abstract fun shoeDao(): com.abitusd.app.core.database.cardio.ShoeDao
-
     abstract fun syncStateDao(): SyncStateDao
-
     abstract fun catalogWriteDao(): CatalogWriteDao
-
     abstract fun libraryDao(): LibraryDao
-
     abstract fun planningDao(): PlanningDao
     abstract fun groupDao(): com.abitusd.app.core.database.planning.GroupDao
     abstract fun sessionDao(): SessionDao

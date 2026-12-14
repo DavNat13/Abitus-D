@@ -58,6 +58,7 @@ fun progressAdapters(
             WireSealer("cardio_tracks", WireSealer.CARDIO, keys::current),
         ),
         shoeAdapter(database),
+        goalAdapter(database),
     )
 }
 
@@ -72,6 +73,21 @@ private fun shoeAdapter(database: AbitusDatabase): SyncTableAdapter {
             shoes::findShoe,
             shoes::upsertShoes,
             shoes::cleanShoe,
+        ),
+    )
+}
+
+private fun goalAdapter(database: AbitusDatabase): SyncTableAdapter {
+    val goals = database.goalDao()
+    return PlanningSyncAdapter(
+        PlanningTableAccess(
+            "goals",
+            com.abitusd.app.core.database.progress.GoalEntity
+                .serializer(),
+            goals::dirty,
+            goals::find,
+            goals::upsert,
+            goals::clean,
         ),
     )
 }

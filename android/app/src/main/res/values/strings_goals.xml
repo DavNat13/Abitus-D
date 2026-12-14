@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goals_title">Objetivos</string>
+    <string name="goals_sub">Una marca con fecha por ejercicio</string>
+    <string name="goals_empty">Todavía no tienes objetivos.</string>
+    <string name="goals_new">Nuevo objetivo</string>
+    <string name="goals_note">La ruta es una línea recta desde tu marca inicial. Es una referencia propia de la app, no una prescripción.</string>
+    <string name="goals_remove">Quitar objetivo</string>
+    <string name="goals_remove_title">Quitar este objetivo</string>
+    <string name="goals_remove_body">Tus entrenamientos no se borran.</string>
+    <string name="goals_values">%1$s de %2$s</string>
+    <string name="goals_on_track">En camino</string>
+    <string name="goals_behind">Por detrás</string>
+    <string name="goals_achieved">Cumplido</string>
+    <string name="goals_expired">Vencido</string>
+    <string name="goals_due">Fecha: %1$s.</string>
+    <string name="goals_pace">Para hoy se esperaban %1$s. Falta subir %2$s por semana.</string>
+    <string name="goals_rate_reps">%1$.1f reps</string>
+    <string name="goals_rate_seconds">%1$.1f s</string>
+    <string name="goals_save">Guardar objetivo</string>
+    <string name="goals_now">Tu marca actual: %1$s</string>
+    <string name="goals_target_kg">Meta: 1RM estimado (kg)</string>
+    <string name="goals_target_reps">Meta: repeticiones</string>
+    <string name="goals_target_seconds">Meta: segundos</string>
+    <string name="goals_weeks">Semanas para lograrlo</string>
+    <string name="goals_above_now">La meta tiene que superar tu marca actual.</string>
+    <string name="goals_hard_pace">Es un ritmo alto: subir más del 2 % por semana pocas veces se sostiene. Puedes guardarlo igual o dar más semanas.</string>
+    <string name="goals_info_1">Cada objetivo compara tu mejor marca de las últimas 4 semanas con la ruta prevista.</string>
+    <string name="goals_info_2">En fuerza la marca es el 1RM estimado; en peso corporal, las repeticiones o el tiempo.</string>
+    <plurals name="goals_weeks_left">
+        <item quantity="one">Queda %1$d semana.</item>
+        <item quantity="other">Quedan %1$d semanas.</item>
+    </plurals>
+    <plurals name="goals_tile">
+        <item quantity="one">%1$d objetivo</item>
+        <item quantity="other">%1$d objetivos</item>
+    </plurals>
+    <string name="goals_tile_none">Ninguno todavía</string>
+</resources>
