@@ -14,6 +14,7 @@ import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.domain.LoadSuggestion
 import com.abitusd.app.feature.workout.domain.SessionGuards
+import com.abitusd.app.feature.workout.domain.Suggestion
 import com.abitusd.app.feature.workout.domain.UnusualSet
 
 /** Today's target in one line, then the sets; the first pending one is open. */
@@ -60,7 +61,7 @@ internal fun ExerciseSets(
         if (set.id == open) {
             ActiveSet(set, index + 1, block, actions)
             suggestion?.takeIf { it.setId == set.id && ignored != "${it.setId}:${it.kg}" }?.let {
-                LoadSuggestionNote(it, { viewModel.edit(set, withLoad(it.kg)) }) { ignored = "${it.setId}:${it.kg}" }
+                LoadSuggestionNote(it, { viewModel.edit(set, withLoad(it)) }) { ignored = "${it.setId}:${it.kg}" }
             }
         } else {
             SetRow(set, index + 1, actions)
@@ -101,8 +102,8 @@ internal fun ExerciseSets(
     }
 }
 
-private fun withLoad(kg: Double): (SetEntity) -> SetEntity =
-    { if (it.loadKg != null) it.copy(loadKg = kg) else it.copy(addedLoadKg = kg) }
+private fun withLoad(suggestion: Suggestion): (SetEntity) -> SetEntity =
+    { if (suggestion.added) it.copy(addedLoadKg = suggestion.kg) else it.copy(loadKg = suggestion.kg) }
 
 /** Pending sets open in place; done sets open the options sheet to be corrected. */
 private fun actionsFor(

@@ -13,6 +13,8 @@ data class Suggestion(
     val planned: Int?,
     val missedReps: Int = 0,
     val failed: Boolean = false,
+    /** The last load was added weight (lastre), so the proposal is too. */
+    val added: Boolean = false,
 )
 
 /**
@@ -47,7 +49,7 @@ object LoadSuggestion {
         val kg = (used * (1 + change) / STEP_KG).roundToInt() * STEP_KG
         // Rounding to plates must not turn a small change into none or into the opposite one.
         if (kg <= 0.0 || (kg - used) * points <= 0.0 || kg == load(pending)) return null
-        return Suggestion(pending.id, kg, reserve.takeIf { planned != null }, planned, missed, last.failed)
+        return Suggestion(pending.id, kg, reserve.takeIf { planned != null }, planned, missed, last.failed, last.loadKg == null)
     }
 
     private fun missed(

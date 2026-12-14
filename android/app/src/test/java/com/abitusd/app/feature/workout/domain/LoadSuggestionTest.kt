@@ -87,4 +87,12 @@ class LoadSuggestionTest {
         val found = LoadSuggestion.next(sets, ExerciseTarget(repsLow = 8))
         assertEquals(Suggestion("2", 92.5, null, null, 2), found)
     }
+
+    @Test
+    fun theProposalIsOfTheSameKindAsTheLastLoad() {
+        val bar = listOf(set("1", rir = 4, done = true), set("2", kg = null))
+        assertEquals(false, LoadSuggestion.next(bar, target)?.added)
+        val vest = set("1", kg = null, rir = 4, done = true).copy(addedLoadKg = 20.0)
+        assertEquals(true, LoadSuggestion.next(listOf(vest, set("2", kg = null)), target)?.added)
+    }
 }
