@@ -13,7 +13,7 @@
     <string name="inf_tr_4_d">One card per screen, with a live figure.</string>
     <string name="inf_tr_4_p1">Routines and Programs: your workouts and multi-week plans.</string>
     <string name="inf_tr_4_p2">Calendar and History: what is due each day and your finished sessions.</string>
-    <string name="inf_tr_4_p3">Templates: ready routines to create in one tap.</string>
+    <string name="inf_tr_4_p3">Templates: ready routines you can review before creating.</string>
     <string name="inf_tr_4_p4">Import routine: adds a routine from a file someone sent you.</string>
     <string name="inf_tr_n1">Import routine opens the file picker. To see how the file must look, tap Routine file format, below the cards.</string>
     <string name="inf_pg_s">A program arranges your routines by week. When you activate it, its days are scheduled on the calendar.</string>
@@ -40,10 +40,10 @@
     <string name="inf_cl_3_p3">Week volume: a card with the planned sets; the body map adds an optional target range per muscle.</string>
     <string name="inf_cl_4_t">Export</string>
     <string name="inf_cl_4_d">Export to calendar (ICS) shares a file with the month\'s workouts, to open in your phone calendar.</string>
-    <string name="inf_tp_s">Ready routines to create in one tap and adjust later.</string>
+    <string name="inf_tp_s">Ready routines to review, create and adjust later.</string>
     <string name="inf_tp_1_t">How to use them</string>
-    <string name="inf_tp_1_s1">Tap a template.</string>
-    <string name="inf_tp_1_s2">A new routine is created in Routines, with its exercises.</string>
+    <string name="inf_tp_1_s1">Tap a template to see its exercises, equipment and days.</string>
+    <string name="inf_tp_1_s2">Confirm with Create and it appears in Routines, with its exercises.</string>
     <string name="inf_tp_1_s3">Open it and adjust sets, loads and rests to your level.</string>
     <string name="inf_tp_n1">You need the exercise library downloaded; if it is missing, the app tells you.</string>
 </resources>

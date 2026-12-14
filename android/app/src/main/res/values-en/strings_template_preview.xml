@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tpl_preview_create">Create</string>
+    <string name="tpl_preview_again">Create again</string>
+    <string name="tpl_preview_already">You already created this template. Creating it again will duplicate its routines.</string>
+    <string name="tpl_preview_equipment">Equipment needed</string>
+    <string name="tpl_preview_no_equipment">No equipment needed.</string>
+    <string name="tpl_preview_days">Days</string>
+    <string name="tpl_preview_no_days">No fixed days: train it whenever you like.</string>
+    <string name="tpl_preview_rest">rest %1$s</string>
+    <string name="tpl_preview_superset">Superset %1$s</string>
+    <plurals name="tpl_preview_routines">
+        <item quantity="one">%1$d routine</item>
+        <item quantity="other">%1$d routines</item>
+    </plurals>
+    <plurals name="tpl_preview_days_week">
+        <item quantity="one">%1$d day per week</item>
+        <item quantity="other">%1$d days per week</item>
+    </plurals>
+    <plurals name="tpl_preview_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+</resources>

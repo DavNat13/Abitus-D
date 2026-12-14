@@ -19,15 +19,17 @@ import com.abitusd.app.core.designsystem.icon.PlanIcons
 import com.abitusd.app.core.designsystem.motion.staggeredEnter
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.feature.train.domain.TemplateCatalog
-import com.abitusd.app.feature.train.ui.routines.RoutinesViewModel
+import com.abitusd.app.feature.train.ui.screens.templates.TemplatePreviewSheet
+import com.abitusd.app.feature.train.ui.screens.templates.TemplatesViewModel
 
-/** "Usar plantilla" as its own screen (was a bottom sheet of Rutinas): one tap creates the routines. */
+/** "Usar plantilla" as its own screen: a tap shows what would be created and asks first. */
 @Composable
 internal fun TemplatesSection(
     header: LazyListScope.() -> Unit,
-    viewModel: RoutinesViewModel = hiltViewModel(),
+    viewModel: TemplatesViewModel = hiltViewModel(),
 ) {
     val message by viewModel.message.collectAsStateWithLifecycle()
+    val open by viewModel.open.collectAsStateWithLifecycle()
     LazyColumn(
         contentPadding =
             PaddingValues(start = AppSpacing.screenMargin, end = AppSpacing.screenMargin, bottom = AppSpacing.xl),
@@ -45,9 +47,10 @@ internal fun TemplatesSection(
                 title = stringResource(template.name),
                 meta = stringResource(template.description),
                 icon = PlanIcons.Templates,
-                onClick = { viewModel.install(template) },
+                onClick = { viewModel.show(template) },
                 modifier = Modifier.staggeredEnter(index),
             )
         }
     }
+    open?.let { TemplatePreviewSheet(it, viewModel::create, viewModel::dismiss) }
 }

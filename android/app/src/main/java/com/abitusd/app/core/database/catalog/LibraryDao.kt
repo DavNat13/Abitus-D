@@ -4,33 +4,6 @@ import androidx.room3.Dao
 import androidx.room3.Query
 import kotlinx.coroutines.flow.Flow
 
-/** Row of the library list with the name already resolved for the locale. */
-data class ExerciseListRow(
-    val id: String,
-    val isOwn: Boolean,
-    val disciplineId: Int,
-    val difficulty: Int,
-    val name: String,
-    val searchName: String,
-)
-
-/** Catalog id of a slug. */
-data class SlugId(
-    val id: String,
-    val slug: String,
-)
-
-/** Icon key of a discipline (seed field icon). */
-data class DisciplineIcon(
-    val id: Int,
-    val iconKey: String,
-)
-
-data class NamedRef(
-    val id: Int,
-    val name: String,
-)
-
 /**
  * Library reads. Names follow the fallback chain of 09: chosen locale, English, Spanish, slug.
  * Every filter is optional (null means no filter).
@@ -143,4 +116,27 @@ interface LibraryDao {
         """,
     )
     suspend fun sessionFacts(ids: List<String>): List<SessionExerciseFacts>
+
+    @Query(
+        """
+        SELECT e.slug, e.metricType,
+            CASE WHEN e.disciplineId IN (:englishDisciplines) THEN COALESCE(t2.name, t1.name, t3.name, e.slug)
+                ELSE COALESCE(t1.name, t2.name, t3.name, e.slug) END AS name,
+            k.slug AS equipmentSlug, COALESCE(q1.name, q2.name, k.slug) AS equipmentName
+        FROM exercises e
+        LEFT JOIN exercise_texts t1 ON t1.exerciseId = e.id AND t1.locale = :locale
+        LEFT JOIN exercise_texts t2 ON t2.exerciseId = e.id AND t2.locale = 'en'
+        LEFT JOIN exercise_texts t3 ON t3.exerciseId = e.id AND t3.locale = 'es'
+        LEFT JOIN exercise_equipment p ON p.exerciseId = e.id
+        LEFT JOIN equipment k ON k.id = p.equipmentId
+        LEFT JOIN equipment_texts q1 ON q1.equipmentId = k.id AND q1.locale = :locale
+        LEFT JOIN equipment_texts q2 ON q2.equipmentId = k.id AND q2.locale = 'en'
+        WHERE e.slug IN (:slugs) AND e.deletedAt IS NULL
+        """,
+    )
+    suspend fun exerciseFacts(
+        slugs: List<String>,
+        locale: String,
+        englishDisciplines: List<Int>,
+    ): List<ExerciseFactRow>
 }

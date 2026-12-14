@@ -34,5 +34,5 @@
     <string name="train_routines_subtitle">Your routines by folder; tap one to train or edit</string>
     <string name="train_programs_subtitle">Plans of several weeks with their blocks</string>
     <string name="train_calendar_subtitle">Plan, reschedule and export your sessions</string>
-    <string name="train_templates_subtitle">Create ready routines in one tap and adjust them later</string>
+    <string name="train_templates_subtitle">Review ready routines, create them and adjust later</string>
 </resources>

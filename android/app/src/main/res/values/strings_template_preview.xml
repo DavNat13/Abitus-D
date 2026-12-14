@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tpl_preview_create">Crear</string>
+    <string name="tpl_preview_again">Crear otra vez</string>
+    <string name="tpl_preview_already">Ya creaste esta plantilla. Si la creas otra vez tendrás rutinas repetidas.</string>
+    <string name="tpl_preview_equipment">Equipo necesario</string>
+    <string name="tpl_preview_no_equipment">No necesitas equipo.</string>
+    <string name="tpl_preview_days">Días</string>
+    <string name="tpl_preview_no_days">Sin días fijos: entrénala cuando quieras.</string>
+    <string name="tpl_preview_rest">descanso %1$s</string>
+    <string name="tpl_preview_superset">Superserie %1$s</string>
+    <plurals name="tpl_preview_routines">
+        <item quantity="one">%1$d rutina</item>
+        <item quantity="other">%1$d rutinas</item>
+    </plurals>
+    <plurals name="tpl_preview_days_week">
+        <item quantity="one">%1$d día por semana</item>
+        <item quantity="other">%1$d días por semana</item>
+    </plurals>
+    <plurals name="tpl_preview_weeks">
+        <item quantity="one">%1$d semana</item>
+        <item quantity="other">%1$d semanas</item>
+    </plurals>
+</resources>

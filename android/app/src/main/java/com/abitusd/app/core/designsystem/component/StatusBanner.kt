@@ -1,5 +1,6 @@
 package com.abitusd.app.core.designsystem.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -35,9 +36,10 @@ fun StatusBanner(
     message: String,
     kind: StatusKind,
     modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
 ) {
     val colors = AppTheme.colors
-    val (container, content, icon) =
+    val (container, content, kindIcon) =
         when (kind) {
             StatusKind.Error -> Triple(colors.errorContainer, colors.error, AppIcons.Error)
             StatusKind.Success -> Triple(colors.successContainer, colors.successText, AppIcons.Success)
@@ -61,7 +63,7 @@ fun StatusBanner(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painter = painterResource(icon), contentDescription = null, tint = content)
+            Icon(painter = painterResource(icon ?: kindIcon), contentDescription = null, tint = content)
             Text(text = message, style = AppTheme.typography.label, color = colors.textPrimary)
         }
     }

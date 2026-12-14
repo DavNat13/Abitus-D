@@ -13,7 +13,7 @@
     <string name="inf_tr_4_d">Una tarjeta por pantalla, con un dato en vivo.</string>
     <string name="inf_tr_4_p1">Rutinas y Programas: tus entrenamientos y planes de varias semanas.</string>
     <string name="inf_tr_4_p2">Calendario e Historial: qué toca cada día y tus sesiones terminadas.</string>
-    <string name="inf_tr_4_p3">Plantillas: rutinas listas para crear en un toque.</string>
+    <string name="inf_tr_4_p3">Plantillas: rutinas listas que puedes revisar antes de crear.</string>
     <string name="inf_tr_4_p4">Importar rutina: agrega una rutina desde un archivo que te enviaron.</string>
     <string name="inf_tr_n1">Importar rutina abre el selector de archivos. Para saber cómo debe ser el archivo, toca Formato del archivo de rutina, debajo de las tarjetas.</string>
     <string name="inf_pg_s">Un programa ordena tus rutinas por semanas. Al activarlo, sus días se programan en el calendario.</string>
@@ -40,10 +40,10 @@
     <string name="inf_cl_3_p3">Volumen de la semana: tarjeta con las series planificadas; el mapa del cuerpo incluye un rango objetivo opcional por músculo.</string>
     <string name="inf_cl_4_t">Exportar</string>
     <string name="inf_cl_4_d">Exportar al calendario (ICS) comparte un archivo con los entrenamientos del mes, para abrirlo en el calendario del teléfono.</string>
-    <string name="inf_tp_s">Rutinas listas para crear en un toque y ajustar después.</string>
+    <string name="inf_tp_s">Rutinas listas para revisar, crear y ajustar después.</string>
     <string name="inf_tp_1_t">Cómo se usan</string>
-    <string name="inf_tp_1_s1">Toca una plantilla.</string>
-    <string name="inf_tp_1_s2">Se crea una rutina nueva en Rutinas, con sus ejercicios.</string>
+    <string name="inf_tp_1_s1">Toca una plantilla para ver sus ejercicios, equipo y días.</string>
+    <string name="inf_tp_1_s2">Confirma con Crear y aparecerá en Rutinas, con sus ejercicios.</string>
     <string name="inf_tp_1_s3">Ábrela y ajusta series, cargas y descansos a tu nivel.</string>
     <string name="inf_tp_n1">Necesitas la biblioteca de ejercicios descargada; si falta, la app te avisa.</string>
 </resources>

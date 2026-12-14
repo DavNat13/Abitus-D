@@ -35,6 +35,7 @@ private const val SCRIM_ALPHA = 0.4f
 /**
  * Bottom sheet of 05c: top radius 24, drag handle, ink scrim at 40 percent, scrollable content.
  * With [icon] the title gets a badge and with [closeLabel] a close button (information sheets).
+ * [footer] stays fixed under the scrolling content: the actions of a preview are always in reach.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,6 +44,7 @@ fun AppBottomSheet(
     onDismiss: () -> Unit,
     @DrawableRes icon: Int? = null,
     closeLabel: String? = null,
+    footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -62,16 +64,25 @@ fun AppBottomSheet(
             )
         },
     ) {
-        Column(
-            Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = AppSpacing.screenMargin)
-                .padding(top = AppSpacing.md, bottom = AppSpacing.xl)
-                .navigationBarsPadding(),
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-        ) {
-            SheetHeader(title, icon, closeLabel, onDismiss)
-            content()
+        Column(Modifier.navigationBarsPadding()) {
+            Column(
+                Modifier
+                    .weight(1f, fill = false)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = AppSpacing.screenMargin)
+                    .padding(top = AppSpacing.md, bottom = if (footer == null) AppSpacing.xl else AppSpacing.md),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+            ) {
+                SheetHeader(title, icon, closeLabel, onDismiss)
+                content()
+            }
+            footer?.let {
+                Box(
+                    Modifier
+                        .padding(horizontal = AppSpacing.screenMargin)
+                        .padding(top = AppSpacing.xs, bottom = AppSpacing.md),
+                ) { it() }
+            }
         }
     }
 }
