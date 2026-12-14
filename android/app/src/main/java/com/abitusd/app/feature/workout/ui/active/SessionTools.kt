@@ -18,6 +18,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.abitusd.app.R
+import com.abitusd.app.core.designsystem.component.AppButton
+import com.abitusd.app.core.designsystem.component.AppButtonStyle
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppShapes
 import com.abitusd.app.core.designsystem.theme.AppSpacing
@@ -30,6 +32,7 @@ internal fun SessionTools(
     onPlates: () -> Unit,
     onAdd: () -> Unit,
     onHistory: (() -> Unit)?,
+    onGym: (() -> Unit)?,
 ) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md),
@@ -39,6 +42,15 @@ internal fun SessionTools(
         Tool(AppIcons.Calculator, stringResource(R.string.tools_plates_short), onPlates, Modifier.weight(1f))
         Tool(AppIcons.Add, stringResource(R.string.tools_add_short), onAdd, Modifier.weight(1f))
         Tool(AppIcons.Undo, stringResource(R.string.workout_undo), onHistory, Modifier.weight(1f))
+    }
+    onGym?.let {
+        AppButton(
+            stringResource(R.string.gym_mode),
+            it,
+            Modifier.padding(horizontal = AppSpacing.md, vertical = AppSpacing.xs),
+            AppButtonStyle.Tonal,
+            icon = AppIcons.Train,
+        )
     }
 }
 

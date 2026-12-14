@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gym_mode">Modo gimnasio</string>
+    <string name="gym_exit">Salir del modo gimnasio</string>
+    <string name="gym_set_of">Serie %1$d de %2$d</string>
+    <string name="gym_reps">Repeticiones</string>
+    <string name="gym_load">Peso (kg)</string>
+    <string name="gym_added">Lastre (kg)</string>
+    <string name="gym_seconds">Segundos</string>
+    <string name="gym_less">Bajar: %1$s</string>
+    <string name="gym_more">Subir: %1$s</string>
+    <string name="gym_previous">La vez anterior: %1$s</string>
+    <string name="gym_complete">Completar serie</string>
+    <string name="gym_resting">En descanso</string>
+    <string name="gym_less_rest">Quitar 15 segundos de descanso</string>
+    <string name="gym_more_rest">Sumar 15 segundos de descanso</string>
+    <string name="gym_next_title">Sigue</string>
+    <string name="gym_done">Todas las series hechas</string>
+    <string name="gym_back">Volver a la sesión</string>
+</resources>

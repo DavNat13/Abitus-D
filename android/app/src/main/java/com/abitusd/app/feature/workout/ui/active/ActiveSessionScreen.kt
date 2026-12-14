@@ -39,6 +39,7 @@ fun ActiveSessionScreen(
     val session = s.session
     var ask by rememberSaveable { mutableStateOf(Ask.NONE) }
     var picking by rememberSaveable { mutableStateOf(false) }
+    var gym by rememberSaveable { mutableStateOf(false) }
     var plates by remember { mutableStateOf<Double?>(null) }
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     var clock by rememberSaveable { mutableStateOf(false) }
@@ -51,6 +52,10 @@ fun ActiveSessionScreen(
             if (id != null) scope.launch { viewModel.exercises.add(id, it) }
             picking = false
         }, onCreateExercise = {}, showCreate = false)
+        return
+    }
+    if (gym) {
+        GymScreen(s, viewModel) { gym = false }
         return
     }
     // Back keeps the session running; it asks so nobody thinks it was closed or lost.
@@ -80,6 +85,7 @@ fun ActiveSessionScreen(
             },
             onAdd = { picking = true },
             onHistory = { ask = Ask.HISTORY }.takeIf { s.canUndo || s.canRedo },
+            onGym = { gym = true }.takeIf { s.blocks.isNotEmpty() },
         )
         if (!s.loading && s.blocks.isEmpty()) {
             val add = stringResource(R.string.workout_add_exercise)
@@ -118,30 +124,7 @@ fun ActiveSessionScreen(
         }
     }
     if (clock) {
-        ClockSheet(
-            session?.startedAt,
-            s.restEndsAt,
-            s.restTotalS,
-            s.blocks,
-            viewModel.rest.log::entries,
-            s.groups.firstOrNull { it.id == amrap },
-            ClockActions(
-                onAdjust = { scope.launch { viewModel.rest.adjust(it) } },
-                onPause = { scope.launch { viewModel.rest.togglePause() } },
-                onRestart = { scope.launch { viewModel.rest.restart() } },
-                onSkip = {
-                    clock = false
-                    amrap = null
-                    scope.launch { viewModel.rest.skip() }
-                },
-                onStart = {
-                    amrap = null
-                    scope.launch { viewModel.rest.start(it, "") }
-                },
-                onRound = { amrap?.let { id -> scope.launch { viewModel.groups.addRound(id) } } },
-                onDismiss = { clock = false },
-            ),
-        )
+        SessionClock(s, viewModel, amrap, { amrap = it }) { clock = false }
     }
     SessionQuestions(ask, s, viewModel, { ask = Ask.NONE }, onBack) { session?.let { onFinish(it.id) } }
     plates?.let { PlateCalculatorSheet(it) { plates = null } }

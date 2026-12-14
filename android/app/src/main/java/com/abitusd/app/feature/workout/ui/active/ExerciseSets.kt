@@ -102,7 +102,7 @@ internal fun ExerciseSets(
     }
 }
 
-private fun withLoad(suggestion: Suggestion): (SetEntity) -> SetEntity =
+internal fun withLoad(suggestion: Suggestion): (SetEntity) -> SetEntity =
     { if (suggestion.added) it.copy(addedLoadKg = suggestion.kg) else it.copy(loadKg = suggestion.kg) }
 
 /** Pending sets open in place; done sets open the options sheet to be corrected. */

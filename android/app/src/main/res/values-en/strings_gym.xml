@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gym_mode">Gym mode</string>
+    <string name="gym_exit">Exit gym mode</string>
+    <string name="gym_set_of">Set %1$d of %2$d</string>
+    <string name="gym_reps">Reps</string>
+    <string name="gym_load">Weight (kg)</string>
+    <string name="gym_added">Added weight (kg)</string>
+    <string name="gym_seconds">Seconds</string>
+    <string name="gym_less">Lower: %1$s</string>
+    <string name="gym_more">Raise: %1$s</string>
+    <string name="gym_previous">Last time: %1$s</string>
+    <string name="gym_complete">Complete set</string>
+    <string name="gym_resting">Resting</string>
+    <string name="gym_less_rest">Take 15 seconds off the rest</string>
+    <string name="gym_more_rest">Add 15 seconds to the rest</string>
+    <string name="gym_next_title">Next</string>
+    <string name="gym_done">All sets done</string>
+    <string name="gym_back">Back to the session</string>
+</resources>
