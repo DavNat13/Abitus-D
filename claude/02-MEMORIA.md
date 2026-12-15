@@ -172,4 +172,4 @@ Formato de cada entrada: `AAAA-MM-DD | área | qué se hizo | resultado de la ve
 - 2026-12-14: bloque B, fase 11: carga sugerida por RIR, serie fallida y plan de regreso, con commit y sin push. Satélite de Esri funcionando: MapLibre Native necesita que se quite `url` de las fuentes del estilo (`EsriStyle.kt`). El autor pidió no publicar ni actualizar todavía.
 - 2026-12-14: modo gimnasio (boceto aprobado por el autor), botón en la sesión en curso; paso de peso 2,5 kg. La carga asistida y el RPE/RIR se anotan en la pantalla completa. Con commit, sin push.
 - 2026-12-14: correos rediseñados (8, logotipo por cid) y aviso automático de versión nueva (`announce-release`, migración 034). Falta en producción: Neon 032 a 034 y semilla, `DOWNLOAD_URL` en Vercel, push.
-- 2026-12-14: 1.1.1 (sin publicar): posición aproximada antes de correr, GPS precalentado en Cardio, cuenta regresiva a elegir, aviso de señal y minutos del plan escritos a mano.
+- 2026-12-14: 1.1.1 publicada: posición aproximada antes de correr, GPS precalentado en Cardio, cuenta regresiva a elegir, sin letreros de señal, satélite solo en senderismo y minutos del plan escritos a mano.

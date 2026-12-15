@@ -7,7 +7,7 @@
 - Cuenta regresiva a elegir: ninguna, 3 o 10 segundos.
 - Sin letreros de señal; la vista satelital queda solo en senderismo.
 
-## 1.1.0 (en preparación)
+## 1.1.0
 
 - Vista previa de plantillas y detalle de la rutina antes de entrenar.
 - Cardio: pantalla previa, mapa en vivo con cifras, descripción de cada modo y mapas según la actividad.
@@ -20,7 +20,7 @@
 - Calculadoras de altura de salto y velocidad crítica de nado.
 - Corrección del catálogo: la plancha de rodillas es el paso fácil de la plancha.
 
-## 1.0.0 (en preparación)
+## 1.0.0
 
 Primera versión para el grupo de amigos.
 

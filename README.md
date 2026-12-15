@@ -466,6 +466,7 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 #### Running con GPS
 
 - Pantalla previa con posición al instante y cuenta regresiva a elegir.
+- Vista satelital (Esri) solo en senderismo; ciclovías en ciclismo.
 - Registro de carrera con GPS, con la pantalla apagada.
 - Métricas en vivo: distancia, ritmo, tiempo en movimiento y desnivel.
 - Parciales automáticos por kilómetro o milla.
