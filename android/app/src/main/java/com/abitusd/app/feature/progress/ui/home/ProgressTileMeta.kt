@@ -15,6 +15,7 @@ import com.abitusd.app.feature.progress.ui.HabitsViewModel
 import com.abitusd.app.feature.progress.ui.LoadViewModel
 import com.abitusd.app.feature.progress.ui.MeasurementsViewModel
 import com.abitusd.app.feature.progress.ui.ProgressState
+import com.abitusd.app.feature.progress.ui.SkillsViewModel
 import com.abitusd.app.feature.progress.ui.body.BodyViewModel
 import com.abitusd.app.feature.progress.ui.kg
 import com.abitusd.app.feature.workout.ui.history.HistoryViewModel
@@ -35,6 +36,8 @@ private fun trainingMetas(
     val load by hiltViewModel<LoadViewModel>().state.collectAsStateWithLifecycle()
     val history by hiltViewModel<HistoryViewModel>().items.collectAsStateWithLifecycle()
     val goals by hiltViewModel<GoalsViewModel>().goals.collectAsStateWithLifecycle()
+    val skills by hiltViewModel<SkillsViewModel>().state.collectAsStateWithLifecycle()
+    val ready = skills?.count { it.state.ready } ?: 0
     val sessions = s.thisWeek?.sessions ?: 0
     val record = ProgressHomeFacts.bestRecord(s.analyses)
     val percent = load.planWeek.percent
@@ -59,6 +62,12 @@ private fun trainingMetas(
             ),
         ProgressSection.GOALS to
             if (goals.isEmpty()) stringResource(R.string.goals_tile_none) else count(R.plurals.goals_tile, goals.size),
+        ProgressSection.SKILLS to
+            if (ready == 0) {
+                stringResource(R.string.skills_tile_none)
+            } else {
+                pluralStringResource(R.plurals.skills_tile, ready, ready)
+            },
         ProgressSection.HABITS to
             (
                 habits.streaks?.let { stringResource(R.string.pg_tile_habits, it.thisWeek, it.goal) }

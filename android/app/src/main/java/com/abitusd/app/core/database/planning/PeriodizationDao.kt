@@ -47,6 +47,9 @@ interface PeriodizationDao {
     @Query("SELECT * FROM exercise_relations WHERE exerciseId IN (:ids) AND type IN ('alternative', 'regression')")
     suspend fun swapRelations(ids: List<String>): List<com.abitusd.app.core.database.catalog.ExerciseRelationEntity>
 
+    @Query("SELECT * FROM exercise_relations WHERE exerciseId IN (:ids) AND type IN ('progression', 'regression')")
+    suspend fun stepRelations(ids: List<String>): List<com.abitusd.app.core.database.catalog.ExerciseRelationEntity>
+
     @Query("SELECT * FROM program_blocks WHERE id = :id")
     suspend fun block(id: String): ProgramBlockEntity?
 

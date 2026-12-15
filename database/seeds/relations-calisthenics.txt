@@ -49,8 +49,7 @@ glute_bridge progression bodyweight_good_morning
 bodyweight_good_morning progression single_leg_romanian_deadlift
 bridge_leg_curl progression assisted_nordic_curl
 assisted_nordic_curl progression nordic_hamstring_curl
-plank progression knee_plank
-knee_plank progression dead_bug
+knee_plank progression plank
 plank progression tuck_hollow
 tuck_hollow progression hollow_body_hold
 hollow_body_hold progression dragon_flag

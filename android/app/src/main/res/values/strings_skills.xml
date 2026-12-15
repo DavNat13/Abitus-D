@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skills_title">Progresiones</string>
+    <string name="skills_sub">El siguiente paso de tus ejercicios</string>
+    <string name="skills_empty">Entrena ejercicios de peso corporal para ver aquí su siguiente progresión.</string>
+    <string name="skills_note">La app sugiere avanzar cuando tu última sesión tiene %1$d series de %2$d repeticiones, o de %3$d segundos. Es una referencia propia, no una regla de entrenamiento.</string>
+    <string name="skills_ready">Listo para la siguiente</string>
+    <string name="skills_so_far">%1$d de %2$d series llegaron a %3$d</string>
+    <string name="skills_best_reps">Tu mejor serie: %1$d reps</string>
+    <string name="skills_best_seconds">Tu mejor tiempo: %1$d s</string>
+    <string name="skills_next">Siguiente: %1$s</string>
+    <string name="skills_easier">Más fácil: %1$s</string>
+    <string name="skills_info_1">Cada tarjeta es un ejercicio que ya entrenas y que tiene una versión más difícil en el catálogo.</string>
+    <string name="skills_info_2">Avanza solo si la técnica es buena y no hay dolor.</string>
+    <string name="skills_tile_none">Sigue sumando series</string>
+    <plurals name="skills_tile">
+        <item quantity="one">%1$d lista para avanzar</item>
+        <item quantity="other">%1$d listas para avanzar</item>
+    </plurals>
+</resources>

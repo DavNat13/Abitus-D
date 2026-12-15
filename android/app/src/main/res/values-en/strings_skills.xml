@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skills_title">Progressions</string>
+    <string name="skills_sub">The next step of your exercises</string>
+    <string name="skills_empty">Train bodyweight exercises to see their next progression here.</string>
+    <string name="skills_note">The app suggests moving on when your last session has %1$d sets of %2$d reps, or %3$d seconds. It is the app\'s own reference, not a training rule.</string>
+    <string name="skills_ready">Ready for the next one</string>
+    <string name="skills_so_far">%1$d of %2$d sets reached %3$d</string>
+    <string name="skills_best_reps">Your best set: %1$d reps</string>
+    <string name="skills_best_seconds">Your best time: %1$d s</string>
+    <string name="skills_next">Next: %1$s</string>
+    <string name="skills_easier">Easier: %1$s</string>
+    <string name="skills_info_1">Each card is an exercise you already train that has a harder version in the catalog.</string>
+    <string name="skills_info_2">Move on only with good technique and no pain.</string>
+    <string name="skills_tile_none">Keep adding sets</string>
+    <plurals name="skills_tile">
+        <item quantity="one">%1$d ready to move on</item>
+        <item quantity="other">%1$d ready to move on</item>
+    </plurals>
+</resources>

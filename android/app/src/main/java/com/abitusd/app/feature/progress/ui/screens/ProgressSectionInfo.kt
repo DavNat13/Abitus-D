@@ -14,6 +14,7 @@ import com.abitusd.app.feature.progress.ui.home.ProgressSection.HISTORY
 import com.abitusd.app.feature.progress.ui.home.ProgressSection.LOAD
 import com.abitusd.app.feature.progress.ui.home.ProgressSection.MEASURES
 import com.abitusd.app.feature.progress.ui.home.ProgressSection.RECORDS
+import com.abitusd.app.feature.progress.ui.home.ProgressSection.SKILLS
 import com.abitusd.app.feature.progress.ui.home.ProgressSection.SUMMARY
 import com.abitusd.app.feature.progress.ui.home.ProgressSection.TRENDS
 
@@ -42,6 +43,7 @@ internal object ProgressSectionInfo {
             TRENDS -> listOf(R.string.ia_pg_1_p5)
             RECORDS -> listOf(R.string.ia_pg_2_p3, R.string.ia_pg_2_p4, R.string.ia_pg_2_p5)
             GOALS -> listOf(R.string.goals_info_1, R.string.goals_info_2)
+            SKILLS -> listOf(R.string.skills_info_1, R.string.skills_info_2)
             HABITS -> listOf(R.string.ia_pg_1_p2)
             LOAD -> listOf(R.string.ia_pg_1_p3, R.string.ia_pg_1_p4)
             HISTORY -> listOf(R.string.pg_inf_history_p1, R.string.pg_inf_history_p2)

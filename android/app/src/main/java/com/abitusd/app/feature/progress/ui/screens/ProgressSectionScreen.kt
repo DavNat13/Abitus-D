@@ -8,6 +8,7 @@ import com.abitusd.app.feature.progress.ui.HabitsCard
 import com.abitusd.app.feature.progress.ui.LoadCard
 import com.abitusd.app.feature.progress.ui.MeasurementsTab
 import com.abitusd.app.feature.progress.ui.ProgressHistory
+import com.abitusd.app.feature.progress.ui.SkillsTab
 import com.abitusd.app.feature.progress.ui.body.BalanceTab
 import com.abitusd.app.feature.progress.ui.body.BodyTab
 import com.abitusd.app.feature.progress.ui.home.ProgressSection
@@ -47,6 +48,10 @@ fun ProgressSectionScreen(
             ProgressSection.GOALS,
             -> {
                 AnalysisSection(target, actions)
+            }
+
+            ProgressSection.SKILLS -> {
+                SkillsTab()
             }
 
             ProgressSection.HABITS -> {
