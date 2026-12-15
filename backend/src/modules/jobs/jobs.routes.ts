@@ -5,6 +5,7 @@ import { sql } from 'kysely';
 import type { AppDeps } from '../../app/app-deps.js';
 import { hashesEqual } from '../../shared/crypto/secure-hash.js';
 import { AppError } from '../../shared/errors.js';
+import { announce, latestRelease } from './release-announcement.js';
 
 const MAIL_BATCH = 50;
 
@@ -19,6 +20,15 @@ export function registerJobRoutes(app: FastifyInstance, deps: AppDeps): void {
   app.post('/internal/jobs/process-mail-outbox', async (req) => {
     assertJobSecret(req, secret);
     return { sent: await deps.outbox.processPending(MAIL_BATCH) };
+  });
+
+  // Without a download address there is nothing to offer, so nothing is announced.
+  app.post('/internal/jobs/announce-release', async (req) => {
+    assertJobSecret(req, secret);
+    const url = deps.config.downloadUrl;
+    const release = url === undefined ? undefined : await latestRelease();
+    if (url === undefined || release === undefined) return { queued: 0 };
+    return { queued: await announce(deps.db, release, url) };
   });
 
   app.post('/internal/jobs/cleanup', async (req) => {

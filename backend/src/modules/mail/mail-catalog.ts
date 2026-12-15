@@ -9,6 +9,7 @@ export interface MailPayloads {
   password_changed: Record<string, never>;
   sessions_revoked: { reason: 'logout_all' | 'token_reuse' };
   account_deleted: Record<string, never>;
+  update_available: { version: string; downloadUrl: string; features: readonly string[] };
 }
 
 export type MailTemplate = keyof MailPayloads;
@@ -22,6 +23,7 @@ export const TEMPLATE_PRIORITY: Record<MailTemplate, number> = {
   sessions_revoked: MAIL_PRIORITY.high,
   account_deleted: MAIL_PRIORITY.high,
   welcome: MAIL_PRIORITY.low,
+  update_available: MAIL_PRIORITY.low,
 };
 
 /** Templates whose payload holds a one-time code; it is wiped after sending. */

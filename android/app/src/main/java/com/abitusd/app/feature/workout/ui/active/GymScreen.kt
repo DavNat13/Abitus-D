@@ -42,7 +42,6 @@ import com.abitusd.app.feature.workout.domain.LoadSuggestion
 import com.abitusd.app.feature.workout.domain.UnusualSet
 
 /** Distraction free mode: the set in hand, its rest and what follows. The screen stays on. */
-// One screen with three states: set, rest and done.
 @Suppress("CyclomaticComplexMethod")
 @Composable
 internal fun GymScreen(
@@ -71,8 +70,7 @@ internal fun GymScreen(
     val block = s.blocks.firstOrNull { it.exercise.id == focus }
     val set = block?.sets?.firstOrNull { it.completedAt == null }
     val number = block?.sets?.indexOfFirst { it.id == set?.id }?.plus(1) ?: 0
-    val now = rememberNow()
-    val left = s.restEndsAt?.let { restLeft(it, now) } ?: 0L
+    val left = rememberNow().let { now -> s.restEndsAt?.let { restLeft(it, now) } ?: 0L }
     val colors = AppTheme.colors
     Column(
         Modifier

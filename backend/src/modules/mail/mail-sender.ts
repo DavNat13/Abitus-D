@@ -7,6 +7,8 @@ export interface OutgoingMail {
   readonly subject: string;
   readonly html: string;
   readonly text: string;
+  /** Inline images referenced from the HTML as cid:. */
+  readonly images?: readonly { cid: string; filename: string; content: string }[];
 }
 
 export interface MailSender {
@@ -29,7 +31,9 @@ export function createSmtpSender(smtp: AppConfig['smtp']): MailSender {
   });
   return {
     async send(mail) {
-      await transport.sendMail({ from: smtp.from, ...mail });
+      const { images = [], ...message } = mail;
+      const attachments = images.map((image) => ({ ...image, encoding: 'base64' }));
+      await transport.sendMail({ from: smtp.from, ...message, attachments });
     },
   };
 }

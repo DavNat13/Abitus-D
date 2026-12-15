@@ -12,6 +12,7 @@ Abitus-D is a personal and free app with no commercial purpose. Contact for any 
 
 - Email and password (stored only as an Argon2id hash): to create your account and let you sign in.
 - Language, units and preferences: to adapt the app to you.
+- Your email, to tell you when there is a new version of the app. You can ask not to receive these by writing to support.
 - Workouts, sets, loads, routines and goals: so the app works and computes your progress.
 - Devices with an active session (name, app version, dates): to protect your account and warn you about new sign-ins.
 - IP address, stored only as a one-way keyed hash: to limit abuse.

@@ -21,7 +21,7 @@ describe('registration and verification', () => {
     });
     expect(verified.statusCode).toBe(200);
     expect(verified.json()).toMatchObject({ accessTokenExpiresIn: 900 });
-    expect(ctx.mailer.to(email).map((mail) => mail.subject)).toContain('Bienvenido a Abitus-D');
+    expect(ctx.mailer.to(email).map((mail) => mail.subject)).toContain('Te damos la bienvenida a Abitus-D');
   });
 
   it('answers identically when the email already has an account', async () => {

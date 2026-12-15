@@ -12,6 +12,11 @@ const PAYLOADS: { [T in MailTemplate]: MailPayloads[T] } = {
   password_changed: {},
   sessions_revoked: { reason: 'token_reuse' },
   account_deleted: {},
+  update_available: {
+    version: '1.1.0',
+    downloadUrl: 'https://example.com/app',
+    features: ['Modo gimnasio', 'Objetivos con fecha'],
+  },
 };
 
 const PICTOGRAPHIC = /\p{Extended_Pictographic}/u;
@@ -35,6 +40,15 @@ describe('mail templates', () => {
       });
     }
   }
+
+  it('carries the download link and what is new in an update notice', async () => {
+    const mail = await renderMail('update_available', 'es', PAYLOADS.update_available);
+    expect(mail.subject).toContain('1.1.0');
+    expect(mail.html).toContain('href="https://example.com/app"');
+    expect(mail.html).toContain('Modo gimnasio');
+    expect(mail.html).toContain('mejoras de diseño');
+    expect(mail.html).toContain('cid:abitus-banner');
+  });
 
   it('escapes values provided by users', async () => {
     const mail = await renderMail('new_device', 'en', PAYLOADS.new_device);

@@ -24,10 +24,13 @@ const envSchema = z.object({
   SMTP_PASSWORD: z.string().default(''),
   MAIL_FROM: z.string().min(3),
   MAIL_DAILY_CAP: z.coerce.number().int().positive().default(300),
+  // Where the APK is shared. Private, so it never lives in the repository.
+  DOWNLOAD_URL: z.preprocess((v) => (v === '' ? undefined : v), z.url({ protocol: /^https$/ }).optional()),
 });
 
 export interface AppConfig {
   readonly env: 'development' | 'test' | 'production';
+  readonly downloadUrl: string | undefined;
   readonly port: number;
   readonly logLevel: string;
   readonly databaseUrl: string;
@@ -62,6 +65,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   }
   return {
     env: e.NODE_ENV,
+    downloadUrl: e.DOWNLOAD_URL,
     port: e.PORT,
     logLevel: e.LOG_LEVEL,
     databaseUrl: e.DATABASE_URL,

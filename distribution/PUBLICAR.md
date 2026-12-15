@@ -24,3 +24,7 @@ gh release create v1.1.0 .\abitus-d-1.1.0.apk --target main --title "Abitus-D 1.
 ```
 
 4. Copiar el mismo APK a la carpeta de Drive. La app 1.1.0 abre Drive al avisar de versiones siguientes; la 1.0.0 abre la publicación de GitHub, por eso el APK va adjunto.
+
+## Aviso por correo
+
+La tarea diaria (`scheduled.yml`) mira la última publicación y, una vez por versión, manda el correo a las cuentas verificadas. Requiere `DOWNLOAD_URL` (el enlace de Drive) en las variables de Vercel. Las líneas que empiezan con `- ` en las notas de la publicación son las novedades del correo. Solo anuncia publicaciones de los últimos 7 días. Para que alguien no reciba avisos: `update users set mail_news = false where email = '...'`.
