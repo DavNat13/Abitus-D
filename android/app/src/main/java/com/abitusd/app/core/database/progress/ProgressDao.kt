@@ -55,7 +55,7 @@ interface ProgressDao {
         FROM sets s JOIN session_exercises e ON e.id = s.sessionExerciseId
         JOIN workout_sessions w ON w.id = e.sessionId
         WHERE s.exerciseId = :exerciseId AND s.deletedAt IS NULL AND s.completedAt IS NOT NULL
-            AND s.setType != 'warmup' AND e.deletedAt IS NULL AND w.deletedAt IS NULL
+            AND s.setType NOT IN ('warmup', 'negative') AND e.deletedAt IS NULL AND w.deletedAt IS NULL
         ORDER BY s.performedAt
         """,
     )

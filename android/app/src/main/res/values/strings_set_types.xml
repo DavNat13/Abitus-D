@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_type_cluster">Cluster</string>
+    <string name="set_type_negative">Negativa</string>
+    <string name="set_type_isometric">Isométrica</string>
+    <string name="glossary_cluster_d">Una serie partida en bloques cortos con una pausa breve entre ellos, para hacer más repeticiones con un peso alto.</string>
+    <string name="glossary_negative_d">Se trabaja solo la bajada, de forma lenta y controlada. Cuenta como volumen, pero no como récord. Con mucho peso, hazla con ayuda.</string>
+    <string name="glossary_isometric_d">Se mantiene una posición sin moverse durante un tiempo.</string>
+</resources>

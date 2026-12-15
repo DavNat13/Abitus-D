@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_type_cluster">Cluster</string>
+    <string name="set_type_negative">Negative</string>
+    <string name="set_type_isometric">Isometric</string>
+    <string name="glossary_cluster_d">A set split into short blocks with a brief pause between them, to get more reps with a heavy weight.</string>
+    <string name="glossary_negative_d">Only the lowering phase, slow and controlled. It counts as volume but not as a record. With heavy loads, use a spotter.</string>
+    <string name="glossary_isometric_d">Holding a position without moving for a time.</string>
+</resources>

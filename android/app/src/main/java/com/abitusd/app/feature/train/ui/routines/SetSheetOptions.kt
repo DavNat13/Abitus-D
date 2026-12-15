@@ -135,6 +135,9 @@ private fun typeIcon(type: String) =
         SetType.AMRAP -> R.drawable.ic_repeat
         SetType.FAILURE -> AppIcons.Lap
         SetType.REST_PAUSE -> AppIcons.Pause
+        SetType.CLUSTER -> R.drawable.ic_link
+        SetType.NEGATIVE -> R.drawable.ic_trending_down
+        SetType.ISOMETRIC -> R.drawable.ic_hourglass_bottom
         else -> AppIcons.Check
     }
 

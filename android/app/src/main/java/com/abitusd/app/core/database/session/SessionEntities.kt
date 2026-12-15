@@ -104,7 +104,12 @@ object SetType {
     const val AMRAP = "amrap"
     const val FAILURE = "failure"
     const val REST_PAUSE = "rest_pause"
-    val ALL = listOf(NORMAL, WARMUP, DROP, AMRAP, FAILURE, REST_PAUSE)
+    const val CLUSTER = "cluster"
+
+    /** Lowering only, often above the maximum: it counts as volume but never as a record. */
+    const val NEGATIVE = "negative"
+    const val ISOMETRIC = "isometric"
+    val ALL = listOf(NORMAL, WARMUP, DROP, AMRAP, FAILURE, REST_PAUSE, CLUSTER, NEGATIVE, ISOMETRIC)
 }
 
 /**

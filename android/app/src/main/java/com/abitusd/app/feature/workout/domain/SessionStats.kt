@@ -35,7 +35,7 @@ object SessionStats {
             durationMin = (endedAt - startedAt).coerceAtLeast(0) / MS_PER_MIN,
             volumeKg = volume,
             sets = done.size,
-            records = records(work, previousBest),
+            records = records(work.filter { it.setType != SetType.NEGATIVE }, previousBest),
         )
     }
 

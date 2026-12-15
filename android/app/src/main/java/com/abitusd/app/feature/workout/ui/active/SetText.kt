@@ -77,5 +77,8 @@ fun typeLabel(type: String) =
         SetType.AMRAP -> R.string.set_type_amrap
         SetType.FAILURE -> R.string.set_type_failure
         SetType.REST_PAUSE -> R.string.set_type_rest_pause
+        SetType.CLUSTER -> R.string.set_type_cluster
+        SetType.NEGATIVE -> R.string.set_type_negative
+        SetType.ISOMETRIC -> R.string.set_type_isometric
         else -> R.string.set_type_normal
     }
