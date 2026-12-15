@@ -56,6 +56,8 @@ fun AbitusTheme(
                 onSurfaceVariant = colors.textSecondary,
                 outline = colors.inputBorder,
                 outlineVariant = colors.outline,
+                // Track of an unchecked switch; undefined it kept Material's purple tint.
+                surfaceContainerHighest = colors.surfaceSoft,
                 error = colors.error,
                 errorContainer = colors.errorContainer,
             )

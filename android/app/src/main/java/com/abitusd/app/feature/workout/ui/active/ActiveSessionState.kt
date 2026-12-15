@@ -32,12 +32,16 @@ data class ExerciseBlock(
 ) {
     /** Chosen for this exercise, or the catalog proposal plus whatever the sets already hold. */
     val measures: Set<Measure>
-        get() =
-            if (exercise.measures.isNotBlank()) {
-                Measures.of(exercise.measures, metricType)
-            } else {
-                Measures.defaults(metricType) + sets.flatMap { SetValues.present(it) }
-            }
+        get() {
+            // A routine that asks for a load needs the field, whatever else was chosen.
+            val asked = if (target?.loadKg != null) setOf(Measure.LOAD) else emptySet()
+            return asked +
+                if (exercise.measures.isNotBlank()) {
+                    Measures.of(exercise.measures, metricType)
+                } else {
+                    Measures.defaults(metricType) + sets.flatMap { SetValues.present(it) }
+                }
+        }
 
     val loadType get() = LoadType.of(exercise.loadType, equipment, bodyweight)
     val done get() = sets.count { it.completedAt != null }

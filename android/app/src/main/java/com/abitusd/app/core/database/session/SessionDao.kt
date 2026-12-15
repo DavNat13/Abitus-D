@@ -55,10 +55,12 @@ interface SessionDao {
     @Query(
         """
         SELECT * FROM sets WHERE exerciseId = :exerciseId AND deletedAt IS NULL AND completedAt IS NOT NULL
-          AND sessionExerciseId IN (SELECT id FROM session_exercises WHERE sessionId != :sessionId)
-          AND performedAt = (SELECT MAX(performedAt) FROM sets WHERE exerciseId = :exerciseId
-            AND deletedAt IS NULL AND completedAt IS NOT NULL
-            AND sessionExerciseId IN (SELECT id FROM session_exercises WHERE sessionId != :sessionId))
+          AND (reps IS NULL OR reps != 0)
+          AND sessionExerciseId = (SELECT s.sessionExerciseId FROM sets s
+            JOIN session_exercises e ON e.id = s.sessionExerciseId
+            WHERE s.exerciseId = :exerciseId AND s.deletedAt IS NULL AND s.completedAt IS NOT NULL
+              AND (s.reps IS NULL OR s.reps != 0) AND e.deletedAt IS NULL AND e.sessionId != :sessionId
+            ORDER BY s.completedAt DESC LIMIT 1)
         ORDER BY setIndex
         """,
     )

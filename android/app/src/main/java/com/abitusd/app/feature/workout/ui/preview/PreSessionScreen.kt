@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -75,7 +76,7 @@ fun PreSessionScreen(
             }
             if (s.exercises.isNotEmpty()) {
                 InfoPill(
-                    stringResource(R.string.workout_summary_line, s.exercises.size, s.minutes),
+                    pluralStringResource(R.plurals.workout_summary_line, s.exercises.size, s.exercises.size, s.minutes),
                     emphasized = true,
                 )
             }

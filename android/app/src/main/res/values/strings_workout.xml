@@ -14,7 +14,10 @@
     <string name="workout_in_progress">Sesión en curso</string>
     <string name="workout_history">Historial</string>
     <string name="workout_preview_title">Antes de empezar</string>
-    <string name="workout_summary_line">%1$d ejercicios, unos %2$d min</string>
+    <plurals name="workout_summary_line">
+        <item quantity="one">%1$d ejercicio, unos %2$d min</item>
+        <item quantity="other">%1$d ejercicios, unos %2$d min</item>
+    </plurals>
     <string name="workout_readiness">Cómo llegas hoy (opcional)</string>
     <string name="workout_sleep">Sueño</string>
     <string name="workout_energy">Energía</string>
