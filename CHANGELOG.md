@@ -4,6 +4,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La app consulta si hay versión nueva cada 3 horas en vez de una vez al día (irá en la 1.1.2).
+
+### Corregido
+
+- La tarea que envía el aviso de versión ahora falla a la vista y reintenta si no puede leer la publicación.
+
 ## [1.1.1] - 2026-12-15
 
 ### Cambiado

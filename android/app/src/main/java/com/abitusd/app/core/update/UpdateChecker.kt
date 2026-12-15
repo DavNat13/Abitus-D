@@ -29,7 +29,7 @@ private data class ReleaseDto(
 )
 
 /**
- * New version notice (Phase 10): asks GitHub for the latest public release at most once a day.
+ * New version notice (Phase 10): asks GitHub for the latest public release at most every 3 hours.
  * Sends nothing about the person; GitHub only sees the request. Never blocks or fails the app.
  */
 @Singleton
@@ -44,7 +44,7 @@ class UpdateChecker
         val update: StateFlow<AvailableUpdate?> = mutable.asStateFlow()
 
         suspend fun check() {
-            if (System.currentTimeMillis() - prefs.getLong(CHECKED_AT, 0) < DAY_MS) return
+            if (System.currentTimeMillis() - prefs.getLong(CHECKED_AT, 0) < INTERVAL_MS) return
             val release = withContext(Dispatchers.IO) { runCatching { fetch() }.getOrNull() } ?: return
             prefs.edit {
                 putLong(CHECKED_AT, System.currentTimeMillis())
@@ -82,7 +82,8 @@ class UpdateChecker
             const val CHECKED_AT = "checked_at"
             const val VERSION = "version"
             const val URL_KEY = "url"
-            const val DAY_MS = 86_400_000L
+            /** A new version should show up the same day it is published. */
+            const val INTERVAL_MS = 3L * 60 * 60 * 1000
             const val TIMEOUT_MS = 10_000
             const val RELEASES = "https://api.github.com/repos/DavNat13/Abitus-D/releases/latest"
             const val PAGE_PREFIX = "https://github.com/DavNat13/Abitus-D/releases/"

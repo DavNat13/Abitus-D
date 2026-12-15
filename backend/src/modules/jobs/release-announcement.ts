@@ -30,37 +30,45 @@ export function features(body: string | null): string[] {
     .slice(0, MAX_FEATURES);
 }
 
-export async function latestRelease(): Promise<Release | undefined> {
+/** Why nothing was queued, so the job log says it instead of a silent zero. */
+export type Skipped = 'draft' | 'too_old' | 'already_announced' | 'no_download_url';
+
+export interface Announced {
+  readonly queued: number;
+  readonly skipped?: Skipped;
+}
+
+export async function latestRelease(): Promise<Release | { readonly failed: string }> {
   const response = await fetch(LATEST, {
     headers: { accept: 'application/vnd.github+json', 'user-agent': 'abitus-d-backend' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) return undefined;
+  if (!response.ok) return { failed: `github_${String(response.status)}` };
   const parsed = releaseSchema.safeParse(await response.json());
-  return parsed.success ? parsed.data : undefined;
+  return parsed.success ? parsed.data : { failed: 'unexpected_release' };
 }
 
-/** Queues one mail per verified account that wants news. Returns how many were queued. */
+/** Queues one mail per verified account that wants news. */
 export async function announce(
   db: Db,
   release: Release,
   downloadUrl: string,
   now: number = Date.now(),
-): Promise<number> {
-  if (release.draft || release.prerelease) return 0;
-  if (now - Date.parse(release.published_at) > FRESH_MS) return 0;
+): Promise<Announced> {
+  if (release.draft || release.prerelease) return { queued: 0, skipped: 'draft' };
+  if (now - Date.parse(release.published_at) > FRESH_MS) return { queued: 0, skipped: 'too_old' };
   const version = release.tag_name.slice(1);
   const payload = JSON.stringify({ version, downloadUrl, features: features(release.body) });
   return db.transaction().execute(async (trx) => {
     const first = await sql`insert into release_announcements (version) values (${version})
       on conflict (version) do nothing returning version`.execute(trx);
-    if (first.rows.length === 0) return 0;
+    if (first.rows.length === 0) return { queued: 0, skipped: 'already_announced' as const };
     const queued = await sql`insert into email_outbox
         (id, user_id, to_email, template, locale, payload, priority)
       select gen_random_uuid(), id, email, 'update_available',
         case when locale like 'en%' then 'en' else 'es' end, ${payload}::jsonb, ${MAIL_PRIORITY.low}
       from users where email_verified_at is not null and deleted_at is null and mail_news
       returning id`.execute(trx);
-    return queued.rows.length;
+    return { queued: queued.rows.length };
   });
 }

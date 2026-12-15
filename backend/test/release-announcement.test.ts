@@ -41,15 +41,19 @@ describe('version notices', () => {
   });
 
   it('mails each version once and respects who does not want news', async () => {
-    expect(await announce(ctx.db, release, 'https://example.com/app')).toBeGreaterThan(0);
-    expect(await announce(ctx.db, release, 'https://example.com/app')).toBe(0);
+    expect((await announce(ctx.db, release, 'https://example.com/app')).queued).toBeGreaterThan(0);
+    expect(await announce(ctx.db, release, 'https://example.com/app')).toEqual({
+      queued: 0,
+      skipped: 'already_announced',
+    });
     expect(await queuedFor(wanted)).toBe(1);
     expect(await queuedFor(silent)).toBe(0);
   });
 
   it('never announces old releases or drafts', async () => {
     const old = { ...release, tag_name: 'v0.0.1', published_at: '2020-01-01T00:00:00Z' };
-    expect(await announce(ctx.db, old, 'https://example.com/app')).toBe(0);
-    expect(await announce(ctx.db, { ...release, draft: true }, 'https://example.com/app')).toBe(0);
+    const url = 'https://example.com/app';
+    expect((await announce(ctx.db, old, url)).skipped).toBe('too_old');
+    expect((await announce(ctx.db, { ...release, draft: true }, url)).skipped).toBe('draft');
   });
 });

@@ -29,8 +29,18 @@ jobs:
           BASE="${API%/}"
           test -n "$TOKEN" || { echo "JOBS_SECRET is empty"; exit 1; }
           curl -fsS -X POST -H "Authorization: Bearer $TOKEN" "$BASE/internal/jobs/cleanup" > /dev/null
-          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" "$BASE/internal/jobs/announce-release"; echo
-          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" "$BASE/internal/jobs/process-mail-outbox"; echo
+          post() {
+            curl -sS --fail-with-body --retry 3 --retry-delay 60 -X POST \
+              -H "Authorization: Bearer $TOKEN" "$BASE/internal/jobs/$1"
+            local code=$?
+            echo
+            return $code
+          }
+          # Pending mail is delivered even when the release could not be read.
+          failed=0
+          post announce-release || failed=1
+          post process-mail-outbox || failed=1
+          exit $failed
 
   backup:
     if: vars.BACKUP_ENABLED == 'true'

@@ -236,7 +236,7 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Eliminación de la cuenta desde la app; el servidor no conserva filas del usuario.
 - Pantalla "Acerca de" con versión, créditos y enlaces legales.
 - Registro de errores local: se puede revisar y compartir por correo, o borrar.
-- Comprobación de nueva versión: una vez al día consulta la última publicación y abre la carpeta de descarga.
+- Comprobación de nueva versión: cada pocas horas consulta la última publicación y abre la carpeta de descarga.
 - Aviso por correo de cada versión nueva, una sola vez por versión; se puede pedir no recibirlo.
 
 ### 02. Biblioteca de ejercicios

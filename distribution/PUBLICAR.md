@@ -1,6 +1,6 @@
 # Publicar una versión
 
-La app (una vez al día) consulta la última publicación de GitHub. Avisa solo si su etiqueta (`v1.1.0`) es mayor que la versión instalada. Un borrador no cuenta.
+La app (cada pocas horas) consulta la última publicación de GitHub. Avisa solo si su etiqueta (`v1.1.0`) es mayor que la versión instalada. Un borrador no cuenta.
 
 ## Antes
 

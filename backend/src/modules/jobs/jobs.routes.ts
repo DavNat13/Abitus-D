@@ -23,12 +23,14 @@ export function registerJobRoutes(app: FastifyInstance, deps: AppDeps): void {
   });
 
   // Without a download address there is nothing to offer, so nothing is announced.
-  app.post('/internal/jobs/announce-release', async (req) => {
+  app.post('/internal/jobs/announce-release', async (req, reply) => {
     assertJobSecret(req, secret);
     const url = deps.config.downloadUrl;
-    const release = url === undefined ? undefined : await latestRelease();
-    if (url === undefined || release === undefined) return { queued: 0 };
-    return { queued: await announce(deps.db, release, url) };
+    if (url === undefined) return { queued: 0, skipped: 'no_download_url' };
+    const release = await latestRelease().catch(() => ({ failed: 'github_unreachable' }));
+    // An error status, so the scheduler retries and the run shows as failed.
+    if ('failed' in release) return reply.code(503).send({ queued: 0, failed: release.failed });
+    return announce(deps.db, release, url);
   });
 
   app.post('/internal/jobs/cleanup', async (req) => {
