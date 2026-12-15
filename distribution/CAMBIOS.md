@@ -1,6 +1,6 @@
 # Cambios de Abitus-D
 
-## 1.1.1 (en preparación)
+## 1.1.1
 
 - El mapa muestra tu posición al instante mientras el GPS busca señal.
 - El GPS empieza a buscar al abrir Cardio.
