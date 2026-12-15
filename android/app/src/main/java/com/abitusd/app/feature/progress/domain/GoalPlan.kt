@@ -37,7 +37,7 @@ object GoalPlan {
         zone: ZoneId = ZoneId.systemDefault(),
     ): GoalProgress {
         val dated = points.map { Instant.ofEpochMilli(it.at).atZone(zone).toLocalDate() to it.value }
-        val achieved = dated.any { it.first >= startedOn && it.second >= target }
+        val achieved = dated.any { it.first in startedOn..dueOn && it.second >= target }
         val recent = dated.filter { it.first >= today.minusDays(RECENT_DAYS) }.maxOfOrNull { it.second }
         val current = recent ?: dated.maxByOrNull { it.first }?.second ?: start
         val total = ChronoUnit.DAYS.between(startedOn, dueOn).coerceAtLeast(1)

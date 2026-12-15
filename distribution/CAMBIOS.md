@@ -6,6 +6,12 @@
 - Cardio: pantalla previa, mapa en vivo con cifras, descripción de cada modo y mapas según la actividad.
 - Planes de carrera de 1 km a maratón y plan de fuerza según tu equipo.
 - Aviso de valores fuera de lo habitual, porcentajes e intentos, y aviso de cambios que el servidor no aceptó.
+- Carga sugerida para la serie siguiente, serie fallida y propuesta de regreso tras una pausa.
+- Modo gimnasio: solo la serie actual con botones grandes, descanso y lo que sigue.
+- Objetivos con fecha por ejercicio y progresiones con el siguiente paso.
+- Series cluster, negativas e isométricas.
+- Calculadoras de altura de salto y velocidad crítica de nado.
+- Corrección del catálogo: la plancha de rodillas es el paso fácil de la plancha.
 
 ## 1.0.0 (en preparación)
 

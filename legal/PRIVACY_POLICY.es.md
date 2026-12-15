@@ -12,7 +12,7 @@ Abitus-D es una app personal y gratuita, sin fines comerciales. Contacto para cu
 
 - Correo y contraseña (guardada solo como hash Argon2id): crear tu cuenta y permitirte entrar.
 - Idioma, unidades y preferencias: adaptar la app a ti.
-- Entrenamientos, series, cargas y rutinas: que la app funcione y calcule tu progreso.
+- Entrenamientos, series, cargas, rutinas y objetivos: que la app funcione y calcule tu progreso.
 - Dispositivos con sesión iniciada (nombre, versión de la app, fechas): proteger tu cuenta y avisarte de inicios de sesión nuevos.
 - Dirección IP, guardada solo como un valor cifrado de un solo sentido: limitar abusos.
 

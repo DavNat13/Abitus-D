@@ -2,6 +2,7 @@ package com.abitusd.app.feature.workout.ui.summary
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.abitusd.app.core.database.session.SetType
 import com.abitusd.app.core.database.session.WorkoutHistoryDao
 import com.abitusd.app.feature.library.domain.ExerciseNames
 import com.abitusd.app.feature.progress.domain.Activity
@@ -66,7 +67,7 @@ class SummaryViewModel
                 val done = workouts.sets(sessionId).first().filter { it.completedAt != null }
                 val previous = history.completedSetsOf(exercises.map { it.exerciseId }.distinct(), sessionId)
                 val best =
-                    previous.groupBy { it.exerciseId }.mapValues { (_, sets) ->
+                    previous.filter { it.setType != SetType.NEGATIVE }.groupBy { it.exerciseId }.mapValues { (_, sets) ->
                         sets.maxOf {
                             SessionStats.estimatedMax(it)
                                 ?: 0.0

@@ -5,7 +5,7 @@ La app (una vez al día) consulta la última publicación de GitHub. Avisa solo 
 ## Antes
 
 1. Versión final cerrada: `versionName` y `versionCode` en `android/app/build.gradle.kts`, y la sección de la versión en `CAMBIOS.md`.
-2. Neon migrado (`tools/migrate-neon.ps1`) antes de subir a `main`.
+2. Neon migrado (`tools/migrate-neon.ps1`) antes de subir a `main`. La 1.1.0 necesita hasta la migración 033, y cargar la semilla (`npm run seed`) para la corrección del catálogo.
 3. APK de publicación firmado, probado sobre una instalación anterior sin perder datos.
 
 ## Publicar

@@ -52,7 +52,11 @@ export const progressSchemas = {
     startedOn: z.iso.date(),
     dueOn: z.iso.date(),
     updatedAt: z.iso.datetime({ offset: true }),
-  }),
+  })
+    .refine((g) => {
+      const days = (Date.parse(g.dueOn) - Date.parse(g.startedOn)) / 86_400_000;
+      return days > 0 && days <= 730;
+    }),
 } as const;
 
 export const PROGRESS_NUMERIC_COLUMNS = [

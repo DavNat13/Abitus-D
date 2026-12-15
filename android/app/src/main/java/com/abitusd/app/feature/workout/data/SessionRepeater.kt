@@ -45,7 +45,7 @@ class SessionRepeater
                                 i,
                                 now,
                             ).copy(
-                                reps = old.reps,
+                                reps = old.reps?.takeIf { it > 0 },
                                 loadKg = old.loadKg,
                                 addedLoadKg = old.addedLoadKg,
                                 rir = old.rir,

@@ -49,6 +49,11 @@ class GoalPlanTest {
     }
 
     @Test
+    fun aMarkReachedAfterTheDateDoesNotCount() {
+        assertEquals(GoalStatus.EXPIRED, at(due.plusWeeks(3), point(due.plusWeeks(2), 110.0)).status)
+    }
+
+    @Test
     fun afterTheDateItIsOver() {
         assertEquals(GoalStatus.EXPIRED, at(due.plusDays(1), point(due, 95.0)).status)
     }

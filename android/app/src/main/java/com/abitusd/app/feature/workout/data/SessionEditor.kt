@@ -4,6 +4,7 @@ import com.abitusd.app.core.database.AbitusDatabase
 import com.abitusd.app.core.database.session.SetEntity
 import com.abitusd.app.core.database.session.SetType
 import com.abitusd.app.core.sync.SyncScheduler
+import com.abitusd.app.feature.workout.domain.failed
 import com.abitusd.app.feature.workout.domain.SessionFactory
 import com.abitusd.app.feature.workout.domain.WarmupOutcome
 import com.abitusd.app.feature.workout.domain.WarmupPlan
@@ -66,7 +67,7 @@ class SessionEditor
             val copy =
                 last?.let {
                     base.copy(
-                        reps = it.reps,
+                        reps = if (it.failed) base.reps else it.reps,
                         loadKg = it.loadKg,
                         addedLoadKg = it.addedLoadKg,
                         durationS = it.durationS,

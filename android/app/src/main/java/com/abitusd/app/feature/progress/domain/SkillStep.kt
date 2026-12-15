@@ -24,7 +24,15 @@ object SkillStep {
         val value = { s: WorkSet -> (if (metric == Metric.DURATION) s.durationS else s.reps) ?: 0 }
         val mark = if (metric == Metric.DURATION) SECONDS else REPS
         val last = sets.maxByOrNull { it.at }?.sessionId
-        val done = sets.count { it.sessionId == last && value(it) >= mark }
+        val good = sets.filter { it.sessionId == last && value(it) >= mark }
+        // Left and right of the same set are one set: the weaker side decides.
+        val sided = sets.any { it.sessionId == last && it.side != "both" }
+        val done =
+            if (sided) {
+                good.count { it.side == "both" } + minOf(good.count { it.side == "left" }, good.count { it.side == "right" })
+            } else {
+                good.size
+            }
         return SkillState(sets.maxOfOrNull(value) ?: 0, done, done >= SETS)
     }
 }

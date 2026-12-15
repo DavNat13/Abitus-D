@@ -29,6 +29,13 @@ class SkillStepTest {
     }
 
     @Test
+    fun aSetPerSideCountsOnce() {
+        val sets = (1..2).flatMap { listOf(set("s", it.toLong(), reps = 12), set("s", it.toLong(), reps = 12)) }
+        val sided = sets.mapIndexed { i, s -> s.copy(side = if (i % 2 == 0) "left" else "right") }
+        assertEquals(2, SkillStep.of(sided, Metric.REPS).done)
+    }
+
+    @Test
     fun holdsUseSeconds() {
         val sets = (1..3).map { set("s", it.toLong(), seconds = 30) }
         assertTrue(SkillStep.of(sets, Metric.DURATION).ready)

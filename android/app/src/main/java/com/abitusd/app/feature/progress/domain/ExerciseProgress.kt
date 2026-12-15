@@ -10,6 +10,7 @@ data class WorkSet(
     val durationS: Int?,
     val rpe: Double? = null,
     val rir: Int? = null,
+    val side: String = "both",
 )
 
 /** How an exercise is measured, from the catalog metric type (007). */

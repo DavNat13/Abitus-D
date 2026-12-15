@@ -79,6 +79,8 @@ describe('phase 6b sync: tags, assessments and pauses', () => {
     expect((await push('goals', g)).json<PushResult>().accepted).toContain(g.id);
     expect(await pull('goals', g.id)).toMatchObject(g);
     expect((await push('goals', { ...g, id: randomUUID(), target: 0 })).statusCode).toBe(400);
+    const late = { ...g, id: randomUUID(), dueOn: g.startedOn };
+    expect((await push('goals', late)).statusCode).toBe(400);
   });
 
   it('keeps session tags and defaults them for older clients', async () => {

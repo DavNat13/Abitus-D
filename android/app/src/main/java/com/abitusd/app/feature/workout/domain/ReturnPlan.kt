@@ -15,6 +15,17 @@ object ReturnPlan {
     private const val STEP_KG = 2.5
     private const val HUNDRED = 100.0
 
+    /** Light loads move in smaller steps, so the cut stays close to the percent announced. */
+    private fun step(kg: Double) =
+        when {
+            kg < LIGHT_KG -> 0.5
+            kg < MEDIUM_KG -> 1.0
+            else -> STEP_KG
+        }
+
+    private const val LIGHT_KG = 10.0
+    private const val MEDIUM_KG = 20.0
+
     /** Percent to take off after [days] without training these exercises; null is never trained. */
     fun cut(days: Long?): Int =
         when {
@@ -29,7 +40,7 @@ object ReturnPlan {
     ): List<RoutineExerciseEntity> =
         planned.map { e ->
             val load = e.targetLoadKg?.takeIf { percent > 0 && it >= STEP_KG }
-            val lighter = load?.let { (it * (1 - percent / HUNDRED) / STEP_KG).roundToInt() * STEP_KG }
+            val lighter = load?.let { (it * (1 - percent / HUNDRED) / step(it)).roundToInt() * step(it) }
             if (lighter == null) e else e.copy(targetLoadKg = lighter.coerceAtLeast(STEP_KG))
         }
 }

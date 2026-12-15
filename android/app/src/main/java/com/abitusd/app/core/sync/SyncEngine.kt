@@ -51,7 +51,9 @@ class SyncEngine
         }
 
         private suspend fun pull(): Boolean {
-            var cursor = syncState.get(CURSOR_KEY)?.toLongOrNull() ?: 0L
+            // After an update that adds tables, rows skipped by the older app are pulled once more.
+            val known = syncState.get(SCHEMA_KEY) == SCHEMA
+            var cursor = if (known) syncState.get(CURSOR_KEY)?.toLongOrNull() ?: 0L else 0L
             do {
                 val result = apiCall { api.pull(cursor) }
                 if (result !is ApiResult.Success) return !result.needsRetry()
@@ -60,6 +62,7 @@ class SyncEngine
                 adapters.forEach { adapter -> byTable[adapter.table]?.let { adapter.apply(it) } }
                 cursor = page.nextCursor
                 syncState.put(SyncStateEntity(CURSOR_KEY, cursor.toString()))
+                syncState.put(SyncStateEntity(SCHEMA_KEY, SCHEMA))
             } while (page.hasMore)
             return true
         }
@@ -71,5 +74,9 @@ class SyncEngine
             const val REJECTED_KEY = "rejected_ids"
             private const val BATCH = 200
             private const val CURSOR_KEY = "pull_cursor"
+            private const val SCHEMA_KEY = "pull_schema"
+
+            /** Raise it when a new synced table is added. */
+            private const val SCHEMA = "25"
         }
     }
