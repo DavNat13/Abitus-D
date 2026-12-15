@@ -10,7 +10,6 @@ import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppDropdown
 import com.abitusd.app.core.designsystem.component.ChoiceOption
 import com.abitusd.app.core.designsystem.component.NumberField
-import com.abitusd.app.core.designsystem.component.Stepper
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 
 private const val MINUTE = 60
@@ -53,20 +52,4 @@ internal fun PlanMark(
         }
     }
     PlanText(stringResource(if (a.hasMark) R.string.plan_mark_used else R.string.plan_mark_estimated), soft = true)
-}
-
-@Composable
-internal fun PlanMinutes(
-    value: Int,
-    onChange: (Int) -> Unit,
-) {
-    val at = PlanAnswers.MINUTES.indexOfLast { it <= value }.coerceAtLeast(0)
-    Stepper(
-        label = stringResource(R.string.plan_continuous),
-        value = stringResource(R.string.plan_minutes, value),
-        minusDescription = stringResource(R.string.plan_less),
-        plusDescription = stringResource(R.string.plan_more),
-        onMinus = { onChange(PlanAnswers.MINUTES[(at - 1).coerceAtLeast(0)]) },
-        onPlus = { onChange(PlanAnswers.MINUTES[minOf(at + 1, PlanAnswers.MINUTES.lastIndex)]) },
-    )
 }

@@ -10,8 +10,6 @@
     <string name="plan_goal_finish">Finish</string>
     <string name="plan_goal_improve">Run faster</string>
     <string name="plan_continuous">Minutes you run without stopping</string>
-    <string name="plan_less">Fewer minutes</string>
-    <string name="plan_more">More minutes</string>
     <string name="plan_days">Running days</string>
     <string name="plan_date">Target date (optional)</string>
     <string name="plan_date_pick">Pick a date</string>

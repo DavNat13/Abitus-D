@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.feature.cardio.domain.CardioActivity
+import com.abitusd.app.feature.cardio.domain.CountdownChoice
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +28,8 @@ data class CardioSettings(
     /** Measured maximum and resting heart rate; null means estimated or unknown. */
     val hrMax: Int? = null,
     val hrRest: Int? = null,
+    /** Seconds counted before recording starts; 0 starts at once. */
+    val countdownS: Int = CountdownChoice.DEFAULT,
 )
 
 /** Remembers the cardio settings until the full Settings screen of phase 9 takes them over. */
@@ -62,6 +65,7 @@ class CardioPrefs
                     swimYards = prefs.getBoolean(SWIM_YARDS, false),
                     hrMax = prefs.getInt(HR_MAX, 0).takeIf { it > 0 },
                     hrRest = prefs.getInt(HR_REST, 0).takeIf { it > 0 },
+                    countdownS = CountdownChoice.of(prefs.getInt(COUNTDOWN, CountdownChoice.DEFAULT)),
                 ),
             )
         val settings: StateFlow<CardioSettings> = mutable.asStateFlow()
@@ -80,6 +84,7 @@ class CardioPrefs
                 putBoolean(SWIM_YARDS, value.swimYards)
                 putInt(HR_MAX, value.hrMax ?: 0)
                 putInt(HR_REST, value.hrRest ?: 0)
+                putInt(COUNTDOWN, value.countdownS)
             }
             mutable.value = value
         }
@@ -96,5 +101,6 @@ class CardioPrefs
             const val SWIM_YARDS = "cardio_swim_yards"
             const val HR_MAX = "cardio_hr_max"
             const val HR_REST = "cardio_hr_rest"
+            const val COUNTDOWN = "cardio_countdown_s"
         }
     }

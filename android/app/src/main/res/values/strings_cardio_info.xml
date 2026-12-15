@@ -6,7 +6,7 @@
     <string name="info_screen_cardio_manual">Registro manual</string>
     <string name="info_cardio_manual_t">Registro manual</string>
     <string name="info_cardio_settings_t">Ajustes de cardio</string>
-    <string name="info_cardio_settings_d">Kilómetros o millas (solo cambia lo que ves, no los datos), pausa automática, modo ahorro de GPS, avisos por voz y clima automático.</string>
+    <string name="info_cardio_settings_d">Kilómetros o millas (solo cambia lo que ves, no los datos), pausa automática, modo ahorro de GPS, cuenta regresiva (ninguna, 3 o 10 segundos), avisos por voz y clima automático.</string>
     <string name="info_cardio_privacy_t">Tu ruta es privada</string>
     <string name="info_cardio_privacy_d">Los puntos crudos quedan en tu teléfono y se borran al terminar. Solo se guarda la ruta simplificada en tu cuenta.</string>
     <string name="info_cardio_live_t">Datos en vivo</string>

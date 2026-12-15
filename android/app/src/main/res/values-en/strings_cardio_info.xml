@@ -6,7 +6,7 @@
     <string name="info_screen_cardio_manual">Manual log</string>
     <string name="info_cardio_manual_t">Manual log</string>
     <string name="info_cardio_settings_t">Cardio settings</string>
-    <string name="info_cardio_settings_d">Kilometers or miles (only changes what you see, not the data), auto pause, GPS battery saver, voice prompts and automatic weather.</string>
+    <string name="info_cardio_settings_d">Kilometers or miles (only changes what you see, not the data), auto pause, GPS battery saver, countdown (none, 3 or 10 seconds), voice prompts and automatic weather.</string>
     <string name="info_cardio_privacy_t">Your route is private</string>
     <string name="info_cardio_privacy_d">Raw points stay on your phone and are deleted when you finish. Only the simplified route is stored in your account.</string>
     <string name="info_cardio_live_t">Live data</string>

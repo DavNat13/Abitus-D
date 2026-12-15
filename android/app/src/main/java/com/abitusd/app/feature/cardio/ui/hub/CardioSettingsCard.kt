@@ -14,6 +14,7 @@ import com.abitusd.app.core.designsystem.component.SegmentedTabs
 import com.abitusd.app.core.designsystem.icon.CardioIcons
 import com.abitusd.app.core.i18n.DistanceUnit
 import com.abitusd.app.feature.cardio.data.CardioSettings
+import com.abitusd.app.feature.cardio.domain.CountdownChoice
 import com.abitusd.app.feature.cardio.ui.map.MapStyle
 
 /** Unit, automatic pause, battery saver and voice; the unit only changes what is shown. */
@@ -34,6 +35,12 @@ fun CardioSettingsCard(
             settings.mapStyle,
             { key -> key?.let { onChange(settings.copy(mapStyle = it)) } },
         )
+        AppDropdown(
+            stringResource(R.string.cardio_countdown),
+            CountdownChoice.SECONDS.map { ChoiceOption(it, countdownLabel(it)) },
+            settings.countdownS,
+            { s -> s?.let { onChange(settings.copy(countdownS = it)) } },
+        )
         Toggle(R.string.cardio_auto_pause, R.string.cardio_auto_pause_hint, settings.autoPause) {
             onChange(settings.copy(autoPause = it))
         }
@@ -48,6 +55,14 @@ fun CardioSettingsCard(
         }
     }
 }
+
+@Composable
+private fun countdownLabel(seconds: Int): String =
+    if (seconds == 0) {
+        stringResource(R.string.cardio_countdown_none)
+    } else {
+        stringResource(R.string.cardio_countdown_seconds, seconds)
+    }
 
 @Composable
 private fun Toggle(

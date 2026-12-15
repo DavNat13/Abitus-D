@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ready_no_wait">You can start now. Until the signal is good, the first meters may not count.</string>
+    <string name="cardio_countdown">Countdown</string>
+    <string name="cardio_countdown_none">No countdown</string>
+    <string name="cardio_countdown_seconds">%1$d seconds</string>
+    <string name="plan_minutes_unit">" min"</string>
+    <string name="inf_ca_3_p3">Before starting, the map places you at once with a rough position while the GPS searches. You do not need to wait, but until the signal is good the first meters may not count.</string>
+    <string name="inf_ca_3_p4">The GPS starts searching when you open Cardio, so it arrives ready. Those positions are not stored.</string>
+    <string name="inf_ct_1_p4">When you set up a plan you type the minutes you can run without stopping.</string>
+</resources>

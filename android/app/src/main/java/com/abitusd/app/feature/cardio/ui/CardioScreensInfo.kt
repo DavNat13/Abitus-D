@@ -19,7 +19,13 @@ object CardioScreensInfo {
                     InfoSection(
                         AppIcons.Timer,
                         R.string.inf_ct_1_t,
-                        points = listOf(R.string.inf_ct_1_p1, R.string.inf_ct_1_p2, R.string.inf_ct_1_p3),
+                        points =
+                            listOf(
+                                R.string.inf_ct_1_p1,
+                                R.string.inf_ct_1_p2,
+                                R.string.inf_ct_1_p3,
+                                R.string.inf_ct_1_p4,
+                            ),
                     ),
                     InfoSection(
                         AppIcons.Lap,

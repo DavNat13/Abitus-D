@@ -34,18 +34,18 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import kotlinx.coroutines.delay
 
-private const val SECONDS = 3
 private const val SECOND_MS = 1000L
 private const val FROM_SCALE = 1.4f
 private const val DIGIT_SCALE = 3.5f
 
-/** Full screen 3, 2, 1 before recording; [onDone] fires once unless the runner cancels. */
+/** Full screen count down of [seconds] before recording; [onDone] fires once unless the runner cancels. */
 @Composable
 internal fun Countdown(
+    seconds: Int,
     onDone: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    var left by remember { mutableIntStateOf(SECONDS) }
+    var left by remember { mutableIntStateOf(seconds) }
     val done by rememberUpdatedState(onDone)
     val reduce = rememberReduceMotion()
     val scale = remember { Animatable(1f) }

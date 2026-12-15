@@ -21,7 +21,13 @@ object CardioInfo {
                     InfoSection(
                         CardioIcons.Route,
                         R.string.inf_ca_3_t,
-                        points = listOf(R.string.inf_ca_3_p1, R.string.inf_ca_3_p2),
+                        points =
+                            listOf(
+                                R.string.inf_ca_3_p1,
+                                R.string.inf_ca_3_p2,
+                                R.string.inf_ca_3_p3,
+                                R.string.inf_ca_3_p4,
+                            ),
                     ),
                     InfoSection(
                         AppIcons.Steps,

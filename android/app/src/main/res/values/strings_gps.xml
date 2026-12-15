@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ready_no_wait">Puedes empezar ya. Hasta que la señal sea buena, los primeros metros pueden no contarse.</string>
+    <string name="cardio_countdown">Cuenta regresiva</string>
+    <string name="cardio_countdown_none">Sin cuenta regresiva</string>
+    <string name="cardio_countdown_seconds">%1$d segundos</string>
+    <string name="plan_minutes_unit">" min"</string>
+    <string name="inf_ca_3_p3">Antes de empezar, el mapa te sitúa al instante con una posición aproximada mientras el GPS busca. No hace falta esperar, pero hasta que la señal sea buena los primeros metros pueden no contarse.</string>
+    <string name="inf_ca_3_p4">El GPS empieza a buscar al abrir Cardio, para llegar listo. Esas posiciones no se guardan.</string>
+    <string name="inf_ct_1_p4">Al preparar un plan escribes a mano los minutos que corres sin parar.</string>
+</resources>

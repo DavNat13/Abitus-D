@@ -28,6 +28,7 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.GpsSignal
+import com.abitusd.app.feature.cardio.domain.MapPosition
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.home.StartRequest
 import com.abitusd.app.feature.cardio.ui.map.CardioMap
@@ -46,6 +47,7 @@ fun CardioReadyScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val fix by viewModel.fix.collectAsStateWithLifecycle()
+    val rough by viewModel.rough.collectAsStateWithLifecycle()
     val failed by viewModel.failed.collectAsStateWithLifecycle()
     var counting by rememberSaveable { mutableStateOf(false) }
     val activity = CardioActivity.of(request.activity)
@@ -56,7 +58,7 @@ fun CardioReadyScreen(
             val style = MapStyle.forActivity(activity, settings.activityMaps[activity.key], settings.mapStyle)
             Box(Modifier.weight(1f).padding(horizontal = AppSpacing.screenMargin)) {
                 CardioMap(
-                    points = fix?.let { listOf(it.lat to it.lon) }.orEmpty(),
+                    points = MapPosition.of(fix, rough)?.let { listOf(it.lat to it.lon) }.orEmpty(),
                     style = style,
                     onStyle = { viewModel.pickMap(activity, it.key) },
                 )
@@ -70,10 +72,13 @@ fun CardioReadyScreen(
                 if (!viewModel.allowed) {
                     StatusBanner(stringResource(R.string.cardio_permission_denied), StatusKind.Warning)
                 }
+                if (viewModel.allowed && GpsSignal.of(fix?.accuracyM) != GpsSignal.GOOD) {
+                    StatusBanner(stringResource(R.string.ready_no_wait), StatusKind.Warning)
+                }
                 ReadySummary(request, settings.autoPause, LocalContext.current)
                 AppButton(
                     stringResource(R.string.ready_start),
-                    { counting = true },
+                    { if (settings.countdownS == 0) viewModel.start(request, onStarted) else counting = true },
                     icon = AppIcons.Start,
                     enabled = viewModel.allowed,
                 )
@@ -81,6 +86,7 @@ fun CardioReadyScreen(
         }
         if (counting) {
             Countdown(
+                settings.countdownS,
                 onDone = {
                     counting = false
                     viewModel.start(request, onStarted)

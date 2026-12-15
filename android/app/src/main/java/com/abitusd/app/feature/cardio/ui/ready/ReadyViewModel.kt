@@ -7,6 +7,7 @@ import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioService
 import com.abitusd.app.feature.cardio.data.LocationSource
+import com.abitusd.app.feature.cardio.data.RoughLocation
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.GeoPoint
 import com.abitusd.app.feature.cardio.ui.home.StartRequest
@@ -39,6 +40,12 @@ class ReadyViewModel
 
         val fix =
             position()
+                .catch { }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null as GeoPoint?)
+
+        /** Only for the map while the GPS is still searching. */
+        val rough =
+            (if (allowed) RoughLocation.fixes(context) else emptyFlow())
                 .catch { }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null as GeoPoint?)
 

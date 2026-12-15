@@ -1,5 +1,12 @@
 # Cambios de Abitus-D
 
+## 1.1.1 (en preparación)
+
+- El mapa muestra tu posición al instante mientras el GPS busca señal.
+- El GPS empieza a buscar al abrir Cardio.
+- Cuenta regresiva a elegir: ninguna, 3 o 10 segundos.
+- Aviso de que puedes empezar sin esperar la señal.
+
 ## 1.1.0 (en preparación)
 
 - Vista previa de plantillas y detalle de la rutina antes de entrenar.

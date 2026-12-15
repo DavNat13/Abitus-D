@@ -10,8 +10,6 @@
     <string name="plan_goal_finish">Completar</string>
     <string name="plan_goal_improve">Mejorar tiempo</string>
     <string name="plan_continuous">Minutos que corres sin parar</string>
-    <string name="plan_less">Menos minutos</string>
-    <string name="plan_more">Más minutos</string>
     <string name="plan_days">Días para correr</string>
     <string name="plan_date">Fecha objetivo (opcional)</string>
     <string name="plan_date_pick">Elegir fecha</string>
