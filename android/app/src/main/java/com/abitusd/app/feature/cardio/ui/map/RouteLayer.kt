@@ -97,8 +97,10 @@ internal object RouteLayer {
         val distinct = points.distinct()
         if (follow || distinct.size < 2) {
             // Keeps the zoom the runner chose; the first time it jumps from the world view to the street.
-            val zoom = map.cameraPosition.zoom.takeIf { it >= MIN_KEPT_ZOOM } ?: FOLLOW_ZOOM
-            map.easeCamera(CameraUpdateFactory.newLatLngZoom(LatLng(last.first, last.second), zoom))
+            val chosen = map.cameraPosition.zoom.takeIf { it >= MIN_KEPT_ZOOM }
+            val target = CameraUpdateFactory.newLatLngZoom(LatLng(last.first, last.second), chosen ?: FOLLOW_ZOOM)
+            // The first jump is instant: an animation could be read halfway and keep a far zoom.
+            if (chosen == null) map.moveCamera(target) else map.easeCamera(target)
         } else {
             val bounds = LatLngBounds.Builder().includes(distinct.map { LatLng(it.first, it.second) }).build()
             map.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds, PADDING))

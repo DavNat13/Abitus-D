@@ -61,7 +61,7 @@ fun CardioSummaryScreen(
         if (row == null) return@FormScreen
         val t = row.track
         BrickTabs(s.disciplines, s.selected, viewModel::select)
-        if (s.route.size > 1) PaceMap(s.route, t.profile, MapStyle.of(s.settings.mapStyle))
+        if (s.route.size > 1) PaceMap(s.route, t.profile, MapStyle.general(s.settings.mapStyle))
         if (t.source == PoolSaver.SOURCE) PoolSummary(t, s.settings.swimYards) else Hero(t, unit)
         TestResultCard(s.session?.result, t)
         EffortCard(s.session, viewModel::saveEffort)

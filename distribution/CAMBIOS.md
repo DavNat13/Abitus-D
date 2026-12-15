@@ -5,7 +5,7 @@
 - El mapa muestra tu posición al instante mientras el GPS busca señal.
 - El GPS empieza a buscar al abrir Cardio.
 - Cuenta regresiva a elegir: ninguna, 3 o 10 segundos.
-- Aviso de que puedes empezar sin esperar la señal.
+- Sin letreros de señal; la vista satelital queda solo en senderismo.
 
 ## 1.1.0 (en preparación)
 

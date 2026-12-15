@@ -31,8 +31,8 @@ fun CardioSettingsCard(
         )
         AppDropdown(
             stringResource(R.string.map_style),
-            MapStyle.available().map { ChoiceOption(it.key, stringResource(it.label)) },
-            settings.mapStyle,
+            MapStyle.available(null).map { ChoiceOption(it.key, stringResource(it.label)) },
+            MapStyle.general(settings.mapStyle).key,
             { key -> key?.let { onChange(settings.copy(mapStyle = it)) } },
         )
         AppDropdown(

@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -27,7 +26,6 @@ import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.cardio.domain.CardioActivity
-import com.abitusd.app.feature.cardio.domain.GpsSignal
 import com.abitusd.app.feature.cardio.domain.MapPosition
 import com.abitusd.app.feature.cardio.ui.CardioLabels
 import com.abitusd.app.feature.cardio.ui.home.StartRequest
@@ -61,8 +59,8 @@ fun CardioReadyScreen(
                     points = MapPosition.of(fix, rough)?.let { listOf(it.lat to it.lon) }.orEmpty(),
                     style = style,
                     onStyle = { viewModel.pickMap(activity, it.key) },
+                    activity = activity,
                 )
-                SignalPill(GpsSignal.of(fix?.accuracyM), Modifier.align(Alignment.TopStart))
             }
             Column(
                 Modifier.padding(AppSpacing.screenMargin),
@@ -71,9 +69,6 @@ fun CardioReadyScreen(
                 if (failed) StatusBanner(stringResource(R.string.cardio_catalog_missing), StatusKind.Error)
                 if (!viewModel.allowed) {
                     StatusBanner(stringResource(R.string.cardio_permission_denied), StatusKind.Warning)
-                }
-                if (viewModel.allowed && GpsSignal.of(fix?.accuracyM) != GpsSignal.GOOD) {
-                    StatusBanner(stringResource(R.string.ready_no_wait), StatusKind.Warning)
                 }
                 ReadySummary(request, settings.autoPause, LocalContext.current)
                 AppButton(

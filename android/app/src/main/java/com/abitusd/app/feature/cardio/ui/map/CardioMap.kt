@@ -16,6 +16,7 @@ import com.abitusd.app.core.designsystem.component.GroupList
 import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.icon.CardioIcons
+import com.abitusd.app.feature.cardio.domain.CardioActivity
 
 /** Full-size map of the ready and live screens with a button to choose the base map. */
 @Composable
@@ -24,6 +25,7 @@ fun CardioMap(
     style: MapStyle,
     onStyle: (MapStyle) -> Unit,
     modifier: Modifier = Modifier,
+    activity: CardioActivity? = null,
 ) {
     var choosing by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize()) {
@@ -39,7 +41,7 @@ fun CardioMap(
     if (choosing) {
         AppBottomSheet(stringResource(R.string.map_style), { choosing = false }) {
             GroupList {
-                MapStyle.available().forEachIndexed { index, option ->
+                MapStyle.available(activity).forEachIndexed { index, option ->
                     if (index > 0) GroupDivider()
                     GroupRow(
                         stringResource(option.label),

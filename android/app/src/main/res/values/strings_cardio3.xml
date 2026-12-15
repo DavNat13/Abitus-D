@@ -20,7 +20,7 @@
     <string name="weather_storm">Tormenta</string>
     <string name="cardio_voice_km">kilómetro</string>
     <string name="cardio_voice_mi">milla</string>
-    <string name="cardio_voice_split">%1$d %2$s. Tiempo %3$s. Ritmo de este %5$s, %4$s.</string>
+    <string name="cardio_voice_split">%2$s %1$d. Tiempo %3$s. Ritmo de este %5$s, %4$s.</string>
     <string name="cardio_voice_time">%1$d minutos %2$d segundos</string>
     <string name="cardio_map_zoom_in">Acercar el mapa</string>
     <string name="cardio_map_zoom_out">Alejar el mapa</string>

@@ -8,7 +8,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Cambiado
 
-- Cardio: posición aproximada al instante, GPS buscando desde la pestaña, cuenta regresiva a elegir y aviso de señal.
+- Cardio: posición aproximada al instante, GPS buscando desde la pestaña, cuenta regresiva a elegir, sin letreros de señal y satélite solo en senderismo.
 - Los minutos que corres sin parar se escriben a mano.
 
 ## [1.1.0] - 2026-12-14

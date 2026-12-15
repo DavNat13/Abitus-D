@@ -19,16 +19,14 @@ import com.abitusd.app.core.designsystem.theme.AppSpacing
 /** What the live screen is asking before doing it. */
 enum class LiveQuestion { FINISH, LEAVE, DISCARD }
 
-/** Signal and pause state on top of the map. */
+/** Pause state on top of the map. */
 @Composable
 internal fun LiveStatus(
-    waiting: Boolean,
     paused: Boolean,
     autoPaused: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.padding(AppSpacing.xs), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-        if (waiting) InfoPill(stringResource(R.string.ready_signal_searching), emphasized = true)
         if (paused) InfoPill(stringResource(R.string.cardio_paused), emphasized = true)
         if (autoPaused) InfoPill(stringResource(R.string.cardio_auto_paused), emphasized = true)
     }

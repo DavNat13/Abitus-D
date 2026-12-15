@@ -28,6 +28,15 @@ class MapStyleTest {
     }
 
     @Test
+    fun theSatelliteMapIsOnlyForHiking() {
+        assertEquals(MapStyle.POSITRON, style(CardioActivity.RUN, chosen = "satellite"))
+        assertEquals(MapStyle.POSITRON, MapStyle.forActivity(CardioActivity.WALK, null, "satellite", true))
+        assertEquals(false, MapStyle.SATELLITE in MapStyle.available(CardioActivity.RIDE, true))
+        assertEquals(false, MapStyle.SATELLITE in MapStyle.available(null, true))
+        assertEquals(true, MapStyle.SATELLITE in MapStyle.available(CardioActivity.HIKE, true))
+    }
+
+    @Test
     fun theChoiceOfTheRunnerWins() {
         assertEquals(MapStyle.DARK, style(CardioActivity.RIDE, chosen = "dark"))
     }

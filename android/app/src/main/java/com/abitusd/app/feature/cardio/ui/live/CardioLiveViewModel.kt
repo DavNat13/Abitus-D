@@ -8,6 +8,7 @@ import com.abitusd.app.feature.cardio.data.CardioLive
 import com.abitusd.app.feature.cardio.data.CardioPrefs
 import com.abitusd.app.feature.cardio.data.CardioRecorder
 import com.abitusd.app.feature.cardio.data.CardioService
+import com.abitusd.app.feature.cardio.data.RoughLocation
 import com.abitusd.app.feature.cardio.domain.CardioActivity
 import com.abitusd.app.feature.cardio.domain.RouteSimplifier
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,7 +16,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
@@ -67,6 +70,12 @@ class CardioLiveViewModel
                     delay(ROUTE_MS)
                 }
             }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), emptyList())
+
+        /** Only to centre the map while nothing has been recorded yet. */
+        val rough =
+            (if (CardioService.hasPermission(context)) RoughLocation.fixes(context) else emptyFlow())
+                .catch { }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), null)
 
         init {
             // Resumes an activity left running when the process died; the service is idempotent.

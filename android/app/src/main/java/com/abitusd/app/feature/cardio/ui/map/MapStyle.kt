@@ -36,9 +36,14 @@ enum class MapStyle(
     companion object {
         val hasSatellite: Boolean get() = BuildConfig.ESRI_KEY.isNotEmpty()
 
-        /** Styles that can be offered on this build. */
-        fun available(satellite: Boolean = hasSatellite): List<MapStyle> =
-            entries.filter { satellite || it != SATELLITE }
+        /** Styles to offer; the satellite one only for hiking. */
+        fun available(
+            activity: CardioActivity?,
+            satellite: Boolean = hasSatellite,
+        ): List<MapStyle> = entries.filter { it != SATELLITE || (satellite && activity == CardioActivity.HIKE) }
+
+        /** A stored general choice; never the satellite, which is not a general map. */
+        fun general(key: String): MapStyle = of(key).takeIf { it != SATELLITE } ?: POSITRON
 
         fun of(key: String): MapStyle = entries.firstOrNull { it.key == key } ?: POSITRON
 
@@ -56,9 +61,14 @@ enum class MapStyle(
                 chosen?.let(::of) ?: when (activity) {
                     CardioActivity.HIKE -> SATELLITE
                     CardioActivity.RIDE -> CYCLE
-                    else -> of(general)
+                    else -> general(general)
                 }
-            return if (wanted == SATELLITE && !satellite) LIBERTY else wanted
+            return when {
+                wanted != SATELLITE -> wanted
+                activity != CardioActivity.HIKE -> general(general)
+                satellite -> wanted
+                else -> LIBERTY
+            }
         }
     }
 }

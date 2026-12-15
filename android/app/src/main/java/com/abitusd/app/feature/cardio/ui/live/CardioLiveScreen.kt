@@ -82,8 +82,11 @@ fun CardioLiveScreen(
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).padding(horizontal = AppSpacing.screenMargin)) {
                     val style = MapStyle.forActivity(activity, settings.activityMaps[activity.key], settings.mapStyle)
-                    CardioMap(route, style, { viewModel.pickMap(activity, it.key) })
-                    LiveStatus(live.fixes == 0, paused, live.stats.autoPaused, Modifier.align(Alignment.TopStart))
+                    val rough by viewModel.rough.collectAsStateWithLifecycle()
+                    // Until the first recorded point, the map is centred on where the runner is.
+                    val shown = route.ifEmpty { listOfNotNull(rough?.let { it.lat to it.lon }) }
+                    CardioMap(shown, style, { viewModel.pickMap(activity, it.key) }, activity = activity)
+                    LiveStatus(paused, live.stats.autoPaused, Modifier.align(Alignment.TopStart))
                 }
                 Column(
                     Modifier

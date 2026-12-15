@@ -465,7 +465,7 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 
 #### Running con GPS
 
-- Pantalla previa con posición al instante, estado de la señal y cuenta regresiva a elegir.
+- Pantalla previa con posición al instante y cuenta regresiva a elegir.
 - Registro de carrera con GPS, con la pantalla apagada.
 - Métricas en vivo: distancia, ritmo, tiempo en movimiento y desnivel.
 - Parciales automáticos por kilómetro o milla.

@@ -8,6 +8,9 @@ import android.location.LocationManager
 import android.os.Looper
 import android.os.SystemClock
 import com.abitusd.app.feature.cardio.domain.GeoPoint
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.location.LocationServices
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -32,6 +35,14 @@ object RoughLocation {
                 .filter { now - it.elapsedRealtimeNanos < FRESH_NS }
                 .maxByOrNull { it.elapsedRealtimeNanos }
                 ?.let { trySend(it.toRough()) }
+            val hasPlay =
+                GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS
+            if (hasPlay) {
+                LocationServices
+                    .getFusedLocationProviderClient(context)
+                    .lastLocation
+                    .addOnSuccessListener { it?.let { last -> trySend(last.toRough()) } }
+            }
             val listener = LocationListener { trySend(it.toRough()) }
             if (LocationManager.NETWORK_PROVIDER in manager.allProviders) {
                 manager.requestLocationUpdates(

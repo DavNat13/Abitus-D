@@ -19,13 +19,11 @@ import androidx.compose.ui.semantics.semantics
 import com.abitusd.app.R
 import com.abitusd.app.core.designsystem.component.AppCard
 import com.abitusd.app.core.designsystem.component.IconBadge
-import com.abitusd.app.core.designsystem.component.InfoPill
 import com.abitusd.app.core.designsystem.icon.AppIcons
 import com.abitusd.app.core.designsystem.icon.CardioIcons
 import com.abitusd.app.core.designsystem.theme.AppSpacing
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.cardio.domain.FieldTest
-import com.abitusd.app.feature.cardio.domain.GpsSignal
 import com.abitusd.app.feature.cardio.domain.WorkoutOutline
 import com.abitusd.app.feature.cardio.domain.WorkoutTracker
 import com.abitusd.app.feature.cardio.ui.WorkoutLabels
@@ -52,20 +50,6 @@ internal fun CardioTopBar(
         )
         actions()
     }
-}
-
-@Composable
-internal fun SignalPill(
-    signal: GpsSignal,
-    modifier: Modifier = Modifier,
-) {
-    val label =
-        when (signal) {
-            GpsSignal.SEARCHING -> R.string.ready_signal_searching
-            GpsSignal.WEAK -> R.string.ready_signal_weak
-            GpsSignal.GOOD -> R.string.ready_signal_good
-        }
-    InfoPill(stringResource(label), modifier.padding(AppSpacing.xs), emphasized = true)
 }
 
 /** What will be recorded: the test or workout when there is one, and the automatic pause. */

@@ -6,9 +6,6 @@
     <string name="map_credit_esri">Powered by Esri</string>
     <string name="ready_start">Comenzar</string>
     <string name="ready_get_set">Prepárate</string>
-    <string name="ready_signal_searching">Buscando señal GPS</string>
-    <string name="ready_signal_weak">Señal GPS débil</string>
-    <string name="ready_signal_good">Señal GPS lista</string>
     <string name="ready_free">Actividad libre</string>
     <string name="ready_auto_pause_on">Con pausa automática al detenerte</string>
     <string name="ready_auto_pause_off">Sin pausa automática</string>
