@@ -8,7 +8,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Backend](https://img.shields.io/badge/API-Fastify%20%2B%20TypeScript-000000?logo=fastify&logoColor=white)
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.0.0-0135A8)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.1.1-0135A8)
 ![Licencia](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-101632)
 
 
@@ -62,11 +62,11 @@ Abitus-D es una aplicación nativa para Android pensada para entrenar en serio: 
 
 | | Área | Qué resuelve |
 |:-:|---|---|
-| <img src="docs/assets/icons/strength.svg" width="36" alt=""> | **Registro activo** | Series con carga, repeticiones, RPE o RIR, descanso automático y resumen con récords |
-| <img src="docs/assets/icons/calendar.svg" width="36" alt=""> | **Planificación** | Rutinas, programas, calendario y previsión de carga por músculo |
+| <img src="docs/assets/icons/strength.svg" width="36" alt=""> | **Registro activo** | Series con carga, repeticiones, RPE o RIR, descanso automático, modo gimnasio y carga sugerida |
+| <img src="docs/assets/icons/calendar.svg" width="36" alt=""> | **Planificación** | Rutinas, programas, planes de carrera de 1 km a maratón, calendario y previsión de carga |
 | <img src="docs/assets/icons/timer.svg" width="36" alt=""> | **Reloj** | Cronómetro, intervalos, Tabata, EMOM, AMRAP y relojes especializados con voz y notificación viva |
 | <img src="docs/assets/icons/running.svg" width="36" alt=""> | **Cardio** | Running y natación con GPS, parciales, ruta, clima y video animado de la actividad |
-| <img src="docs/assets/icons/chart.svg" width="36" alt=""> | **Analítica** | Veredicto de progreso, 1RM estimado, volumen por músculo, rachas y mapa corporal 2D |
+| <img src="docs/assets/icons/chart.svg" width="36" alt=""> | **Analítica** | Veredicto de progreso, 1RM estimado, objetivos con fecha, progresiones, volumen y mapa corporal 2D |
 | <img src="docs/assets/icons/lock.svg" width="36" alt=""> | **Datos** | Exportación a CSV, JSON y GPX, respaldo cifrado, papelera y eliminación de cuenta |
 
 ## Arquitectura
@@ -102,7 +102,7 @@ El detalle de capas, flujos y secuencias está en [`docs/ARQUITECTURA.md`](docs/
 | Backend | TypeScript, Fastify, Zod, Kysely | Fastify 5, TypeScript 6 |
 | Seguridad | Argon2id, JWT de acceso corto, refresco rotativo | `@node-rs/argon2`, `jose` |
 | Base de datos | PostgreSQL | Neon en la nube, PostgreSQL 17 local |
-| Correo | Nodemailer sobre SMTP | Plantillas propias en es y en |
+| Correo | Nodemailer sobre SMTP | Plantillas con logotipo en es y en, y aviso automático de versión nueva |
 | Calidad | Detekt, ktlint, ESLint, Prettier, k6 | Pruebas de carga para 500 usuarios |
 
 ## Estructura del repositorio
@@ -236,7 +236,8 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Eliminación de la cuenta desde la app; el servidor no conserva filas del usuario.
 - Pantalla "Acerca de" con versión, créditos y enlaces legales.
 - Registro de errores local: se puede revisar y compartir por correo, o borrar.
-- Comprobación de nueva versión: una vez al día consulta la última publicación y abre su página.
+- Comprobación de nueva versión: una vez al día consulta la última publicación y abre la carpeta de descarga.
+- Aviso por correo de cada versión nueva, una sola vez por versión; se puede pedir no recibirlo.
 
 ### 02. Biblioteca de ejercicios
 
@@ -300,7 +301,9 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Programas por semanas y días, con bloques de entrenamiento.
 - Editor de programas: bloques, días y ejercicios.
 - Programas básicos de plantilla: 3 días y empuje-tracción-pierna.
-- Planes de carrera de 5 y 10 km de 8 semanas (progresión genérica).
+- Planes de carrera de 1 km a maratón según el perfil, con distancias, tiempos y ritmos (orientativos).
+- Plan de fuerza según equipo y lugar, y vista previa de las plantillas.
+- Plan de regreso: propone bajar cargas tras tres semanas o más de pausa.
 - Cumplimiento del plan: sesiones y series planificadas contra las realizadas, por semana y por bloque.
 
 #### Calendario
@@ -339,10 +342,11 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Registro de carga, repeticiones, RPE o RIR, notas y tiempo.
 - Series por lado (unilateral).
 - Registro de tempo y de equipo utilizado.
-- Tipos de serie: calentamiento, drop set, AMRAP, al fallo y serie fallida.
+- Tipos de serie: calentamiento, drop set, AMRAP, al fallo, rest-pause, cluster, negativa e isométrica; y serie fallida.
+- Carga sugerida para la serie siguiente, con su motivo.
+- Modo gimnasio: solo la serie actual, el descanso y lo que sigue.
 - Aviso de serie atípica (por encima o por debajo de lo habitual).
 - Deshacer la última serie.
-- Teclado numérico propio, pensado para usar con una mano.
 - Ajustes recordados por ejercicio (carga, incremento, barra).
 
 #### Ejercicios en la sesión
@@ -352,7 +356,6 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Sustituir un ejercicio por una alternativa al vuelo.
 - Notas con etiquetas por ejercicio.
 - Marcar molestias por zona del cuerpo.
-- Modo manos mojadas: botones más grandes para usar con las manos húmedas.
 
 #### Descanso
 
@@ -462,6 +465,7 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 
 #### Running con GPS
 
+- Pantalla previa con posición al instante, estado de la señal y cuenta regresiva a elegir.
 - Registro de carrera con GPS, con la pantalla apagada.
 - Métricas en vivo: distancia, ritmo, tiempo en movimiento y desnivel.
 - Parciales automáticos por kilómetro o milla.
@@ -497,8 +501,9 @@ Listado completo de lo que hace la app hoy. Cada punto está implementado salvo 
 - Esta semana con meta y racha de cardio.
 - Zonas de ritmo calculadas con una marca reciente.
 - Predictor de tiempos (Riegel) y pruebas de Cooper y de 5 km.
+- Calculadoras de porcentajes, altura de salto y velocidad crítica de nado (en Inicio).
 - Entrenamientos de intervalos: 6x400 m, 5x1 km, 8x1 min y fartlek.
-- Planes de 5 y 10 km con voz por paso.
+- Planes de 1 km a maratón con voz por paso.
 - Actividades similares por ruta ("misma ruta").
 
 #### Mapa y ruta
@@ -690,7 +695,8 @@ Esta lista muestra lo que todavía no está terminado o no se va a hacer por aho
 - Cuerpo humano 3D: no incluido por ahora; se usa el mapa corporal 2D.
 - Aguas abiertas: ritmo por 100 m y distancia recta frente a la recorrida.
 - Zonas de ritmo: pendiente de una fuente verificada.
-- Planes de carrera: progresión genérica, pendiente de revisión humana.
+- Planes de carrera y porcentajes: orientativos, sin revisión de un entrenador.
+- Recuperación, lesiones, voz, reloj inteligente, video de técnica y llaves de acceso: para una 1.2.0.
 - Comparar sesiones y evaluaciones: ver la sección correspondiente en 07.
 
 #### Fuera de alcance por ahora

@@ -4,6 +4,21 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.1.1] - sin publicar
+
+### Cambiado
+
+- Cardio: posición aproximada al instante, GPS buscando desde la pestaña, cuenta regresiva a elegir y aviso de señal.
+- Los minutos que corres sin parar se escriben a mano.
+
+## [1.1.0] - 2026-12-14
+
+### Añadido
+
+- Modo gimnasio, carga sugerida, serie fallida, series cluster, negativas e isométricas.
+- Objetivos con fecha, progresiones, planes de 1 km a maratón y plan de fuerza por equipo.
+- Calculadoras de porcentajes, salto y nado; mapa satelital; correos rediseñados y aviso de versión.
+
 ### Añadido
 
 - Video animado de la actividad de cardio con cifras en vivo (distancia, ritmo y tiempo), centradas en la parte inferior.

@@ -30,3 +30,9 @@ Resumen de cómo se protegen las cuentas y los datos. El detalle técnico está 
 ## Informar un problema
 
 Escribe a app.abitus.d@gmail.com con el asunto "Seguridad". No publiques el problema hasta que esté corregido.
+
+## Ubicación y avisos
+
+- La ubicación se lee mientras miras Cardio o la pantalla previa para que el GPS esté listo; esas posiciones no se guardan ni se envían.
+- El mapa satelital lo entrega Esri, que recibe la zona que estás viendo.
+- Al publicar una versión llega un correo de aviso; se puede pedir no recibirlo escribiendo a soporte.

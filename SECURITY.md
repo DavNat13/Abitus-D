@@ -6,7 +6,8 @@ Tomamos en serio la seguridad de Abitus-D, sobre todo porque la app guarda datos
 
 | Versión | Soporte de seguridad |
 |---|---|
-| 1.0.x | Sí |
+| 1.1.x | Sí |
+| 1.0.x | No: actualiza a la última |
 | Anteriores a 1.0.0 | No (desarrollo interno) |
 
 ## Cómo reportar una vulnerabilidad

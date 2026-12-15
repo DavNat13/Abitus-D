@@ -14,7 +14,7 @@ Abitus-D se distribuye como un archivo APK firmado, fuera de Google Play, para e
 2. Comprueba que el archivo es el original (opcional, recomendado): compara su suma SHA-256 con la publicada junto al APK en la misma página. En un computador con Windows:
 
 ```powershell
-Get-FileHash .\abitus-d-1.0.0.apk -Algorithm SHA256
+Get-FileHash .\abitus-d-<versión>.apk -Algorithm SHA256
 ```
 
 3. Abre el archivo en el teléfono. Android pedirá permiso para instalar apps de esa fuente (el navegador o el gestor de archivos): concédelo solo para esta instalación y quítalo después en Ajustes del teléfono, Apps, Acceso especial, Instalar apps desconocidas.
