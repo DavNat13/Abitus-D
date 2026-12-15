@@ -42,6 +42,8 @@ import com.abitusd.app.feature.workout.domain.LoadSuggestion
 import com.abitusd.app.feature.workout.domain.UnusualSet
 
 /** Distraction free mode: the set in hand, its rest and what follows. The screen stays on. */
+// One screen with three states: set, rest and done.
+@Suppress("CyclomaticComplexMethod")
 @Composable
 internal fun GymScreen(
     s: ActiveSessionState,
@@ -91,7 +93,8 @@ internal fun GymScreen(
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm, Alignment.CenterVertically),
         ) {
             if (block == null || set == null) {
-                Text(stringResource(R.string.gym_done), style = AppTheme.typography.headline, color = colors.textPrimary)
+                val done = stringResource(R.string.gym_done)
+                Text(done, style = AppTheme.typography.headline, color = colors.textPrimary)
             } else if (left > 0) {
                 val next = listOf(block.name, setValue(set)).filter { it.isNotBlank() }.joinToString(", ")
                 GymRest(left, s.restTotalS, next) { viewModel.adjustRest(it) }
@@ -112,7 +115,8 @@ internal fun GymScreen(
                 LoadSuggestion.next(block.sets, block.target)
                     ?.takeIf { it.setId == set.id && ignored != "${it.setId}:${it.kg}" }
                     ?.let {
-                        LoadSuggestionNote(it, { viewModel.edit(set, withLoad(it)) }) { ignored = "${it.setId}:${it.kg}" }
+                        val use = { viewModel.edit(set, withLoad(it)) }
+                        LoadSuggestionNote(it, use) { ignored = "${it.setId}:${it.kg}" }
                     }
             }
         }

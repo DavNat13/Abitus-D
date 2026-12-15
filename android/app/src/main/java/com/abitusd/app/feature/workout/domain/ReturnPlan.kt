@@ -18,13 +18,15 @@ object ReturnPlan {
     /** Light loads move in smaller steps, so the cut stays close to the percent announced. */
     private fun step(kg: Double) =
         when {
-            kg < LIGHT_KG -> 0.5
-            kg < MEDIUM_KG -> 1.0
+            kg < LIGHT_KG -> LIGHT_STEP_KG
+            kg < MEDIUM_KG -> MEDIUM_STEP_KG
             else -> STEP_KG
         }
 
     private const val LIGHT_KG = 10.0
     private const val MEDIUM_KG = 20.0
+    private const val LIGHT_STEP_KG = 0.5
+    private const val MEDIUM_STEP_KG = 1.0
 
     /** Percent to take off after [days] without training these exercises; null is never trained. */
     fun cut(days: Long?): Int =

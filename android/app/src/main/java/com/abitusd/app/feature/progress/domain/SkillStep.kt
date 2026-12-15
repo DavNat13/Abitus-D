@@ -29,7 +29,8 @@ object SkillStep {
         val sided = sets.any { it.sessionId == last && it.side != "both" }
         val done =
             if (sided) {
-                good.count { it.side == "both" } + minOf(good.count { it.side == "left" }, good.count { it.side == "right" })
+                val of = { side: String -> good.count { it.side == side } }
+                of("both") + minOf(of("left"), of("right"))
             } else {
                 good.size
             }

@@ -8,12 +8,13 @@ object SportCalculators {
     private const val SHORT_M = 200.0
     private const val LONG_M = 400.0
     private const val PER = 100.0
+    private const val FLIGHT_DIVISOR = 8
 
     /** Bosco, Luhtanen and Komi (1983): h = g t^2 / 8, with [flightMs] the time in the air. */
     fun jumpHeightM(flightMs: Int?): Double? {
         if (flightMs == null || flightMs !in 1..MAX_FLIGHT_MS) return null
         val t = flightMs / MS
-        return GRAVITY * t * t / 8
+        return GRAVITY * t * t / FLIGHT_DIVISOR
     }
 
     /**
@@ -24,8 +25,7 @@ object SportCalculators {
         seconds200: Int?,
         seconds400: Int?,
     ): Double? {
-        if (seconds200 == null || seconds400 == null || seconds200 <= 0) return null
-        if (seconds400 <= seconds200 * 2) return null
-        return (seconds400 - seconds200) / ((LONG_M - SHORT_M) / PER)
+        val short = seconds200?.takeIf { it > 0 } ?: return null
+        return seconds400?.takeIf { it > short * 2 }?.let { (it - short) / ((LONG_M - SHORT_M) / PER) }
     }
 }

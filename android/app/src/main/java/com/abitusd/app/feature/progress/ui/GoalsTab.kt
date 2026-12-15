@@ -29,7 +29,8 @@ internal fun GoalsTab(
         EmptyState(AppIcons.CheckCircle, stringResource(R.string.goals_empty))
     }
     goals.forEach { goal ->
-        GoalCard(goal, s.analyses.firstOrNull { it.exerciseId == goal.exerciseId }, s.names[goal.exerciseId].orEmpty()) {
+        val analysis = s.analyses.firstOrNull { it.exerciseId == goal.exerciseId }
+        GoalCard(goal, analysis, s.names[goal.exerciseId].orEmpty()) {
             removing = goal.id
         }
     }

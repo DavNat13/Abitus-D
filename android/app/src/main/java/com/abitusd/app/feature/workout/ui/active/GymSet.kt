@@ -13,6 +13,8 @@ import com.abitusd.app.feature.workout.domain.LoadType
 import com.abitusd.app.feature.workout.domain.Measure
 
 /** The set being done: only what gets changed between sets. */
+// One optional control per measure of the exercise.
+@Suppress("CyclomaticComplexMethod")
 @Composable
 internal fun GymSet(
     set: SetEntity,

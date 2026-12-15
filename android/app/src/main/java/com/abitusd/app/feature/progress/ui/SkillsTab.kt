@@ -49,18 +49,20 @@ private fun SkillCard(skill: Skill) {
         val best = if (time) R.string.skills_best_seconds else R.string.skills_best_reps
         Text(stringResource(best, skill.state.best), style = AppTheme.typography.body, color = colors.textSecondary)
         Text(
-            stringResource(R.string.skills_next, skill.harder.joinToString(", ", limit = SHOWN, truncated = "...")),
+            stringResource(R.string.skills_next, listed(skill.harder)),
             style = AppTheme.typography.titleMedium,
             color = colors.textPrimary,
         )
         if (skill.easier.isNotEmpty()) {
             Text(
-                stringResource(R.string.skills_easier, skill.easier.joinToString(", ", limit = SHOWN, truncated = "...")),
+                stringResource(R.string.skills_easier, listed(skill.easier)),
                 style = AppTheme.typography.body,
                 color = colors.textSecondary,
             )
         }
     }
 }
+
+private fun listed(names: List<String>) = names.joinToString(", ", limit = SHOWN, truncated = "...")
 
 private const val SHOWN = 4

@@ -7,7 +7,14 @@ import org.junit.Test
 
 class ReturnPlanTest {
     private fun planned(kg: Double?) =
-        RoutineExerciseEntity(id = "p", routineId = "r", exerciseId = "x", position = 0, targetLoadKg = kg, updatedAt = 0)
+        RoutineExerciseEntity(
+            id = "p",
+            routineId = "r",
+            exerciseId = "x",
+            position = 0,
+            targetLoadKg = kg,
+            updatedAt = 0,
+        )
 
     @Test
     fun theCutGrowsWithTheLengthOfThePause() {

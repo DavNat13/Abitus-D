@@ -24,6 +24,8 @@ import com.abitusd.app.feature.progress.domain.Metric
 import java.time.LocalDate
 
 /** New goal: exercise, target and weeks. The starting mark is the one already logged. */
+// A form: each branch is one field or its hint.
+@Suppress("CyclomaticComplexMethod")
 @Composable
 internal fun GoalSheet(
     trained: List<ExerciseAnalysis>,
