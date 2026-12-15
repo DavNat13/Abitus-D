@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jump_title">Jump height</string>
+    <string name="jump_short">From the time in the air</string>
+    <string name="jump_help">Record the jump in slow motion and note how long the feet are off the floor. Take off and land with your legs equally straight.</string>
+    <string name="jump_flight">Time in the air (ms)</string>
+    <string name="jump_result">%1$.1f cm</string>
+    <string name="jump_source">Formula h = g t² / 8 (Bosco et al., 1983). It is an estimate: bending the legs on landing inflates it.</string>
+    <string name="swim_title">Critical swim speed</string>
+    <string name="swim_short">Your sustainable pace per 100 m</string>
+    <string name="swim_help">Swim 200 m and 400 m all out, fully rested in between, and note both times in seconds.</string>
+    <string name="swim_200">200 m (seconds)</string>
+    <string name="swim_400">400 m (seconds)</string>
+    <string name="swim_result">%1$s per 100 m</string>
+    <string name="swim_source">Method by Wakayoshi et al., 1992. It guides the pace of your longer sets.</string>
+</resources>

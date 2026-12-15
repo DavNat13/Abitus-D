@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jump_title">Altura de salto</string>
+    <string name="jump_short">Desde el tiempo en el aire</string>
+    <string name="jump_help">Graba el salto a cámara lenta y anota cuánto tiempo pasan los pies sin tocar el suelo. Despega y aterriza con las piernas igual de estiradas.</string>
+    <string name="jump_flight">Tiempo en el aire (ms)</string>
+    <string name="jump_result">%1$.1f cm</string>
+    <string name="jump_source">Fórmula h = g t² / 8 (Bosco y otros, 1983). Es una estimación: doblar las piernas al caer la infla.</string>
+    <string name="swim_title">Velocidad crítica de nado</string>
+    <string name="swim_short">Tu ritmo sostenible por 100 m</string>
+    <string name="swim_help">Nada 200 m y 400 m a tope, con descanso completo entre ambos, y anota los tiempos en segundos.</string>
+    <string name="swim_200">200 m (segundos)</string>
+    <string name="swim_400">400 m (segundos)</string>
+    <string name="swim_result">%1$s por 100 m</string>
+    <string name="swim_source">Método de Wakayoshi y otros, 1992. Sirve para orientar el ritmo de tus series largas.</string>
+</resources>

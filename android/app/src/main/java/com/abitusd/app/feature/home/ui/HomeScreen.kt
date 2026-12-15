@@ -12,18 +12,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abitusd.app.R
-import com.abitusd.app.core.designsystem.component.GroupDivider
-import com.abitusd.app.core.designsystem.component.GroupList
-import com.abitusd.app.core.designsystem.component.GroupRow
 import com.abitusd.app.core.designsystem.component.InfoButton
 import com.abitusd.app.core.designsystem.component.ListItemCard
 import com.abitusd.app.core.designsystem.component.ScreenHeader
@@ -35,7 +29,6 @@ import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.core.i18n.dayLabel
 import com.abitusd.app.feature.workout.ui.BrowseInfo
 import com.abitusd.app.feature.workout.ui.WorkoutInfo
-import com.abitusd.app.feature.workout.ui.tools.LoadCalculatorSheet
 
 /**
  * Home (05d, Evolución 2026-11-29): the main card with today's or the next workout, this week as
@@ -100,24 +93,8 @@ fun HomeScreen(
             HomeWeatherCard(onOpenWeather)
             SectionTitle(stringResource(R.string.home_week))
             HomeWeek(s)
-            var calculating by rememberSaveable { mutableStateOf(false) }
             SectionTitle(stringResource(R.string.home_tools))
-            GroupList {
-                GroupRow(
-                    stringResource(R.string.clock_title),
-                    supporting = stringResource(R.string.home_clock_supporting),
-                    icon = AppIcons.Timer,
-                    onClick = onOpenClock,
-                )
-                GroupDivider()
-                GroupRow(
-                    stringResource(R.string.load_calc_title),
-                    supporting = stringResource(R.string.load_calc_help),
-                    icon = AppIcons.Calculator,
-                    onClick = { calculating = true },
-                )
-            }
-            if (calculating) LoadCalculatorSheet { calculating = false }
+            HomeTools(onOpenClock)
         }
     }
 }
