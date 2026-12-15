@@ -1,4 +1,5 @@
 # Muestra las migraciones pendientes en Neon y las aplica solo si se confirma.
+# Despues ofrece cargar el catalogo de ejercicios (semilla).
 # La cadena de conexion se escribe oculta y no se guarda en ningun archivo.
 # Usar la cadena directa (sin "-pooler") de la consola de Neon.
 $ErrorActionPreference = 'Stop'
@@ -19,15 +20,19 @@ try {
     $pending = @($status | Where-Object { $_ -like 'pending*' })
     if ($pending.Count -eq 0) {
         Write-Host 'No hay migraciones pendientes.'
-        return
+    } else {
+        $pending | ForEach-Object { Write-Host $_ }
+        if ((Read-Host 'Aplicar estas migraciones? (si/no)') -ne 'si') {
+            Write-Host 'Sin cambios.'
+            return
+        }
+        & node $script
+        if ($LASTEXITCODE -ne 0) { throw 'La migracion fallo; la transaccion se deshizo.' }
     }
-    $pending | ForEach-Object { Write-Host $_ }
-    if ((Read-Host 'Aplicar estas migraciones? (si/no)') -ne 'si') {
-        Write-Host 'Sin cambios.'
-        return
+    if ((Read-Host 'Cargar tambien el catalogo de ejercicios? (si/no)') -eq 'si') {
+        & node (Join-Path $PSScriptRoot '..\database\scripts\seed.mjs')
+        if ($LASTEXITCODE -ne 0) { throw 'La carga del catalogo fallo; la transaccion se deshizo.' }
     }
-    & node $script
-    if ($LASTEXITCODE -ne 0) { throw 'La migracion fallo; la transaccion se deshizo.' }
 }
 finally {
     $env:DATABASE_URL = $previous
