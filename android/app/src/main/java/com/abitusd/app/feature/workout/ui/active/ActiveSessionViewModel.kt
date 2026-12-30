@@ -14,7 +14,6 @@ import com.abitusd.app.feature.workout.domain.SessionGuards
 import com.abitusd.app.feature.workout.domain.SetChange
 import com.abitusd.app.feature.workout.domain.UndoStack
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** The active session: one fast Room write per action, undo and redo, rest by exact alarm. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -77,13 +77,13 @@ class ActiveSessionViewModel
             set: SetEntity,
             before: SetEntity = set,
         ) = launch {
-                val now = System.currentTimeMillis()
-                val started = System.nanoTime()
-                change(before, set.copy(completedAt = now, performedAt = now))
-                if (BuildConfig.DEBUG) Log.d(PERF_TAG, "confirm_ms=" + (System.nanoTime() - started) / NANOS_PER_MS)
-                val block = state.value.blocks.firstOrNull { it.exercise.id == set.sessionExerciseId }
-                rest.start(state.value.restAfter(set, block), block?.name.orEmpty())
-            }
+            val now = System.currentTimeMillis()
+            val started = System.nanoTime()
+            change(before, set.copy(completedAt = now, performedAt = now))
+            if (BuildConfig.DEBUG) Log.d(PERF_TAG, "confirm_ms=" + (System.nanoTime() - started) / NANOS_PER_MS)
+            val block = state.value.blocks.firstOrNull { it.exercise.id == set.sessionExerciseId }
+            rest.start(state.value.restAfter(set, block), block?.name.orEmpty())
+        }
 
         /** Tried and missed: done with zero reps, and rests like any other set. */
         fun fail(
@@ -107,6 +107,11 @@ class ActiveSessionViewModel
         ) = launch { change(set, set.copy(setType = type)) }
 
         fun remove(set: SetEntity) = launch { change(set, set.copy(deletedAt = System.currentTimeMillis())) }
+
+        fun removeExercise(
+            sessionId: String,
+            exerciseId: String,
+        ) = launch { exercises.remove(sessionId, exerciseId) }
 
         /** Brings back a removed set from the notice's Undo; safe after the screen closed. */
         suspend fun restore(set: SetEntity) = editor.saveSet(set.copy(deletedAt = null))

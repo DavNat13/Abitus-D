@@ -13,7 +13,7 @@ internal class Stacked(
 internal const val LABEL_BASE = 26f
 
 private const val UNIT_RATIO = 0.42f
-private const val UNIT_GAP = 8f
+private const val UNIT_GAP = 14f
 private const val LABEL_TRACK = 0.18f
 private const val DIVIDER_INSET = 24f
 
@@ -25,11 +25,14 @@ internal fun SceneBuilder.groupWidth(
     figure: ShareFigure,
     size: Float,
 ): Float {
-    val value = width(figure.value, size, bold = true)
+    val value = width(figure.value, size, bold = true, numeric = true)
     return if (figure.unit.isEmpty()) value else value + frame.dx(UNIT_GAP) + width(figure.unit, unitSize(size))
 }
 
-/** Value and unit on one baseline. [anchor] places the group by its centre or by one of its edges. */
+/**
+ * Value and unit on one baseline. [anchor] places the value by its centre or by one of its edges; the unit
+ * hangs to the right of the value, so the number itself stays centred on [x] in centred layouts.
+ */
 internal fun SceneBuilder.valueGroup(
     figure: ShareFigure,
     size: Float,
@@ -40,16 +43,23 @@ internal fun SceneBuilder.valueGroup(
     unitTone: Tone = Tone.MUTED,
     tone: Tone = Tone.INK,
 ) {
-    val total = groupWidth(figure, size)
     val left =
         when (anchor) {
             Anchor.LEFT -> x
-            Anchor.CENTER -> x - total / 2
-            Anchor.RIGHT -> x - total
+            Anchor.CENTER -> x - groupWidth(figure, size) / 2
+            Anchor.RIGHT -> x - groupWidth(figure, size)
         }
     val value = text(figure.value, left, baseline, size, Anchor.LEFT, tone, bold = true, numeric = true, plain = plain)
     if (figure.unit.isNotEmpty()) {
-        text(figure.unit, value.right + frame.dx(UNIT_GAP), baseline, unitSize(size), Anchor.LEFT, unitTone, plain = plain)
+        text(
+            figure.unit,
+            value.right + frame.dx(UNIT_GAP),
+            baseline,
+            unitSize(size),
+            Anchor.LEFT,
+            unitTone,
+            plain = plain,
+        )
     }
 }
 
@@ -78,7 +88,16 @@ internal fun SceneBuilder.figureBlock(
     val baseline = top + CAP_HEIGHT * size
     valueGroup(figure, size, cx, baseline, Anchor.CENTER, plain)
     val labelLine = baseline + frame.labelGap(size)
-    text(figure.label.uppercase(), cx, labelLine, frame.size(labelBase), Anchor.CENTER, Tone.MUTED, tracking = LABEL_TRACK, plain = plain)
+    text(
+        figure.label.uppercase(),
+        cx,
+        labelLine,
+        frame.size(labelBase),
+        Anchor.CENTER,
+        Tone.MUTED,
+        tracking = LABEL_TRACK,
+        plain = plain,
+    )
     return labelLine
 }
 
@@ -117,6 +136,12 @@ internal fun SceneBuilder.figureRow(
     }
     val bottom = top + frame.rowHeight(size, pad)
     for (i in 1 until figures.size) {
-        vRule(left + i * cellW, top + frame.dy(DIVIDER_INSET), bottom - frame.dy(DIVIDER_INSET), frame.dx(RULE_PX), Tone.RULE)
+        vRule(
+            left + i * cellW,
+            top + frame.dy(DIVIDER_INSET),
+            bottom - frame.dy(DIVIDER_INSET),
+            frame.dx(RULE_PX),
+            Tone.RULE,
+        )
     }
 }

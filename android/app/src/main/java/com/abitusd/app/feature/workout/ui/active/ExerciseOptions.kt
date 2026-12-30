@@ -106,7 +106,7 @@ internal fun ExerciseOptions(
     if (removing) {
         val sessionId = exercise.sessionId
         RemoveExerciseDialog(block, false, {
-            scope.launch { viewModel.exercises.remove(sessionId, exercise.id) }
+            viewModel.removeExercise(sessionId, exercise.id)
             onDismiss()
         }) { removing = false }
     }

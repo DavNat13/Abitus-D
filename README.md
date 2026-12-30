@@ -8,7 +8,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Backend](https://img.shields.io/badge/API-Fastify%20%2B%20TypeScript-000000?logo=fastify&logoColor=white)
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.1.1-0135A8)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.1.2-0135A8)
 ![Licencia](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-101632)
 
 

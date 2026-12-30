@@ -4,6 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
@@ -13,9 +14,11 @@ import com.abitusd.app.core.designsystem.component.Notice
 import com.abitusd.app.core.designsystem.component.Notices
 import com.abitusd.app.core.designsystem.theme.AppTheme
 import com.abitusd.app.feature.workout.domain.LoadSuggestion
+import com.abitusd.app.feature.workout.domain.Measures
 import com.abitusd.app.feature.workout.domain.SessionGuards
 import com.abitusd.app.feature.workout.domain.Suggestion
 import com.abitusd.app.feature.workout.domain.UnusualSet
+import kotlinx.coroutines.launch
 
 /** Today's target in one line, then the sets; the first pending one is open. */
 @Composable
@@ -68,9 +71,11 @@ internal fun ExerciseSets(
         }
     }
     val undo = stringResource(R.string.notice_undo)
+    val scope = rememberCoroutineScope()
     val index = block.sets.indexOfFirst { it.id == editing }
     if (index >= 0) {
         val set = block.sets[index]
+        val exercise = block.exercise
         val removed = stringResource(R.string.set_removed, index + 1)
         SetEditorSheet(
             set = set,
@@ -80,6 +85,35 @@ internal fun ExerciseSets(
                 SetSheetActions(
                     onChange = { transform -> viewModel.edit(set, transform) },
                     onType = { viewModel.setType(set, it) },
+                    onChoice = { next ->
+                        val load = if (next.loadType == block.loadType) exercise.loadType else next.loadType.key
+                        scope.launch { viewModel.editor.choose(exercise.id, Measures.encode(next.measures), load, next.loadCount) }
+                    },
+                    onSelectSet = { nextIdx -> block.sets.getOrNull(nextIdx)?.let { editing = it.id } },
+                    onAddSet = { viewModel.addSet(block) },
+                    onApplySets = { next ->
+                        when {
+                            next.size > block.sets.size -> viewModel.addSet(block)
+                            next.size < block.sets.size -> {
+                                if (SessionGuards.removeSetNeedsConfirm(set)) {
+                                    asking = set.id
+                                } else {
+                                    viewModel.remove(set)
+                                    Notices.show(Notice(removed, undo) { viewModel.restore(set) })
+                                }
+                            }
+                            else -> block.sets.forEachIndexed { i, target ->
+                                val p = next[i]
+                                viewModel.edit(target) {
+                                    it.copy(
+                                        reps = p.repsMin, loadKg = p.loadKg, durationS = p.durationS,
+                                        distanceM = p.distanceM, restS = p.restS, rpe = p.rpe,
+                                        rir = p.rir, setType = p.type,
+                                    )
+                                }
+                            }
+                        }
+                    },
                     onRemove = {
                         if (SessionGuards.removeSetNeedsConfirm(set)) {
                             asking = set.id
